@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Pierpaolo Calanna
+// SPDX-License-Identifier: MIT
+
 // The metric chips are listed in a fixed reading order (not the dataframe column
 // order). Moreno indices come first, followed by SNA metrics. Each entry maps a short label to the real metric
 // key so a chip can read "gp 10 (1/10)" while the data is keyed "gp"/"PageRank".

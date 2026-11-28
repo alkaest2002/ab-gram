@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Pierpaolo Calanna
+// SPDX-License-Identifier: MIT
+
 import { createPinia, setActivePinia } from "pinia";
 import { expect, it } from "vite-plus/test";
 import reportRoute from "@/router/routes/report";

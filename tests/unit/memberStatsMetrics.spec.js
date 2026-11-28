@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Pierpaolo Calanna
+// SPDX-License-Identifier: MIT
+
 import { h } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { expect, it } from "vite-plus/test";
