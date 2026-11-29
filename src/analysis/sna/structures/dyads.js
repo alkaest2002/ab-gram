@@ -55,3 +55,15 @@ export const computeSymmetricDyads = (graph) => {
 
   return { structures: dyads };
 };
+
+/**
+ * Keep reciprocal pairs whose members send no other nominations.
+ * @param {import("graphology").DirectedGraph} graph
+ * @param {{ structures: string[][] }} [symmetricDyads]
+ * @returns {{ structures: string[][] }}
+ */
+export const computeClosedDyads = (graph, symmetricDyads = computeSymmetricDyads(graph)) => ({
+  structures: symmetricDyads.structures.filter(
+    ([a, b]) => graph.outDegree(a) === 1 && graph.outDegree(b) === 1,
+  ),
+});

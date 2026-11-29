@@ -103,6 +103,11 @@ const categories = computed(() => {
       title: "Strutture chiuse",
       entries: uniqueGroupEntries(props.structures?.closedStructures),
     },
+    {
+      key: "closedDyads",
+      title: "Diadi chiuse",
+      entries: (props.structures?.closedDyads?.structures ?? []).map((pair) => pair.join(" · ")),
+    },
   ];
 });
 

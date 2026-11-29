@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
-import { computeAsymmetricDyads, computeSymmetricDyads } from "./dyads.js";
+import { computeAsymmetricDyads, computeClosedDyads, computeSymmetricDyads } from "./dyads.js";
 import { computeClosedStructures } from "./closedStructures.js";
 import { computeCliques } from "./cliques.js";
 import {
@@ -31,6 +31,7 @@ import { computeLeidenCommunities } from "./leiden.js";
  *   leidenCommunities: { structures: string[][], modularity: number },
  *   closedStructures: Record<string, { structures: string[][] }>,
  *   quasiClosedStructures: Record<string, { structures: string[][] }>,
+ *   closedDyads: { structures: string[][] },
  * }} Full results plus closed and quasi-closed subsets keyed by the original category names.
  */
 export const getSnaStructures = (graph, options = {}) => {
@@ -44,5 +45,9 @@ export const getSnaStructures = (graph, options = {}) => {
     louvainCommunities: computeLouvainCommunities(graph, options),
     leidenCommunities: computeLeidenCommunities(graph, options),
   };
-  return { ...categories, ...computeClosedStructures(graph, categories) };
+  return {
+    ...categories,
+    ...computeClosedStructures(graph, categories),
+    closedDyads: computeClosedDyads(graph, categories.symmetricDyads),
+  };
 };

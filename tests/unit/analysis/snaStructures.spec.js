@@ -86,6 +86,7 @@ describe("getSnaStructures", () => {
       "leidenCommunities",
       "closedStructures",
       "quasiClosedStructures",
+      "closedDyads",
     ]);
     expect(Object.keys(result.closedStructures)).toEqual([
       ...STRUCTURE_KEYS,
@@ -142,7 +143,7 @@ describe("getSnaStructures", () => {
     expect(closedStructures.cliques).toEqual({ structures: [] });
   });
 
-  it("reports a closed four-member clique once, excluding its subcliques and an isolated dyad", () => {
+  it("reports a closed four-member clique and only the dyad without outgoing external ties", () => {
     const members = [
       makeMember("d"),
       makeMember("c", ["d"]),
@@ -150,8 +151,11 @@ describe("getSnaStructures", () => {
       makeMember("a", ["b", "c", "d"]),
       makeMember("e", ["f"]),
       makeMember("f", ["e"]),
+      makeMember("g", ["h", "a"]),
+      makeMember("h", ["g"]),
     ];
-    const { closedStructures } = getSnaStructures(createSnaNetwork(members, "likes"));
+    const { closedStructures, closedDyads } = getSnaStructures(createSnaNetwork(members, "likes"));
+    expect(closedDyads).toEqual({ structures: [["e", "f"]] });
     expect(closedStructures.cliques).toEqual({ structures: [["a", "b", "c", "d"]] });
   });
 
