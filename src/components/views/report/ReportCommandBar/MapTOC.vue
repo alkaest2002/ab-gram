@@ -26,9 +26,11 @@ const allSections = [
   { label: "Scelte e rifiuti", hash: "#listOfPreferences" },
   { label: "Rete delle scelte", hash: "#likesNetwork" },
   { label: "Rete dei rifiuti", hash: "#dislikesNetwork" },
+  { label: "Tipi di scelte", hash: "#edgeTypes" },
+  { label: "Strutture interne", hash: "#snaStructures" },
   { label: "Membri", hash: null },
   { label: "Sintesi", hash: "#summary" },
-  { label: "Dist.ne ranghi", hash: "#rankDistribution" },
+  { label: "Distribuzione ranghi", hash: "#rankDistribution" },
   { label: "Glossario", hash: "#glossary" },
 ];
 
