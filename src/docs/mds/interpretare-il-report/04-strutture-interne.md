@@ -182,23 +182,30 @@ $Q$ più alto non basta per dire quale suddivisione sia più informativa.
 Come per Louvain, ogni membro viene assegnato a una sola comunità nella
 suddivisione ottenuta, e tra comunità diverse possono esistere scelte.
 
-## 6 Strutture chiuse
+## 6 Strutture quasi chiuse
 
-L’ultima voce raggruppa diadi, clique, componenti e comunità in cui nessun membro sceglie qualcuno all’esterno. Le scelte in entrata sono ammesse.
+Una struttura è quasi chiusa se dai suoi membri parte una sola scelta verso l’esterno. Se due membri scelgono la stessa persona esterna, le scelte in uscita sono due: la struttura non è quasi chiusa.
 
-## 7 In sintesi
+Questa voce e la successiva considerano solo gruppi di almeno tre membri. Se all’esterno non rimane alcun nodo con legami in entrata o in uscita, il gruppo è escluso: i nodi isolati non bastano a renderlo un sottogruppo. Se più categorie individuano lo stesso insieme di membri, il report lo elenca una sola volta. Le scelte in entrata possono essere in qualunque numero.
+
+## 7 Strutture chiuse
+
+L’ultima voce raggruppa clique, componenti e comunità in cui nessun membro sceglie qualcuno all’esterno. Le scelte in entrata sono ammesse.
+
+## 8 In sintesi
 
 Per leggere il report, parti dalla domanda che ti interessa: cerca le clique
 per i legami diretti, le componenti per i
 percorsi e le comunità per la concentrazione delle scelte. Poi confronta ciò
 che emerge con la domanda del questionario e con le osservazioni sul gruppo.
 
-| Struttura                                  | Criterio                                                           |
-| ------------------------------------------ | ------------------------------------------------------------------ |
-| Clique                                     | Almeno una scelta diretta tra ogni coppia                          |
-| Componente forte con soli legami reciproci | Percorsi formati soltanto da scelte reciproche                     |
-| Componente forte                           | Percorsi in entrambi i versi seguendo le frecce                    |
-| Componente debole                          | Percorsi ignorando la direzione delle scelte                       |
-| Comunità di Louvain                        | Partizione con modularità elevata                                  |
-| Comunità di Leiden                         | Partizione con modularità elevata e comunità ben connesse          |
-| Strutture chiuse                           | Nessun membro della struttura sceglie qualcuno al di fuori di esso |
+| Struttura                                  | Criterio                                                  |
+| ------------------------------------------ | --------------------------------------------------------- |
+| Clique                                     | Almeno una scelta diretta tra ogni coppia                 |
+| Componente forte con soli legami reciproci | Percorsi formati soltanto da scelte reciproche            |
+| Componente forte                           | Percorsi in entrambi i versi seguendo le frecce           |
+| Componente debole                          | Percorsi ignorando la direzione delle scelte              |
+| Comunità di Louvain                        | Partizione con modularità elevata                         |
+| Comunità di Leiden                         | Partizione con modularità elevata e comunità ben connesse |
+| Strutture quasi chiuse                     | Una sola scelta verso l’esterno della struttura           |
+| Strutture chiuse                           | Nessuna scelta verso l’esterno della struttura            |

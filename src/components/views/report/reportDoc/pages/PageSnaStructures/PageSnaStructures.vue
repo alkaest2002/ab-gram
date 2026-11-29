@@ -65,6 +65,20 @@ const formatQ = (value) => {
 // label; every other category only shows the category name.
 const isCommunityCategory = (key) => key === "louvainCommunities" || key === "leidenCommunities";
 
+const uniqueGroupEntries = (results) => {
+  const entries = [];
+  const seen = new Set();
+  for (const { structures } of Object.values(results ?? {})) {
+    for (const group of structures) {
+      const key = memberSetKey(group);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      entries.push(group.join(" · "));
+    }
+  }
+  return entries;
+};
+
 // --- Composables --------
 
 // --- Computed -----------
@@ -77,17 +91,19 @@ const categories = computed(() => {
       entries: (result?.structures ?? []).map((group) => group.join(" · ")),
     };
   });
-  const entries = [];
-  const seen = new Set();
-  for (const { structures } of Object.values(props.structures?.closedStructures ?? {})) {
-    for (const group of structures) {
-      const key = memberSetKey(group);
-      if (seen.has(key)) continue;
-      seen.add(key);
-      entries.push(group.join(" · "));
-    }
-  }
-  return [...regular, { key: "closedStructures", title: "Strutture chiuse", entries }];
+  return [
+    ...regular,
+    {
+      key: "quasiClosedStructures",
+      title: "Strutture quasi chiuse",
+      entries: uniqueGroupEntries(props.structures?.quasiClosedStructures),
+    },
+    {
+      key: "closedStructures",
+      title: "Strutture chiuse",
+      entries: uniqueGroupEntries(props.structures?.closedStructures),
+    },
+  ];
 });
 
 // --- Watchers -----------

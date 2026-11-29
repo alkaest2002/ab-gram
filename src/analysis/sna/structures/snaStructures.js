@@ -30,7 +30,8 @@ import { computeLeidenCommunities } from "./leiden.js";
  *   louvainCommunities: { structures: string[][], modularity: number },
  *   leidenCommunities: { structures: string[][], modularity: number },
  *   closedStructures: Record<string, { structures: string[][] }>,
- * }} Full results plus closed subsets keyed by the original category names.
+ *   quasiClosedStructures: Record<string, { structures: string[][] }>,
+ * }} Full results plus closed and quasi-closed subsets keyed by the original category names.
  */
 export const getSnaStructures = (graph, options = {}) => {
   const categories = {
@@ -43,6 +44,5 @@ export const getSnaStructures = (graph, options = {}) => {
     louvainCommunities: computeLouvainCommunities(graph, options),
     leidenCommunities: computeLeidenCommunities(graph, options),
   };
-  const closedStructures = computeClosedStructures(graph, categories);
-  return { ...categories, closedStructures };
+  return { ...categories, ...computeClosedStructures(graph, categories) };
 };

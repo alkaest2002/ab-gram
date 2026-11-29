@@ -22,7 +22,7 @@ From the collected data, AB-Gram produces:
 - **Social network measures**, computed separately for the likes and dislikes graphs:
   - _Group:_ node, edge, and mutual-edge counts; in-/out-degree distribution summaries; density; centralization; reciprocity; and transitivity.
   - _Individual:_ in-degree, out-degree, and degree centrality, closeness, betweenness, PageRank, HITS (authority and hub), and core number (based on total in-degree plus out-degree; reported as **L-CORE** for the likes network).
-  - _Structures:_ symmetric and asymmetric dyads, maximal cliques, strongly connected components (plain and reciprocal-edge), weakly connected components, and Louvain and Leiden communities. The final report entry lists closed groups from every category: no member has an outgoing tie to a nonmember. It lists each distinct member set once and excludes the whole graph.
+  - _Structures:_ symmetric and asymmetric dyads, maximal cliques, strongly connected components (plain and reciprocal-edge), weakly connected components, and Louvain and Leiden communities. The final two sections list quasi-closed groups (exactly one outgoing tie to a nonmember), then closed groups (no outgoing ties to nonmembers). Two ties to the same nonmember count as two. Both sections allow any number of incoming ties, list each distinct member set once across categories, and require at least three members and at least one non-isolated node outside the group.
 - **Classified relationship edges** — seven edge types spanning healthy, potentially problematic, and problematic relationships (e.g. mutual like, one-sided dislike, mutual dislike).
 - **Ego plots** (Moreno) and **network plots** (ForceAtlas2) for visual inspection.
 

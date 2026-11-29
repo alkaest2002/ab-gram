@@ -67,7 +67,7 @@ riguardano le direzioni dei legami, non necessariamente coppie distinte.
 
 Scompone la rete delle scelte in clique, componenti
 debolmente connesse, componenti fortemente connesse, componenti fortemente
-connesse e reciproche, e comunità di Louvain e di Leiden. L’ultima voce, **Strutture chiuse**, raccoglie i gruppi senza legami in uscita verso altri membri.
+connesse e reciproche, e comunità di Louvain e di Leiden. Le ultime due voci distinguono le **strutture quasi chiuse**, con una sola scelta verso l’esterno, dalle **strutture chiuse**, senza scelte verso l’esterno. In entrambi i casi le scelte in entrata non influiscono sulla classificazione.
 
 ### 1.8 Pagine individuali dei membri
 
