@@ -62,7 +62,7 @@ export const computeSymmetricDyads = (graph) => {
  * @param {{ structures: string[][] }} [symmetricDyads]
  * @returns {{ structures: string[][] }}
  */
-export const computeClosedDyads = (graph, symmetricDyads = computeSymmetricDyads(graph)) => ({
+export const computeClosedDyads = (graph, symmetricDyads = { structures: [] }) => ({
   structures: symmetricDyads.structures.filter(
     ([a, b]) => graph.outDegree(a) === 1 && graph.outDegree(b) === 1,
   ),
