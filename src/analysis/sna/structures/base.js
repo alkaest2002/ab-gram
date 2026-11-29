@@ -72,3 +72,8 @@ export const sortStructures = (structures) => {
 
   return sorted;
 };
+
+const compareMemberIds = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** Order-independent key for a group of string member IDs. */
+export const memberSetKey = (group) => JSON.stringify([...group].sort(compareMemberIds));

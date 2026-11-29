@@ -65,9 +65,9 @@ riguardano le direzioni dei legami, non necessariamente coppie distinte.
 
 ### 1.7 Strutture interne alla rete delle scelte
 
-Scompone la rete delle scelte in diadi simmetriche, clique, componenti
+Scompone la rete delle scelte in clique, componenti
 debolmente connesse, componenti fortemente connesse, componenti fortemente
-connesse e reciproche, e comunità di Louvain e di Leiden.
+connesse e reciproche, e comunità di Louvain e di Leiden. L’ultima voce, **Strutture chiuse**, raccoglie i gruppi senza legami in uscita verso altri membri.
 
 ### 1.8 Pagine individuali dei membri
 

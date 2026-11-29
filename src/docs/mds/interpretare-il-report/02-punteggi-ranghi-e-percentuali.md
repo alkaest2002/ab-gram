@@ -66,7 +66,7 @@ Non ci sono ranghi né percentuali.
 
 ## 6 Strutture interne alla rete delle scelte
 
-Per ogni categoria di strutture riportata (diadi, clique, componenti,
+Per ogni categoria di strutture riportata (clique, componenti,
 comunità di Louvain e comunità di Leiden) mostra il **numero di strutture
 individuate**: un punteggio grezzo espresso come conteggio.
 

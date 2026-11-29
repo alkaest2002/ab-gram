@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { computeAsymmetricDyads, computeSymmetricDyads } from "./dyads.js";
+import { computeClosedStructures } from "./closedStructures.js";
 import { computeCliques } from "./cliques.js";
 import {
   computeStrongComponentsWithReciprocalEdges,
@@ -28,16 +29,20 @@ import { computeLeidenCommunities } from "./leiden.js";
  *   weakComponents: { structures: string[][] },
  *   louvainCommunities: { structures: string[][], modularity: number },
  *   leidenCommunities: { structures: string[][], modularity: number },
- * }} The structures keyed by category. Every value exposes a `structures` list;
- *   the community-detection values additionally expose their `modularity`.
+ *   closedStructures: Record<string, { structures: string[][] }>,
+ * }} Full results plus closed subsets keyed by the original category names.
  */
-export const getSnaStructures = (graph, options = {}) => ({
-  asymmetricDyads: computeAsymmetricDyads(graph),
-  symmetricDyads: computeSymmetricDyads(graph),
-  cliques: computeCliques(graph),
-  strongComponentsWithReciprocalEdges: computeStrongComponentsWithReciprocalEdges(graph),
-  strongComponents: computeStrongComponents(graph),
-  weakComponents: computeWeakComponents(graph),
-  louvainCommunities: computeLouvainCommunities(graph, options),
-  leidenCommunities: computeLeidenCommunities(graph, options),
-});
+export const getSnaStructures = (graph, options = {}) => {
+  const categories = {
+    asymmetricDyads: computeAsymmetricDyads(graph),
+    symmetricDyads: computeSymmetricDyads(graph),
+    cliques: computeCliques(graph),
+    strongComponentsWithReciprocalEdges: computeStrongComponentsWithReciprocalEdges(graph),
+    strongComponents: computeStrongComponents(graph),
+    weakComponents: computeWeakComponents(graph),
+    louvainCommunities: computeLouvainCommunities(graph, options),
+    leidenCommunities: computeLeidenCommunities(graph, options),
+  };
+  const closedStructures = computeClosedStructures(graph, categories);
+  return { ...categories, closedStructures };
+};

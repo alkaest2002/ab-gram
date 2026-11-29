@@ -1,9 +1,10 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
-import { describe, it, expect } from "vite-plus/test";
+import { describe, it, expect, vi } from "vite-plus/test";
 
 import { createSnaNetwork } from "@/analysis/sna/snaBase.js";
+import { computeClosedStructures } from "@/analysis/sna/structures/closedStructures.js";
 import { getSnaStructures } from "@/analysis/sna/structures/snaStructures.js";
 
 const makeMember = (id, likes = []) => ({ id, name: id, likes, dislikes: [] });
@@ -16,6 +17,33 @@ const STRUCTURE_KEYS = [
   "strongComponents",
   "weakComponents",
 ];
+
+it("checks each distinct member set only once across categories, including open groups", () => {
+  const graph = createSnaNetwork(
+    [makeMember("a", ["b"]), makeMember("b"), makeMember("c")],
+    "likes",
+  );
+  const visit = vi.spyOn(graph, "everyOutNeighbor");
+  const closed = computeClosedStructures(graph, {
+    first: {
+      structures: [
+        ["a", "b"],
+        ["a", "c"],
+      ],
+    },
+    second: {
+      structures: [
+        ["c", "a"],
+        ["b", "a"],
+      ],
+    },
+  });
+  expect(closed).toEqual({
+    first: { structures: [["a", "b"]] },
+    second: { structures: [["b", "a"]] },
+  });
+  expect(visit.mock.calls.map(([node]) => node)).toEqual(["a", "b", "a"]);
+});
 
 describe("getSnaStructures", () => {
   it("returns one object per structure type and the community partitions", () => {
@@ -32,7 +60,17 @@ describe("getSnaStructures", () => {
       ...STRUCTURE_KEYS,
       "louvainCommunities",
       "leidenCommunities",
+      "closedStructures",
     ]);
+    expect(Object.keys(result.closedStructures)).toEqual([
+      ...STRUCTURE_KEYS,
+      "louvainCommunities",
+      "leidenCommunities",
+    ]);
+    // The triangle fills the graph, and every dyad has a tie to its third node.
+    for (const closed of Object.values(result.closedStructures)) {
+      expect(closed).toEqual({ structures: [] });
+    }
     STRUCTURE_KEYS.forEach((key) => {
       expect(result[key]).toHaveProperty("structures");
       expect(result[key].structures).toBeInstanceOf(Array);
@@ -47,6 +85,45 @@ describe("getSnaStructures", () => {
     expect(result.leidenCommunities).toHaveProperty("modularity");
     expect(result.leidenCommunities.structures).toBeInstanceOf(Array);
     expect(typeof result.leidenCommunities.modularity).toBe("number");
+  });
+
+  it("allows incoming external ties but excludes cliques with outgoing external ties", () => {
+    const members = [
+      makeMember("a", ["b"]),
+      makeMember("b", ["c"]),
+      makeMember("c", ["a"]),
+      makeMember("d", ["e", "a"]),
+      makeMember("e", ["f"]),
+      makeMember("f", ["d"]),
+    ];
+    const { cliques, closedStructures } = getSnaStructures(createSnaNetwork(members, "likes"));
+    expect(cliques.structures).toHaveLength(2);
+    expect(closedStructures.cliques.structures).toEqual([["a", "b", "c"]]);
+  });
+
+  it("returns an empty closed-clique list when the only clique projects an external tie", () => {
+    const members = [
+      makeMember("a", ["b"]),
+      makeMember("b", ["c"]),
+      makeMember("c", ["a", "d"]),
+      makeMember("d"),
+    ];
+    const { cliques, closedStructures } = getSnaStructures(createSnaNetwork(members, "likes"));
+    expect(cliques).toEqual({ structures: [["a", "b", "c"]] });
+    expect(closedStructures.cliques).toEqual({ structures: [] });
+  });
+
+  it("reports a closed four-member clique once, excluding its subcliques and an isolated dyad", () => {
+    const members = [
+      makeMember("d"),
+      makeMember("c", ["d"]),
+      makeMember("b", ["c", "d"]),
+      makeMember("a", ["b", "c", "d"]),
+      makeMember("e", ["f"]),
+      makeMember("f", ["e"]),
+    ];
+    const { closedStructures } = getSnaStructures(createSnaNetwork(members, "likes"));
+    expect(closedStructures.cliques).toEqual({ structures: [["a", "b", "c", "d"]] });
   });
 
   it("reports symmetric dyads and cliques for a mutual triangle", () => {

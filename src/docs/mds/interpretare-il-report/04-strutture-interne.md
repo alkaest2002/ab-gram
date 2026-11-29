@@ -8,9 +8,7 @@ Chi è collegato direttamente, e chi soltanto tramite altri membri? Le
 di scelte: le clique mostrano i legami diretti, le componenti i percorsi e le
 comunità di Louvain e Leiden la concentrazione dei legami.
 
-Il report seleziona soltanto le strutture con **almeno tre nodi**, cioè tre
-membri. Questa soglia riguarda ciò che viene mostrato, non la definizione
-matematica delle strutture.
+La soglia di **almeno tre nodi** vale per clique e componenti, non per diadi o comunità.
 
 Come nella sezione precedente, $a_{ij} = 1$ significa che il membro $i$
 **sceglie** il membro $j$, e $a_{ij} = 0$ che non lo sceglie.
@@ -79,24 +77,29 @@ Si distinguono tre varianti:
   queste componenti sono gli insiemi connessi della rete che conserva
   soltanto le scelte reciproche.
 
-### 2.1 Un esempio
+### 2.1 Una rete, tre modi di leggerla
 
-Immagina tre membri e nessun'altra scelta oltre a queste:
+Immagina cinque membri. A e B si scelgono a vicenda, così come B e C.
+C sceglie D, D sceglie A ed E sceglie D. Non ci sono altre scelte.
 
 $$
-1 \rightarrow 2 \rightarrow 3
+A \leftrightarrow B \leftrightarrow C, \qquad C \rightarrow D \rightarrow A, \qquad E \rightarrow D
 $$
 
-- C'è una sola **componente debole**: ignorando la direzione, tutti sono
-  collegati.
-- Le **componenti forti** sono tre: $\{1\}$, $\{2\}$ e $\{3\}$. Seguendo le
-  frecce, dal membro $3$ non si può tornare agli altri.
-- Anche considerando **solo i legami reciproci** si ottengono tre componenti
-  di un solo membro, perché non ci sono scelte reciproche.
+1. **Ignora la direzione delle frecce.** Anche E è collegato agli altri tramite D:
+   la componente debole comprende tutti e cinque i membri.
+2. **Segui le frecce e cerca una via di ritorno.** Il ciclo
+   $A \rightarrow B \rightarrow C \rightarrow D \rightarrow A$ permette a ciascuno
+   dei primi quattro membri di raggiungere gli altri e tornare al punto di partenza.
+   E può entrare nel ciclo, ma dal ciclo non si può raggiungere E. Per questo E
+   non fa parte della componente forte $\{A,B,C,D\}$ mostrata nel report.
+3. **Conserva solo le scelte reciproche.** Rimane la catena
+   $A \leftrightarrow B \leftrightarrow C$: A e C sono collegati tramite B, anche
+   se non si scelgono direttamente. Né D né E ha legami reciproci.
 
-Un membro può quindi formare una componente da solo anche se ha scelte in
-entrata o in uscita: dipende dal criterio adottato. In questo esempio,
-le componenti di un solo membro non vengono mostrate nel report.
+Con la soglia di **almeno tre membri**, il report mostra $\{A,B,C,D,E\}$ come
+componente debole, $\{A,B,C,D\}$ come componente forte e $\{A,B,C\}$ come
+componente forte con soli legami reciproci.
 
 ### 2.2 Come si confrontano i criteri
 
@@ -124,37 +127,6 @@ che nella realtà manchino contatti o comunicazioni.
   direzione.
 - **La componente richiede un percorso**, secondo il criterio adottato.
   Può quindi contenere lunghe catene di intermediari e poche scelte dirette.
-
-### 3.2 Sovrapposizione
-
-Prima di applicare la soglia dei tre nodi, le componenti **dividono**
-l'insieme dei membri per ciascuno dei tre criteri:
-ognuno appartiene a una sola componente. Le clique possono invece
-**sovrapporsi**: lo stesso membro può appartenere a più clique, oppure a
-nessuna clique di almeno tre membri.
-
-### 3.3 Una clique non è necessariamente una componente forte
-
-Considera le sole scelte $1 \rightarrow 2$, $1 \rightarrow 3$ e
-$2 \rightarrow 3$. L'insieme $\{1, 2, 3\}$ è una clique, perché ogni coppia è
-collegata. Non è una componente forte, perché dal membro $3$ non si raggiungono
-gli altri. In questa rete di tre membri è invece una componente debole.
-
-### 3.4 Una componente non è necessariamente una clique
-
-Considera il ciclo:
-
-$$
-1 \rightarrow 2 \rightarrow 3 \rightarrow 4 \rightarrow 1
-$$
-
-Tutti raggiungono tutti seguendo le frecce: è una componente forte. Non è una
-clique, perché mancano scelte dirette tra $1$ e $3$ e tra $2$ e $4$.
-
-Ogni clique è contenuta in una componente debole, ma una componente debole
-non è necessariamente una clique.
-La clique non va quindi inserita nella scala reciproca → forte → debole:
-descrive la presenza di collegamenti diretti, non soltanto la raggiungibilità.
 
 ## 4 Comunità di Louvain
 
@@ -210,18 +182,23 @@ $Q$ più alto non basta per dire quale suddivisione sia più informativa.
 Come per Louvain, ogni membro viene assegnato a una sola comunità nella
 suddivisione ottenuta, e tra comunità diverse possono esistere scelte.
 
-## 6 In sintesi
+## 6 Strutture chiuse
+
+L’ultima voce raggruppa diadi, clique, componenti e comunità in cui nessun membro sceglie qualcuno all’esterno. Le scelte in entrata sono ammesse.
+
+## 7 In sintesi
 
 Per leggere il report, parti dalla domanda che ti interessa: cerca le clique
 per i legami diretti, le componenti per i
 percorsi e le comunità per la concentrazione delle scelte. Poi confronta ciò
 che emerge con la domanda del questionario e con le osservazioni sul gruppo.
 
-| Struttura                                  | Criterio                                                  | Cautela di lettura                                          |
-| ------------------------------------------ | --------------------------------------------------------- | ----------------------------------------------------------- |
-| Clique                                     | Almeno una scelta diretta tra ogni coppia                 | Non richiede reciprocità; può sovrapporsi ad altre clique   |
-| Componente forte con soli legami reciproci | Percorsi formati soltanto da scelte reciproche            | Può contenere lunghe catene, non solo legami diretti        |
-| Componente forte                           | Percorsi in entrambi i versi seguendo le frecce           | Può avere collegamenti a senso unico con altre componenti   |
-| Componente debole                          | Percorsi ignorando la direzione delle scelte              | La connessione riguarda i dati, non tutti i rapporti reali  |
-| Comunità di Louvain                        | Partizione con modularità elevata                         | È un risultato euristico, non un'appartenenza sociale certa |
-| Comunità di Leiden                         | Partizione con modularità elevata e comunità ben connesse | È un risultato euristico, non un'appartenenza sociale certa |
+| Struttura                                  | Criterio                                                           |
+| ------------------------------------------ | ------------------------------------------------------------------ |
+| Clique                                     | Almeno una scelta diretta tra ogni coppia                          |
+| Componente forte con soli legami reciproci | Percorsi formati soltanto da scelte reciproche                     |
+| Componente forte                           | Percorsi in entrambi i versi seguendo le frecce                    |
+| Componente debole                          | Percorsi ignorando la direzione delle scelte                       |
+| Comunità di Louvain                        | Partizione con modularità elevata                                  |
+| Comunità di Leiden                         | Partizione con modularità elevata e comunità ben connesse          |
+| Strutture chiuse                           | Nessun membro della struttura sceglie qualcuno al di fuori di esso |

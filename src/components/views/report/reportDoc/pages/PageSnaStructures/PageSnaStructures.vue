@@ -7,6 +7,7 @@
 // --- Imports ------------
 import { computed } from "vue";
 
+import { memberSetKey } from "@/analysis/sna/structures/base.js";
 import BasePage from "../BasePage.vue";
 
 // --- Props --------------
@@ -68,16 +69,25 @@ const isCommunityCategory = (key) => key === "louvainCommunities" || key === "le
 
 // --- Computed -----------
 const categories = computed(() => {
-  return SNA_STRUCTURE_CONFIG.categories.map((category) => {
-    const title = isCommunityCategory(category.key)
-      ? `${category.label} (${formatQ(props.structures?.[category.key]?.modularity)})`
-      : category.label;
+  const regular = SNA_STRUCTURE_CONFIG.categories.map(({ key, label }) => {
+    const result = props.structures?.[key];
     return {
-      ...category,
-      structures: props.structures?.[category.key]?.structures ?? [],
-      title,
+      key,
+      title: isCommunityCategory(key) ? `${label} (${formatQ(result?.modularity)})` : label,
+      entries: (result?.structures ?? []).map((group) => group.join(" · ")),
     };
   });
+  const entries = [];
+  const seen = new Set();
+  for (const { structures } of Object.values(props.structures?.closedStructures ?? {})) {
+    for (const group of structures) {
+      const key = memberSetKey(group);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      entries.push(group.join(" · "));
+    }
+  }
+  return [...regular, { key: "closedStructures", title: "Strutture chiuse", entries }];
 });
 
 // --- Watchers -----------
@@ -101,19 +111,18 @@ const categories = computed(() => {
               {{ category.title }}
             </h3>
             <span class="font-mono text-[9pt] font-semibold text-ink">
-              {{ category.structures.length }}
+              {{ category.entries.length }}
             </span>
           </header>
 
-          <div v-if="category.structures.length" class="pt-[2mm]">
+          <div v-if="category.entries.length" class="pt-[2mm]">
             <div class="flex flex-wrap gap-[1.5mm]">
               <span
-                v-for="(structure, index) in category.structures"
+                v-for="(entry, index) in category.entries"
                 :key="`${category.key}-${index}`"
                 class="inline-flex items-center rounded-lg border-gray-200 bg-gray-200 px-[2.5mm] font-mono text-[9pt] font-semibold text-muted"
-                :class="{ 'py-[1mm]': structure.length > 24 }"
               >
-                {{ structure.join(" · ") }}
+                {{ entry }}
               </span>
             </div>
           </div>
