@@ -107,7 +107,7 @@ function rankStyle(memberCount) {
           class="flex items-center gap-[2mm] border-b border-line pb-[2mm]"
         >
           <span class="w-[8mm] shrink-0 font-mono text-[9.5pt] font-bold">{{ row.label }}</span>
-          <span class="flex flex-1 flex-wrap items-center gap-[1.3mm]">
+          <span class="flex flex-1 flex-wrap items-center gap-[.4mm]">
             <RankCircle
               v-for="rank in row.ranks"
               :key="rank.label"
