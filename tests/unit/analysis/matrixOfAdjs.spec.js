@@ -115,14 +115,31 @@ describe("getEdgeTypes", () => {
       ["a", "b"],
     );
 
-    expect(result.typeI).toEqual(
-      expect.arrayContaining([
-        ["a", "b"],
-        ["b", "a"],
-      ]),
-    );
-    expect(result.typeI).toHaveLength(2);
+    expect(result.typeI).toEqual([["a", "b"]]);
     expect(result.typeII).toEqual([]);
+  });
+
+  it.each([0, 1])("preserves mixed nominations when member %i gives both responses", (mixed) => {
+    const ids = ["a", "b"];
+    const bothDirections = [
+      [0, 1],
+      [1, 0],
+    ];
+    const oneDirection = [
+      [0, 0],
+      [0, 0],
+    ];
+    oneDirection[mixed][1 - mixed] = 1;
+    for (const [likes, dislikes, mutual, directed] of [
+      [bothDirections, oneDirection, "typeI", "typeV"],
+      [oneDirection, bothDirections, "typeIV", "typeVI"],
+    ]) {
+      const result = classify(likes, dislikes, ids);
+      expect(result[mutual]).toEqual([["a", "b"]]);
+      expect(result[directed]).toEqual([[ids[1 - mixed], ids[mixed]]]);
+      expect(result.typeVII).toEqual([[ids[mixed], ids[1 - mixed]]]);
+      for (const id of ids) expect(result.memberInEdges[id][mutual]).toEqual({ cnt: 1, pct: 0.5 });
+    }
   });
 
   it("classifies a one-sided like as type II", () => {
@@ -178,13 +195,7 @@ describe("getEdgeTypes", () => {
       ["a", "b"],
     );
 
-    expect(result.typeIV).toEqual(
-      expect.arrayContaining([
-        ["a", "b"],
-        ["b", "a"],
-      ]),
-    );
-    expect(result.typeIV).toHaveLength(2);
+    expect(result.typeIV).toEqual([["a", "b"]]);
   });
 
   it("classifies an asymmetric like/dislike pair as types V and VI", () => {

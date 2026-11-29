@@ -52,6 +52,7 @@ describe("report network examples: chapters 05/06", () => {
       expect(values.numberOfNodes).toBe(4);
       expect(values.numberOfEdges).toBe(edges);
       expect(values.numberOfMutualEdges).toBe(mutual);
+      expect(values.numberOfMutualPairs).toBe(mutual / 2);
       for (const direction of ["OutDegree", "InDegree"]) {
         expect(["min", "Q1", "median", "Q3", "max"].map((key) => values[key + direction])).toEqual(
           summary,

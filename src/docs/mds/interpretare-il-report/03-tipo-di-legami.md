@@ -134,10 +134,9 @@ Queste sono **etichette operative del report**, non giudizi sulle persone né
 prove della qualità complessiva di una relazione. Vanno lette insieme alle
 risposte di partenza, soprattutto nei casi di scelta e rifiuto compresenti.
 
-Nella pagina generale si contano le **direzioni elencate**, non le coppie
-uniche: due membri che si scelgono senza rifiutarsi producono due voci T1,
-`i → j` e `j → i`. I totali di fascia sommano le voci dei tipi che contengono;
-se una direzione compare in più tipi, contribuisce più volte al totale.
+Nella pagina generale T1 e T4 contano una coppia una sola volta.
+Gli altri tipi contano le singole
+direzioni.
 
 Nelle pagine individuali il conteggio segue invece l'attribuzione al membro:
 i tipi reciproci T1 e T4 contano la coppia una volta per ciascun membro;

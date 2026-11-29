@@ -46,6 +46,7 @@ import {
 SNA GROUP LEVEL METRICS
 - "numberOfNodes":         Number of members in the group.
 - "numberOfEdges":         Number of directed preference edges.
+- "numberOfMutualPairs":   Number of unordered reciprocal pairs.
 - "numberOfMutualEdges":   Number of directed edges whose reverse edge exists.
 - "minOutDegree":          Minimum out-degree across members.
 - "Q1OutDegree":           First quartile (Q1) of out-degrees.
@@ -86,6 +87,7 @@ const GROUP_LEVEL_METRIC_KEYS = [
   "networkReciprocity",
   "networkTransitivity",
   "networkFragmentation",
+  "numberOfMutualPairs",
 ];
 
 /**
@@ -101,11 +103,12 @@ const GROUP_LEVEL_METRIC_KEYS = [
  *   group-level metrics.
  */
 const computeGroupLevelMetrics = (graph) => {
+  const mutualEdges = computeNumberOfMutualEdges(graph);
   return np.array([
     [
       computeNumberOfNodes(graph),
       computeNumberOfEdges(graph),
-      computeNumberOfMutualEdges(graph),
+      mutualEdges,
       computeMinOutDegree(graph),
       computeQ1OutDegree(graph),
       computeMedianOutDegree(graph),
@@ -123,6 +126,7 @@ const computeGroupLevelMetrics = (graph) => {
       computeNetworkReciprocity(graph),
       computeNetworkTransitivity(graph),
       computeNetworkFragmentation(graph),
+      mutualEdges / 2,
     ],
   ]);
 };

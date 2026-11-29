@@ -117,12 +117,7 @@ describe("getGroupAnalysis", () => {
 
     const { edgeTypes } = getGroupAnalysis(members);
 
-    expect(edgeTypes.typeI).toEqual(
-      expect.arrayContaining([
-        ["a", "b"],
-        ["b", "a"],
-      ]),
-    );
+    expect(edgeTypes.typeI).toEqual([["a", "b"]]);
   });
 
   it("computes Moreno group metrics for a mutual-like group", () => {
@@ -162,7 +157,7 @@ describe("getGroupAnalysis", () => {
 
     expect(snaLikesGroupLevelMetrics.ids).toEqual(["likes"]);
     expect(snaLikesGroupLevelMetrics.rawValuesById[0]).toEqual([
-      2, 2, 2, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0,
+      2, 2, 2, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1,
     ]);
   });
 
@@ -205,12 +200,12 @@ describe("getGroupAnalysis", () => {
 
     // With no likes edges, the two members are fully disconnected.
     expect(snaLikesGroupLevelMetrics.rawValuesById[0]).toEqual([
-      2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+      2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
     ]);
 
     expect(snaDislikesGroupLevelMetrics.ids).toEqual(["dislikes"]);
     expect(snaDislikesGroupLevelMetrics.rawValuesById[0]).toEqual([
-      2, 2, 2, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0,
+      2, 2, 2, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1,
     ]);
 
     expect(snaDislikesStructures.asymmetricDyads.structures).toEqual([]);

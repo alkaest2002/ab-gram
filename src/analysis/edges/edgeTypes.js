@@ -14,9 +14,7 @@ const SYMMETRIC_TYPES = new Set(["typeI", "typeIV"]);
  * Count edges credited to each member by type and compute each type's share.
  *
  * A directed edge is attributed to its choosing member (`A`); a symmetric edge
- * (mutual like / mutual dislike) is attributed to both members. Symmetric
- * unordered pairs are counted once, even if both `[A, B]` and `[B, A]` are
- * present.
+ * (mutual like / mutual dislike) is attributed to both members. The input lists each symmetric pair once.
  *
  * @param {string[]} memberIds
  * @param {Record<string, string[][]>} edgeTypes - Edge lists keyed by type name.
@@ -36,22 +34,7 @@ const computeMemberInEdges = (memberIds, edgeTypes) => {
   // Count edges for each type, updating the result object
   for (const [edgeType, edges] of Object.entries(edgeTypes)) {
     const isSymmetric = SYMMETRIC_TYPES.has(edgeType);
-    /** @type {Set<string>} */
-    const seenPairs = new Set();
-
     for (const [fromId, toId] of edges) {
-      if (isSymmetric) {
-        // Canonical key for an unordered pair, so [A, B] and [B, A] collapse
-        // into a single relationship. "\u0000" keeps the ids from running
-        // together into an ambiguous key.
-        const pairKey = fromId < toId ? `${fromId}\u0000${toId}` : `${toId}\u0000${fromId}`;
-        if (seenPairs.has(pairKey)) continue;
-        seenPairs.add(pairKey);
-      }
-
-      // The choosing member (`fromId`) always owns the edge. Only symmetric
-      // types also credit the chosen member (`toId`), because those
-      // relationships are mutual (the unordered pair is already deduped above).
       if (Object.hasOwn(result, fromId)) result[fromId][edgeType] += 1;
       if (isSymmetric && Object.hasOwn(result, toId)) result[toId][edgeType] += 1;
     }
@@ -77,7 +60,7 @@ const computeMemberInEdges = (memberIds, edgeTypes) => {
  * An edge runs from the choosing member `A` (row `i`) to the chosen member `B`
  * (column `j`). Each edge is returned as a `[aId, bId]` pair of member ids,
  * where `aId` is the id of the choosing member and `bId` the id of the chosen
- * one. Self-edges (`i === j`) are ignored.
+ * one. For types I and IV the pair is unordered and listed in matrix order. Self-edges (`i === j`) are ignored.
  *
  * Let `a_ij = 1` when member `i` likes member `j`, and `d_ij = 1` when member
  * `i` dislikes member `j`. Each directed edge `i -> j` combines the forward
@@ -131,15 +114,18 @@ export const getEdgeTypes = (adjLikes, adjDislikes, memberIds) => {
   const dislikesBack = adjDislikes.T; // B dislikes A
   const noneBack = and(not(likesBack), not(dislikesBack)); // B neither likes nor dislikes A
 
+  // Mixed nominations can qualify in only one direction; retain either match.
+  const mutualPairs = (mask) => np.triu(np.logical_or(mask, mask.T), 1);
+
   // HEALTHY EDGES
-  const typeI = and(likesOnly, likesBack); // mutual like
+  const typeI = mutualPairs(and(likesOnly, likesBack)); // mutual like
   const typeII = and(likesOnly, noneBack); // one-sided like
 
   // POTENTIALLY PROBLEMATIC EDGES
   const typeIII = and(dislikesOnly, noneBack); // one-sided dislike
 
   // PROBLEMATIC EDGES
-  const typeIV = and(dislikesOnly, dislikesBack); // mutual dislike
+  const typeIV = mutualPairs(and(dislikesOnly, dislikesBack)); // mutual dislike
   const typeV = and(likesOnly, dislikesBack); // A likes B, B dislikes A
   const typeVI = and(dislikesOnly, likesBack); // A dislikes B, B likes A
   const typeVII = both; // A likes and dislikes B

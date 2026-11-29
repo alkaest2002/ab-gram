@@ -43,8 +43,8 @@ E_{\leftrightarrow} = \sum_{(u,v)\in \mathcal{E}} \mathbf{1}[(v,u)\in \mathcal{E
 $$
 
 Attenzione: ogni coppia reciproca è formata da due legami, quindi viene contata
-due volte. Il terzo conteggio nella prima riga del report mostra questo numero di
-nomine ricambiate, non il numero di coppie.
+due volte. Il terzo conteggio nella prima riga del report mostra invece il numero di
+coppie reciproche: si divide il numero di nomine ricambiate per due.
 
 ### 4 Legami uscenti ed entranti
 

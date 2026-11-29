@@ -206,6 +206,14 @@
     "tentativePsychologicalMeaning": "More nominations may reflect more widely expressed liking or dislike."
   },
   {
+    "id": "sna.numberOfMutualPairs",
+    "type": "metric",
+    "scope": "group",
+    "measures": "Number of unordered reciprocal pairs, equal to half the number of reciprocated directed edges.",
+    "comparisonMetrics": ["sna.numberOfMutualEdges", "sna.networkReciprocity"],
+    "tentativePsychologicalMeaning": "Counts pairs with a shared liking or shared dislike."
+  },
+  {
     "id": "sna.numberOfMutualEdges",
     "type": "metric",
     "scope": "group",

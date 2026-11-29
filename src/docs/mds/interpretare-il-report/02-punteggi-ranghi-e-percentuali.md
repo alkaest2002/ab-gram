@@ -42,7 +42,7 @@ tre cifre della prima riga sono conteggi, nell'ordine:
 
 - numero di membri nel gruppo;
 - totale scelte (o rifiuti) effettuate;
-- numero di nomine ricambiate: ogni coppia reciproca contribuisce due nomine, una per direzione.
+- numero di coppie reciproche: due nomine ricambiate formano una coppia.
 
 Seguono due righe che riassumono i legami uscenti ed entranti (minimo, primo quartile,
 mediana, terzo quartile e massimo). Le ultime righe sono **percentuali** (valori tra 0 e 1 moltiplicati per 100,
@@ -61,8 +61,7 @@ mostrati con una cifra decimale):
 
 Classifica le relazioni in sette tipi, raggruppati in tre fasce (relazioni sane,
 potenzialmente problematiche e problematiche). Per ogni tipo e per ogni fascia
-mostra un **conteggio grezzo** delle direzioni elencate. Una coppia reciproca
-può produrre due voci; una direzione può comparire in più tipi se sono presenti
+mostra un **conteggio grezzo** delle voci elencate: una per coppia in T1 e T4, una per direzione negli altri tipi; una direzione può comparire in più tipi se sono presenti
 sia scelte sia rifiuti. Non si tratta quindi di un conteggio di coppie uniche.
 Non ci sono ranghi né percentuali.
 

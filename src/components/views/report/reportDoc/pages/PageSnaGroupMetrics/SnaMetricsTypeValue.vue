@@ -24,7 +24,7 @@ const props = defineProps({ metrics: { type: Object, required: true }, typeOfSna
 // --- Computed -----------
 const typeOfPreference = computed(() => (props.typeOfSna === "dislikes" ? "Rifiuti" : "Scelte"));
 const typeOfMutualPreference = computed(() =>
-  props.typeOfSna === "dislikes" ? "Rifiuti reciproci" : "Scelte reciproche",
+  props.typeOfSna === "dislikes" ? "Coppie con rifiuto reciproco" : "Coppie con scelta reciproca",
 );
 
 // --- Watchers -----------
@@ -38,7 +38,7 @@ const round = (value) => Math.round(Number(value ?? 0));
   <tbody class="font-display text-[12pt] font-bold text-ink whitespace-nowrap">
     <SnaMetricsRow :label="`Membri · ${typeOfPreference} · ${typeOfMutualPreference}`"
       >{{ round(metrics.numberOfNodes) }} · {{ round(metrics.numberOfEdges) }} ·
-      {{ round(metrics.numberOfMutualEdges) }}</SnaMetricsRow
+      {{ round(metrics.numberOfMutualPairs) }}</SnaMetricsRow
     >
   </tbody>
 </template>
