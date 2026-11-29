@@ -1,0 +1,58 @@
+<!--
+  Copyright (c) 2026 Pierpaolo Calanna
+  SPDX-License-Identifier: MIT
+-->
+
+<script setup>
+// --- Imports ------------
+
+// --- Props --------------
+defineProps({
+  rank: { type: Object, required: true },
+});
+
+// --- Emits --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- State --------------
+
+// --- Composables --------
+
+// --- Computed -----------
+
+// --- Watchers -----------
+
+// --- Lifecycle ----------
+
+// --- Methods ------------
+</script>
+
+<template>
+  <span
+    :title="rank.title"
+    class="relative m-[0.8mm] flex h-[4.5mm] w-[4.5mm] items-center justify-center rounded-full border font-mono text-[6pt] font-semibold leading-none tabular-nums transition-colors"
+    :class="rank.memberCount === 1 ? 'border-ink/40' : 'border-transparent'"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="-13 -13 26 26"
+      class="pointer-events-none absolute top-1/2 left-1/2 h-[5.85mm] w-[5.85mm] -translate-x-1/2 -translate-y-1/2 text-ink"
+      stroke="currentColor"
+      stroke-width="0.8"
+    >
+      <line
+        v-for="n in rank.memberCount"
+        :key="n"
+        x1="0"
+        y1="-10"
+        x2="0"
+        y2="-13"
+        :transform="`rotate(${((n - 1) * 360) / rank.memberCount})`"
+      />
+    </svg>
+    {{ rank.label }}
+  </span>
+</template>

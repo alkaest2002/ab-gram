@@ -8,6 +8,7 @@
 import { computed } from "vue";
 import { metricIndexOf, readRank } from "@/analysis/common/statsHelpers";
 import BasePage from "../BasePage.vue";
+import RankCircle from "./RankCircle.vue";
 import { MEMBER_METRICS } from "@/utils/report/memberMetricRows.js";
 
 // --- Props --------------
@@ -93,8 +94,8 @@ function rankStyle(memberCount) {
       <!-- Rank legend -->
       <div class="mb-[2mm]">
         <p class="text-[9pt] text-muted">
-          Ogni cerchio è un rango; più scuro è il cerchio, più membri condividono quel rango. Il
-          trattino indica un rango non disponibile.
+          Ogni cerchio indica un rango e ogni raggio un membro. Più membri condividono il rango, più
+          scuro è il cerchio. Il trattino indica un rango non disponibile.
         </p>
       </div>
 
@@ -107,18 +108,12 @@ function rankStyle(memberCount) {
         >
           <span class="w-[8mm] shrink-0 font-mono text-[9.5pt] font-bold">{{ row.label }}</span>
           <span class="flex flex-1 flex-wrap items-center gap-[1.3mm]">
-            <span
-              v-for="(rank, rankIndex) in row.ranks"
-              :key="rankIndex"
+            <RankCircle
+              v-for="rank in row.ranks"
+              :key="rank.label"
+              :rank="rank"
               :style="rankStyle(rank.memberCount)"
-              :title="rank.title"
-              class="flex h-[4.5mm] w-[4.5mm] items-center justify-center rounded-full font-mono text-[6pt] font-semibold leading-none tabular-nums transition-colors"
-              :class="{
-                'border border-ink/40': rank.memberCount === 1,
-                'border border-transparent': rank.memberCount > 1,
-              }"
-              >{{ rank.label }}</span
-            >
+            />
             <span v-if="!row.ranks.length" class="text-[8pt] text-muted"
               >Nessun rango disponibile</span
             >
