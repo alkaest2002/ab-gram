@@ -7,8 +7,9 @@
 // --- Imports ------------
 
 // --- Props --------------
-defineProps({
+const props = defineProps({
   rank: { type: Object, required: true },
+  rankShades: { type: Array, required: true },
 });
 
 // --- Emits --------------
@@ -35,6 +36,7 @@ defineProps({
     :title="rank.title"
     class="relative m-[0.8mm] flex size-[4.2mm] shrink-0 items-center justify-center rounded-full border font-mono text-[6pt] font-semibold leading-none tabular-nums transition-colors"
     :class="rank.memberCount === 1 ? 'border-ink/40' : 'border-transparent'"
+    :style="rankShades[rank.memberCount - 1]"
   >
     <svg
       aria-hidden="true"

@@ -28,50 +28,9 @@ const props = defineProps({
 // --- Composables --------
 
 // --- Computed -----------
-const metricDistributions = computed(() =>
-  MEMBER_METRICS.map(({ label, key, source }) => {
-    const metrics = source === "moreno" ? props.morenoMetrics : props.snaMetrics;
-    const metricIndex = metricIndexOf(metrics, key);
-
-    // Count members per rank; missing ranks are grouped under a dash.
-    const memberCountsByRank = new Map();
-    (metrics.ids ?? []).forEach((_, memberIndex) => {
-      const rank = readRank(metrics, memberIndex, metricIndex);
-      const rankLabel = Number.isFinite(rank) ? String(rank) : "-";
-      memberCountsByRank.set(rankLabel, (memberCountsByRank.get(rankLabel) ?? 0) + 1);
-    });
-
-    const ranks = [...memberCountsByRank.entries()]
-      .map(([rankLabel, memberCount]) => {
-        const memberNoun = memberCount === 1 ? "membro" : "membri";
-        const rankDescription = rankLabel === "-" ? "senza rango" : `al rango ${rankLabel}`;
-        return {
-          label: rankLabel,
-          memberCount,
-          sortOrder: rankLabel === "-" ? Infinity : Number(rankLabel),
-          title: `${memberCount} ${memberNoun} ${rankDescription}`,
-        };
-      })
-      .sort((a, b) => a.sortOrder - b.sortOrder);
-
-    return { label, ranks };
-  }),
-);
-
-// Divide the white-to-ink spectrum by the largest rank frequency across all
-// metrics, so the darkest shade marks the most-shared rank.
-const rankShades = computed(() => {
-  const memberCounts = metricDistributions.value.flatMap(({ ranks }) =>
-    ranks.map(({ memberCount }) => memberCount),
-  );
-  const shadeCount = Math.max(1, ...memberCounts);
-  return Array.from({ length: shadeCount }, (_, shadeIndex) => {
-    const gray = Math.round(255 - (shadeIndex / (shadeCount - 1 || 1)) * 204); // white -> ink (#333)
-    return {
-      backgroundColor: `rgb(${gray}, ${gray}, ${gray})`,
-      color: gray < 150 ? "#ffffff" : "var(--color-ink)",
-    };
-  });
+const distribution = computed(() => {
+  const metrics = MEMBER_METRICS.map(buildMetricRow);
+  return { metrics, rankShades: buildRankShades(metrics) };
 });
 
 // --- Watchers -----------
@@ -79,9 +38,45 @@ const rankShades = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
-function rankStyle(memberCount) {
-  const shadeIndex = memberCount - 1;
-  return rankShades.value[shadeIndex];
+function buildMetricRow({ label, key, source }) {
+  const metrics = source === "moreno" ? props.morenoMetrics : props.snaMetrics;
+  const metricIndex = metricIndexOf(metrics, key);
+
+  // Count members per rank; missing ranks are grouped under a dash.
+  const memberCountsByRank = new Map();
+  (metrics.ids ?? []).forEach((_, memberIndex) => {
+    const rank = readRank(metrics, memberIndex, metricIndex);
+    const rankLabel = Number.isFinite(rank) ? String(rank) : "-";
+    memberCountsByRank.set(rankLabel, (memberCountsByRank.get(rankLabel) ?? 0) + 1);
+  });
+
+  const ranks = [...memberCountsByRank.entries()]
+    .map(([rankLabel, memberCount]) => {
+      const memberNoun = memberCount === 1 ? "membro" : "membri";
+      const rankDescription = rankLabel === "-" ? "senza rango" : `al rango ${rankLabel}`;
+      return {
+        label: rankLabel,
+        memberCount,
+        sortOrder: rankLabel === "-" ? Infinity : Number(rankLabel),
+        title: `${memberCount} ${memberNoun} ${rankDescription}`,
+      };
+    })
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+
+  return { label, ranks };
+}
+
+function buildRankShades(metrics) {
+  // Use the largest rank frequency so shades are comparable across metrics.
+  const memberCounts = metrics.flatMap(({ ranks }) => ranks.map(({ memberCount }) => memberCount));
+  const shadeCount = Math.max(1, ...memberCounts);
+  return Array.from({ length: shadeCount }, (_, shadeIndex) => {
+    const gray = Math.round(255 - (shadeIndex / (shadeCount - 1 || 1)) * 204);
+    return {
+      backgroundColor: `rgb(${gray}, ${gray}, ${gray})`,
+      color: gray < 150 ? "#ffffff" : "var(--color-ink)",
+    };
+  });
 }
 </script>
 
@@ -102,19 +97,19 @@ function rankStyle(memberCount) {
       <!-- Rank distribution by metric -->
       <ol class="space-y-[2mm] mt-6">
         <li
-          v-for="row in metricDistributions"
-          :key="row.label"
+          v-for="metric in distribution.metrics"
+          :key="metric.label"
           class="flex items-center gap-[2mm] border-b border-line pb-[2mm]"
         >
-          <span class="w-[8mm] shrink-0 font-mono text-[9.5pt] font-bold">{{ row.label }}</span>
+          <span class="w-[8mm] shrink-0 font-mono text-[9.5pt] font-bold">{{ metric.label }}</span>
           <span class="flex flex-1 flex-wrap items-center gap-[.4mm]">
             <RankCircle
-              v-for="rank in row.ranks"
-              :key="rank.label"
+              v-for="(rank, index) in metric.ranks"
+              :key="index"
               :rank="rank"
-              :style="rankStyle(rank.memberCount)"
+              :rank-shades="distribution.rankShades"
             />
-            <span v-if="!row.ranks.length" class="text-[8pt] text-muted"
+            <span v-if="!metric.ranks.length" class="text-[8pt] text-muted"
               >Nessun rango disponibile</span
             >
           </span>
