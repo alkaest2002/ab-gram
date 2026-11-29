@@ -318,6 +318,14 @@
     "tentativePsychologicalMeaning": "Greater density suggests liking or dislike was expressed across more of the available relationships."
   },
   {
+    "id": "sna.networkFragmentation",
+    "type": "metric",
+    "scope": "group",
+    "measures": "Proportion of distinct member pairs with no path between them when edge direction is ignored. Returns zero for fewer than two members.",
+    "comparisonMetrics": ["sna.networkDensity", "sna.numberOfNodes"],
+    "tentativePsychologicalMeaning": "Higher fragmentation means more pairs belong to separate parts of the observed preference network; it does not establish why they are disconnected."
+  },
+  {
     "id": "sna.networkCentralization",
     "type": "metric",
     "scope": "group",

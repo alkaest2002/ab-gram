@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import * as np from "numpy-ts";
+import { connectedComponents } from "graphology-components";
 import { toUndirected } from "graphology-operators";
 import { simmelianStrength } from "graphology-metrics/edge";
 
@@ -354,4 +355,27 @@ export const computeNetworkDensity = (graph) => {
   const maxEdges = graph.type === "directed" ? n * (n - 1) : (n * (n - 1)) / 2;
 
   return e / maxEdges;
+};
+
+/**
+ * Fraction of distinct node pairs with no path between them when edge direction
+ * is ignored. Each weakly connected component of size `s` contributes
+ * `s * (s - 1)` connected ordered pairs out of `n * (n - 1)` possible pairs.
+ *
+ * Formula for `n >= 2`, where `s_i` is the size of the i-th component:
+ *
+ *   $$ F = 1 - \frac{\sum_i s_i(s_i - 1)}{n(n - 1)} $$
+ *
+ * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
+ * @returns {number} Fragmentation in `[0, 1]`, or `0` for fewer than two nodes.
+ */
+export const computeNetworkFragmentation = (graph) => {
+  const n = graph.order;
+  if (n < 2) return 0;
+
+  const connectedPairs = connectedComponents(graph).reduce(
+    (sum, component) => sum + component.length * (component.length - 1),
+    0,
+  );
+  return 1 - connectedPairs / (n * (n - 1));
 };

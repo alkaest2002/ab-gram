@@ -43,7 +43,8 @@ E_{\leftrightarrow} = \sum_{(u,v)\in \mathcal{E}} \mathbf{1}[(v,u)\in \mathcal{E
 $$
 
 Attenzione: ogni coppia reciproca è formata da due legami, quindi viene contata
-due volte.
+due volte. Il terzo conteggio nella prima riga del report mostra questo numero di
+nomine ricambiate, non il numero di coppie.
 
 ### 4 Legami uscenti ed entranti
 
@@ -61,9 +62,7 @@ $$
 
 Invece di elencare il grado di ogni membro, il report riassume la distribuzione
 di questi valori con una **sintesi a cinque numeri**: minimo, primo quartile,
-mediana, terzo quartile e massimo. I due riepiloghi (uscenti ed entranti) sono
-riuniti in un'unica tabella, con una riga di intestazione e una riga per
-ciascuna direzione:
+mediana, terzo quartile e massimo. Il report mostra una riga per i legami uscenti e una per quelli entranti:
 
 - **min** — il grado più piccolo osservato tra i membri;
 - **Q1** (primo quartile) — il valore al di sotto del quale si colloca il 25%
@@ -90,7 +89,20 @@ $$
 \Delta = \frac{E}{N(N-1)}
 $$
 
-### 6 Centralizzazione
+### 6 Frammentazione
+
+È la quota di coppie di membri tra cui non esiste alcun percorso, neppure
+indiretto, ignorando la direzione delle frecce. Se le componenti connesse
+hanno dimensioni $s_i$ e il gruppo ha $N \ge 2$ membri:
+
+$$
+F = 1 - \frac{\sum_i s_i(s_i-1)}{N(N-1)}
+$$
+
+Vale $0$ se tutti i membri sono collegati da percorsi, anche quando la densità
+è bassa; vale $1$ se tutti sono isolati.
+
+### 7 Centralizzazione
 
 Indica **quanto i legami ricevuti si concentrano su un membro**. Ogni nodo ha una
 _centralità_ $C_i$, un valore che descrive la sua posizione strutturale (ad
@@ -107,7 +119,7 @@ $$
 C = \frac{\sum_{i=1}^{N} (C_{\max} - C_i)}{(N - 1)^2}
 $$
 
-### 7 Reciprocità
+### 8 Reciprocità
 
 Indica **quanta parte dei legami viene ricambiata**: è il rapporto tra i legami
 ricambiati e tutti i legami presenti. Non misura l'intensità o la stabilità
@@ -118,7 +130,7 @@ $$
 R = \frac{\sum_{i,j} a_{ij} a_{ji}}{\sum_{i,j} a_{ij}}
 $$
 
-### 8 Transitività
+### 9 Transitività
 
 Misura la tendenza dei "vicini" di un nodo a essere collegati anche tra loro:
 in altre parole, se $A$ è collegato a $B$ e a $C$, quanto è probabile che anche
@@ -134,7 +146,7 @@ $$
 T = \frac{3 t_{\triangle}}{\sum_{v \in V} \binom{d_v}{2}}
 $$
 
-### 9 Indice di coesione
+### 10 Indice di coesione
 
 L'indice di coesione descrive **la presenza di scelte reciproche** nel gruppo.
 È un indicatore strutturale, non una misura completa dell'unità o del benessere
@@ -164,7 +176,7 @@ $$
 Coh_{II} = \frac{\sum_{i,j} a_{ij} a_{ji}}{\sum_{i,j} a_{ij}}
 $$
 
-### 10 Indice di conflitto
+### 11 Indice di conflitto
 
 L'indice di conflitto è il "gemello" della coesione applicato ai rifiuti:
 descrive **la presenza di rifiuti reciproci rilevati**. Non misura tutte le
@@ -202,7 +214,7 @@ Nel report, la riga «Indice di coesione» (o «Indice di conflitto») mostra il
 **tipo I**. Il tipo II non ha una riga separata, perché coincide con la
 «Reciprocità della rete» delle scelte (o dei rifiuti).
 
-## 11 Un esempio svolto
+## 12 Un esempio svolto
 
 Immaginiamo un gruppo di quattro membri, con le seguenti matrici delle scelte
 ($A$) e dei rifiuti ($B$):
@@ -316,6 +328,7 @@ Riassumendo:
 | Legami reciproci ($E_{\leftrightarrow}$) |                             $2$                              |
 | Legami uscenti ed entranti               | min $1$ · $Q_1\, 1{,}75$ · mediana $2$ · $Q_3\, 2$ · max $2$ |
 | Densità ($\Delta$)                       |                    $7/12 \approx 0{,}58$                     |
+| Frammentazione ($F$)                     |              $0$ (tutti i membri sono connessi)              |
 | Centralizzazione ($C$)                   |                     $1/9 \approx 0{,}11$                     |
 | Reciprocità ($R$)                        |                     $2/7 \approx 0{,}29$                     |
 | Transitività ($T$)                       |                             $1$                              |

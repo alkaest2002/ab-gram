@@ -38,19 +38,21 @@ che derivano tutte le metriche.
 ## 4 Rete delle scelte e rete dei rifiuti
 
 Ogni pagina mostra il grafico di rete e una tabella di **metriche di gruppo**. Le
-prime righe sono punteggi grezzi espressi come conteggi (numeri interi):
+tre cifre della prima riga sono conteggi, nell'ordine:
 
 - numero di membri nel gruppo;
 - totale scelte (o rifiuti) effettuate;
-- totale scelte (o rifiuti) reciproche.
+- numero di nomine ricambiate: ogni coppia reciproca contribuisce due nomine, una per direzione.
 
-Le righe successive sono **percentuali** (valori tra 0 e 1 moltiplicati per 100,
+Seguono due righe che riassumono i legami uscenti ed entranti (minimo, primo quartile,
+mediana, terzo quartile e massimo). Le ultime righe sono **percentuali** (valori tra 0 e 1 moltiplicati per 100,
 mostrati con una cifra decimale):
 
 - densità della rete;
+- frammentazione della rete (coppie di membri non collegate da alcun percorso, ignorando la direzione);
 - centralizzazione della rete;
-- reciprocità della rete;
 - transitività della rete;
+- reciprocità della rete;
 - indice di coesione di tipo I nella rete delle scelte, oppure indice di
   conflitto di tipo I nella rete dei rifiuti. Il tipo II coincide con la
   reciprocità della rispettiva rete e non è mostrato in una riga separata.

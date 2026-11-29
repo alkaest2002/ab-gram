@@ -23,6 +23,7 @@ import {
   computeNetworkCentralization,
   computeNetworkReciprocity,
   computeNetworkTransitivity,
+  computeNetworkFragmentation,
 } from "./groupMetrics.js";
 import {
   computeInDegreeCentrality,
@@ -62,6 +63,7 @@ SNA GROUP LEVEL METRICS
 - "networkCentralization": Concentration of in-degree around the top node.
 - "networkReciprocity":    Proportion of edges that are reciprocated.
 - "networkTransitivity":   Global clustering coefficient.
+- "networkFragmentation":  Proportion of node pairs in different weakly connected components.
  */
 const GROUP_LEVEL_METRIC_KEYS = [
   "numberOfNodes",
@@ -83,13 +85,14 @@ const GROUP_LEVEL_METRIC_KEYS = [
   "networkCentralization",
   "networkReciprocity",
   "networkTransitivity",
+  "networkFragmentation",
 ];
 
 /**
  * Compute the group-level metrics for a single preference graph.
  *
  * Aggregates the node/edge counts and the density, centralization, reciprocity
- * and transitivity of one graph — either the "likes" or the "dislikes" graph.
+ * and transitivity measures, plus fragmentation, for the "likes" or "dislikes" graph.
  *
  * @param {import("graphology").DirectedGraph} graph - A preference graph built
  *   by `createSnaNetwork`.
@@ -119,6 +122,7 @@ const computeGroupLevelMetrics = (graph) => {
       computeNetworkCentralization(graph),
       computeNetworkReciprocity(graph),
       computeNetworkTransitivity(graph),
+      computeNetworkFragmentation(graph),
     ],
   ]);
 };

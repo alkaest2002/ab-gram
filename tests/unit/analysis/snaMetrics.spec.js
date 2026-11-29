@@ -40,6 +40,7 @@ const GROUP_COLUMNS = [
   "networkCentralization",
   "networkReciprocity",
   "networkTransitivity",
+  "networkFragmentation",
 ];
 
 const INDIVIDUAL_COLUMNS = [
@@ -81,7 +82,7 @@ describe("getGroupLevelMetrics", () => {
     expect(result.ids).toEqual(["likes"]);
     expect(result.metrics).toEqual(GROUP_COLUMNS);
     expect(result.rawValuesById[0]).toEqual([
-      3, 6, 6, 2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 0, 1, 0, 1, 1,
+      3, 6, 6, 2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 0, 1, 0, 1, 1, 0,
     ]);
     // A single group row means every metric column ranks itself as 1.
     expect(result.rankedValuesById).toEqual([GROUP_COLUMNS.map(() => 1)]);
@@ -119,13 +120,22 @@ describe("getGroupLevelMetrics", () => {
     expect(byName.networkTransitivity).toBe(0);
   });
 
+  it("counts only pairs outside the three-node chain as disconnected", () => {
+    const graph = createSnaNetwork(
+      [makeMember("a", ["b"]), makeMember("b", ["c"]), makeMember("c"), makeMember("d")],
+      "likes",
+    );
+    const result = getGroupLevelMetrics(graph);
+    expect(result.rawValuesById[0][result.metrics.indexOf("networkFragmentation")]).toBe(0.5);
+  });
+
   it("handles a single-node graph without dividing by zero", () => {
     const likesNetwork = createSnaNetwork([makeMember("a")], "likes");
 
     const result = getGroupLevelMetrics(likesNetwork);
 
     expect(result.rawValuesById[0]).toEqual([
-      1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     ]);
   });
 });
