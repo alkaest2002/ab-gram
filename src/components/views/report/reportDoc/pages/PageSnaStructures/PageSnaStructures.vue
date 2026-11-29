@@ -7,7 +7,6 @@
 // --- Imports ------------
 import { computed } from "vue";
 
-import { memberSetKey } from "@/analysis/sna/structures/base.js";
 import BasePage from "../BasePage.vue";
 
 // --- Props --------------
@@ -51,6 +50,18 @@ const SNA_STRUCTURE_CONFIG = {
       key: "leidenCommunities",
       label: "Comunità di Leiden",
     },
+    {
+      key: "quasiClosedStructures",
+      label: "Strutture quasi chiuse",
+    },
+    {
+      key: "closedStructures",
+      label: "Strutture chiuse",
+    },
+    {
+      key: "closedDyads",
+      label: "Diadi chiuse",
+    },
   ],
 };
 
@@ -65,25 +76,11 @@ const formatQ = (value) => {
 // label; every other category only shows the category name.
 const isCommunityCategory = (key) => key === "louvainCommunities" || key === "leidenCommunities";
 
-const uniqueGroupEntries = (results) => {
-  const entries = [];
-  const seen = new Set();
-  for (const { structures } of Object.values(results ?? {})) {
-    for (const group of structures) {
-      const key = memberSetKey(group);
-      if (seen.has(key)) continue;
-      seen.add(key);
-      entries.push(group.join(" · "));
-    }
-  }
-  return entries;
-};
-
 // --- Composables --------
 
 // --- Computed -----------
 const categories = computed(() => {
-  const regular = SNA_STRUCTURE_CONFIG.categories.map(({ key, label }) => {
+  return SNA_STRUCTURE_CONFIG.categories.map(({ key, label }) => {
     const result = props.structures?.[key];
     return {
       key,
@@ -91,24 +88,6 @@ const categories = computed(() => {
       entries: (result?.structures ?? []).map((group) => group.join(" · ")),
     };
   });
-  return [
-    ...regular,
-    {
-      key: "quasiClosedStructures",
-      title: "Strutture quasi chiuse",
-      entries: uniqueGroupEntries(props.structures?.quasiClosedStructures),
-    },
-    {
-      key: "closedStructures",
-      title: "Strutture chiuse",
-      entries: uniqueGroupEntries(props.structures?.closedStructures),
-    },
-    {
-      key: "closedDyads",
-      title: "Diadi chiuse",
-      entries: (props.structures?.closedDyads?.structures ?? []).map((pair) => pair.join(" · ")),
-    },
-  ];
 });
 
 // --- Watchers -----------

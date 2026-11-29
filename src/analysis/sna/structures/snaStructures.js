@@ -29,10 +29,10 @@ import { computeLeidenCommunities } from "./leiden.js";
  *   weakComponents: { structures: string[][] },
  *   louvainCommunities: { structures: string[][], modularity: number },
  *   leidenCommunities: { structures: string[][], modularity: number },
- *   closedStructures: Record<string, { structures: string[][] }>,
- *   quasiClosedStructures: Record<string, { structures: string[][] }>,
+ *   closedStructures: { structures: string[][] },
+ *   quasiClosedStructures: { structures: string[][] },
  *   closedDyads: { structures: string[][] },
- * }} Full results plus closed and quasi-closed subsets keyed by the original category names.
+ * }} Full results plus closed and quasi-closed subsets deduplicated across source categories.
  */
 export const getSnaStructures = (graph, options = {}) => {
   const categories = {

@@ -18,7 +18,7 @@ const STRUCTURE_KEYS = [
   "weakComponents",
 ];
 
-it("checks each distinct member set only once across categories, including open groups", () => {
+it("classifies each member set once across categories and keeps its first ordering", () => {
   const graph = createSnaNetwork(
     [
       makeMember("a", ["b"]),
@@ -32,26 +32,36 @@ it("checks each distinct member set only once across categories, including open 
   const { closedStructures, quasiClosedStructures } = computeClosedStructures(graph, {
     first: {
       structures: [
-        ["a", "b", "c"],
-        ["a", "b", "d"],
+        ["c", "a", "b"],
+        ["d", "a", "b"],
+        ["b", "c", "d"],
       ],
     },
     second: {
       structures: [
+        ["d", "c", "b"],
         ["d", "b", "a"],
         ["c", "b", "a"],
       ],
     },
   });
   expect(closedStructures).toEqual({
-    first: { structures: [["a", "b", "c"]] },
-    second: { structures: [["c", "b", "a"]] },
+    structures: [["c", "a", "b"]],
   });
   expect(quasiClosedStructures).toEqual({
-    first: { structures: [["a", "b", "d"]] },
-    second: { structures: [["d", "b", "a"]] },
+    structures: [["d", "a", "b"]],
   });
-  expect(visit.mock.calls.map(([node]) => node)).toEqual(["a", "b", "c", "a", "b", "d"]);
+  expect(visit.mock.calls.map(([node]) => node)).toEqual([
+    "c",
+    "a",
+    "b",
+    "d",
+    "a",
+    "b",
+    "b",
+    "c",
+    "d",
+  ]);
 });
 
 it.each([
@@ -65,8 +75,8 @@ it.each([
   const visit = vi.spyOn(graph, "someOutEdge");
   const result = computeClosedStructures(graph, { candidates: { structures: [group] } });
   expect(visit).not.toHaveBeenCalled();
-  expect(result.closedStructures.candidates.structures).toEqual([]);
-  expect(result.quasiClosedStructures.candidates.structures).toEqual([]);
+  expect(result.closedStructures).toEqual({ structures: [] });
+  expect(result.quasiClosedStructures).toEqual({ structures: [] });
 });
 
 describe("getSnaStructures", () => {
@@ -88,16 +98,9 @@ describe("getSnaStructures", () => {
       "quasiClosedStructures",
       "closedDyads",
     ]);
-    expect(Object.keys(result.closedStructures)).toEqual([
-      ...STRUCTURE_KEYS,
-      "louvainCommunities",
-      "leidenCommunities",
-    ]);
-    // The triangle fills the graph, and each dyad sends two ties to the same outsider.
-    expect(result.quasiClosedStructures).toEqual(result.closedStructures);
-    for (const closed of Object.values(result.closedStructures)) {
-      expect(closed).toEqual({ structures: [] });
-    }
+    // The triangle fills the graph, and dyads are too small to qualify.
+    expect(result.closedStructures).toEqual({ structures: [] });
+    expect(result.quasiClosedStructures).toEqual({ structures: [] });
     STRUCTURE_KEYS.forEach((key) => {
       expect(result[key]).toHaveProperty("structures");
       expect(result[key].structures).toBeInstanceOf(Array);
@@ -125,7 +128,7 @@ describe("getSnaStructures", () => {
     ];
     const { cliques, closedStructures } = getSnaStructures(createSnaNetwork(members, "likes"));
     expect(cliques.structures).toHaveLength(2);
-    expect(closedStructures.cliques.structures).toEqual([["a", "b", "c"]]);
+    expect(closedStructures.structures).toEqual([["a", "b", "c"]]);
   });
 
   it("counts an incoming-only outsider when classifying a quasi-closed clique", () => {
@@ -138,9 +141,9 @@ describe("getSnaStructures", () => {
     const { cliques, closedStructures, quasiClosedStructures } = getSnaStructures(
       createSnaNetwork(members, "likes"),
     );
-    expect(quasiClosedStructures.cliques.structures).toEqual([["a", "b", "c"]]);
+    expect(quasiClosedStructures.structures).toEqual([["a", "b", "c"]]);
     expect(cliques).toEqual({ structures: [["a", "b", "c"]] });
-    expect(closedStructures.cliques).toEqual({ structures: [] });
+    expect(closedStructures).toEqual({ structures: [] });
   });
 
   it("reports a closed four-member clique and only the dyad without outgoing external ties", () => {
@@ -156,7 +159,7 @@ describe("getSnaStructures", () => {
     ];
     const { closedStructures, closedDyads } = getSnaStructures(createSnaNetwork(members, "likes"));
     expect(closedDyads).toEqual({ structures: [["e", "f"]] });
-    expect(closedStructures.cliques).toEqual({ structures: [["a", "b", "c", "d"]] });
+    expect(closedStructures.structures).toContainEqual(["a", "b", "c", "d"]);
   });
 
   it("reports symmetric dyads and cliques for a mutual triangle", () => {
