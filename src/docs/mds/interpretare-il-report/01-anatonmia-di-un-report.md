@@ -90,9 +90,10 @@ primi tre ranghi per quel punteggio, altrimenti è grigio.
 ### 1.10 Distribuzione dei ranghi
 
 Ogni riga corrisponde a una metrica individuale. I cerchi mostrano i ranghi in
-ordine crescente, una sola volta ciascuno: se quattro membri sono al rango 2,
-compare un solo cerchio con il numero **2**. Il numero indica quindi il rango,
-non il numero di membri.
+ordine crescente, una sola volta ciascuno. Il numero al centro indica il rango;
+le tacche, disposte a intervalli uguali lungo il bordo, indicano **un membro
+ciascuna**. Per esempio, se quattro membri sono al rango 2, compare un solo
+cerchio con il numero **2** e quattro tacche.
 
 Il grigio indica **quanti membri condividono quel rango**: un cerchio bianco
 con bordo indica un solo membro; i cerchi diventano più scuri al crescere del
