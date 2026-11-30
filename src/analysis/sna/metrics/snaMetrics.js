@@ -45,11 +45,11 @@ import {
 //////////////////////////////////////////////////////////////////////////////////////////
 
 /*
-SNA GROUP LEVEL METRICS
+SNA GROUP LEVEL METRICS (in exported column order)
 - "numberOfNodes":         Number of members in the group.
 - "numberOfEdges":         Number of directed preference edges.
-- "numberOfMutualPairs":   Number of unordered reciprocal pairs.
-- "numberOfMutualEdges":   Number of directed edges whose reverse edge exists.
+- "numberOfMutualEdges":   Number of reciprocated directed edges (two per mutual pair).
+- "numberOfMutualPairs":   Number of member pairs with preferences in both directions, counted once per pair.
 - "minOutDegree":          Minimum out-degree across members.
 - "Q1OutDegree":           First quartile (Q1) of out-degrees.
 - "medianOutDegree":       Median out-degree across members.
@@ -72,6 +72,7 @@ const GROUP_LEVEL_METRIC_KEYS = [
   "numberOfNodes",
   "numberOfEdges",
   "numberOfMutualEdges",
+  "numberOfMutualPairs",
   "minOutDegree",
   "Q1OutDegree",
   "medianOutDegree",
@@ -89,14 +90,13 @@ const GROUP_LEVEL_METRIC_KEYS = [
   "networkReciprocity",
   "networkTransitivity",
   "networkFragmentation",
-  "numberOfMutualPairs",
 ];
 
 /**
  * Compute the group-level metrics for a single preference graph.
  *
- * Aggregates the node/edge counts and the density, centralization, reciprocity
- * and transitivity measures, plus fragmentation, for the "likes" or "dislikes" graph.
+ * Returns node, edge and mutual-pair counts, then out-degree and in-degree
+ * summaries, followed by network-wide measures in `GROUP_LEVEL_METRIC_KEYS` order.
  *
  * @param {import("graphology").DirectedGraph} graph - A preference graph built
  *   by `createSnaNetwork`.
@@ -111,6 +111,7 @@ const computeGroupLevelMetrics = (graph) => {
       computeNumberOfNodes(graph),
       computeNumberOfEdges(graph),
       mutualEdges,
+      mutualEdges / 2,
       computeMinOutDegree(graph),
       computeQ1OutDegree(graph),
       computeMedianOutDegree(graph),
@@ -128,7 +129,6 @@ const computeGroupLevelMetrics = (graph) => {
       computeNetworkReciprocity(graph),
       computeNetworkTransitivity(graph),
       computeNetworkFragmentation(graph),
-      mutualEdges / 2,
     ],
   ]);
 };

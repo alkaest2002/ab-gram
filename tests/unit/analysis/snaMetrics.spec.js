@@ -41,6 +41,7 @@ const GROUP_COLUMNS = [
   "numberOfNodes",
   "numberOfEdges",
   "numberOfMutualEdges",
+  "numberOfMutualPairs",
   "minOutDegree",
   "Q1OutDegree",
   "medianOutDegree",
@@ -58,7 +59,6 @@ const GROUP_COLUMNS = [
   "networkReciprocity",
   "networkTransitivity",
   "networkFragmentation",
-  "numberOfMutualPairs",
 ];
 
 const INDIVIDUAL_COLUMNS = [
@@ -101,7 +101,7 @@ describe("getGroupLevelMetrics", () => {
     expect(result.ids).toEqual(["likes"]);
     expect(result.metrics).toEqual(GROUP_COLUMNS);
     expect(result.rawValuesById[0]).toEqual([
-      3, 6, 6, 2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 0, 1, 0, 1, 1, 0, 3,
+      3, 6, 6, 3, 2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 0, 1, 0, 1, 1, 0,
     ]);
     // A single group row means every metric column ranks itself as 1.
     expect(result.rankedValuesById).toEqual([GROUP_COLUMNS.map(() => 1)]);
@@ -116,7 +116,7 @@ describe("getGroupLevelMetrics", () => {
     const result = getGroupLevelMetrics(likesNetwork);
 
     const values = result.rawValuesById[0];
-    const byName = Object.fromEntries(GROUP_COLUMNS.map((key, i) => [key, values[i]]));
+    const byName = Object.fromEntries(result.metrics.map((key, i) => [key, values[i]]));
 
     expect(byName.numberOfNodes).toBe(4);
     expect(byName.numberOfEdges).toBe(3);
