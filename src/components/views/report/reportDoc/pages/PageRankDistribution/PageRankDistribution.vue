@@ -86,16 +86,8 @@ function buildRankShades(metrics) {
       ><h2 id="rankDistribution" class="text-[16pt]">Distribuzione dei ranghi</h2></template
     >
     <template #default>
-      <!-- Rank legend -->
-      <div class="mb-[2mm]">
-        <p class="text-[9pt] text-muted">
-          Ogni cerchio indica un rango e ogni raggio un membro. Più membri condividono il rango, più
-          scuro è il cerchio. Il trattino indica un rango non disponibile.
-        </p>
-      </div>
-
       <!-- Rank distribution by metric -->
-      <ol class="space-y-[2mm] mt-6">
+      <ol class="space-y-[2mm] mt-3">
         <li
           v-for="metric in distribution.metrics"
           :key="metric.label"
