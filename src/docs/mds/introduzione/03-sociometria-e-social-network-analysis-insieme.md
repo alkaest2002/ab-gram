@@ -4,7 +4,7 @@ order: 3
 ---
 
 La **sociometria** e la **Social Network Analysis** (SNA, analisi delle reti
-sociali) studiano le relazioni tra persone: chi sceglie chi, per quale attività,
+sociali) studiano i legami sociometrici tra persone: chi sceglie chi, per quale attività,
 con quale reciprocità. In una classe, entrambe possono aiutare a comprendere
 alleanze, isolamento, fiducia e possibilità di collaborazione.
 
@@ -36,13 +36,13 @@ domande che guidano il lavoro e nell'uso dei risultati.
 
 Per Moreno, la **spontaneità** non coincide con l'agire impulsivo: riguarda la
 capacità di rispondere in modo adeguato e creativo alle situazioni. In questa
-prospettiva, conoscere le relazioni serve anche ad aprire nuove possibilità di
+prospettiva, conoscere i legami sociometrici serve anche ad aprire nuove possibilità di
 azione, non soltanto a fotografare quelle esistenti.
 
 ## 2 Il criterio viene prima della mappa
 
 Una rete non descrive «come sono» gli studenti una volta per tutte. Descrive
-le relazioni rilevate **rispetto a una domanda, in un gruppo e in un momento
+i legami sociometrici rilevati **rispetto a una domanda, in un gruppo e in un momento
 precisi**.
 
 Chiedere _«Con chi vorresti preparare una presentazione?»_ non equivale a
@@ -59,7 +59,7 @@ si esprime una scelta. Per essere utile dovrebbe essere:
 - **sostenibile**, cioè proporzionato alla fiducia presente e alla possibilità
   di gestire ciò che emergerà.
 
-Va chiarito anche se si rilevano relazioni già esistenti o preferenze per
+Va chiarito anche se si rilevano prefrenze già esistenti o per
 un'attività futura: _«Con chi hai studiato?»_ e _«Con chi vorresti studiare?»_
 non producono lo stesso tipo di dato.
 
@@ -175,14 +175,14 @@ gruppo.
 ## 6 Leggere i numeri senza perdere le persone
 
 Si consideri una classe di **17 studenti**. Se ciascuno può esprimere una
-scelta verso tutti gli altri, escludendo sé stesso, le relazioni dirette
+scelta verso tutti gli altri, escludendo sé stesso, i legami diretti
 possibili sono:
 
 $$
 n(n-1) = 17 \times 16 = 272
 $$
 
-Le relazioni sono **dirette** perché la scelta di Anna verso Luca è distinta
+I legami sono **dirette** perché la scelta di Anna verso Luca è distinta
 da quella di Luca verso Anna. Se le scelte positive rilevate sono 143, la
 densità della rete positiva è:
 
@@ -205,8 +205,8 @@ Se 59 coppie si scelgono reciprocamente, queste corrispondono a 118 dei 143
 legami positivi. Non bisogna quindi confondere il numero di **coppie
 reciproche** con quello delle **scelte individuali**.
 
-Supponiamo inoltre che i rifiuti rappresentino circa il 34% delle 272
-relazioni possibili. Questo dato aggiunge una dimensione importante, ma non
+Supponiamo inoltre che i rifiuti rappresentino circa il 34% dei 272
+legami possibili. Questo dato aggiunge una dimensione importante, ma non
 spiega da solo le difficoltà della classe: occorre capire come i rifiuti si
 distribuiscono, rispetto a quale criterio e in quale contesto.
 
@@ -245,7 +245,7 @@ su una persona meritano attenzione. La responsabilità di chi conduce è
 ## 8 Come integrare le due prospettive
 
 **La SNA offre alla sociometria** strumenti per rappresentare le reti,
-distinguere struttura formale e relazioni informali, analizzare reciprocità
+distinguere struttura formale e informale, analizzare reciprocità
 e distribuzione dei legami e confrontare rilevazioni nel tempo. Aiuta a
 formulare domande più precise e a verificare se un cambiamento atteso trova
 riscontro nei dati.

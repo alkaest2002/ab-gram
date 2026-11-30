@@ -23,7 +23,7 @@ membro di cui stiamo calcolando la metrica.
 
 Gli indici di Moreno (dal nome dello psicologo Jacob Moreno, ideatore del
 sociogramma) si ricavano da semplici somme sulle righe e sulle colonne delle
-tabelle che registrano le relazioni, dette _matrici di adiacenza_:
+tabelle che registrano scelte e rifiuti, dette _matrici di adiacenza_:
 
 - $a_{ij} = 1$ se il membro $i$ **sceglie** il membro $j$, altrimenti $0$;
 - $b_{ij} = 1$ se il membro $i$ **rifiuta** il membro $j$, altrimenti $0$.

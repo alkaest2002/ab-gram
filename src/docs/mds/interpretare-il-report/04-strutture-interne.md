@@ -151,7 +151,7 @@ suddivisione rispetto al modello di riferimento:
 
 $Q$ non misura il benessere del gruppo e non dimostra, da solo, che esistano
 sottogruppi socialmente significativi. Un valore vicino a zero non prova che
-le relazioni siano casuali; un valore elevato non equivale a un test di
+i legami sociometrici siano casuali; un valore elevato non equivale a un test di
 significatività. I confronti tra reti diverse richiedono cautela.
 
 ### 4.2 Cosa cambia rispetto alle altre strutture

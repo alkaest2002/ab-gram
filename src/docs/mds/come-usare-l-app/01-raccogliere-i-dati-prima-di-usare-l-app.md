@@ -128,7 +128,7 @@ potrai registrarlo nell'app.
 
 ### 3.1 È possibile raccogliere solo le scelte
 
-Scelte e rifiuti descrivono aspetti diversi delle relazioni. Decidi cosa
+Scelte e rifiuti descrivono aspetti diversi dei legami sociometrici. Decidi cosa
 raccogliere in base allo scopo della rilevazione e al contesto, senza forzare
 le persone a esprimere rifiuti. È possibile limitarsi alle sole **scelte**:
 l'applicazione accetta un gruppo in cui ogni membro ha espresso scelte e nessun

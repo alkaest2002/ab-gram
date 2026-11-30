@@ -19,7 +19,7 @@ La SNA si è sviluppata dall'incontro di più tradizioni di ricerca, tra cui la
 teoria dei grafi, la sociologia, l'antropologia e la psicologia sociale. La
 **sociometria di Jacob L. Moreno** è una delle sue radici: con il
 **sociogramma**, Moreno rappresenta le persone come punti e le loro scelte come
-linee, rendendo visibile la struttura delle relazioni nel gruppo.
+linee, rendendo visibile la struttura dei legami sociometrici nel gruppo.
 
 La SNA riprende e amplia questa prospettiva con strumenti matematici e metodi
 di analisi. Non coincide quindi con la sociometria, ma permette anche di
@@ -32,7 +32,7 @@ Una rete è costituita da due elementi:
 
 - i **nodi** (o attori), cioè le persone, i gruppi o le organizzazioni che ne
   fanno parte;
-- gli **archi** (o legami), cioè le relazioni tra i nodi: per esempio una scelta,
+- gli **archi** (o legami), cioè le connessioni tra i nodi: per esempio una scelta,
   una collaborazione o uno scambio di informazioni.
 
 Quando il legame va da un attore a un altro, la rete si dice **orientata**.

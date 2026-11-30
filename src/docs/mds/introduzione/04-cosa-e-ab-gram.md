@@ -5,7 +5,7 @@ order: 4
 
 **AB-Gram** è un'applicazione per esplorare le **relazioni all'interno di un
 gruppo**. A partire dalle scelte e dai rifiuti espressi dai suoi membri, costruisce
-una mappa delle relazioni e calcola misure che aiutano a leggerne la struttura.
+una mappa dei legami e calcola misure che aiutano a leggerne la struttura.
 
 È pensata per chi lavora con i gruppi e vuole comprenderne le dinamiche senza
 dover usare strumenti di analisi complessi. Per iniziare non servono competenze
@@ -27,7 +27,7 @@ in cui i punti corrispondono ai membri e le frecce alle scelte o ai rifiuti.
 Calcola inoltre **indici sociometrici e misure di rete**, riferiti sia all'intero
 gruppo sia ai singoli membri.
 
-Il grafico permette di esplorare le relazioni a colpo d'occhio; le misure aiutano
+Il grafico permette di esplorare i legami sociometrici a colpo d'occhio; le misure aiutano
 a descriverle e a confrontarle. Entrambi vanno letti alla luce della domanda
 posta e del contesto in cui sono state raccolte le risposte.
 
@@ -97,7 +97,7 @@ l'osservazione e valutare attività che favoriscano l'incontro tra compagni
 diversi.
 
 > **Una mappa delle risposte, non un giudizio sulle persone.** I risultati
-> descrivono le relazioni dichiarate in un preciso momento e rispetto a una
+> descrivono i legami dichiarati in un preciso momento e rispetto a una
 > specifica domanda. Non ricevere scelte per un progetto non significa
 > necessariamente essere privi di amicizie o esclusi dalla vita della classe.
 > AB-Gram offre un punto di partenza per comprendere il gruppo e orientare gli

@@ -6,7 +6,7 @@ order: 3
 Dopo aver caricato i nominativi, in questo passaggio puoi rivedere e correggere
 l'elenco prima di proseguire. È il momento giusto per sistemare refusi,
 aggiungere chi manca e togliere chi non deve far parte del sociogramma: una
-volta avviata la raccolta delle relazioni, avere un elenco già pulito ti
+volta avviata la raccolta sociometrica, avere un elenco già "pulito" ti
 eviterà correzioni più laboriose.
 
 ## 1 Modificare l'elenco
@@ -72,7 +72,7 @@ pulsante si riattiva e puoi proseguire.
   in una fase successiva.
 - Usa nomi chiari e riconoscibili da chi compilerà o leggerà il sociogramma.
 - Puoi registrare solo le **scelte**, se la rilevazione non comprende i rifiuti.
-  Il report non descriverà però le relazioni negative non raccolte.
+  Il report non descriverà però i legami sociometrici non raccolti.
 - Ricorda che l'applicazione non conserva i dati tra una sessione e l'altra:
   se vuoi interrompere il lavoro, archivia il progetto e importalo di nuovo
   in seguito.

@@ -3,7 +3,7 @@ title: Tipi di legami
 order: 3
 ---
 
-AB-Gram classifica i legami a partire dalle **scelte e dai rifiuti registrati**
+AB-Gram classifica i legami sociometrici a partire dalle **scelte e dai rifiuti registrati**
 per ciascuna coppia di membri. Queste risposte si riferiscono alla domanda e al
 momento della rilevazione: non descrivono necessariamente un'amicizia, un
 conflitto stabile o tutti i sentimenti delle persone coinvolte.
@@ -45,7 +45,7 @@ calcolo del programma. Quando $j$ esprime sia una scelta sia un rifiuto verso
 $i$, la stessa direzione può comparire in più tipi: le categorie non sono
 sempre mutuamente esclusive.
 
-## 3 I sette tipi del report
+## 3 I sette tipi di legami sociometrici del report
 
 ### 3.1 T1 — Scelte reciproche
 
@@ -67,25 +67,13 @@ $$
 a_{ij} \land \neg b_{ij} \land \neg a_{ji} \land \neg b_{ji}
 $$
 
-### 3.3 T3 — Rifiuti non reciproci
+### 3.4 T3 — Rifiuti non reciproci
 
 $i$ rifiuta $j$ senza sceglierlo; $j$ non esprime né scelta né rifiuto verso $i$.
 
 $$
 b_{ij} \land \neg a_{ij} \land \neg a_{ji} \land \neg b_{ji}
 $$
-
-### 3.4 T4 — Rifiuti reciproci
-
-$i$ rifiuta $j$ senza sceglierlo, e $j$ rifiuta $i$.
-
-$$
-b_{ij} \land \neg a_{ij} \land b_{ji}
-$$
-
-Se nessuno dei due esprime scelte, entrambe le direzioni appartengono a T4.
-Se $j$ esprime anche una scelta verso $i$, la direzione $i \to j$ appartiene
-anche a T6.
 
 ### 3.5 T5 — Scelte contraccambiate da rifiuti
 
@@ -122,9 +110,9 @@ relazione, ma non nel riepilogo T1–T6 delle pagine individuali.
 
 ## 4 Fasce e conteggi
 
-Il report raggruppa i tipi in tre fasce:
+Il report raggruppa i legami sociometrici in tre fasce:
 
-| Etichetta nel report                            | Tipi           |
+| Etichetta nel report                            | Tipo di legame |
 | ----------------------------------------------- | -------------- |
 | Legami sociometrici positivi                    | T1, T2         |
 | Legami sociometrici potenzialmente problematici | T3             |
@@ -134,11 +122,6 @@ Queste sono **etichette operative del report**, non giudizi sulle persone né
 prove della qualità complessiva di una relazione. Vanno lette insieme alle
 risposte di partenza, soprattutto nei casi di scelta e rifiuto compresenti.
 
-Nella pagina generale T1 e T4 contano una coppia una sola volta.
-Gli altri tipi contano le singole
-direzioni.
-
-Nelle pagine individuali il conteggio segue invece l'attribuzione al membro:
-i tipi reciproci T1 e T4 contano la coppia una volta per ciascun membro;
-i tipi direzionali sono attribuiti a chi esprime la risposta. Non confrontare
-quindi i due riepiloghi come se usassero la stessa unità di conteggio.
+Nella pagina generale T1 (scelte reciproche) e T4 (rifiuti reciproci)
+contano una coppia una sola volta. Nelle pagine individuali il conteggio segue invece l'attribuzione al membro:
+i tipi reciproci T1 e T4 contano la coppia una volta per ciascun membro.

@@ -63,11 +63,11 @@ import PrivacySidebar from "@/components/views/privacy/PrivacySidebar.vue";
         <h2 id="dati-trattati" class="scroll-mt-24">2 Quali dati vengono utilizzati e perché</h2>
         <h3>Dati dei progetti</h3>
         <p>
-          AB-Gram permette di inserire o importare nomi o codici dei partecipanti, preferenze e
-          relazioni di gruppo, per creare sociogrammi e report. Questi contenuti e i risultati
-          dell'analisi vengono elaborati sul tuo dispositivo, nella memoria del browser. Non vengono
-          caricati su un server, né sono accessibili al gestore attraverso l'applicazione. Non serve
-          creare un account.
+          AB-Gram permette di inserire o importare nomi o codici dei partecipanti, scelte e rifiuti,
+          per creare sociogrammi e report. Questi contenuti e i risultati dell'analisi vengono
+          elaborati sul tuo dispositivo, nella memoria del browser. Non vengono caricati su un
+          server, né sono accessibili al gestore attraverso l'applicazione. Non serve creare un
+          account.
         </p>
         <p>
           L'applicazione non salva automaticamente i progetti in un archivio online o nella memoria

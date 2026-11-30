@@ -4,7 +4,7 @@ order: 8
 ---
 
 Il report contiene due tipi di grafico: il grafico di rete, che mostra il
-gruppo nel suo insieme, e il grafico ego, che mostra le relazioni dal punto di
+gruppo nel suo insieme, e il grafico ego, che mostra i legami sociometrici dal punto di
 vista di un singolo membro.
 
 ## 1 Il grafico di rete

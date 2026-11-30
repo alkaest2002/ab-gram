@@ -64,7 +64,9 @@ const edgeShares = (() => {
 <template>
   <section class="min-w-0">
     <header class="mb-[2mm] border-b border-line pb-[0.5mm]">
-      <h3 class="font-mono text-[9pt] font-bold uppercase tracking-[0.08em]">Relazioni</h3>
+      <h3 class="font-mono text-[9pt] font-bold uppercase tracking-[0.08em]">
+        Legami sociometrici
+      </h3>
     </header>
     <div class="flex gap-[1mm]">
       <span

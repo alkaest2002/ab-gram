@@ -72,8 +72,8 @@ Puoi compilare la rilevazione limitandoti alle sole **scelte**, senza rifiuti:
 per ogni membro spunta **Non ha espresso rifiuti** e lascia vuoto l'elenco dei
 rifiuti.
 
-Il **report sarà meno informativo** sulle relazioni negative: una rete dei
-rifiuti vuota non dimostra che nel gruppo non esistano tensioni.
+Il **report sarà meno informativo** sui legmai sociometrici negativi: una rete dei
+rifiuti vuota non dimostra che nel gruppo non esistano potenziali tensioni.
 
 Usa questa indicazione solo per una risposta effettivamente vuota o per una
 rilevazione che non prevede rifiuti, non per mascherare dati ancora da raccogliere.

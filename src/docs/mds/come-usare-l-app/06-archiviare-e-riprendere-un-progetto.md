@@ -21,7 +21,7 @@ contenente una fotografia completa del sociogramma: nomi, scelte e rifiuti.
 
 **L'archivio è offuscato tramite codifica Base64, non è cifrato.** La codifica
 è reversibile e non protegge i dati: chiunque possieda il file può recuperare
-nomi e relazioni. L'archivio non è anonimizzato e va custodito con cura.
+nomi e legami sociometrici. L'archivio non è anonimizzato e va custodito con cura.
 
 Il file ha un nome del tipo:
 
@@ -71,7 +71,7 @@ esempio un file che non è un archivio valido).
 
 ## 4 Conservare gli archivi
 
-Poiché il file archiviato contiene i nomi e le relazioni del gruppo e
+Poiché il file archiviato contiene i nomi e i legami sociometrici e
 **l'offuscamento non offre la protezione di una cifratura**, trattalo come un
 documento con informazioni personali. La custodia del file è interamente
 nelle tue mani:
@@ -79,7 +79,7 @@ nelle tue mani:
 - Salvalo in un luogo protetto, con accesso riservato alle persone autorizzate.
 - Se devi trasferirlo, usa un canale sicuro; se serve cifrarlo, usa strumenti
   esterni adatti, perché AB-Gram non cifra l'archivio.
-- Condividilo solo con chi è autorizzato a vedere nomi e relazioni.
+- Condividilo solo con chi è autorizzato a vedere nomi e legami sociometrici.
 - Eliminalo, insieme alle copie non più necessarie, quando non ti serve più.
 
 Ogni download crea una nuova copia: non aggiorna automaticamente quelle già
@@ -103,15 +103,15 @@ non una copia del report generato.
 
 I due download hanno scopi diversi:
 
-- **Scarica progetto** produce l'archivio `.txt`, completo di nomi e relazioni,
+- **Scarica progetto** produce l'archivio `.txt`, completo di nomi e legami sociometrici,
   da importare per riprendere il lavoro. È offuscato, non cifrato.
 - **JSON**, nella barra dei comandi del report, produce un file `.json`
   pensato per ulteriori analisi. I nomi sono sostituiti con `[REDACTED]`,
   anche negli attributi dei nodi delle reti esportate; identificativi,
-  relazioni e risultati dell'analisi restano disponibili. Non sostituisce
+  legami sociometrici e risultati dell'analisi restano disponibili. Non sostituisce
   l'archivio da usare con **Importa progetto**.
 
 Il JSON non è cifrato e la rimozione dei nomi **non garantisce l'anonimato**:
-le relazioni e le altre informazioni possono consentire di riconoscere le
+i legami sociometrici e le altre informazioni possono consentire di riconoscere le
 persone, soprattutto se combinate con dati esterni. Proteggi anche questo
 file e valuta attentamente con chi condividerlo.

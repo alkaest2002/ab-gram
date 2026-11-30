@@ -19,7 +19,7 @@ basti osservarlo dall'esterno: occorre conoscere anche le preferenze espresse
 dai suoi membri.
 
 Chiedere con chi una persona vorrebbe svolgere un'attività — e con chi
-preferirebbe non svolgerla — permette di esplorare una rete di relazioni che
+preferirebbe non svolgerla — permette di esplorare una rete di legami sociometrici che
 non sempre coincide con i ruoli formali o con le interazioni più visibili.
 
 ## 2 L'idea di base
@@ -42,12 +42,11 @@ Le risposte vengono organizzate e rappresentate attraverso due strumenti:
 
 - la **matrice sociometrica**, una tabella in cui righe e colonne corrispondono
   ai membri del gruppo e le celle registrano le scelte e i rifiuti;
-- il **sociogramma**, una rappresentazione grafica in cui le persone sono nodi e
-  le relazioni sono frecce, orientate da chi esprime una preferenza a chi la
+- il **sociogramma**, una rappresentazione grafica in cui le persone sono nodi i legami sono frecce, orientate da chi esprime una preferenza a chi la
   riceve.
 
 Una scelta non è necessariamente ricambiata: Anna può scegliere Bea senza che
-Bea scelga Anna. Per questo le relazioni hanno una **direzione**.
+Bea scelga Anna. Per questo i legami hanno una **direzione**.
 
 ### 2.1 Un esempio
 
@@ -99,7 +98,7 @@ dei singoli membri e alcune caratteristiche del gruppo. Si distinguono due
 famiglie:
 
 - gli indici **individuali**, che descrivono le scelte e i rifiuti ricevuti o
-  espressi da ciascun membro e quanto queste relazioni siano ricambiate;
+  espressi da ciascun membro e quanto queste preferenze siano ricambiate;
 - gli indici **di gruppo**, che descrivono aspetti complessivi della rete, come
   la reciprocità delle scelte o la diffusione dei rifiuti.
 
@@ -125,7 +124,7 @@ nella scuola, nel lavoro e nello sport.
 
 I risultati richiedono però alcune cautele:
 
-- **Descrivono un momento e un criterio.** Le relazioni possono cambiare nel
+- **Descrivono un momento e un criterio.** I legami sociometrici possono cambiare nel
   tempo e variare a seconda dell'attività proposta.
 - **Non spiegano da soli le cause.** Ricevere poche scelte non basta, per
   esempio, a concludere che una persona sia esclusa dal gruppo.

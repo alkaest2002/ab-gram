@@ -13,7 +13,7 @@ Il report presenta i risultati con tre tipi di valori:
   riceve il rango 1; a pari merito i membri condividono lo stesso rango.
 - **Percentuale** — una proporzione espressa su 100, usata per gli indici che
   variano tra 0 e 1 (densità, centralizzazione, ecc.) e per le quote di
-  relazioni o strutture interne alla rete delle scelte.
+  legami sociometrici o strutture interne alla rete delle scelte.
 
 Non tutte le pagine contengono tutti e tre i tipi di valori.
 
@@ -57,10 +57,10 @@ mostrati con una cifra decimale):
   conflitto di tipo I nella rete dei rifiuti. Il tipo II coincide con la
   reciprocità della rispettiva rete e non è mostrato in una riga separata.
 
-## 5 Tipi di relazione
+## 5 Tipi di legami sociometrici
 
-Classifica le relazioni in sette tipi, raggruppati in tre fasce (relazioni sane,
-potenzialmente problematiche e problematiche). Per ogni tipo e per ogni fascia
+Classifica i legami sociometrici in sette tipi, raggruppati in tre fasce (legami sociometrici positivi,
+potenzialmente problematici e problematici). Per ogni tipo di legame e per ogni fascia
 mostra un **conteggio grezzo** delle voci elencate: una per coppia in T1 e T4, una per direzione negli altri tipi; una direzione può comparire in più tipi se sono presenti
 sia scelte sia rifiuti. Non si tratta quindi di un conteggio di coppie uniche.
 Non ci sono ranghi né percentuali.
@@ -78,7 +78,7 @@ Si divide in cinque blocchi.
 
 ### 7.1 Grafico ego
 
-Mostra il grafico delle relazioni del membro, con lui al centro e gli altri membri
+Mostra il grafico dei legami sociometrici del membro, con lui al centro e gli altri membri
 disposti intorno. Non contiene punteggi: la sua lettura è spiegata nella pagina della
 documentazione dedicata ai grafici.
 
@@ -112,13 +112,13 @@ significa automaticamente "meglio". Per una metrica come i rifiuti ricevuti
 (RR), il rango 1 spetta a chi ne ha ricevuti di più: per capire se quel valore è
 positivo o negativo bisogna guardare il significato della metrica.
 
-### 7.3 Relazioni
+### 7.3 Legami sociometrici
 
 Mostra i tipi di legame T1–T6 (il tipo 7, "scelte e rifiuti insieme", non
 compare in questa sezione). Per ogni tipo ci sono due numeri:
 
-- il **conteggio grezzo**: quante relazioni di quel tipo coinvolgono il membro;
-- la **percentuale**: la quota di quel tipo sul totale delle relazioni del
+- il **conteggio grezzo**: quanti legami sociometrici di quel tipo coinvolgono il membro;
+- la **percentuale**: la quota di quel tipo sul totale dei legami sociometrici del
   membro, arrotondata a numero intero.
 
 ### 7.4 Strutture interne

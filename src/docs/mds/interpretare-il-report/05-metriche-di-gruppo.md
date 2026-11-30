@@ -123,7 +123,7 @@ $$
 
 Indica **quanta parte dei legami viene ricambiata**: è il rapporto tra i legami
 ricambiati e tutti i legami presenti. Non misura l'intensità o la stabilità
-delle relazioni. Se non ci sono legami, il programma restituisce $0$ per
+dei legami sociometrici. Se non ci sono legami, il programma restituisce $0$ per
 convenzione, non perché siano state osservate scelte non ricambiate.
 
 $$

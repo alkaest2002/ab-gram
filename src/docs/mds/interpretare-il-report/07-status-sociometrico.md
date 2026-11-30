@@ -83,7 +83,8 @@ membro ha ricevuto opinioni ($n_i > 0$) e se ne ha espresse
 - **isolato**: $n_i = 0$ e $\mathrm{espressività}_i = 0$;
 - **ignorato**: $n_i = 0$ e $\mathrm{espressività}_i > 0$.
 
-L’assenza di opinioni va interpretata con cautela: prima di trarne conclusioni sulle relazioni nel gruppo, occorre escludere mancate risposte o dati incompleti.
+L’assenza di opinioni va interpretata con cautela: prima di trarne conclusioni
+sui legami sociometrici nel gruppo, occorre escludere mancate risposte o dati incompleti.
 
 Per chi ha ricevuto almeno un’opinione ($n_i > 0$), la classificazione prosegue al passo successivo.
 

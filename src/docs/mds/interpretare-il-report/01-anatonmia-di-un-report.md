@@ -56,18 +56,20 @@ gruppo.
 Analoga alla rete delle scelte, ma riferita ai rifiuti. Compare solo quando
 almeno un membro ha espresso un rifiuto.
 
-### 1.6 Tipi di relazione
+### 1.6 Tipi di legami sociometrici
 
-Classifica ogni relazione in sette tipi, raggruppati in tre fasce: relazioni
-sane, relazioni potenzialmente problematiche e relazioni problematiche.
-Si tratta di etichette operative, non di giudizi sulle persone. I conteggi
-riguardano le direzioni dei legami, non necessariamente coppie distinte.
+Classifica ogni legame sociometrico in sette tipi, raggruppati in tre fasce: legami
+sociometrici positivi, legami sociometrici potenzialmente problematici e
+legami sociometrici problematici.
+Si tratta di etichette operative, non di giudizi sulle persone.
 
 ### 1.7 Strutture interne alla rete delle scelte
 
 Scompone la rete delle scelte in clique, componenti
 debolmente connesse, componenti fortemente connesse, componenti fortemente
-connesse e reciproche, e comunità di Louvain e di Leiden. Il report distingue poi le **strutture quasi chiuse**, con una sola scelta verso l’esterno, dalle **strutture chiuse**, senza scelte verso l’esterno. In entrambi i casi le scelte in entrata non influiscono sulla classificazione.
+connesse e reciproche, comunità di Louvain e di Leiden.
+
+Il report distingue poi le **strutture quasi chiuse**, con una sola scelta verso l’esterno, dalle **strutture chiuse**, senza scelte verso l’esterno. In entrambi i casi le scelte in entrata non influiscono sulla classificazione.
 
 L’ultima voce, **Diadi chiuse**, elenca le coppie in cui ciascuno nomina soltanto l’altro: entrambi si scelgono o entrambi si rifiutano. Le nomine ricevute da altri membri sono ammesse.
 
@@ -77,7 +79,7 @@ Per ogni membro viene generata una pagina dedicata, che contiene:
 
 - il grafico ego;
 - le metriche individuali di centralità;
-- i tipi di relazioni;
+- i tipi di legami sociometrici;
 - le strutture interne alla rete delle scelte;
 - lo status sociometrico.
 
