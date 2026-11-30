@@ -28,7 +28,7 @@ const props = defineProps({
 const EDGE_TYPES_CONFIG = [
   {
     key: "healthy",
-    label: "Relazioni sane",
+    label: "Legami sociometrici sani",
     borderColor: "border-accent",
     labelColor: "text-accent",
     barColor: "bg-accent",
@@ -39,7 +39,7 @@ const EDGE_TYPES_CONFIG = [
   },
   {
     key: "potentiallyProblematic",
-    label: "Relazioni potenzialmente problematiche",
+    label: "Legami sociometrici potenzialmente problematici",
     borderColor: "border-orange-800",
     labelColor: "text-orange-800",
     barColor: "bg-orange-800",
@@ -47,7 +47,7 @@ const EDGE_TYPES_CONFIG = [
   },
   {
     key: "problematic",
-    label: "Relazioni problematiche",
+    label: "Legami sociometrici problematici",
     borderColor: "border-reject",
     labelColor: "text-reject",
     barColor: "bg-reject",
@@ -95,7 +95,7 @@ function toDisplayEdges(edges) {
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 id="edgeTypes" class="text-[16pt]">Tipi di relazione</h2>
+      <h2 id="edgeTypes" class="text-[16pt]">Tipi di legami</h2>
     </template>
 
     <template #default>
