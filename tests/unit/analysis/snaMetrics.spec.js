@@ -1,9 +1,13 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+import { DirectedGraph } from "graphology";
 import { describe, it, expect } from "vite-plus/test";
 
-import { computeBroadcastClosenessCentrality } from "@/analysis/sna/metrics/individualMetrics.js";
+import {
+  computeBroadcastClosenessCentrality,
+  computeValenteFujimotoBridging,
+} from "@/analysis/sna/metrics/individualMetrics.js";
 import { createSnaNetwork } from "@/analysis/sna/snaBase.js";
 import {
   getGroupLevelMetrics,
@@ -18,6 +22,19 @@ it("computes broadcast closeness along outgoing paths with reach adjustment", ()
     "likes",
   );
   expect(computeBroadcastClosenessCentrality(graph)).toEqual({ A: 2 / 3, B: 1 / 2, C: 0 });
+});
+
+it("averages directed link losses but requires two distinct neighbors", () => {
+  const graph = new DirectedGraph();
+  graph.mergeDirectedEdge("A", "B");
+  graph.mergeDirectedEdge("B", "A");
+  graph.mergeDirectedEdge("B", "C");
+  graph.addDirectedEdge("B", "B");
+  const scores = computeValenteFujimotoBridging(graph);
+  expect(scores.A).toBe(0);
+  expect(scores.C).toBe(0);
+  // Losing A→B or B→C also breaks the two-step A→C path; losing B→A does not.
+  expect(scores.B).toBeCloseTo((1.5 + 1 + 1.5) / (6 * 3), 12);
 });
 
 const GROUP_COLUMNS = [
@@ -54,6 +71,7 @@ const INDIVIDUAL_COLUMNS = [
   "betweennessCentrality",
   "closenessCentrality",
   "closenessBroadcastCentrality",
+  "bridgingCentrality",
   "coreNumber",
   "localClustering",
 ];

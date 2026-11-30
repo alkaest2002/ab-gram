@@ -180,3 +180,71 @@ export const computeLocalClustering = (graph) => {
   });
   return scores;
 };
+
+/**
+ * Valente & Fujimoto (2010) bridging score, using unweighted directed paths.
+ * Cohesion is the mean reciprocal distance over all ordered pairs of distinct
+ * nodes; unreachable pairs contribute zero. Each score is the average loss
+ * of cohesion when one incident link is removed, counting both directions.
+ *
+ *   $$ C(G) = \frac{1}{n(n-1)} \sum_{s \ne t} \frac{1}{d(s,t)} $$
+ *
+ *   $$ B(i) = \frac{1}{k_i} \sum_{e \ni i} [C(G) - C(G-e)] $$
+ *
+ * Self-loops are ignored. Nodes with fewer than two distinct neighbors score
+ * zero. Computing cohesion requires one all-sources BFS per link plus the baseline.
+ *
+ * @param {import("graphology").DirectedGraph} graph - A directed graph without parallel edges.
+ * @returns {Record<string, number>} Node id -> raw bridging score.
+ */
+export const computeValenteFujimotoBridging = (graph) => {
+  const nodes = graph.nodes();
+  const nodeCount = nodes.length;
+  const scores = Object.create(null);
+  for (const node of nodes) scores[node] = 0;
+  if (nodeCount < 3) return scores;
+
+  const outgoingNeighbors = new Map(nodes.map((node) => [node, []]));
+  graph.forEachEdge((_edge, _attributes, source, target) => {
+    if (source !== target) outgoingNeighbors.get(source).push(target);
+  });
+
+  // Skipping one ordered link simulates deletion without changing the graph or its reverse link.
+  const computeCohesion = (excludedSource = null, excludedTarget = null) => {
+    let reciprocalDistanceSum = 0;
+    for (const source of nodes) {
+      const distanceFromSource = new Map([[source, 0]]);
+      const queue = [source];
+      for (let head = 0; head < queue.length; head++) {
+        const currentNode = queue[head];
+        const nextDistance = distanceFromSource.get(currentNode) + 1;
+        for (const neighbor of outgoingNeighbors.get(currentNode)) {
+          if (currentNode === excludedSource && neighbor === excludedTarget) continue;
+          if (distanceFromSource.has(neighbor)) continue;
+          // BFS first reaches each neighbor by a shortest path; unreachable nodes add nothing.
+          distanceFromSource.set(neighbor, nextDistance);
+          queue.push(neighbor);
+          reciprocalDistanceSum += 1 / nextDistance;
+        }
+      }
+    }
+    return reciprocalDistanceSum / (nodeCount * (nodeCount - 1));
+  };
+
+  const baselineCohesion = computeCohesion();
+  for (const [source, targets] of outgoingNeighbors) {
+    for (const target of targets) {
+      const cohesionLoss = baselineCohesion - computeCohesion(source, target);
+      scores[source] += cohesionLoss;
+      scores[target] += cohesionLoss;
+    }
+  }
+
+  for (const node of nodes) {
+    // A reciprocal pair counts as one neighbor for eligibility but two links for averaging.
+    const distinctNeighbors = graph.neighbors(node).filter((other) => other !== node);
+    scores[node] =
+      distinctNeighbors.length < 2 ? 0 : scores[node] / graph.degreeWithoutSelfLoops(node);
+  }
+  return scores;
+};

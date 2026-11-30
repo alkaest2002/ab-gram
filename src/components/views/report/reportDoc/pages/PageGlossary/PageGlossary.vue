@@ -39,6 +39,7 @@ const GLOSSARY = [
   { label: "II", extended: "Indice di influenza: RP + MP" },
 
   // Individual SNA metrics.
+  { label: "BC", extended: "Centralità di ponte" },
   { label: "CN", extended: "Numero di coreness (rete delle scelte)" },
   { label: "LC", extended: "Coefficiente di clustering locale (rete delle scelte)" },
   { label: "DG", extended: "Centralità di grado (rete delle scelte)" },

@@ -350,17 +350,25 @@ Per la **vicinanza in uscita (BD, broadcast)** la domanda si inverte: quali altr
 
 Nella stessa catena, $A$ raggiunge $B$ in un passo e $C$ in due, ma nessuno raggiunge $A$: per $A$ si ha **BD = $2/3$ e CL = $0$**. All'estremo opposto, $C$ non raggiunge nessuno: per $C$ si ha **BD = $0$ e CL = $2/3$**.
 
-### 2.6 CN (coreness)
+### 2.6 BC (centralità di ponte)
+
+Quanto dipende la coesione del gruppo da una singola scelta data o ricevuta dal membro? La **centralità di ponte** di Valente e Fujimoto (2010) misura la perdita media di coesione quando si toglie una di queste frecce alla volta. A differenza di BT, non conta i percorsi più brevi che attraversano il membro: conta quanto si allungano o si interrompono i percorsi nella rete delle scelte.
+
+Per calcolare la coesione si considerano tutte le coppie ordinate di membri distinti: un percorso minimo di un passo contribuisce con 1, uno di due passi con ½, una destinazione irraggiungibile con 0. La coesione è la media di questi contributi. Per ogni freccia del membro si confronta la coesione della rete originale con quella della rete senza quella freccia; **BC** è la media delle differenze. Due scelte reciproche si valutano separatamente. Le autoscelte sono ignorate e chi ha meno di due vicini distinti ha BC pari a zero.
+
+Nella catena A → B → C, la coesione è (1 + 1 + ½)/6 = 5/12. Togliendo una qualsiasi delle due frecce resta una sola coppia raggiungibile: la coesione scende a 1/6. Per B entrambe le perdite valgono 1/4, quindi anche BC vale 1/4; per A e C vale zero. Il report mostra il **punteggio grezzo**: è utile per confrontare i membri dello stesso gruppo, non come valore normalizzato tra reti di dimensione o densità diversa.
+
+### 2.7 CN (coreness)
 
 La **CN** si calcola considerando la rete delle scelte, non quella dei rifiuti. La coreness è il più alto valore di $k$ per cui il membro appartiene a un nucleo dove ciascuno ha almeno $k$ legami con gli altri membri del nucleo. Si contano solo le scelte date e ricevute **all’interno del nucleo**: una scelta reciproca vale due legami per ciascuno dei due membri. Un membro isolato ha CN pari a $0$.
 
-### 2.7 LC (clustering locale)
+### 2.8 LC (clustering locale)
 
 Il **clustering locale** indica quanto sono collegati tra loro i vicini di un membro nella rete delle scelte. Sono vicini sia i membri che lo scelgono sia quelli che lui sceglie. Con $k$ vicini distinti ci sono $k(k-1)/2$ coppie possibili: **LC** è la frazione di queste coppie unite da almeno una scelta, in qualunque direzione. Una scelta reciproca conta una sola volta.
 
 Per esempio, con tre vicini e una sola coppia collegata, LC vale $1/3$. Se nessuna coppia è collegata, vale $0$. Con meno di due vicini non ci sono coppie da confrontare: il report mostra **—** per il valore e per il rango, non uno zero.
 
-### 2.8 Un esempio svolto
+### 2.9 Un esempio svolto
 
 Riprendiamo il gruppo di quattro membri di prima, usando solo la matrice delle
 scelte $A$ (le frecce sono: $1 \to 2$, $1 \to 3$, $2 \to 1$, $2 \to 4$,
@@ -375,6 +383,7 @@ $3 \to 2$, $3 \to 4$, $4 \to 1$). La tabella segue l’ordine del report. Per PK
 | BT — Intermediazione      |    $3/6 = 0{,}50$    | $1/6 \approx 0{,}17$ | $0{,}5/6 \approx 0{,}08$ | $0{,}5/6 \approx 0{,}08$ |
 | CL — Vicinanza in entrata |    $3/4 = 0{,}75$    |    $3/4 = 0{,}75$    |      $3/5 = 0{,}60$      |      $3/4 = 0{,}75$      |
 | BD — Vicinanza in uscita  |        $3/4$         |        $3/4$         |          $3/4$           |          $3/5$           |
+| BC — Centralità di ponte  |         1/9          |         1/18         |          19/216          |          19/216          |
 | CN                        |          3           |          3           |            3             |            3             |
 | LC                        |          1           |          1           |            1             |            1             |
 
@@ -429,14 +438,15 @@ intermedio** tra due altri. Anche con poche scelte ricevute può fare da ponte
 tra due sottogruppi. È un ruolo potenziale: il report registra nomine, non
 messaggi, e non dimostra che le informazioni seguano i percorsi più brevi.
 
-| Metrica SNA              | Domanda a cui risponde                          | Valore alto significa                                           |
-| ------------------------ | ----------------------------------------------- | --------------------------------------------------------------- |
-| DG — Grado entrante      | Quante scelte riceve?                           | È scelto da molti membri                                        |
-| PK — PageRank            | Chi lo sceglie ha a sua volta un PageRank alto? | Riceve contributi elevati secondo PageRank                      |
-| HA — HITS (autorità)     | Riceve legami da hub con punteggi alti?         | Riceve legami da hub con punteggi alti                          |
-| HU — HITS (hub)          | Indica autorità con punteggi alti?              | Indica nodi con alta autorità HITS                              |
-| BT — Intermediazione     | Quanto fa da ponte tra gli altri?               | Molti percorsi più brevi passano da lui                         |
-| CL — Vicinanza           | Quanto è facile raggiungerlo?                   | Molti membri lo raggiungono in pochi passaggi                   |
-| BD — Vicinanza in uscita | Quanto facilmente raggiunge gli altri?          | Raggiunge molti membri in pochi passaggi                        |
-| CN                       | A quale nucleo appartiene?                      | Nel nucleo ogni membro ha molti legami interni, dati o ricevuti |
-| LC                       | Quanto sono collegati tra loro i suoi vicini?   | Molte coppie di vicini sono unite da almeno una scelta          |
+| Metrica SNA              | Domanda a cui risponde                          | Valore alto significa                                                      |
+| ------------------------ | ----------------------------------------------- | -------------------------------------------------------------------------- |
+| DG — Grado entrante      | Quante scelte riceve?                           | È scelto da molti membri                                                   |
+| PK — PageRank            | Chi lo sceglie ha a sua volta un PageRank alto? | Riceve contributi elevati secondo PageRank                                 |
+| HA — HITS (autorità)     | Riceve legami da hub con punteggi alti?         | Riceve legami da hub con punteggi alti                                     |
+| HU — HITS (hub)          | Indica autorità con punteggi alti?              | Indica nodi con alta autorità HITS                                         |
+| BT — Intermediazione     | Quanto fa da ponte tra gli altri?               | Molti percorsi più brevi passano da lui                                    |
+| CL — Vicinanza           | Quanto è facile raggiungerlo?                   | Molti membri lo raggiungono in pochi passaggi                              |
+| BD — Vicinanza in uscita | Quanto facilmente raggiunge gli altri?          | Raggiunge molti membri in pochi passaggi                                   |
+| BC — Centralità di ponte | Quanto pesa una sua scelta sulla coesione?      | Togliere una sua scelta data o ricevuta riduce molto la coesione, in media |
+| CN                       | A quale nucleo appartiene?                      | Nel nucleo ogni membro ha molti legami interni, dati o ricevuti            |
+| LC                       | Quanto sono collegati tra loro i suoi vicini?   | Molte coppie di vicini sono unite da almeno una scelta                     |

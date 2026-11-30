@@ -34,6 +34,7 @@ import {
   computeBetweennessCentrality,
   computePageRank,
   computeHits,
+  computeValenteFujimotoBridging,
   computeCoreNumber,
   computeLocalClustering,
 } from "./individualMetrics.js";
@@ -145,6 +146,7 @@ const INDIVIDUAL_LEVEL_METRIC_KEYS = [
   "betweennessCentrality",
   "closenessCentrality",
   "closenessBroadcastCentrality",
+  "bridgingCentrality",
   "coreNumber",
   "localClustering",
 ];
@@ -188,6 +190,7 @@ const computeIndividualLevelMetrics = (graph) => {
     betweennessCentrality: computeBetweennessCentrality(graph),
     closenessCentrality: computeClosenessCentrality(graph),
     closenessBroadcastCentrality: computeBroadcastClosenessCentrality(graph),
+    bridgingCentrality: computeValenteFujimotoBridging(graph),
     coreNumber: computeCoreNumber(graph),
     localClustering: computeLocalClustering(graph),
   };

@@ -44,6 +44,7 @@ const CENTRALITY_METRICS_COMFIG = [
   { label: "BT", key: "betweennessCentrality" },
   { label: "CL", key: "closenessCentrality" },
   { label: "BD", key: "closenessBroadcastCentrality" },
+  { label: "BC", key: "bridgingCentrality" },
 ];
 
 // Sortable columns for the summary list. Each maps a key to the label shown in
