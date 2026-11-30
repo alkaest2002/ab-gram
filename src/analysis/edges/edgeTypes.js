@@ -24,6 +24,8 @@ const SYMMETRIC_TYPES = new Set(["typeI", "typeIV"]);
  *   or 0 if that sum is 0. An edge credited in two types contributes to both counts.
  */
 const computeMemberInEdges = (memberIds, edgeTypes) => {
+  // Get the list of edge type names to iterate over
+  // i.e., ["typeI", "typeII", "typeIII", "typeIV", "typeV", "typeVI", "typeVII"]
   const typeNames = Object.keys(edgeTypes);
 
   // Initialize result with zero counts for each member and edge type
