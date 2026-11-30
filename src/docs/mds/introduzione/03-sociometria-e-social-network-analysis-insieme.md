@@ -59,7 +59,7 @@ si esprime una scelta. Per essere utile dovrebbe essere:
 - **sostenibile**, cioè proporzionato alla fiducia presente e alla possibilità
   di gestire ciò che emergerà.
 
-Va chiarito anche se si rilevano prefrenze già esistenti o per
+Va chiarito anche se si rilevano preferenze già esistenti o per
 un'attività futura: _«Con chi hai studiato?»_ e _«Con chi vorresti studiare?»_
 non producono lo stesso tipo di dato.
 
