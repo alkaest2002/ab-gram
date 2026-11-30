@@ -170,22 +170,34 @@ const computeIndividualLevelMetrics = (graph) => {
   if (size < 2) return np.full([size, INDIVIDUAL_LEVEL_METRIC_KEYS.length], NaN);
 
   // HITS is computed once and split into its two scores (authority and hub).
-  const hitsResult = computeHits(graph);
+  const { authorities: hitsAuthority, hubs: hitsHub } = computeHits(graph);
 
   // Compute individual-level metrics for each node.
+  const inDegreeCentrality = computeInDegreeCentrality(graph);
+  const outDegreeCentrality = computeOutDegreeCentrality(graph);
+  const degreeCentrality = computeDegreeCentrality(graph);
+  const pageRank = computePageRank(graph);
+  const betweennessCentrality = computeBetweennessCentrality(graph);
+  const closenessCentrality = computeClosenessCentrality(graph);
+  const closenessBroadcastCentrality = computeBroadcastClosenessCentrality(graph);
+  const bridgingCentrality = computeValenteFujimotoBridging(graph);
+  const coreNumber = computeCoreNumber(graph);
+  const localClustering = computeLocalClustering(graph);
+
+  // Map metric keys to the corresponding node-level score objects.
   const metricByNode = {
-    inDegreeCentrality: computeInDegreeCentrality(graph),
-    outDegreeCentrality: computeOutDegreeCentrality(graph),
-    degreeCentrality: computeDegreeCentrality(graph),
-    PageRank: computePageRank(graph),
-    hitsAuthority: hitsResult.authorities,
-    hitsHub: hitsResult.hubs,
-    betweennessCentrality: computeBetweennessCentrality(graph),
-    closenessCentrality: computeClosenessCentrality(graph),
-    closenessBroadcastCentrality: computeBroadcastClosenessCentrality(graph),
-    bridgingCentrality: computeValenteFujimotoBridging(graph),
-    coreNumber: computeCoreNumber(graph),
-    localClustering: computeLocalClustering(graph),
+    inDegreeCentrality,
+    outDegreeCentrality,
+    degreeCentrality,
+    PageRank: pageRank,
+    hitsAuthority,
+    hitsHub,
+    betweennessCentrality,
+    closenessCentrality,
+    closenessBroadcastCentrality,
+    bridgingCentrality,
+    coreNumber,
+    localClustering,
   };
 
   // Stack every metric as a column, keeping the numpy array until export.
