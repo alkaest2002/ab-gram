@@ -8,7 +8,7 @@ import { defineStore } from "pinia";
  * Application-wide metadata and transient notification payloads.
  */
 export const useAppStore = defineStore("app", () => {
-  const initialVersion = "1.16";
+  const initialVersion = "1.2.0"; // Update this when the app is rebuilt for a new release
 
   /** @type {import("vue").Ref<string>} Version embedded in generated reports. */
   const version = ref(initialVersion);
