@@ -115,6 +115,9 @@ export const getEdgeTypes = (adjLikes, adjDislikes, memberIds) => {
   const noneBack = and(not(likesBack), not(dislikesBack)); // B neither likes nor dislikes A
 
   // Mixed nominations can qualify in only one direction; retain either match.
+  // Example: A both likes and dislikes B, while B only likes A.
+  // Only B -> A matches the mutual-like mask because A -> B fails `likesOnly`.
+  // Merge both directions before taking the upper triangle so the pair is kept once.
   const mutualPairs = (mask) => np.triu(np.logical_or(mask, mask.T), 1);
 
   // HEALTHY EDGES
