@@ -197,15 +197,13 @@ describe("getIndividualLevelMetrics", () => {
     expect(result.rankedValuesById.map((row) => row[inDegree])).toEqual([1, 2, 2, 2]);
   });
 
-  it("leaves local clustering undefined for a single-node graph", () => {
+  it("leaves every individual metric undefined for a single-node graph", () => {
     const likesNetwork = createSnaNetwork([makeMember("a")], "likes");
 
     const result = getIndividualLevelMetrics(likesNetwork);
 
     expect(result.ids).toEqual(["a"]);
-    expect(result.rawValuesById).toEqual([
-      INDIVIDUAL_COLUMNS.map((key) => (key === "localClustering" ? NaN : 0)),
-    ]);
+    expect(result.rawValuesById).toEqual([Array(INDIVIDUAL_COLUMNS.length).fill(NaN)]);
   });
 
   it("counts reciprocal edges separately and peels leaves from the core", () => {

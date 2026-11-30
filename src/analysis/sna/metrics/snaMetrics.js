@@ -166,16 +166,8 @@ const computeIndividualLevelMetrics = (graph) => {
   const nodes = graph.nodes();
   const size = nodes.length;
 
-  // graphology-metrics' centrality routines assume at least two nodes: degree
-  // centrality divides by `order - 1`, and pagerank/hits fail to converge on a
-  // single-node (or empty) graph. Degenerate groups have no structural
-  // centralities, so report a zero row per node (or no rows at all) instead.
-  if (size < 2) {
-    if (!size) return np.empty([0, INDIVIDUAL_LEVEL_METRIC_KEYS.length]);
-    return np.array([
-      INDIVIDUAL_LEVEL_METRIC_KEYS.map((key) => (key === "localClustering" ? NaN : 0)),
-    ]);
-  }
+  // We do not score individuals in groups with fewer than two nodes.
+  if (size < 2) return np.full([size, INDIVIDUAL_LEVEL_METRIC_KEYS.length], NaN);
 
   // HITS is computed once and split into its two scores (authority and hub).
   const hitsResult = computeHits(graph);
