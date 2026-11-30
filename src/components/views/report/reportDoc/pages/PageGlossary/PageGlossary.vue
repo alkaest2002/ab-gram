@@ -66,6 +66,7 @@ const GLOSSARY = [
   { label: "T4", extended: "Rifiuti reciproci" },
   { label: "T5", extended: "Scelte contraccambiate da rifiuti" },
   { label: "T6", extended: "Rifiuti contraccambiati da scelte" },
+  { label: "T7", extended: "Scelte e rifiuti insieme" },
 ];
 
 // Alphabetical order, case-insensitive.

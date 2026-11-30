@@ -124,11 +124,11 @@ relazione, ma non nel riepilogo T1–T6 delle pagine individuali.
 
 Il report raggruppa i tipi in tre fasce:
 
-| Etichetta nel report                   | Tipi           |
-| -------------------------------------- | -------------- |
-| Relazioni sane                         | T1, T2         |
-| Relazioni potenzialmente problematiche | T3             |
-| Relazioni problematiche                | T4, T5, T6, T7 |
+| Etichetta nel report                            | Tipi           |
+| ----------------------------------------------- | -------------- |
+| Legami sociometrici positivi                    | T1, T2         |
+| Legami sociometrici potenzialmente problematici | T3             |
+| Legami sociometrici problematici                | T4, T5, T6, T7 |
 
 Queste sono **etichette operative del report**, non giudizi sulle persone né
 prove della qualità complessiva di una relazione. Vanno lette insieme alle

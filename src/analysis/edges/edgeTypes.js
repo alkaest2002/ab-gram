@@ -114,7 +114,8 @@ export const getEdgeTypes = (adjLikes, adjDislikes, memberIds) => {
   const dislikesBack = adjDislikes.T; // B dislikes A
   const noneBack = and(not(likesBack), not(dislikesBack)); // B neither likes nor dislikes A
 
-  // Mixed nominations can qualify in only one direction; retain either match.
+  // If A both likes and dislikes B, but B only likes A, only B -> A matches
+  // the mutual-like mask. Keep the pair regardless of its matrix order.
   // Example: A both likes and dislikes B, while B only likes A.
   // Only B -> A matches the mutual-like mask because A -> B fails `likesOnly`.
   // Merge both directions before taking the upper triangle so the pair is kept once.

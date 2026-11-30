@@ -28,7 +28,7 @@ const props = defineProps({
 const EDGE_TYPES_CONFIG = [
   {
     key: "healthy",
-    label: "Legami sociometrici sani",
+    label: "Legami sociometrici positivi",
     borderColor: "border-accent",
     labelColor: "text-accent",
     barColor: "bg-accent",
