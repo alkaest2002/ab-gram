@@ -204,6 +204,8 @@ export const computeValenteFujimotoBridging = (graph) => {
   for (const node of nodes) scores[node] = 0;
   if (nodeCount < 3) return scores;
 
+  // Build a map of outgoing neighbors for each node to avoid repeated graph traversals
+  // in the form of a Map<string, string[]> for fast access to outgoing neighbors.
   const outgoingNeighbors = new Map(nodes.map((node) => [node, []]));
   graph.forEachEdge((_edge, _attributes, source, target) => {
     if (source !== target) outgoingNeighbors.get(source).push(target);
@@ -231,7 +233,10 @@ export const computeValenteFujimotoBridging = (graph) => {
     return reciprocalDistanceSum / (nodeCount * (nodeCount - 1));
   };
 
+  // Compute the baseline cohesion once, then compute the cohesion loss for each link.
   const baselineCohesion = computeCohesion();
+
+  // For each link, add its cohesion loss to both incident nodes' scores.
   for (const [source, targets] of outgoingNeighbors) {
     for (const target of targets) {
       const cohesionLoss = baselineCohesion - computeCohesion(source, target);
@@ -240,11 +245,13 @@ export const computeValenteFujimotoBridging = (graph) => {
     }
   }
 
+  // Average the cohesion loss over each node's incident links, counting both directions.
   for (const node of nodes) {
     // A reciprocal pair counts as one neighbor for eligibility but two links for averaging.
     const distinctNeighbors = graph.neighbors(node).filter((other) => other !== node);
     scores[node] =
       distinctNeighbors.length < 2 ? 0 : scores[node] / graph.degreeWithoutSelfLoops(node);
   }
+
   return scores;
 };
