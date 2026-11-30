@@ -3,7 +3,7 @@
 
 import * as np from "numpy-ts";
 import { computeRankedScores } from "@/analysis/common/rankedScores";
-import { ROUND_TO_DECIMALS } from "@/analysis/common/statsHelpers";
+import { DECIMAL_PLACES } from "@/analysis/common/statsHelpers";
 import {
   computeNumberOfNodes,
   computeNumberOfEdges,
@@ -199,7 +199,7 @@ const computeIndividualLevelMetrics = (graph) => {
   // Stack every metric as a column, keeping the numpy array until export.
   const columns = INDIVIDUAL_LEVEL_METRIC_KEYS.map((key) => {
     const arr = np.array(nodes.map((node) => metricByNode[key][node]));
-    return arr.round(ROUND_TO_DECIMALS);
+    return arr.round(DECIMAL_PLACES);
   });
 
   return np.column_stack(columns);

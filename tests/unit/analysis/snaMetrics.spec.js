@@ -174,7 +174,7 @@ describe("getIndividualLevelMetrics", () => {
     const column = (name) => INDIVIDUAL_COLUMNS.indexOf(name);
     expect(result.rawValuesByMetric[column("closenessCentrality")]).toEqual([1, 0, 0, 0]);
     const broadcast = column("closenessBroadcastCentrality");
-    expect(result.rawValuesByMetric[broadcast]).toEqual([0, 0.33, 0.33, 0.33]);
+    expect(result.rawValuesByMetric[broadcast]).toEqual([0, 0.333, 0.333, 0.333]);
     expect(result.rankedValuesByMetric[broadcast]).toEqual([2, 1, 1, 1]);
     const inDegree = column("inDegreeCentrality");
     const outDegree = column("outDegreeCentrality");
@@ -188,8 +188,8 @@ describe("getIndividualLevelMetrics", () => {
     // Leaf nodes: in-degree 0, out-degree 1, degree 1.
     for (const row of result.rawValuesById.slice(1)) {
       expect(row[inDegree]).toBe(0);
-      expect(row[outDegree]).toBe(0.33);
-      expect(row[degree]).toBe(0.33);
+      expect(row[outDegree]).toBe(0.333);
+      expect(row[degree]).toBe(0.333);
     }
 
     // Ranks are column-wise, highest raw score first: in-degree raw [1, 0, 0, 0]
@@ -217,7 +217,7 @@ describe("getIndividualLevelMetrics", () => {
     expect(result.rawValuesByMetric[result.metrics.indexOf("coreNumber")]).toEqual([2, 2, 1, 0]);
   });
 
-  it("rounds equal PageRank shares to two decimal places", () => {
+  it("rounds equal PageRank shares to three decimal places", () => {
     const likesNetwork = createSnaNetwork(
       [makeMember("a", ["b", "c"]), makeMember("b", ["a", "c"]), makeMember("c", ["a", "b"])],
       "likes",
@@ -226,7 +226,7 @@ describe("getIndividualLevelMetrics", () => {
     const result = getIndividualLevelMetrics(likesNetwork);
     const pageRankColumn = INDIVIDUAL_COLUMNS.indexOf("PageRank");
 
-    expect(result.rawValuesById.map((row) => row[pageRankColumn])).toEqual([0.33, 0.33, 0.33]);
+    expect(result.rawValuesById.map((row) => row[pageRankColumn])).toEqual([0.333, 0.333, 0.333]);
   });
 });
 
@@ -243,6 +243,6 @@ it("ranks local clustering by the fraction of connected neighbor pairs", () => {
   );
   const result = getIndividualLevelMetrics(graph);
   const column = result.metrics.indexOf("localClustering");
-  expect(result.rawValuesByMetric[column]).toEqual([0.33, 1, 1, NaN, NaN]);
+  expect(result.rawValuesByMetric[column]).toEqual([0.333, 1, 1, NaN, NaN]);
   expect(result.rankedValuesByMetric[column]).toEqual([2, 1, 1, NaN, NaN]);
 });

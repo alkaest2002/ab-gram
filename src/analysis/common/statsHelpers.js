@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
-export const ROUND_TO_DECIMALS = 2;
+export const DECIMAL_PLACES = 3;
 
 /**
  * Shared analysis helpers, including accessors for the individual metric
@@ -80,8 +80,8 @@ export function readMaxRank(metrics, metricIndex) {
 
 /**
  * Raw values are whole numbers for the Moreno indices and decimals in [0, 1]
- * for the SNA centralities; show integers verbatim and trim floats to 2 decimals
- * so the compact chips stay readable.
+ * for the SNA centralities; show integers verbatim and round fractions to the configured precision
+ * without a leading zero (e.g. `.25`) so the compact chips stay readable.
  *
  * @param {number} value
  * @returns {string}
@@ -91,8 +91,8 @@ export function formatValue(value) {
   if (!Number.isFinite(num)) return "—";
   if (Number.isInteger(num)) return String(num);
   return String(
-    Math.round(num * Math.pow(10, ROUND_TO_DECIMALS)) / Math.pow(10, ROUND_TO_DECIMALS),
-  );
+    Math.round(num * Math.pow(10, DECIMAL_PLACES)) / Math.pow(10, DECIMAL_PLACES),
+  ).replace(/^(-?)0\./, "$1.");
 }
 
 /**

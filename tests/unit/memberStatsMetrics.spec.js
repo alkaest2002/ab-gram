@@ -17,7 +17,7 @@ it("displays the member's core number under CN", async () => {
 });
 
 it.each([
-  ["a", /\bLC\s+0\.5\s+1\s+1\b/],
+  ["a", /\bLC\s+\.5\s+1\s+1\b/],
   ["b", /\bLC\s+—\s+—\s+1\b/],
 ])("displays local clustering and its rank for member %s", async (memberId, expected) => {
   const html = await renderToString(

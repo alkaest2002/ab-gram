@@ -106,13 +106,13 @@ describe("report network examples: chapters 05/06", () => {
 
     expect(result.ids).toEqual(["1", "2", "3", "4"]);
     expect(columns(result)).toMatchObject({
-      inDegreeCentrality: [0.67, 0.67, 0.33, 0.67],
-      outDegreeCentrality: [0.67, 0.67, 0.67, 0.33],
-      degreeCentrality: [1.33, 1.33, 1, 1],
+      inDegreeCentrality: [0.667, 0.667, 0.333, 0.667],
+      outDegreeCentrality: [0.667, 0.667, 0.667, 0.333],
+      degreeCentrality: [1.333, 1.333, 1, 1],
       coreNumber: [3, 3, 3, 3],
       localClustering: [1, 1, 1, 1],
       closenessCentrality: [3 / 4, 3 / 4, 3 / 5, 3 / 4],
-      betweennessCentrality: [0.5, 0.17, 0.08, 0.08],
+      betweennessCentrality: [0.5, 0.167, 0.083, 0.083],
     });
   });
 
@@ -120,15 +120,15 @@ describe("report network examples: chapters 05/06", () => {
     const members = [makeMember("A", ["B"]), makeMember("B", ["C"]), makeMember("C", [])];
     const result = getSnaIndividualMetrics(createSnaNetwork(members, "likes"));
     expect(result.ids).toEqual(["A", "B", "C"]);
-    expect(columns(result).closenessCentrality).toEqual([0, 0.5, 0.67]);
+    expect(columns(result).closenessCentrality).toEqual([0, 0.5, 0.667]);
   });
 
-  it("reproduces PageRank and HITS rounded to two decimal places", () => {
+  it("reproduces PageRank and HITS rounded to three decimal places", () => {
     const values = columns(getSnaIndividualMetrics(createSnaNetwork(fourMembers, "likes")));
     const expected = {
-      PageRank: [0.34, 0.26, 0.18, 0.22],
-      hitsAuthority: [0.23, 0.31, 0.12, 0.35],
-      hitsHub: [0.23, 0.31, 0.35, 0.12],
+      PageRank: [0.337, 0.258, 0.181, 0.224],
+      hitsAuthority: [0.227, 0.305, 0.121, 0.347],
+      hitsHub: [0.227, 0.305, 0.347, 0.121],
     };
 
     for (const [key, scores] of Object.entries(expected)) {
@@ -160,6 +160,6 @@ describe("report network example: chapter 09", () => {
     expect(sna.ids).toEqual(moreno.ids);
     expect(columns(moreno).rp).toEqual([3, 3, 3, 4, 4, 3, 3, 3, 2]);
     const betweenness = columns(sna).betweennessCentrality;
-    expect(betweenness).toEqual([0, 0, 0, 0.54, 0.54, 0, 0, 0, 0.57]);
+    expect(betweenness).toEqual([0, 0, 0, 0.536, 0.536, 0, 0, 0, 0.571]);
   });
 });
