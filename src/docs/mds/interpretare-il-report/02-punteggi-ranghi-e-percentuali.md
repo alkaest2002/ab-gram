@@ -153,8 +153,11 @@ spiegati nella pagina dedicata allo status sociometrico.
 ## 8 Sintesi
 
 Riunisce bonus, malus, status sociometrico e segnalazioni relative alle
-centralità. I puntini evidenziano posizioni nella classifica, non nuovi
-punteggi: non vanno sommati per costruire una graduatoria complessiva.
+centralità. Per ogni metrica, il puntino colorato con anello indica il rango 1,
+quello colorato senza anello i ranghi 2 e 3. Il puntino grigio indica che il
+membro non figura nei primi tre ranghi. Se più membri condividono il rango 1,
+l’anello compare per ciascuno di loro. I puntini indicano ranghi, non punteggi
+da sommare per costruire una graduatoria complessiva.
 
 ## 9 Glossario
 

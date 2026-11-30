@@ -88,8 +88,10 @@ Per ogni membro viene generata una pagina dedicata, che contiene:
 Riepiloga tutti i membri in un unico elenco compatto: per ciascuno mostra
 l'identificativo, il nome, il bonus e il malus (`BNS/MLS`), lo status
 sociometrico e otto indicatori di centralità (`DG`, `PK`, `HA`, `HU`, `BT`,
-`CL`, `BD`, `BC`) segnalati da un puntino. Il puntino è blu quando il membro rientra tra i
-primi tre ranghi per quel punteggio, altrimenti è grigio.
+`CL`, `BD`, `BC`). La legenda sotto il titolo spiega come leggere i puntini:
+per ciascuna metrica, un puntino colorato indica uno dei primi tre ranghi;
+un anello attorno al puntino distingue il primo rango. Il puntino è grigio
+se il membro non figura tra i primi tre ranghi.
 
 ### 1.10 Distribuzione dei ranghi
 

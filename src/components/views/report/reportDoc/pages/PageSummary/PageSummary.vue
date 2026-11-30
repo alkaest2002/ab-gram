@@ -132,7 +132,7 @@ function buildCard(member) {
   const metrics = CENTRALITY_METRICS_COMFIG.map(({ label, key }) => {
     const metricIndex = metricIndexOf(props.snaMetrics, key);
     const rank = readRank(props.snaMetrics, snaIndex, metricIndex);
-    return { label, active: rank === 1 || rank === 2 || rank === 3 };
+    return { label, active: rank === 1 || rank === 2 || rank === 3, isFirst: rank === 1 };
   });
 
   return {

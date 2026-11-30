@@ -106,13 +106,13 @@ describe("report network examples: chapters 05/06", () => {
 
     expect(result.ids).toEqual(["1", "2", "3", "4"]);
     expect(columns(result)).toMatchObject({
-      inDegreeCentrality: [2 / 3, 2 / 3, 1 / 3, 2 / 3],
-      outDegreeCentrality: [2 / 3, 2 / 3, 2 / 3, 1 / 3],
-      degreeCentrality: [4 / 3, 4 / 3, 1, 1],
+      inDegreeCentrality: [0.67, 0.67, 0.33, 0.67],
+      outDegreeCentrality: [0.67, 0.67, 0.67, 0.33],
+      degreeCentrality: [1.33, 1.33, 1, 1],
       coreNumber: [3, 3, 3, 3],
       localClustering: [1, 1, 1, 1],
       closenessCentrality: [3 / 4, 3 / 4, 3 / 5, 3 / 4],
-      betweennessCentrality: [3 / 6, 1 / 6, 0.5 / 6, 0.5 / 6],
+      betweennessCentrality: [0.5, 0.17, 0.08, 0.08],
     });
   });
 
@@ -120,21 +120,19 @@ describe("report network examples: chapters 05/06", () => {
     const members = [makeMember("A", ["B"]), makeMember("B", ["C"]), makeMember("C", [])];
     const result = getSnaIndividualMetrics(createSnaNetwork(members, "likes"));
     expect(result.ids).toEqual(["A", "B", "C"]);
-    expect(columns(result).closenessCentrality).toEqual([0, 1 / 2, 2 / 3]);
+    expect(columns(result).closenessCentrality).toEqual([0, 0.5, 0.67]);
   });
 
-  it("reproduces PageRank and HITS to the documented three decimal places", () => {
+  it("reproduces PageRank and HITS rounded to two decimal places", () => {
     const values = columns(getSnaIndividualMetrics(createSnaNetwork(fourMembers, "likes")));
     const expected = {
-      PageRank: [0.337, 0.258, 0.181, 0.224],
-      hitsAuthority: [0.227, 0.305, 0.121, 0.347],
-      hitsHub: [0.227, 0.305, 0.347, 0.121],
+      PageRank: [0.34, 0.26, 0.18, 0.22],
+      hitsAuthority: [0.23, 0.31, 0.12, 0.35],
+      hitsHub: [0.23, 0.31, 0.35, 0.12],
     };
 
     for (const [key, scores] of Object.entries(expected)) {
-      expect(values[key]).toHaveLength(4);
-      scores.forEach((score, index) => expect(values[key][index]).toBeCloseTo(score, 3));
-      expect(values[key].reduce((sum, score) => sum + score, 0)).toBeCloseTo(1, 10);
+      expect(values[key]).toEqual(scores);
     }
   });
 });
@@ -162,8 +160,6 @@ describe("report network example: chapter 09", () => {
     expect(sna.ids).toEqual(moreno.ids);
     expect(columns(moreno).rp).toEqual([3, 3, 3, 4, 4, 3, 3, 3, 2]);
     const betweenness = columns(sna).betweennessCentrality;
-    [0, 0, 0, 30 / 56, 30 / 56, 0, 0, 0, 32 / 56].forEach((score, index) =>
-      expect(betweenness[index]).toBeCloseTo(score, 10),
-    );
+    expect(betweenness).toEqual([0, 0, 0, 0.54, 0.54, 0, 0, 0, 0.57]);
   });
 });

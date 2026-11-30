@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+export const ROUND_TO_DECIMALS = 2;
+
 /**
  * Shared analysis helpers, including accessors for the individual metric
  * objects rendered on a member's report page. The metric objects share a columnar shape (see
@@ -88,7 +90,9 @@ export function formatValue(value) {
   const num = Number(value);
   if (!Number.isFinite(num)) return "—";
   if (Number.isInteger(num)) return String(num);
-  return String(Math.round(num * 100) / 100);
+  return String(
+    Math.round(num * Math.pow(10, ROUND_TO_DECIMALS)) / Math.pow(10, ROUND_TO_DECIMALS),
+  );
 }
 
 /**
