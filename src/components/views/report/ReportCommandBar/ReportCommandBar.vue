@@ -70,13 +70,7 @@ function downloadReport() {
   const reportData = exportStores([
     { store: "app", includeProps: [".version"] },
     { store: "group", redactProps: [".members[].name"] },
-    {
-      store: "report",
-      redactProps: [
-        ".snaLikesNetwork.nodes[].attributes.memberName",
-        ".snaDislikesNetwork.nodes[].attributes.memberName",
-      ],
-    },
+    { store: "report" },
   ]);
   downloadJson(reportData, "report-data", "application/json", true, false);
 }

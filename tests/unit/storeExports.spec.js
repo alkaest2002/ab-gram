@@ -4,7 +4,6 @@
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import { createPinia, setActivePinia } from "pinia";
 import { isProxy } from "vue";
-import { DirectedGraph } from "graphology";
 
 import { useAppStore } from "@/stores/app";
 import { useGroupStore } from "@/stores/group";
@@ -54,15 +53,13 @@ describe("store exports", () => {
     expect(store.members[0].likes).toEqual(["2"]);
   });
 
-  it("exports detached report data and serializes graphs", () => {
+  it("exports detached report data", () => {
     const store = useReportStore();
-    const graph = new DirectedGraph({ allowSelfLoops: false });
-    graph.addNode("1", { name: "Alice" });
-    store.snaLikesNetwork = graph;
     store.snaLikesPlots = [{ typeOfPreference: "likes", accentColor: "red", svg: "plot" }];
     const snapshot = store.exportStore();
     expect(Object.keys(snapshot).sort()).toEqual(Object.keys(store.$state).sort());
-    expect(snapshot.snaLikesNetwork.nodes[0].attributes.name).toBe("Alice");
+    expect(snapshot).not.toHaveProperty("snaLikesNetwork");
+    expect(snapshot).not.toHaveProperty("snaDislikesNetwork");
     expect(isProxy(snapshot.snaLikesPlots)).toBe(false);
     snapshot.snaLikesPlots[0].svg = "changed";
     expect(store.snaLikesPlots[0].svg).toBe("plot");

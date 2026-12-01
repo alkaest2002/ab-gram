@@ -43,9 +43,9 @@ describe("getGroupAnalysis", () => {
     expect(result).toHaveProperty("snaDislikesPlots");
     expect(result).toHaveProperty("snaLikesNodeInfo");
     expect(result).toHaveProperty("snaDislikesNodeInfo");
-    expect(result).toHaveProperty("snaLikesNetwork");
-    expect(result).toHaveProperty("snaDislikesNetwork");
     expect(result).toHaveProperty("research");
+    expect(result).not.toHaveProperty("snaLikesNetwork");
+    expect(result).not.toHaveProperty("snaDislikesNetwork");
 
     // Research exposes the impact thresholds every strategy proposed.
     expect(result.research).toHaveProperty("sociometricStatus");
@@ -104,12 +104,6 @@ describe("getGroupAnalysis", () => {
     expect(result.snaLikesNodeInfo[0]).toHaveProperty("hasMutualEdge");
     expect(result.snaLikesNodeInfo[0]).toHaveProperty("inDegree");
     expect(result.snaDislikesNodeInfo).toHaveLength(11);
-
-    // Both directed graphs are returned.
-    expect(result.snaLikesNetwork.getAttribute("typeOfPreference")).toBe("likes");
-    expect(result.snaLikesNetwork.order).toBe(11);
-    expect(result.snaDislikesNetwork.getAttribute("typeOfPreference")).toBe("dislikes");
-    expect(result.snaDislikesNetwork.order).toBe(11);
   });
 
   it("classifies the mutual like between the two members", () => {
@@ -169,22 +163,14 @@ describe("getGroupAnalysis", () => {
       snaDislikesStructures,
       snaDislikesIndividualLevelMetric,
       snaDislikesPlots,
-      snaLikesNetwork,
-      snaDislikesNetwork,
+      snaDislikesNodeInfo,
     } = getGroupAnalysis(members);
 
     expect(snaDislikesGroupLevelMetrics).toEqual({});
     expect(snaDislikesStructures).toEqual({});
     expect(snaDislikesIndividualLevelMetric).toEqual({});
     expect(snaDislikesPlots).toEqual([]);
-
-    // Both networks are still returned even when dislikes graph has no edges.
-    expect(snaLikesNetwork.getAttribute("typeOfPreference")).toBe("likes");
-    expect(snaLikesNetwork.order).toBe(2);
-    expect(snaLikesNetwork.size).toBe(2);
-    expect(snaDislikesNetwork.getAttribute("typeOfPreference")).toBe("dislikes");
-    expect(snaDislikesNetwork.order).toBe(2);
-    expect(snaDislikesNetwork.size).toBe(0);
+    expect(snaDislikesNodeInfo).toHaveLength(2);
   });
 
   it("computes dislikes SNA metrics, structures and plots when dislikes exist", () => {
@@ -222,24 +208,6 @@ describe("getGroupAnalysis", () => {
     expect(snaDislikesPlots).toHaveLength(1);
     expect(snaDislikesPlots[0].typeOfPreference).toBe("dislikes");
     expect(snaDislikesPlots[0].accentColor).toBe("#FF0000");
-  });
-
-  it("returns both directed networks with correct preference types", () => {
-    const members = [makeMember("a", ["b"], ["b"]), makeMember("b", ["a"], ["a"])];
-
-    const { snaLikesNetwork, snaDislikesNetwork } = getGroupAnalysis(members);
-
-    expect(snaLikesNetwork.getAttribute("typeOfPreference")).toBe("likes");
-    expect(snaLikesNetwork.order).toBe(2);
-    expect(snaLikesNetwork.size).toBe(2);
-    expect(snaLikesNetwork.hasDirectedEdge("a", "b")).toBe(true);
-    expect(snaLikesNetwork.hasDirectedEdge("b", "a")).toBe(true);
-
-    expect(snaDislikesNetwork.getAttribute("typeOfPreference")).toBe("dislikes");
-    expect(snaDislikesNetwork.order).toBe(2);
-    expect(snaDislikesNetwork.size).toBe(2);
-    expect(snaDislikesNetwork.hasDirectedEdge("a", "b")).toBe(true);
-    expect(snaDislikesNetwork.hasDirectedEdge("b", "a")).toBe(true);
   });
 
   it("produces a likes plot with the blue accent color", () => {

@@ -42,8 +42,10 @@ function computeNodeInfo(graph) {
  * Worker entry point (`src/workers/reportWorker.js`). The likes and dislikes
  * matrices and directed graphs are built once and reused for edge
  * classification, Moreno indices and ego plots, and SNA metrics, structures
- * and plots. Likes SNA always runs. Dislikes SNA is skipped when that graph
- * has no edges, but its per-node info is still returned.
+ * and plots. The graphs stay local: a graphology instance does not survive
+ * `postMessage`, and every consumer already receives plots, metrics or node
+ * info instead. Likes SNA always runs. Dislikes SNA is skipped when that
+ * graph has no edges, but its per-node info is still returned.
  *
  * @param {import("./sna/snaBase.js").Member[]} members - The members of the
  *   group being analysed.
@@ -62,8 +64,6 @@ function computeNodeInfo(graph) {
  *   snaDislikesPlots: object[],
  *   snaLikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number}>,
  *   snaDislikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number}>,
- *   snaLikesNetwork: object,
- *   snaDislikesNetwork: object,
  *   research: object,
  * }} The combined group analysis results.
  */
@@ -114,8 +114,8 @@ export const getGroupAnalysis = (members) => {
   const snaLikesGroupLevelMetrics = snaGroupLevel(snaLikesNetwork);
   const snaLikesStructures = getSnaStructures(snaLikesNetwork);
   const snaLikesIndividualLevelMetric = snaIndividualLevel(snaLikesNetwork);
-  // Rewrites each node's `x`/`y` on `snaLikesNetwork` (ForceAtlas2, in place).
-  // The network returned below is that laid-out graph, not the random start.
+  // Rewrites each node's `x`/`y` on `snaLikesNetwork` (ForceAtlas2, in place)
+  // before the plot and node info are read from it. The graph itself is not returned.
   const snaLikesPlots = getSnaPlot(snaLikesNetwork, "#0000FF");
   const snaLikesNodeInfo = computeNodeInfo(snaLikesNetwork);
 
@@ -165,8 +165,6 @@ export const getGroupAnalysis = (members) => {
     snaDislikesIndividualLevelMetric,
     snaDislikesPlots,
     snaDislikesNodeInfo,
-    snaLikesNetwork,
-    snaDislikesNetwork,
     research,
   };
 };

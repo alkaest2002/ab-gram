@@ -8,7 +8,8 @@ import { getGroupAnalysis } from "@/analysis/analysisMain.js";
  *
  * The request must contain a structured-cloneable, non-reactive snapshot of
  * the members. A missing list is analysed as an empty group. The successful
- * response has the same shape as `getGroupAnalysis`; failures are returned as
+ * response has the same shape as `getGroupAnalysis`, which does not include
+ * the graphology graphs built during analysis. Failures are returned as
  * `{ error }` rather than thrown across the worker boundary.
  *
  * @typedef {object} ReportWorkerRequest

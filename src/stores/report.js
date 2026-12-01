@@ -59,12 +59,6 @@ export const useReportStore = defineStore("report", () => {
   /** @type {import("vue").Ref<Array<{id: string, hasMutualEdge: boolean, inDegree: number}>>} Per-node metadata for dislikes emphasis UI. */
   const snaDislikesNodeInfo = ref([]);
 
-  /** @type {import("vue").Ref<import("graphology").DirectedGraph | Record<string, never>>} Directed graph for likes preferences. */
-  const snaLikesNetwork = ref({});
-
-  /** @type {import("vue").Ref<import("graphology").DirectedGraph | Record<string, never>>} Directed graph for dislikes preferences. */
-  const snaDislikesNetwork = ref({});
-
   /** @type {import("vue").Ref<Research>} Research/debugging metadata produced by the analysis. */
   const research = ref({});
 
@@ -99,8 +93,6 @@ export const useReportStore = defineStore("report", () => {
     snaDislikesPlots.value = value.snaDislikesPlots ?? [];
     snaLikesNodeInfo.value = value.snaLikesNodeInfo ?? [];
     snaDislikesNodeInfo.value = value.snaDislikesNodeInfo ?? [];
-    snaLikesNetwork.value = value.snaLikesNetwork ?? {};
-    snaDislikesNetwork.value = value.snaDislikesNetwork ?? {};
     research.value = value.research ?? {};
   }
 
@@ -121,8 +113,6 @@ export const useReportStore = defineStore("report", () => {
 
   /**
    * Return a detached JSON snapshot of the report.
-   *
-   * Networks are serialized through graphology's `toJSON` representation.
    * @returns {Record<string, unknown>}
    */
   function exportStore() {
@@ -143,8 +133,6 @@ export const useReportStore = defineStore("report", () => {
         snaDislikesPlots: snaDislikesPlots.value,
         snaLikesNodeInfo: snaLikesNodeInfo.value,
         snaDislikesNodeInfo: snaDislikesNodeInfo.value,
-        snaLikesNetwork: snaLikesNetwork.value,
-        snaDislikesNetwork: snaDislikesNetwork.value,
         research: research.value,
       }),
     );
@@ -170,8 +158,6 @@ export const useReportStore = defineStore("report", () => {
     snaDislikesPlots.value = [];
     snaLikesNodeInfo.value = [];
     snaDislikesNodeInfo.value = [];
-    snaLikesNetwork.value = {};
-    snaDislikesNetwork.value = {};
     research.value = {};
   }
 
@@ -191,8 +177,6 @@ export const useReportStore = defineStore("report", () => {
     snaDislikesPlots,
     snaLikesNodeInfo,
     snaDislikesNodeInfo,
-    snaLikesNetwork,
-    snaDislikesNetwork,
     research,
     setStatus,
     setAnalysis,
