@@ -2,50 +2,19 @@
 // SPDX-License-Identifier: MIT
 
 import * as np from "numpy-ts";
-import { computeRankedScores } from "@/analysis/common/rankedScores";
-import { DECIMAL_PLACES } from "@/analysis/common/statsHelpers";
-import {
-  computeNumberOfNodes,
-  computeNumberOfEdges,
-  computeNumberOfMutualEdges,
-  computeMinOutDegree,
-  computeQ1OutDegree,
-  computeMedianOutDegree,
-  computeQ3OutDegree,
-  computeMaxOutDegree,
-  computeIQROutDegree,
-  computeMinInDegree,
-  computeQ1InDegree,
-  computeMedianInDegree,
-  computeQ3InDegree,
-  computeMaxInDegree,
-  computeIQRInDegree,
-  computeNetworkDensity,
-  computeNetworkCentralization,
-  computeNetworkReciprocity,
-  computeNetworkTransitivity,
-  computeNetworkFragmentation,
-} from "./groupMetrics.js";
-import {
-  computeInDegreeCentrality,
-  computeOutDegreeCentrality,
-  computeDegreeCentrality,
-  computeClosenessCentrality,
-  computeBroadcastClosenessCentrality,
-  computeBetweennessCentrality,
-  computePageRank,
-  computeHits,
-  computeValenteFujimotoBridging,
-  computeCoreNumber,
-  computeLocalClustering,
-} from "./individualMetrics.js";
+import { DECIMAL_PLACES, rankMetricColumns } from "@/analysis/common/statsHelpers";
+import * as groupMetrics from "./groupMetrics.js";
+import * as individualMetrics from "./individualMetrics.js";
 
 //////////////////////////////////////////////////////////////////////////////////////////
-// GROUP LEVEL METRICS
+// METRIC DEFINITIONS
 //////////////////////////////////////////////////////////////////////////////////////////
 
 /*
-SNA GROUP LEVEL METRICS (in exported column order)
+For both metric sets, position is the 1-based export column, independent of declaration order.
+Rank 1 goes to the highest value for descending metrics and the lowest for ascending metrics.
+
+Group metric definitions:
 - "numberOfNodes":         Number of members in the group.
 - "numberOfEdges":         Number of directed preference edges.
 - "numberOfMutualEdges":   Number of reciprocated directed edges (two per mutual pair).
@@ -68,36 +37,56 @@ SNA GROUP LEVEL METRICS (in exported column order)
 - "networkTransitivity":   Global clustering coefficient.
 - "networkFragmentation":  Proportion of node pairs in different weakly connected components.
  */
-const GROUP_LEVEL_METRIC_KEYS = [
-  "numberOfNodes",
-  "numberOfEdges",
-  "numberOfMutualEdges",
-  "numberOfMutualPairs",
-  "minOutDegree",
-  "Q1OutDegree",
-  "medianOutDegree",
-  "Q3OutDegree",
-  "maxOutDegree",
-  "IQROutDegree",
-  "minInDegree",
-  "Q1InDegree",
-  "medianInDegree",
-  "Q3InDegree",
-  "maxInDegree",
-  "IQRInDegree",
-  "networkDensity",
-  "networkCentralization",
-  "networkReciprocity",
-  "networkTransitivity",
-  "networkFragmentation",
-];
+const GROUP_LEVEL_METRICS = {
+  numberOfNodes: { position: 1, rankOrder: "descending" },
+  numberOfEdges: { position: 2, rankOrder: "descending" },
+  numberOfMutualEdges: { position: 3, rankOrder: "descending" },
+  numberOfMutualPairs: { position: 4, rankOrder: "descending" },
+  minOutDegree: { position: 5, rankOrder: "descending" },
+  Q1OutDegree: { position: 6, rankOrder: "descending" },
+  medianOutDegree: { position: 7, rankOrder: "descending" },
+  Q3OutDegree: { position: 8, rankOrder: "descending" },
+  maxOutDegree: { position: 9, rankOrder: "descending" },
+  IQROutDegree: { position: 10, rankOrder: "descending" },
+  minInDegree: { position: 11, rankOrder: "descending" },
+  Q1InDegree: { position: 12, rankOrder: "descending" },
+  medianInDegree: { position: 13, rankOrder: "descending" },
+  Q3InDegree: { position: 14, rankOrder: "descending" },
+  maxInDegree: { position: 15, rankOrder: "descending" },
+  IQRInDegree: { position: 16, rankOrder: "descending" },
+  networkDensity: { position: 17, rankOrder: "descending" },
+  networkCentralization: { position: 18, rankOrder: "descending" },
+  networkReciprocity: { position: 19, rankOrder: "descending" },
+  networkTransitivity: { position: 20, rankOrder: "descending" },
+  networkFragmentation: { position: 21, rankOrder: "descending" },
+};
+const GROUP_LEVEL_METRIC_KEYS = Object.keys(GROUP_LEVEL_METRICS).sort(
+  (a, b) => GROUP_LEVEL_METRICS[a].position - GROUP_LEVEL_METRICS[b].position,
+);
+
+const INDIVIDUAL_LEVEL_METRICS = {
+  inDegreeCentrality: { position: 1, rankOrder: "descending" },
+  outDegreeCentrality: { position: 2, rankOrder: "descending" },
+  degreeCentrality: { position: 3, rankOrder: "descending" },
+  PageRank: { position: 4, rankOrder: "descending" },
+  hitsAuthority: { position: 5, rankOrder: "descending" },
+  hitsHub: { position: 6, rankOrder: "descending" },
+  betweennessCentrality: { position: 7, rankOrder: "descending" },
+  closenessCentrality: { position: 8, rankOrder: "descending" },
+  closenessBroadcastCentrality: { position: 9, rankOrder: "descending" },
+  bridgingCentrality: { position: 10, rankOrder: "descending" },
+  localClustering: { position: 11, rankOrder: "descending" },
+  coreNumber: { position: 12, rankOrder: "descending" },
+  proximityToCentralNodes: { position: 13, rankOrder: "ascending" },
+};
+const INDIVIDUAL_LEVEL_METRIC_KEYS = Object.keys(INDIVIDUAL_LEVEL_METRICS).sort(
+  (a, b) => INDIVIDUAL_LEVEL_METRICS[a].position - INDIVIDUAL_LEVEL_METRICS[b].position,
+);
 
 /**
  * Compute the group-level metrics for a single preference graph.
  *
- * Returns node, edge and mutual-pair counts, then out-degree and in-degree
- * summaries, followed by network-wide measures in `GROUP_LEVEL_METRIC_KEYS` order.
- *
+
  * @param {import("graphology").DirectedGraph} graph - A preference graph built
  *   by `createSnaNetwork`.
  * @returns {import("numpy-ts").NDArray}
@@ -105,52 +94,36 @@ const GROUP_LEVEL_METRIC_KEYS = [
  *   group-level metrics.
  */
 const computeGroupLevelMetrics = (graph) => {
-  const mutualEdges = computeNumberOfMutualEdges(graph);
-  return np.array([
-    [
-      computeNumberOfNodes(graph),
-      computeNumberOfEdges(graph),
-      mutualEdges,
-      mutualEdges / 2,
-      computeMinOutDegree(graph),
-      computeQ1OutDegree(graph),
-      computeMedianOutDegree(graph),
-      computeQ3OutDegree(graph),
-      computeMaxOutDegree(graph),
-      computeIQROutDegree(graph),
-      computeMinInDegree(graph),
-      computeQ1InDegree(graph),
-      computeMedianInDegree(graph),
-      computeQ3InDegree(graph),
-      computeMaxInDegree(graph),
-      computeIQRInDegree(graph),
-      computeNetworkDensity(graph),
-      computeNetworkCentralization(graph),
-      computeNetworkReciprocity(graph),
-      computeNetworkTransitivity(graph),
-      computeNetworkFragmentation(graph),
-    ],
-  ]);
+  const mutualEdges = groupMetrics.computeNumberOfMutualEdges(graph);
+  const values = {
+    numberOfNodes: groupMetrics.computeNumberOfNodes(graph),
+    numberOfEdges: groupMetrics.computeNumberOfEdges(graph),
+    numberOfMutualEdges: mutualEdges,
+    numberOfMutualPairs: mutualEdges / 2,
+    minOutDegree: groupMetrics.computeMinOutDegree(graph),
+    Q1OutDegree: groupMetrics.computeQ1OutDegree(graph),
+    medianOutDegree: groupMetrics.computeMedianOutDegree(graph),
+    Q3OutDegree: groupMetrics.computeQ3OutDegree(graph),
+    maxOutDegree: groupMetrics.computeMaxOutDegree(graph),
+    IQROutDegree: groupMetrics.computeIQROutDegree(graph),
+    minInDegree: groupMetrics.computeMinInDegree(graph),
+    Q1InDegree: groupMetrics.computeQ1InDegree(graph),
+    medianInDegree: groupMetrics.computeMedianInDegree(graph),
+    Q3InDegree: groupMetrics.computeQ3InDegree(graph),
+    maxInDegree: groupMetrics.computeMaxInDegree(graph),
+    IQRInDegree: groupMetrics.computeIQRInDegree(graph),
+    networkDensity: groupMetrics.computeNetworkDensity(graph),
+    networkCentralization: groupMetrics.computeNetworkCentralization(graph),
+    networkReciprocity: groupMetrics.computeNetworkReciprocity(graph),
+    networkTransitivity: groupMetrics.computeNetworkTransitivity(graph),
+    networkFragmentation: groupMetrics.computeNetworkFragmentation(graph),
+  };
+  return np.array([GROUP_LEVEL_METRIC_KEYS.map((key) => values[key])]);
 };
 
 //////////////////////////////////////////////////////////////////////////////////////////
 // INDIVIDUAL LEVEL METRICS
 //////////////////////////////////////////////////////////////////////////////////////////
-
-const INDIVIDUAL_LEVEL_METRIC_KEYS = [
-  "inDegreeCentrality",
-  "outDegreeCentrality",
-  "degreeCentrality",
-  "PageRank",
-  "hitsAuthority",
-  "hitsHub",
-  "betweennessCentrality",
-  "closenessCentrality",
-  "closenessBroadcastCentrality",
-  "bridgingCentrality",
-  "coreNumber",
-  "localClustering",
-];
 
 /**
  * Compute individual-level SNA metrics for every node in a preference graph.
@@ -170,19 +143,19 @@ const computeIndividualLevelMetrics = (graph) => {
   if (size < 2) return np.full([size, INDIVIDUAL_LEVEL_METRIC_KEYS.length], NaN);
 
   // HITS is computed once and split into its two scores (authority and hub).
-  const { authorities: hitsAuthority, hubs: hitsHub } = computeHits(graph);
+  const { authorities: hitsAuthority, hubs: hitsHub } = individualMetrics.computeHits(graph);
 
   // Compute individual-level metrics for each node.
-  const inDegreeCentrality = computeInDegreeCentrality(graph);
-  const outDegreeCentrality = computeOutDegreeCentrality(graph);
-  const degreeCentrality = computeDegreeCentrality(graph);
-  const pageRank = computePageRank(graph);
-  const betweennessCentrality = computeBetweennessCentrality(graph);
-  const closenessCentrality = computeClosenessCentrality(graph);
-  const closenessBroadcastCentrality = computeBroadcastClosenessCentrality(graph);
-  const bridgingCentrality = computeValenteFujimotoBridging(graph);
-  const coreNumber = computeCoreNumber(graph);
-  const localClustering = computeLocalClustering(graph);
+  const inDegreeCentrality = individualMetrics.computeInDegreeCentrality(graph);
+  const outDegreeCentrality = individualMetrics.computeOutDegreeCentrality(graph);
+  const degreeCentrality = individualMetrics.computeDegreeCentrality(graph);
+  const pageRank = individualMetrics.computePageRank(graph);
+  const betweennessCentrality = individualMetrics.computeBetweennessCentrality(graph);
+  const closenessCentrality = individualMetrics.computeClosenessCentrality(graph);
+  const closenessBroadcastCentrality = individualMetrics.computeBroadcastClosenessCentrality(graph);
+  const bridgingCentrality = individualMetrics.computeValenteFujimotoBridging(graph);
+  const localClustering = individualMetrics.computeLocalClustering(graph);
+  const coreNumber = individualMetrics.computeCoreNumber(graph);
 
   // Map metric keys to the corresponding node-level score objects.
   const metricByNode = {
@@ -196,8 +169,13 @@ const computeIndividualLevelMetrics = (graph) => {
     closenessCentrality,
     closenessBroadcastCentrality,
     bridgingCentrality,
-    coreNumber,
     localClustering,
+    coreNumber,
+    proximityToCentralNodes: individualMetrics.computeProximityToCentralNodes(graph, [
+      degreeCentrality,
+      pageRank,
+      hitsAuthority,
+    ]),
   };
 
   // Stack every metric as a column, keeping the numpy array until export.
@@ -206,6 +184,7 @@ const computeIndividualLevelMetrics = (graph) => {
     return arr.round(DECIMAL_PLACES);
   });
 
+  // Stack the columns into a single 2D array, with rows as nodes and columns as metrics.
   return np.column_stack(columns);
 };
 
@@ -239,7 +218,7 @@ const computeIndividualLevelMetrics = (graph) => {
  */
 export const getGroupLevelMetrics = (graph) => {
   const rawValues = computeGroupLevelMetrics(graph);
-  const rankedValues = computeRankedScores(rawValues);
+  const rankedValues = rankMetricColumns(rawValues, GROUP_LEVEL_METRIC_KEYS, GROUP_LEVEL_METRICS);
 
   return {
     ids: [graph.getAttribute("typeOfPreference")],
@@ -275,7 +254,11 @@ export const getGroupLevelMetrics = (graph) => {
 export const getIndividualLevelMetrics = (graph) => {
   const nodes = graph.nodes();
   const rawValues = computeIndividualLevelMetrics(graph);
-  const rankedValues = computeRankedScores(rawValues);
+  const rankedValues = rankMetricColumns(
+    rawValues,
+    INDIVIDUAL_LEVEL_METRIC_KEYS,
+    INDIVIDUAL_LEVEL_METRICS,
+  );
 
   return {
     ids: nodes,
