@@ -16,10 +16,13 @@
 /**
  * UI metadata keyed by Moreno sociometric status code.
  *
- * Codes `0`–`8` represent the analytic categories; `NaN` denotes a missing or
- * unclassified result. Reports intentionally display `labelSoft` to frame each
- * result as an indicator rather than a definitive, potentially stigmatizing
- * judgment about a member.
+ * Codes `0`–`8` are the integer codes in `SOCIOMETRIC_STATUS`
+ * (`moreno/metrics/sociometricStatus/constants.js`), in that same order, not a
+ * severity scale. The unclassified entry is stored under the string key
+ * `"NaN"`: an object key cannot preserve a numeric NaN, so a caller holding
+ * an actual NaN must look up `STATUS_UI["NaN"]` itself. Reports display
+ * `labelSoft` so the result reads as an indicator rather than a definitive,
+ * potentially stigmatizing judgment about a member.
  *
  * @type {Readonly<Record<number | "NaN", SociometricStatusUI>>}
  */

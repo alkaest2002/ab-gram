@@ -79,7 +79,11 @@ export function useNodeEmphasis(nodeInfo) {
   /**
    * Replace the emphasis filter intent with a snapshot.
    *
+   * Assigned by reference. Pass a clone (see `cloneEmphasisFilter`) if the
+   * caller will keep mutating `filterValue`.
+   *
    * @param {EmphasisFilterState} state
+   * @returns {void}
    */
   function setState(state) {
     Object.assign(emphasis, state);

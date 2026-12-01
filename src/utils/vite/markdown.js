@@ -4,8 +4,10 @@
 /**
  * Slugify a heading's text into a URL-friendly id.
  *
- * Lowercases, trims, strips punctuation, and collapses runs of whitespace to
- * single dashes.
+ * Lowercases, trims, then drops every character that is not an ASCII word
+ * character, whitespace, or a dash. The character class is not Unicode-aware,
+ * so accented letters are removed rather than transliterated. Runs of
+ * whitespace become a single dash, and repeated dashes are collapsed.
  *
  * @param {string} text - The heading text.
  * @returns {string} The slug used as the heading's `id`.
@@ -20,9 +22,10 @@ function slugify(text) {
 }
 
 /**
- * Register a markdown-it core rule that adds an `id` to every heading, so
- * `#hash` links (and the docs table of contents) resolve. Duplicate ids are
- * disambiguated with a numeric suffix.
+ * markdown-it core rule that adds an `id` to every heading, so
+ * `#hash` links (and the docs table of contents) resolve. The first heading
+ * with a slug keeps that slug; each later duplicate is suffixed with its
+ * occurrence number (`slug`, then `slug-2`, `slug-3`, ...), not a zero-based index.
  *
  * @param {any} md - The markdown-it instance.
  * @returns {void}

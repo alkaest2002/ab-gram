@@ -7,9 +7,9 @@ import { getGroupAnalysis } from "@/analysis/analysisMain.js";
  * Generates a complete group report outside the main thread.
  *
  * The request must contain a structured-cloneable, non-reactive snapshot of
- * the members. The successful response has the same shape as
- * `getGroupAnalysis`; failures are returned as an error response rather
- * than thrown across the worker boundary.
+ * the members. A missing list is analysed as an empty group. The successful
+ * response has the same shape as `getGroupAnalysis`; failures are returned as
+ * `{ error }` rather than thrown across the worker boundary.
  *
  * @typedef {object} ReportWorkerRequest
  * @property {Parameters<typeof getGroupAnalysis>[0]} members - Members to analyse.

@@ -41,7 +41,8 @@ export function useGroupPreferencesSelection({ query, filteredMembers, modelValu
 
     if (filteredMembers.value.length === 0) return;
 
-    // Enter toggles one match at a time so the user controls preference order.
+    // One match at a time (the Enter handler calls this). Toggling only the
+    // first result keeps preference order under the user's control.
     toggle(filteredMembers.value[0]);
 
     query.value = "";

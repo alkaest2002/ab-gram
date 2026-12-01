@@ -1,7 +1,16 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
-/** Member chip reading order, independent of analysis column order. */
+/**
+ * Metric ids shown on member report pages, in chip reading order.
+ *
+ * Ids are the case-sensitive keys of `METRICS_BY_ID`. This is not the analysis
+ * column order: Moreno indices come first (`gp` through `ii`), then SNA
+ * centralities. Sociometric status (`ss`), bonus (`bns`) and malus (`mls`) are
+ * omitted; other report pages render those on their own.
+ *
+ * @type {readonly string[]}
+ */
 export const MEMBER_REPORT_METRIC_IDS = Object.freeze([
   "gp",
   "gr",

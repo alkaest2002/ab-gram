@@ -18,9 +18,19 @@ import { useReportStore } from "@/stores/report";
 
 /**
  * Resolve the supported jq-like path subset to concrete property paths.
+ *
+ * Two forms are accepted, and nothing else:
+ *
+ * - `.members[].name`, `.members[0].name` — a leading dot, then property names
+ *   and optional numeric or empty index brackets. `[]` fans out over every own
+ *   key. A missing key is skipped, so the result can be empty.
+ * - `.. | .name` — every own property of that name, at any depth. Parent matches
+ *   are recorded before matches inside them.
+ *
  * @param {object} snapshot
  * @param {string} expression
- * @returns {string[][]}
+ * @returns {string[][]} Key segments from the snapshot root to each match.
+ * @throws {Error} When the expression is not one of the two forms above.
  */
 function matchPaths(snapshot, expression) {
   const recursive = expression.match(/^\.\.\s*\|\s*\.([A-Za-z_][A-Za-z0-9_]*)$/);
@@ -59,12 +69,33 @@ function matchPaths(snapshot, expression) {
   return matches.map(({ path }) => path);
 }
 
-/** Read a concrete path from a snapshot. */
+/**
+ * Read a concrete path from a snapshot.
+ *
+ * Callers only pass paths `matchPaths` just confirmed, so a missing key is not
+ * handled here.
+ *
+ * @param {object} snapshot
+ * @param {string[]} path
+ * @returns {any}
+ */
 function getPath(snapshot, path) {
   return path.reduce((value, key) => value[key], snapshot);
 }
 
-/** Copy a selected path, preserving array indices with null for unselected entries. */
+/**
+ * Copy one selected path into `target`.
+ *
+ * Intermediate objects are created as needed. An intermediate array is sized to
+ * the source and filled with `null`, so selected indices keep their original
+ * positions and unselected siblings stay holes. An intermediate that was already
+ * built by an earlier include is reused.
+ *
+ * @param {object} target
+ * @param {object} snapshot
+ * @param {string[]} path
+ * @returns {void}
+ */
 function includePath(target, snapshot, path) {
   let output = target;
   let source = snapshot;
@@ -82,12 +113,24 @@ function includePath(target, snapshot, path) {
   }
 }
 
-/** Create detached store snapshots keyed by store name. */
+/**
+ * Detached snapshots of the app, group and report stores, keyed by store name.
+ *
+ * App and report snapshots come from each store's `exportStore`. The group
+ * snapshot calls `exportStore(false)`, so member names are kept and left for
+ * `redactProps` to blank.
+ *
+ * @returns {{ exportStores: (selections: StoreExportOptions[]) => Record<string, object> }}
+ */
 export function useExport() {
   /**
-   * Export selected paths, then remove excluded paths and redact remaining paths.
-   * Missing paths are ignored. Array indices preserved by inclusion are filled
-   * with null when not selected; excluding array elements removes them.
+   * Export selected paths, then remove excluded paths and redact what remains.
+   *
+   * An empty `includeProps` keeps the whole snapshot; otherwise only the listed
+   * paths are copied. Missing paths are ignored. Array holes left by a partial
+   * include stay `null`; excluding an array element `splice`s it out instead.
+   * The same store name cannot appear twice in one call.
+   *
    * @param {StoreExportOptions[]} selections
    * @returns {Record<string, object>}
    */
@@ -115,6 +158,9 @@ export function useExport() {
       for (const expression of includeProps) {
         for (const path of matchPaths(snapshot, expression)) includePath(selected, snapshot, path);
       }
+      // Later matches first: splicing an array from the end keeps earlier
+      // indices valid, and a parent key is not deleted before a nested path
+      // that the same expression also matched.
       for (const expression of excludeProps) {
         for (const path of matchPaths(selected, expression).reverse()) {
           const parent = getPath(selected, path.slice(0, -1));
@@ -123,6 +169,8 @@ export function useExport() {
           else delete parent[key];
         }
       }
+      // Same child-before-parent order as exclusion. A parent replaced with
+      // "<REDACTED>" can no longer be walked to redact a nested match.
       for (const expression of redactProps) {
         for (const path of matchPaths(selected, expression).reverse()) {
           const parent = getPath(selected, path.slice(0, -1));

@@ -7,11 +7,14 @@ import { watchEffect } from "vue";
  * Toggle `.is-dimmed` CSS classes on SVG elements injected via `v-html`.
  *
  * The SVG produced by `snaPlots.js` stamps every node element with
- * `data-node="<id>"` and every edge with `data-source="<id>"`. This
- * composable watches a reactive `dimmedNodes` set and flips the `.is-dimmed`
- * class on the matching elements, plus swaps `marker-end` URLs so arrowheads
- * follow suit. When any nodes are dimmed, existing edges and connected nodes
- * are reordered for paint order. The SVG is not rebuilt.
+ * `data-node="<id>"` and every edge with `data-source="<id>"` (the edge's
+ * source, not its target). This composable watches a reactive `dimmedNodes`
+ * set and flips `.is-dimmed` on matching elements. An edge is dimmed when its
+ * source is dimmed, even if the target is not. Non-mutual edges also swap
+ * `marker-end` between the accent and dimmed marker ids stored on the root
+ * `<svg>`. When any nodes are dimmed, emphasized edges and the connected-node
+ * circles are reordered for paint order. The SVG is not rebuilt, and the
+ * isolated-node group is left where the plot put it.
  *
  * The effect uses `flush: 'post'` so it runs *after* Vue has patched the DOM,
  * guaranteeing that the `v-html` content is present when we query it.
@@ -30,7 +33,7 @@ import { watchEffect } from "vue";
 export function useSvgEmphasis(containerRef, dimmedNodes, svgContent) {
   watchEffect(
     () => {
-      // Html element that contains svg
+      // The element whose v-html holds the plot SVG.
       const container = containerRef.value;
       if (!container) return;
 
@@ -64,9 +67,13 @@ export function useSvgEmphasis(containerRef, dimmedNodes, svgContent) {
         }
       });
 
-      // SVG has no z-index: paint order follows document order. Re-append
-      // emphasized elements after dimmed ones so they are painted on top.
-      // Order: dimmed edges → emphasized edges → dimmed nodes → emphasized nodes.
+      // SVG has no z-index: paint order follows document order. Only elements
+      // that should sit higher are moved, by appending them to the root. Dimmed
+      // edges stay put. After the moves the root contains, in paint order:
+      // dimmed edges, the untouched isolated-node group, emphasized edges,
+      // dimmed connected nodes, emphasized connected nodes. Emphasized circles
+      // therefore cover emphasized edges, and both sit above the dimmed edges;
+      // dimmed circles cover the edges beneath them.
       //
       // Only the connected nodes (direct `<svg>` children) are reordered. The
       // isolated nodes live inside a translated `<g>`; re-appending them to the

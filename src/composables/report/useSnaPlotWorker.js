@@ -47,6 +47,9 @@ export function useSnaPlotWorker({ onSuccess, onError } = {}) {
   /**
    * Regenerate a single SNA plot off the main thread.
    *
+   * A call while a regeneration is already running is ignored. Stopping the
+   * worker terminates it without calling `onSuccess` or `onError`.
+   *
    * @param {object} payload
    * @param {Array<object>} payload.members - Members used to rebuild the graph.
    * @param {string} payload.accentColor - Plot accent color.
@@ -74,13 +77,11 @@ export function useSnaPlotWorker({ onSuccess, onError } = {}) {
         onError?.(data.error);
         return;
       }
-      // Call the success callback with the regenerated SVG.
       onSuccess?.(data?.svg);
     };
 
     worker.onerror = () => {
       stopRegeneratingPlot();
-      // Call the error callback with a generic error message.
       onError?.("Impossibile rigenerare il grafico.");
     };
 

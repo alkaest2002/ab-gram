@@ -8,14 +8,16 @@
 export const getTimeStamp = () => {
   return new Date()
     .toISOString() // ISO timestamp string
-    .replace(/[:.]/g, "-") // Replace colons with hyphens (invalid in filenames)
-    .slice(0, -5); // Remove milliseconds and Z
+    .replace(/[:.]/g, "-") // Colons and the decimal point are illegal or noisy in filenames
+    .slice(0, -5); // Drop the milliseconds and the trailing "Z" (`.sssZ`)
 };
 
 /**
  * Map a MIME type to the file extension used for downloads.
  * @param {string} mimeType - The content type of the file.
  * @returns {string} The file extension (including the dot), or an empty string when unknown.
+ *   `text/encoded` is a local token, not an IANA type: encoded group archives
+ *   still download as `.txt`. An unknown type leaves the caller's filename as given.
  */
 export const computeFileExtension = (mimeType) => {
   switch (mimeType) {
@@ -61,6 +63,7 @@ export function useDownload() {
     let filenameWithExtension = addTimeStamp ? `${filename}-${getTimeStamp()}` : filename;
     filenameWithExtension += computeFileExtension(mimeType);
 
+    // `btoa` expects a Latin-1 string and throws if any character is above U+00FF.
     const contentToDownload = encode ? btoa(content) : content;
     const blob = new Blob([contentToDownload], { type: mimeType });
     const url = URL.createObjectURL(blob);
@@ -70,6 +73,7 @@ export function useDownload() {
     document.body.appendChild(link);
     link.click();
     link.remove();
+    // Revoke after the click has been dispatched, so the download can start first.
     setTimeout(() => URL.revokeObjectURL(url), 0);
   }
 

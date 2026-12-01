@@ -11,6 +11,11 @@ import { getSnaPlot } from "@/analysis/sna/plots/snaPlots.js";
  * the requested ForceAtlas2 configuration, and serialized to SVG. Building a
  * new graph also gives the layout a new random starting position.
  *
+ * `getSnaPlot` returns a one-element array; the worker posts that plot's SVG.
+ * The remaining `config` (everything but `typeOfPreference`) is spread over
+ * the layout defaults, so `settings` replaces the default settings object
+ * rather than merging into it.
+ *
  * @typedef {object} SnaPlotWorkerConfig
  * @property {Parameters<typeof createSnaNetwork>[1]} typeOfPreference - Preference graph to build.
  * @property {object} settings - ForceAtlas2 layout settings.

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 /**
- * Constructs and preloads the application's Web Workers.
+ * @fileoverview Constructs and preloads the application's Web Workers.
  *
  * Vite's `?worker` imports provide worker constructors, while `?worker&url`
  * imports provide the emitted chunk URLs used for cache warming. Keeping both

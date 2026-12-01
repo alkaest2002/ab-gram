@@ -24,7 +24,15 @@ export const GROUP_STEPS = Object.freeze({
  * }}
  */
 export function useGroupNavigation(emit) {
-  /** @param {GroupStep} componentName */
+  /**
+   * Emit `group-go-to-step` for a known step.
+   *
+   * Unknown names are ignored rather than emitted, so a typo cannot navigate
+   * the wizard to a component it does not render.
+   *
+   * @param {GroupStep} componentName
+   * @returns {void}
+   */
   function goToStep(componentName) {
     if (Object.values(GROUP_STEPS).includes(componentName)) {
       emit("group-go-to-step", componentName);

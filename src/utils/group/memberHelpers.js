@@ -4,12 +4,12 @@
 import { MEMBERS_INDICES } from "@/utils/group/validationHelpers";
 
 /**
- * Pure helpers for group members, shared across the load-members step, the
- * preferences step, and the report's member pages.
+ * @fileoverview Pure helpers for group members, shared by the load-members
+ * step, the preferences step, and the report's member pages.
  *
- * Kept free of component and store dependencies so the file-reader component,
- * the views, and the report can normalise names, build members, and derive
- * preference-based metrics without duplicating logic.
+ * Kept free of component and store dependencies so the file reader, the views,
+ * and the report can normalise names, build members, and derive preference
+ * checks without duplicating logic.
  */
 
 /**

@@ -2,26 +2,30 @@
 // SPDX-License-Identifier: MIT
 
 /**
- * Validation rules for an archived group snapshot.
+ * @fileoverview Validation rules for an archived group snapshot.
  *
- * An archived file is the base64-encoded JSON of the group store state
- * (produced by `useGroupDownloadArchive`). Once decoded and parsed, the payload is
- * a plain object mirroring that state — a snapshot:
+ * An archived file is the base64-encoded JSON written by the group download
+ * (`downloadJson` with `text/encoded` and `encode: true`). Once decoded and
+ * parsed, the payload is that export, not a live store:
  *
  *   {
  *     members: [
  *       { id, name, likes, dislikes, noLikes, noDislikes },
  *       ...
- *     ]
+ *     ],
+ *     allMembersHaveNoDislikes
  *   }
  *
- * Checks are grouped into three ordered lists so new rules can be added without
- * touching the `validate` orchestration in `useGroupValidateData`:
+ * These rules only inspect `members`. They are grouped so new rules can be
+ * added without touching `validate` in `useGroupValidateData`:
  *
  *   - SNAPSHOT_CHECKS: run once against the whole snapshot.
  *   - MEMBER_CHECKS: run against every member.
- *   - CROSS_MEMBER_CHECKS: run once after members are validated, for rules
- *     that compare members against each other.
+ *   - CROSS_MEMBER_CHECKS: run once after every member has passed, for rules
+ *     that compare members with each other.
+ *
+ * `COMPLETE_SNAPSHOT_CHECKS` and `COMPLETE_MEMBER_CHECKS` are extra rules for
+ * imports declared to be finished sociograms. Structural imports skip them.
  */
 
 /**

@@ -19,7 +19,17 @@ function normalizeForSearch(value) {
     .trim();
 }
 
-// Keep each explicitly accented letter together: à must not match a or á.
+/**
+ * Accented letters in a string, each as its NFD base-plus-mark sequence.
+ *
+ * `à` must not satisfy a query for `á`, or for an unaccented `a`. Callers count
+ * these sequences and require the name to contain each one at least as often
+ * as the query does. Unaccented query letters are not listed here, so they
+ * still match accented names through the stripped form from `normalizeForSearch`.
+ *
+ * @param {string} value
+ * @returns {string[]}
+ */
 function accentedLetters(value) {
   return (
     value
@@ -88,11 +98,14 @@ function hasAllCharacters(needle, haystackCharCounts) {
 /**
  * Compute Levenshtein distance (edit distance) between two strings.
  * Lower is better; 0 = exact match.
- * Uses space-optimized version (single row) for O(min(a,b)) space.
- * Early termination if distance exceeds threshold.
+ * One row of the distance matrix is kept, so the extra space is O(min(a, b)).
+ * If the minimum of a row already exceeds `threshold`, the function returns
+ * `threshold + 1` instead of the true distance: the caller only tests
+ * `distance <= threshold`.
+ *
  * @param {string} a
  * @param {string} b
- * @param {number} threshold - Return early if distance exceeds this
+ * @param {number} [threshold=Infinity] - Stop once the distance is known to exceed this.
  * @returns {number}
  */
 function editDistance(a, b, threshold = Infinity) {
@@ -133,13 +146,18 @@ function editDistance(a, b, threshold = Infinity) {
 
 /**
  * Rank a single name against the query. Lower is better; `null` means no match.
- * Scoring hierarchy:
- * 0-1: Exact substring matches
- * 2-3.5: Subsequence matches (ordered, weighted by gap distance)
- * 4: All characters present (unordered)
- * 5+: Typo tolerance (edit distance)
+ * Scoring hierarchy (lower is better):
  *
- * Takes pre-computed character counts to avoid recomputation.
+ * - 0 / 0.5: the query is a substring, at a word boundary or mid-word.
+ * - 2–3.8: ordered subsequence. A mid-word start adds 0.3; gaps add 0.05 each,
+ *   capped at 1.5.
+ * - 4: every query character is present, ignoring order.
+ * - 5+: smallest per-word edit distance that stays within 40% of the longer word.
+ *
+ * `useGroupSearchMembers` only calls this after the name has already passed the
+ * character-count filter, so the edit-distance branch never admits a substitution
+ * or a missing character into the public results. The counts argument is computed
+ * once per name by that caller.
  * @param {string} normalizedName
  * @param {string} normalizedTerm
  * @param {Map<string, number>} nameCharCounts - Pre-computed character counts from normalizedName
@@ -163,13 +181,13 @@ function scoreNormalizedName(normalizedName, normalizedTerm, nameCharCounts) {
     return 2 + boundaryBonus + gapPenalty;
   }
 
-  // All characters present (unordered, repetitions included) - OPTIMIZED: use pre-computed counts
+  // Every character present, order ignored. Counts were computed with the name.
   if (hasAllCharacters(normalizedTerm, nameCharCounts)) {
     return 4;
   }
 
-  // Typo tolerance: edit distance on individual words
-  // OPTIMIZED: Early termination with threshold-aware editDistance
+  // Typo tolerance: edit distance between query words and name words.
+  // `editDistance` stops once a pair is known to miss its own threshold.
   const termWords = normalizedTerm.split(" ").filter(Boolean);
   const nameWords = normalizedName.split(" ");
 
@@ -180,7 +198,8 @@ function scoreNormalizedName(normalizedName, normalizedTerm, nameCharCounts) {
       // Calculate threshold: 40% of the longer word's length
       const threshold = Math.max(termWord.length, nameWord.length) * 0.4;
 
-      // Skip if bestDistance already exceeds this word pair's threshold
+      // A distance already within this pair's allowance cannot be beaten by it,
+      // so the pair is skipped. A stricter pair (smaller threshold) is still tried.
       if (bestDistance <= threshold) continue;
 
       const distance = editDistance(termWord, nameWord, threshold);
@@ -223,7 +242,7 @@ export function useGroupSearchMembers(members) {
         member,
         normalized,
         accents: charCounts(accentedLetters(member.name)),
-        charCounts: charCounts(normalized), // Pre-compute character counts
+        charCounts: charCounts(normalized),
       };
     });
   });
@@ -261,15 +280,17 @@ export function useGroupSearchMembers(members) {
           // Early termination: skip entries that don't match at all
           if (primaryScore === null) return results;
 
+          // Substring hits (score ≤ 1) outrank every weaker match. Shorter names
+          // rank slightly ahead of an equal score; the first character only breaks
+          // remaining ties, in code-unit order, not as a locale sort.
           const isExactMatch = primaryScore <= 1;
           const nameLengthPenalty = entry.normalized.length * 0.001;
 
-          // Composite score: primary + exact match bonus + name length + alphabetical
           const compositeScore =
             primaryScore +
-            (isExactMatch ? -1000 : 0) + // Strong bonus for exact matches
-            nameLengthPenalty + // Slight bonus for shorter names
-            entry.normalized.charCodeAt(0) / 10000; // Minimal alphabetical factor
+            (isExactMatch ? -1000 : 0) +
+            nameLengthPenalty +
+            entry.normalized.charCodeAt(0) / 10000;
 
           results.push({
             member: entry.member,
