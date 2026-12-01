@@ -1,6 +1,9 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+import * as np from "numpy-ts";
+import { computeRankedScores } from "./rankedScores.js";
+
 export const DECIMAL_PLACES = 3;
 
 /**
@@ -123,3 +126,24 @@ export function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+/**
+ * Rank each metric independently. Ties share a rank without gaps; NaN stays unranked.
+ *
+ * @param {import("numpy-ts").NDArray} values - Raw scores, with one column per metric.
+ * @param {string[]} keys - Metric keys in the same order as the columns of `values`.
+ * @param {Record<string, { rankOrder: "ascending" | "descending" }>} definitions - Rank direction
+ *   by key: ascending gives the lowest score rank 1; descending gives it to the highest.
+ * @returns {import("numpy-ts").NDArray} Matrix of 1-based ranks aligned with `values`.
+ */
+export const rankMetricColumns = (values, keys, definitions) => {
+  if (values.size === 0) return computeRankedScores(values);
+  return np.column_stack(
+    keys.map((key, index) =>
+      computeRankedScores(
+        values.slice(":", `${index}:${index + 1}`),
+        definitions[key].rankOrder === "descending",
+      ),
+    ),
+  );
+};
