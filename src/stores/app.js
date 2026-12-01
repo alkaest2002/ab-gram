@@ -5,10 +5,11 @@ import { ref } from "vue";
 import { defineStore } from "pinia";
 
 /**
- * Application-wide metadata and transient notification payloads.
+ * Release version and the transient payload shown by notification views.
  */
 export const useAppStore = defineStore("app", () => {
-  const initialVersion = "1.2.2"; // Update this when the app is rebuilt for a new release
+  /** Release version. Bump when the app is rebuilt for a new release. */
+  const initialVersion = "1.2.2";
 
   /** @type {import("vue").Ref<string>} Version embedded in generated reports. */
   const version = ref(initialVersion);
@@ -25,17 +26,26 @@ export const useAppStore = defineStore("app", () => {
     notifyData.value = data;
   }
 
-  /** Return a detached plain-data snapshot of the store. */
+  /**
+   * Return a detached plain-data snapshot of the store.
+   * @returns {{ version: string, notifyData: string[] | null }}
+   */
   function exportStore() {
     return { version: version.value, notifyData: notifyData.value?.slice() ?? null };
   }
 
-  /** Clear the transient notification payload. @returns {void} */
+  /**
+   * Clear the transient notification payload.
+   * @returns {void}
+   */
   function resetNotifyData() {
     notifyData.value = null;
   }
 
-  /** Reset application state to its initial values. @returns {void} */
+  /**
+   * Reset application state to its initial values.
+   * @returns {void}
+   */
   function resetStore() {
     version.value = initialVersion;
     resetNotifyData();

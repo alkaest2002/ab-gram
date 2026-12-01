@@ -35,22 +35,22 @@ export const useReportStore = defineStore("report", () => {
   /** @type {import("vue").Ref<object>} SNA structures for likes. */
   const snaLikesStructures = ref({});
 
-  /** @type {import("vue").Ref<object>} Individual-level SNA metrics for likes. */
+  /** @type {import("vue").Ref<object>} Individual-level SNA metric for likes. */
   const snaLikesIndividualLevelMetric = ref({});
 
-  /** @type {import("vue").Ref<object>} Group-level SNA metrics for dislikes. */
+  /** @type {import("vue").Ref<object>} Group-level SNA metrics for dislikes. Empty when that graph has no edges. */
   const snaDislikesGroupLevelMetrics = ref({});
 
-  /** @type {import("vue").Ref<object>} SNA structures for dislikes. */
+  /** @type {import("vue").Ref<object>} SNA structures for dislikes. Empty when that graph has no edges. */
   const snaDislikesStructures = ref({});
 
-  /** @type {import("vue").Ref<object>} Individual-level SNA metrics for dislikes. */
+  /** @type {import("vue").Ref<object>} Individual-level SNA metric for dislikes. Empty when that graph has no edges. */
   const snaDislikesIndividualLevelMetric = ref({});
 
   /** @type {import("vue").Ref<SnaPlot[]>} SNA likes plots. */
   const snaLikesPlots = ref([]);
 
-  /** @type {import("vue").Ref<SnaPlot[]>} SNA dislikes plots. */
+  /** @type {import("vue").Ref<SnaPlot[]>} SNA dislikes plots. Empty when that graph has no edges. */
   const snaDislikesPlots = ref([]);
 
   /** @type {import("vue").Ref<Array<{id: string, hasMutualEdge: boolean, inDegree: number}>>} Per-node metadata for likes emphasis UI. */
@@ -70,7 +70,7 @@ export const useReportStore = defineStore("report", () => {
 
   /**
    * Set the report generation lifecycle state.
-   * @param {ReportStatus} value
+   * @param {ReportStatus} value - Next status.
    * @returns {void}
    */
   function setStatus(value) {
@@ -105,7 +105,9 @@ export const useReportStore = defineStore("report", () => {
   }
 
   /**
-   * Replace the SNA plot for one preference type.
+   * Replace the stored plots for one preference type with this single plot.
+   *
+   * Unknown preference types are ignored.
    * @param {SnaPlot} plot - Regenerated plot and its rendering metadata.
    * @returns {void}
    */
@@ -117,7 +119,12 @@ export const useReportStore = defineStore("report", () => {
     }
   }
 
-  /** Return a detached JSON-compatible snapshot, including serialized networks. */
+  /**
+   * Return a detached JSON snapshot of the report.
+   *
+   * Networks are serialized through graphology's `toJSON` representation.
+   * @returns {Record<string, unknown>}
+   */
   function exportStore() {
     return JSON.parse(
       JSON.stringify({
@@ -143,7 +150,10 @@ export const useReportStore = defineStore("report", () => {
     );
   }
 
-  /** Reset report status and all analysis sections to their initial state. @returns {void} */
+  /**
+   * Reset report status and all analysis sections to their initial state.
+   * @returns {void}
+   */
   function resetStore() {
     status.value = "idle";
     edgeTypes.value = {};

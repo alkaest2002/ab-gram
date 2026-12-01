@@ -43,16 +43,26 @@ export const useGroupStore = defineStore("group", () => {
   /** @type {import("vue").ComputedRef<number>} Number of loaded members. */
   const membersCount = computed(() => members.value.length);
 
+  /** @type {import("vue").ComputedRef<boolean>} Whether the loaded group meets `minMembersCount`. */
   const hasEnoughMembers = computed(() => membersCount.value >= minMembersCount);
 
-  /** @type {import("vue").ComputedRef<"empty" | "completed" | "partially-loaded">} Completion status derived from the loaded members. */
+  /**
+   * `empty` with no members, `completed` when the minimum count is met and
+   * every member is complete, otherwise `partially-loaded`.
+   * @type {import("vue").ComputedRef<"empty" | "completed" | "partially-loaded">}
+   */
   const membersStatus = computed(() => {
     if (membersCount.value === 0) return "empty";
     if (hasEnoughMembers.value && members.value.every(isMemberComplete)) return "completed";
     return "partially-loaded";
   });
 
-  /** @type {import("vue").ComputedRef<boolean>} Whether all members have no dislikes. */
+  /**
+   * Whether every loaded dislike list is empty.
+   *
+   * Checks list length, not the `noDislikes` flag. An empty group is `true`.
+   * @type {import("vue").ComputedRef<boolean>}
+   */
   const allMembersHaveNoDislikes = computed(() => {
     return members.value.every((member) => (member.dislikes ?? []).length === 0);
   });
@@ -107,25 +117,22 @@ export const useGroupStore = defineStore("group", () => {
   }
 
   /**
-   * Remove a member and all likes/dislikes that reference it.
+   * Remove a member and every like or dislike that references it.
    *
-   * A preference list emptied by removal is marked as explicitly unanswered.
+   * A preference list emptied by the removal is marked with `noLikes` or
+   * `noDislikes`, the explicit "no preference" declaration that
+   * `isMemberComplete` treats as resolved.
    * @param {string} memberId - Id of the member to remove.
    * @returns {void}
    */
   function removeMember(memberId) {
-    // Delete memberId by filtering out
     members.value = members.value.filter((m) => m.id !== memberId);
 
-    // Loop through each remaining member and remove the memberId
-    // from likes/dislikes
     members.value.forEach((currentMember) => {
-      // Delete MemberId from each likes/dislikes array
       if (currentMember.likes.includes(memberId)) {
         currentMember.likes = currentMember.likes.filter((id) => id !== memberId);
         currentMember.noLikes = currentMember.likes.length === 0;
       }
-      // Delete MemberId from each dislikes array
       if (currentMember.dislikes.includes(memberId)) {
         currentMember.dislikes = currentMember.dislikes.filter((id) => id !== memberId);
         currentMember.noDislikes = currentMember.dislikes.length === 0;
@@ -135,8 +142,11 @@ export const useGroupStore = defineStore("group", () => {
 
   /**
    * Return a detached snapshot of the group.
+   *
+   * Member objects and their preference lists are copied. Names are replaced
+   * unless redaction is disabled.
    * @param {boolean} [redact=true] - Replace member names in the snapshot.
-   * @returns {{ members: Member[] }}
+   * @returns {{ members: Member[], allMembersHaveNoDislikes: boolean }}
    */
   function exportStore(redact = true) {
     return {
@@ -150,7 +160,10 @@ export const useGroupStore = defineStore("group", () => {
     };
   }
 
-  /** Clear all loaded members. @returns {void} */
+  /**
+   * Clear all loaded members.
+   * @returns {void}
+   */
   function resetStore() {
     members.value = [];
   }
