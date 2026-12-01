@@ -9,8 +9,9 @@ Il report presenta i risultati con tre tipi di valori:
   come rango o percentuale. Può essere un conteggio (numero di membri, di scelte, di
   rifiuti), un indice intero o un valore decimale.
 - **Rango** — la posizione del membro nella classifica del gruppo per una certa
-  metrica, scritta nella forma `rango / rango massimo`. Il valore più alto
-  riceve il rango 1; a pari merito i membri condividono lo stesso rango.
+  metrica, scritta nella forma `rango / rango massimo`. Di norma il valore più alto
+  riceve il rango 1; per la distanza dai nodi centrali (PC) lo riceve il valore
+  più basso. A pari merito i membri condividono lo stesso rango.
 - **Percentuale** — una proporzione espressa su 100, usata per gli indici che
   variano tra 0 e 1 (densità, centralizzazione, ecc.) e per le quote di
   legami sociometrici o strutture interne alla rete delle scelte.
@@ -97,7 +98,8 @@ definito se il membro ha meno di due vicini; HA e HU non sono disponibili se
 l’algoritmo HITS non converge.
 
 Il rango indica la posizione del membro nella classifica del gruppo per quella
-metrica: il valore più alto riceve il rango 1, e a pari merito due membri
+metrica. Per PC le distanze si ordinano dalla minore alla maggiore; per le altre
+metriche i punteggi si ordinano dal maggiore al minore. A pari merito due membri
 condividono lo stesso rango. Il **rango massimo** è il rango più alto assegnato
 per quella metrica, cioè il numero di valori distinti presenti nel gruppo (non
 necessariamente il numero di membri, proprio perché i pari-merito vengono
@@ -107,7 +109,7 @@ Per esempio, un riquadro che mostra `GP 10 (1/10)` significa che il membro ha
 espresso 10 scelte (punteggio grezzo) e occupa il 1° posto su 10 posizioni
 possibili (rango 1, rango massimo 10).
 
-Attenzione: poiché il rango premia sempre il valore più alto, un rango basso non
+Attenzione: un rango basso non
 significa automaticamente "meglio". Per una metrica come i rifiuti ricevuti
 (RR), il rango 1 spetta a chi ne ha ricevuti di più: per capire se quel valore è
 positivo o negativo bisogna guardare il significato della metrica.

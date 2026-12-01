@@ -231,9 +231,8 @@ parentesi) indicano rispettivamente il **numero di legami** di un nodo e la
 **distanza** tra due nodi, e non vanno confusi con $b_{ij}$ (senza parentesi),
 che nella sezione precedente indicava il rifiuto.
 
-Con meno di due membri, il report restituisce $0$ per tutte le centralità
-individuali: è una convenzione dell'applicazione, anche per PageRank, che su
-un singolo nodo avrebbe invece valore teorico $1$. L'intermediazione vale
+Con meno di due membri, le metriche SNA individuali non vengono calcolate:
+valore e rango non sono disponibili. L'intermediazione vale
 $0$ anche con due membri, perché non esistono coppie di altri nodi tra cui
 fare da intermediario; la sua formula normalizzata si applica per $n \ge 3$.
 
@@ -368,24 +367,31 @@ Il **clustering locale** indica quanto sono collegati tra loro i vicini di un me
 
 Per esempio, con tre vicini e una sola coppia collegata, LC vale $1/3$. Se nessuna coppia è collegata, vale $0$. Con meno di due vicini non ci sono coppie da confrontare: il report mostra **—** per il valore e per il rango, non uno zero.
 
-### 2.9 Un esempio svolto
+### 2.9 PC (distanza dai nodi centrali)
+
+**PC** indica il numero minimo di passi necessari per raggiungere un nodo centrale seguendo le frecce delle scelte. Per individuare i nodi centrali, l'app prende fino a tre membri per ciascuna di tre misure: grado totale (scelte date e ricevute), PageRank e autorità HITS. Per ogni misura considera i punteggi disponibili più alti; a parità di punteggio mantiene l'ordine dei membri. Chi compare in più elenchi conta una sola volta.
+
+Se Ada sceglie Bruno e Bruno sceglie Carla, che è un nodo centrale, Ada può raggiungere Carla in due passi. Se Ada non è centrale e non sceglie direttamente alcun nodo centrale, il suo PC è quindi 2. **Una distanza minore precede una maggiore**: i nodi centrali hanno PC 0 e rango 1. Se da un membro non parte alcun percorso verso un nodo centrale, PC e rango non sono disponibili.
+
+### 2.10 Un esempio svolto
 
 Riprendiamo il gruppo di quattro membri di prima, usando solo la matrice delle
 scelte $A$ (le frecce sono: $1 \to 2$, $1 \to 3$, $2 \to 1$, $2 \to 4$,
 $3 \to 2$, $3 \to 4$, $4 \to 1$). La tabella segue l’ordine del report. Per PK, HA e HU sono riportati i valori dopo la convergenza, arrotondati a tre decimali.
 
-| Metrica                   |       Membro 1       |       Membro 2       |         Membro 3         |         Membro 4         |
-| ------------------------- | :------------------: | :------------------: | :----------------------: | :----------------------: |
-| DG — Grado entrante       | $2/3 \approx 0{,}67$ | $2/3 \approx 0{,}67$ |   $1/3 \approx 0{,}33$   |   $2/3 \approx 0{,}67$   |
-| PK — PageRank             |        0,337         |        0,258         |          0,181           |          0,224           |
-| HA — Autorità HITS        |        0,227         |        0,305         |          0,121           |          0,347           |
-| HU — Hub HITS             |        0,227         |        0,305         |          0,347           |          0,121           |
-| BT — Intermediazione      |    $3/6 = 0{,}50$    | $1/6 \approx 0{,}17$ | $0{,}5/6 \approx 0{,}08$ | $0{,}5/6 \approx 0{,}08$ |
-| CL — Vicinanza in entrata |    $3/4 = 0{,}75$    |    $3/4 = 0{,}75$    |      $3/5 = 0{,}60$      |      $3/4 = 0{,}75$      |
-| BD — Vicinanza in uscita  |        $3/4$         |        $3/4$         |          $3/4$           |          $3/5$           |
-| BC — Centralità di ponte  |         1/9          |         1/18         |          19/216          |          19/216          |
-| CN                        |          3           |          3           |            3             |            3             |
-| LC                        |          1           |          1           |            1             |            1             |
+| Metrica                         |       Membro 1       |       Membro 2       |         Membro 3         |         Membro 4         |
+| ------------------------------- | :------------------: | :------------------: | :----------------------: | :----------------------: |
+| DG — Grado entrante             | $2/3 \approx 0{,}67$ | $2/3 \approx 0{,}67$ |   $1/3 \approx 0{,}33$   |   $2/3 \approx 0{,}67$   |
+| PK — PageRank                   |        0,337         |        0,258         |          0,181           |          0,224           |
+| HA — Autorità HITS              |        0,227         |        0,305         |          0,121           |          0,347           |
+| HU — Hub HITS                   |        0,227         |        0,305         |          0,347           |          0,121           |
+| BT — Intermediazione            |    $3/6 = 0{,}50$    | $1/6 \approx 0{,}17$ | $0{,}5/6 \approx 0{,}08$ | $0{,}5/6 \approx 0{,}08$ |
+| CL — Vicinanza in entrata       |    $3/4 = 0{,}75$    |    $3/4 = 0{,}75$    |      $3/5 = 0{,}60$      |      $3/4 = 0{,}75$      |
+| BD — Vicinanza in uscita        |        $3/4$         |        $3/4$         |          $3/4$           |          $3/5$           |
+| BC — Centralità di ponte        |         1/9          |         1/18         |          19/216          |          19/216          |
+| LC                              |          1           |          1           |            1             |            1             |
+| CN                              |          3           |          3           |            3             |            3             |
+| PC — Distanza dai nodi centrali |          0           |          0           |            0             |            0             |
 
 Qualche esempio di come si arriva ai numeri:
 
@@ -414,6 +420,8 @@ Qualche esempio di come si arriva ai numeri:
   $3/5$. È il valore più basso dell'esempio.
 - **CN.** Sommando scelte date e ricevute, i quattro membri hanno rispettivamente $4, 4, 3, 3$ legami: l’intero gruppo è quindi un nucleo di ordine $3$. Per ottenere un nucleo di ordine $4$ bisognerebbe escludere i membri $3$ e $4$. Resterebbero $1$ e $2$, con la sola scelta reciproca: due legami ciascuno, non quattro. La CN è dunque $3$ per tutti e quattro. A parità di punteggio condividono il rango $1$, che è anche il rango massimo.
 
+- **PC.** Per grado totale (scelte date e ricevute) i primi tre sono $1, 2, 3$: il $3$ e il $4$ sono a pari merito, ma il $3$ precede il $4$ nell’elenco. Sia per PageRank sia per autorità HITS, i primi tre sono invece $1, 2, 4$, in ordine diverso. L’unione comprende tutti e quattro i membri: ciascuno è già un nodo centrale, quindi ha distanza $0$ e rango $1$.
+
 ## 3 In sintesi: quale metrica scegliere?
 
 **Parti dalla domanda, non dalla classifica.** Nell'esempio, i membri $1$ e $4$
@@ -438,15 +446,16 @@ intermedio** tra due altri. Anche con poche scelte ricevute può fare da ponte
 tra due sottogruppi. È un ruolo potenziale: il report registra nomine, non
 messaggi, e non dimostra che le informazioni seguano i percorsi più brevi.
 
-| Metrica SNA              | Domanda a cui risponde                          | Valore alto significa                                                      |
-| ------------------------ | ----------------------------------------------- | -------------------------------------------------------------------------- |
-| DG — Grado entrante      | Quante scelte riceve?                           | È scelto da molti membri                                                   |
-| PK — PageRank            | Chi lo sceglie ha a sua volta un PageRank alto? | Riceve contributi elevati secondo PageRank                                 |
-| HA — HITS (autorità)     | Riceve legami da hub con punteggi alti?         | Riceve legami da hub con punteggi alti                                     |
-| HU — HITS (hub)          | Indica autorità con punteggi alti?              | Indica nodi con alta autorità HITS                                         |
-| BT — Intermediazione     | Quanto fa da ponte tra gli altri?               | Molti percorsi più brevi passano da lui                                    |
-| CL — Vicinanza           | Quanto è facile raggiungerlo?                   | Molti membri lo raggiungono in pochi passaggi                              |
-| BD — Vicinanza in uscita | Quanto facilmente raggiunge gli altri?          | Raggiunge molti membri in pochi passaggi                                   |
-| BC — Centralità di ponte | Quanto pesa una sua scelta sulla coesione?      | Togliere una sua scelta data o ricevuta riduce molto la coesione, in media |
-| CN                       | A quale nucleo appartiene?                      | Nel nucleo ogni membro ha molti legami interni, dati o ricevuti            |
-| LC                       | Quanto sono collegati tra loro i suoi vicini?   | Molte coppie di vicini sono unite da almeno una scelta                     |
+| Metrica SNA                     | Domanda a cui risponde                                                                   | Valore alto significa                                                                                                       |
+| ------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| DG — Grado entrante             | Quante scelte riceve?                                                                    | È scelto da molti membri                                                                                                    |
+| PK — PageRank                   | Chi lo sceglie ha a sua volta un PageRank alto?                                          | Riceve contributi elevati secondo PageRank                                                                                  |
+| HA — HITS (autorità)            | Riceve legami da hub con punteggi alti?                                                  | Riceve legami da hub con punteggi alti                                                                                      |
+| HU — HITS (hub)                 | Indica autorità con punteggi alti?                                                       | Indica nodi con alta autorità HITS                                                                                          |
+| BT — Intermediazione            | Quanto fa da ponte tra gli altri?                                                        | Molti percorsi più brevi passano da lui                                                                                     |
+| CL — Vicinanza                  | Quanto è facile raggiungerlo?                                                            | Molti membri lo raggiungono in pochi passaggi                                                                               |
+| BD — Vicinanza in uscita        | Quanto facilmente raggiunge gli altri?                                                   | Raggiunge molti membri in pochi passaggi                                                                                    |
+| BC — Centralità di ponte        | Quanto pesa una sua scelta sulla coesione?                                               | Togliere una sua scelta data o ricevuta riduce molto la coesione, in media                                                  |
+| CN                              | A quale nucleo appartiene?                                                               | Nel nucleo ogni membro ha molti legami interni, dati o ricevuti                                                             |
+| LC                              | Quanto sono collegati tra loro i suoi vicini?                                            | Molte coppie di vicini sono unite da almeno una scelta                                                                      |
+| PC — Distanza dai nodi centrali | Quanti passi deve fare, seguendo le scelte, per raggiungere il nodo centrale più vicino? | Servono più passi: qui una distanza minore ha un rango migliore. Se nessun centro è raggiungibile, non si assegna un rango. |
