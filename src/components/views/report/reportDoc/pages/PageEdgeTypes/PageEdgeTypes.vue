@@ -33,8 +33,8 @@ const EDGE_TYPES_CONFIG = [
     labelColor: "text-accent",
     barColor: "bg-accent",
     types: [
-      { id: "typeI", label: "Scelte reciproche" },
-      { id: "typeII", label: "Scelte non reciproche" },
+      { id: "typeI", label: "T1 Scelte reciproche" },
+      { id: "typeII", label: "T2 Scelte non reciproche" },
     ],
   },
   {
@@ -43,7 +43,7 @@ const EDGE_TYPES_CONFIG = [
     borderColor: "border-orange-800",
     labelColor: "text-orange-800",
     barColor: "bg-orange-800",
-    types: [{ id: "typeIII", label: "Rifiuti non reciproci" }],
+    types: [{ id: "typeIII", label: "T3 Rifiuti non reciproci" }],
   },
   {
     id: "problematic",
@@ -52,10 +52,10 @@ const EDGE_TYPES_CONFIG = [
     labelColor: "text-reject",
     barColor: "bg-reject",
     types: [
-      { id: "typeIV", label: "Rifiuti reciproci" },
-      { id: "typeV", label: "Scelte contraccambiate da rifiuti" },
-      { id: "typeVI", label: "Rifiuti contraccambiati da scelte" },
-      { id: "typeVII", label: "Scelte e rifiuti insieme" },
+      { id: "typeIV", label: "T4 Rifiuti reciproci" },
+      { id: "typeV", label: "T5 Scelte contraccambiate da rifiuti" },
+      { id: "typeVI", label: "T6 Rifiuti contraccambiati da scelte" },
+      { id: "typeVII", label: "T7 Scelte e rifiuti insieme" },
     ],
   },
 ];
@@ -99,9 +99,9 @@ function toDisplayEdges(edges) {
     </template>
 
     <template #default>
-      <div class="flex h-full flex-col gap-[6mm] overflow-hidden">
+      <div class="flex h-full flex-col gap-[2.5mm] overflow-hidden">
         <section v-for="category in categories" :key="category.id" class="shrink-0 pl-[1mm]">
-          <header class="flex items-baseline justify-between border-b border-line pb-[2mm]">
+          <header class="flex items-baseline justify-between border-b border-line">
             <h3
               class="inline-flex items-center gap-[1.5mm] font-mono text-[9pt] font-semibold tracking-[0.08em] uppercase"
               :class="category.labelColor"
@@ -118,19 +118,15 @@ function toDisplayEdges(edges) {
           </header>
 
           <div class="pt-[1.5mm]">
-            <div
-              v-for="type in category.types"
-              :key="type.id"
-              class="pt-[2.5mm] first:pt-0 mb-[1.5mm]"
-            >
+            <div v-for="type in category.types" :key="type.id" class="first:pt-0 mb-[1.5mm]">
               <div v-if="type.edges.length">
                 <div class="flex items-baseline justify-between">
                   <p class="font-mono text-[8pt] font-medium text-muted">
-                    {{ type.edges.length }} {{ type.label }}
+                    {{ type.label }}: {{ type.edges.length }}
                   </p>
                 </div>
 
-                <div v-if="type.edges.length" class="mt-[1.5mm] flex flex-wrap gap-[1.5mm]">
+                <div class="mt-[1.5mm] flex flex-wrap gap-[1.5mm] pb-3">
                   <span
                     v-for="edge in type.edges"
                     :key="edge.id"
@@ -141,9 +137,7 @@ function toDisplayEdges(edges) {
                 </div>
               </div>
               <div v-else>
-                <p class="pt-[2mm] font-mono text-[9pt] text-muted italic">
-                  Nessun legame di tipo: {{ type.label.toLowerCase() }}
-                </p>
+                <p class="font-mono text-[8pt] font-medium text-muted">{{ type.label }}: 0</p>
               </div>
             </div>
           </div>
