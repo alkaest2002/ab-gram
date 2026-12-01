@@ -23,42 +23,43 @@ import BasePage from "../BasePage.vue";
 // sorted alphabetically by code below.
 const GLOSSARY = [
   // Moreno individual indices.
-  { label: "GP", extended: "Scelte espresse" },
-  { label: "RP", extended: "Scelte ricevute" },
-  { label: "MP", extended: "Scelte reciproche" },
-  { label: "GR", extended: "Rifiuti espressi" },
-  { label: "RR", extended: "Rifiuti ricevuti" },
-  { label: "MR", extended: "Rifiuti reciproci" },
-  { label: "BNS", extended: "Bonus (scelte ricevute)" },
-  { label: "MLS", extended: "Malus (rifiuti ricevuti)" },
-  { label: "IM", extended: "Impatto: RP + RR" },
-  { label: "BL", extended: "Bilancio: RP - RR" },
-  { label: "EI", extended: "Espressività: GP + GR" },
-  { label: "OR", extended: "Orientamento: GP - GR" },
   { label: "AI", extended: "Indice di affiliazione: BL + OR" },
+  { label: "BL", extended: "Bilancio: RP - RR" },
+  { label: "BNS", extended: "Bonus (scelte ricevute)" },
+  { label: "EI", extended: "Espressività: GP + GR" },
+  { label: "GP", extended: "Scelte espresse" },
+  { label: "GR", extended: "Rifiuti espressi" },
   { label: "II", extended: "Indice di influenza: RP + MP" },
+  { label: "IM", extended: "Impatto: RP + RR" },
+  { label: "MLS", extended: "Malus (rifiuti ricevuti)" },
+  { label: "MP", extended: "Scelte reciproche" },
+  { label: "MR", extended: "Rifiuti reciproci" },
+  { label: "OR", extended: "Orientamento: GP - GR" },
+  { label: "RP", extended: "Scelte ricevute" },
+  { label: "RR", extended: "Rifiuti ricevuti" },
 
   // Individual SNA metrics.
   { label: "BC", extended: "Centralità di ponte" },
-  { label: "CN", extended: "Numero di coreness (rete delle scelte)" },
-  { label: "LC", extended: "Coefficiente di clustering locale (rete delle scelte)" },
-  { label: "DG", extended: "Centralità di grado (rete delle scelte)" },
-  { label: "CL", extended: "Centralità di vicinanza in entrata (rete delle scelte)" },
   { label: "BD", extended: "Centralità di vicinanza in uscita (rete delle scelte)" },
   { label: "BT", extended: "Centralità di intermediazione (rete delle scelte)" },
-  { label: "PK", extended: "Centralità di PageRank (rete delle scelte)" },
+  { label: "CL", extended: "Centralità di vicinanza in entrata (rete delle scelte)" },
+  { label: "CN", extended: "Numero di coreness (rete delle scelte)" },
+  { label: "DG", extended: "Centralità di grado (rete delle scelte)" },
   { label: "HA", extended: "HITS autorità (rete delle scelte)" },
   { label: "HU", extended: "HITS hub (rete delle scelte)" },
+  { label: "LC", extended: "Coefficiente di clustering locale (rete delle scelte)" },
+  { label: "PC", extended: "Distanza minima da un nodo centrale lungo la direzione delle scelte" },
+  { label: "PK", extended: "Centralità di PageRank (rete delle scelte)" },
 
   // SNA structures.
+  { label: "CLQ", extended: "Clique (rete delle scelte)" },
   { label: "DYA", extended: "Diadi asimmetriche (rete delle scelte)" },
   { label: "DYS", extended: "Diadi simmetriche (rete delle scelte)" },
-  { label: "CLQ", extended: "Clique (rete delle scelte)" },
-  { label: "WCC", extended: "Componenti debolmente connesse (rete delle scelte)" },
+  { label: "LDN", extended: "Comunità di Leiden (rete delle scelte)" },
+  { label: "LVN", extended: "Comunità di Louvain (rete delle scelte)" },
   { label: "SCC", extended: "Componenti fortemente connesse (rete delle scelte)" },
   { label: "SCM", extended: "Componenti fortemente connesse e reciproche (rete delle scelte)" },
-  { label: "LVN", extended: "Comunità di Louvain (rete delle scelte)" },
-  { label: "LDN", extended: "Comunità di Leiden (rete delle scelte)" },
+  { label: "WCC", extended: "Componenti debolmente connesse (rete delle scelte)" },
 
   // Edge types.
   { label: "T1", extended: "Scelte reciproche" },
@@ -97,7 +98,7 @@ const entries = [...GLOSSARY].sort((a, b) =>
         <div
           v-for="entry in entries"
           :key="entry.label"
-          class="flex items-center gap-[2mm] py-[.7mm] border-b border-line last:border-b-0"
+          class="flex items-center gap-[2mm] py-[.5mm] border-b border-line last:border-b-0"
         >
           <dt
             class="w-[8mm] shrink-0 whitespace-nowrap font-mono text-[9pt] font-semibold tracking-[0.06em] text-ink"
