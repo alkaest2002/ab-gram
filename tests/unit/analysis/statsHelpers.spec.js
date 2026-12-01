@@ -2,7 +2,26 @@
 // SPDX-License-Identifier: MIT
 
 import { expect, it } from "vite-plus/test";
-import { formatValue } from "@/analysis/common/statsHelpers";
+import { formatValue, readMemberIndex, readMetricIndex } from "@/analysis/common/statsHelpers";
+import snaMetrics from "../../fixtures/snaMetrics.json";
+
+it.each([
+  ["A", 0],
+  ["F", 5],
+  ["K", 10],
+  ["L", -1],
+])("reads the member row for %s", (id, expected) => {
+  expect(readMemberIndex(snaMetrics, id)).toBe(expected);
+});
+
+it.each([
+  ["inDegreeCentrality", 0],
+  ["PageRank", 3],
+  ["proximityToCentralNodes", 12],
+  ["pageRank", -1],
+])("reads the metric column for %s", (id, expected) => {
+  expect(readMetricIndex(snaMetrics, id)).toBe(expected);
+});
 
 it.each([
   [0.2564, ".256"],
