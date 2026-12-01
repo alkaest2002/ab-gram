@@ -52,6 +52,8 @@ const computeMorenoGroupLevelMetrics = (adjLikes, adjDislikes) => {
     positiveReciprocity: groupMetrics.computePositiveReciprocity(adjLikes),
     negativeReciprocity: groupMetrics.computeNegativeReciprocity(adjDislikes),
   };
+
+  // Ensure the returned row is in the same order as `GROUP_LEVEL_METRIC_KEYS`.
   return np.array([GROUP_LEVEL_METRIC_KEYS.map((key) => values[key])]);
 };
 
@@ -90,49 +92,24 @@ const computeIndividualLevelMetrics = (adjLikes, adjDislikes, members) => {
   const gr = individualMetrics.computeGivenNegative(adjDislikes);
   const mp = individualMetrics.computeMutualPositive(adjLikes);
   const mr = individualMetrics.computeMutualNegative(adjDislikes);
-  const impact = individualMetrics.computeImpact(rp, rr);
-  const balance = individualMetrics.computeBalance(rp, rr);
-  const expressivity = individualMetrics.computeExpressivity(gp, gr);
-  const orientation = individualMetrics.computeOrientation(gp, gr);
-  const affiliation = individualMetrics.computeAffiliation(balance, orientation);
-  const influence = individualMetrics.computeInfluence(rp, mp);
-  const { status: sociometricStatus, impactThresholds } = computeSociometricStatus(
-    rp,
-    rr,
-    expressivity,
-    impact,
-  );
+  const im = individualMetrics.computeImpact(rp, rr);
+  const bl = individualMetrics.computeBalance(rp, rr);
+  const ei = individualMetrics.computeExpressivity(gp, gr);
+  const or = individualMetrics.computeOrientation(gp, gr);
+  const ai = individualMetrics.computeAffiliation(bl, or);
+  const ii = individualMetrics.computeInfluence(rp, mp);
+  const { status: ss, impactThresholds } = computeSociometricStatus(rp, rr, ei, im);
 
   // Bonus/malus depend on the order of the preference lists, which the 0/1
   // adjacency matrices do not retain, so they are derived from `members`.
-  const bonus = individualMetrics.computeReceivedPreferenceScore(
-    members,
-    "likes",
-    MAX_MEMBERS_COUNT,
-  );
-  const malus = individualMetrics.computeReceivedPreferenceScore(
+  const bns = individualMetrics.computeReceivedPreferenceScore(members, "likes", MAX_MEMBERS_COUNT);
+  const mls = individualMetrics.computeReceivedPreferenceScore(
     members,
     "dislikes",
     MAX_MEMBERS_COUNT,
   );
 
-  const values = {
-    rp,
-    rr,
-    gp,
-    gr,
-    mp,
-    mr,
-    im: impact,
-    bl: balance,
-    ei: expressivity,
-    or: orientation,
-    ai: affiliation,
-    ii: influence,
-    ss: sociometricStatus,
-    bns: bonus,
-    mls: malus,
-  };
+  const values = { rp, rr, gp, gr, mp, mr, im, bl, ei, or, ai, ii, ss, bns, mls };
   return {
     rawValues: np.column_stack(INDIVIDUAL_LEVEL_METRIC_KEYS.map((key) => values[key])),
     impactThresholds,
