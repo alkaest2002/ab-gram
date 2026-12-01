@@ -29,7 +29,7 @@ const props = defineProps({
 // --- Composables --------
 
 // --- Computed -----------
-const distribution = computed(() => {
+const rankDistributions = computed(() => {
   const metrics = getMetrics(MEMBER_REPORT_METRIC_IDS).map(buildMetricRow);
   return { metrics, rankShades: buildRankShades(metrics) };
 });
@@ -90,7 +90,7 @@ function buildRankShades(metrics) {
       <!-- Rank distribution by metric -->
       <ol class="space-y-[2mm] mt-3">
         <li
-          v-for="metric in distribution.metrics"
+          v-for="metric in rankDistributions.metrics"
           :key="metric.label"
           class="flex items-center gap-[2mm] border-b border-line pb-[2mm]"
         >
@@ -100,7 +100,7 @@ function buildRankShades(metrics) {
               v-for="(rank, index) in metric.ranks"
               :key="index"
               :rank="rank"
-              :rank-shades="distribution.rankShades"
+              :rank-shades="rankDistributions.rankShades"
             />
             <span v-if="!metric.ranks.length" class="text-[8pt] text-muted"
               >Nessun rango disponibile</span
