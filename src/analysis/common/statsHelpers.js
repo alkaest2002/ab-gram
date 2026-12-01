@@ -135,7 +135,10 @@ export function mulberry32(seed) {
  * @returns {import("numpy-ts").NDArray} Matrix of 1-based ranks aligned with `values`.
  */
 export const rankMetricColumns = (values, metricRecords) => {
+  // If the input is empty, return an empty array with the same shape.
   if (values.size === 0) return computeRankedScores(values);
+
+  // Stack every metric as a column, keeping the numpy array until export.
   return np.column_stack(
     metricRecords.map(({ rankDirection }, index) =>
       rankDirection === null
