@@ -11,7 +11,7 @@ import { computed } from "vue";
 import {
   readMemberIndex,
   readMetricIndex,
-  readRaw,
+  readRawScore,
   formatValue,
 } from "@/analysis/common/statsHelpers";
 import { STATUS_UI } from "@/utils/report/sociometricStatusUI";
@@ -44,7 +44,7 @@ const sociometricStatus = computed(() => {
   const metricIndex = readMetricIndex(metrics, statusMetric.id);
   if (memberIndex < 0 || metricIndex < 0) return null;
 
-  const code = Number(readRaw(metrics, memberIndex, metricIndex));
+  const code = Number(readRawScore(metrics, memberIndex, metricIndex));
   const config = STATUS_UI[code];
   if (!config) return null;
 
@@ -59,14 +59,14 @@ const receivedLikesScore = computed(() => {
   const metrics = props.morenoMetrics;
   const memberIndex = readMemberIndex(metrics, props.memberId);
   const metricIndex = readMetricIndex(metrics, bonusMetric.id);
-  return Number(readRaw(metrics, memberIndex, metricIndex));
+  return Number(readRawScore(metrics, memberIndex, metricIndex));
 });
 
 const receivedDislikesScore = computed(() => {
   const metrics = props.morenoMetrics;
   const memberIndex = readMemberIndex(metrics, props.memberId);
   const metricIndex = readMetricIndex(metrics, malusMetric.id);
-  return Number(readRaw(metrics, memberIndex, metricIndex));
+  return Number(readRawScore(metrics, memberIndex, metricIndex));
 });
 
 // --- Watchers -----------

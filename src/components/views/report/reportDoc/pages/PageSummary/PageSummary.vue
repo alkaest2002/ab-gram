@@ -11,8 +11,8 @@ import { computed, ref } from "vue";
 import {
   readMemberIndex,
   readMetricIndex,
-  readRaw,
-  readRank,
+  readRawScore,
+  readRankScore,
 } from "@/analysis/common/statsHelpers";
 
 import SummaryRow from "./SummaryRow.vue";
@@ -124,15 +124,15 @@ function buildCard(member) {
   // Moreno metrics are used only to read the sociometric status code, bonus, and malus.
   const morenoIndex = readMemberIndex(props.morenoMetrics, member.id);
   const statusIndex = readMetricIndex(props.morenoMetrics, statusMetric.id);
-  const statusCode = readRaw(props.morenoMetrics, morenoIndex, statusIndex);
+  const statusCode = readRawScore(props.morenoMetrics, morenoIndex, statusIndex);
   const status = STATUS_UI[statusCode] ?? STATUS_UI["NaN"];
 
-  const bonus = readRaw(
+  const bonus = readRawScore(
     props.morenoMetrics,
     morenoIndex,
     readMetricIndex(props.morenoMetrics, bonusMetric.id),
   );
-  const malus = readRaw(
+  const malus = readRawScore(
     props.morenoMetrics,
     morenoIndex,
     readMetricIndex(props.morenoMetrics, malusMetric.id),
@@ -142,7 +142,7 @@ function buildCard(member) {
   const snaIndex = readMemberIndex(props.snaMetrics, member.id);
   const metrics = centralityMetrics.map(({ label, id }) => {
     const metricIndex = readMetricIndex(props.snaMetrics, id);
-    const rank = readRank(props.snaMetrics, snaIndex, metricIndex);
+    const rank = readRankScore(props.snaMetrics, snaIndex, metricIndex);
     return { label, active: rank === 1 || rank === 2 || rank === 3, isFirst: rank === 1 };
   });
 

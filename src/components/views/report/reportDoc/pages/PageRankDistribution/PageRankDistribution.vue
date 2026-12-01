@@ -6,7 +6,7 @@
 <script setup>
 // --- Imports ------------
 import { computed } from "vue";
-import { readMetricIndex, readRank } from "@/analysis/common/statsHelpers";
+import { readMetricIndex, readRankScore } from "@/analysis/common/statsHelpers";
 import BasePage from "../BasePage.vue";
 import RankCircle from "./RankCircle.vue";
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
@@ -46,7 +46,7 @@ function buildMetricRow({ id, label, source }) {
   // Count members per rank; missing ranks are grouped under a dash.
   const memberCountsByRank = new Map();
   (metrics.ids ?? []).forEach((_, memberIndex) => {
-    const rank = readRank(metrics, memberIndex, metricIndex);
+    const rank = readRankScore(metrics, memberIndex, metricIndex);
     const rankLabel = Number.isFinite(rank) ? String(rank) : "-";
     memberCountsByRank.set(rankLabel, (memberCountsByRank.get(rankLabel) ?? 0) + 1);
   });

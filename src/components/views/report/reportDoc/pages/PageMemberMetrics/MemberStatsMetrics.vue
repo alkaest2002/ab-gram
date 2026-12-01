@@ -10,9 +10,9 @@ import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.j
 import {
   readMemberIndex,
   readMetricIndex,
-  readRaw,
-  readRank,
-  readMaxRank,
+  readRawScore,
+  readRankScore,
+  readMaxRankScore,
   formatValue,
 } from "@/analysis/common/statsHelpers";
 
@@ -62,9 +62,9 @@ function buildChip({ id, label, source }) {
 
   return {
     label,
-    raw: readRaw(metrics, memberIndex, metricIndex),
-    rank: readRank(metrics, memberIndex, metricIndex),
-    maxRank: readMaxRank(metrics, metricIndex),
+    raw: readRawScore(metrics, memberIndex, metricIndex),
+    rank: readRankScore(metrics, memberIndex, metricIndex),
+    maxRank: readMaxRankScore(metrics, metricIndex),
   };
 }
 </script>

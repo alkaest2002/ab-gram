@@ -48,7 +48,7 @@ export function readMetricIndex(metric, id) {
  * @param {number} metricIndex
  * @returns {number}
  */
-export function readRaw(metrics, memberIndex, metricIndex) {
+export function readRawScore(metrics, memberIndex, metricIndex) {
   if (memberIndex < 0 || metricIndex < 0) return NaN;
   return metrics?.rawValuesById?.[memberIndex]?.[metricIndex] ?? NaN;
 }
@@ -61,7 +61,7 @@ export function readRaw(metrics, memberIndex, metricIndex) {
  * @param {number} metricIndex
  * @returns {number}
  */
-export function readRank(metrics, memberIndex, metricIndex) {
+export function readRankScore(metrics, memberIndex, metricIndex) {
   if (memberIndex < 0 || metricIndex < 0) return NaN;
   return metrics?.rankedValuesById?.[memberIndex]?.[metricIndex] ?? NaN;
 }
@@ -74,7 +74,7 @@ export function readRank(metrics, memberIndex, metricIndex) {
  * @param {number} metricIndex
  * @returns {number}
  */
-export function readMaxRank(metrics, metricIndex) {
+export function readMaxRankScore(metrics, metricIndex) {
   const column = metrics?.rankedValuesByMetric?.[metricIndex] ?? [];
   const ranks = column.filter(Number.isFinite);
   return ranks.length ? Math.max(...ranks) : NaN;
