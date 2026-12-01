@@ -255,3 +255,50 @@ export const computeValenteFujimotoBridging = (graph) => {
 
   return scores;
 };
+
+/**
+ * Compute the fewest directed hops from each node to any central node.
+ * Each metric contributes up to three centers with the highest finite scores;
+ * ties are broken by graph node order.
+ *
+ * For the set of selected centers $C$, let $d_G(v,c)$ be the directed shortest-path
+ * length from $v$ to $c$ (infinite if unreachable). The reported distance is
+ *
+ * $$ D_C(v) = \begin{cases}
+ *   \min_{c \in C} d_G(v,c) & \text{if some center is reachable from } v, \\
+ *   \mathrm{NaN} & \text{otherwise.}
+ * \end{cases} $$
+ *
+ * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
+ * @param {Array<Record<string, number>>} centralityScores - One node ID to score map per metric.
+ * @returns {Record<string, number>} Distance by node ID: 0 for centers, NaN if no center is reachable.
+ */
+export const computeProximityToCentralNodes = (graph, centralityScores) => {
+  const nodes = graph.nodes();
+  // The cutoff is per metric, not global. Stable sorting breaks ties in graph node order.
+  const centers = new Set(
+    centralityScores.flatMap((scores) =>
+      nodes
+        .filter((node) => Number.isFinite(scores[node]))
+        .sort((a, b) => scores[b] - scores[a])
+        .slice(0, 3),
+    ),
+  );
+
+  // Start all centers at distance zero so the first visit gives the minimum over all centers.
+  const queue = [...centers];
+  const distances = new Map(queue.map((node) => [node, 0]));
+
+  // Follow incoming edges: if u → v, then u can reach the same center as v in one more hop.
+  for (let i = 0; i < queue.length; i++) {
+    const node = queue[i];
+    for (const predecessor of graph.inNeighbors(node)) {
+      if (distances.has(predecessor)) continue;
+      distances.set(predecessor, distances.get(node) + 1);
+      queue.push(predecessor);
+    }
+  }
+
+  // An unvisited node has no path to any center, including when no metric has a finite score.
+  return Object.fromEntries(nodes.map((node) => [node, distances.get(node) ?? NaN]));
+};
