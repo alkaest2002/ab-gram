@@ -96,71 +96,24 @@ function hasAllCharacters(needle, haystackCharCounts) {
 }
 
 /**
- * Compute Levenshtein distance (edit distance) between two strings.
- * Lower is better; 0 = exact match.
- * One row of the distance matrix is kept, so the extra space is O(min(a, b)).
- * If the minimum of a row already exceeds `threshold`, the function returns
- * `threshold + 1` instead of the true distance: the caller only tests
- * `distance <= threshold`.
- *
- * @param {string} a
- * @param {string} b
- * @param {number} [threshold=Infinity] - Stop once the distance is known to exceed this.
- * @returns {number}
- */
-function editDistance(a, b, threshold = Infinity) {
-  // Swap so we iterate over the shorter string
-  let short = a;
-  let long = b;
-  if (short.length > long.length) {
-    [short, long] = [long, short];
-  }
-
-  let prev = Array(short.length + 1)
-    .fill(0)
-    .map((_, i) => i);
-  let curr = Array(short.length + 1).fill(0);
-
-  for (let j = 1; j <= long.length; j++) {
-    curr[0] = j;
-    let rowMin = j; // Track minimum in current row for early termination
-
-    for (let i = 1; i <= short.length; i++) {
-      const cost = short[i - 1] === long[j - 1] ? 0 : 1;
-      curr[i] = Math.min(
-        curr[i - 1] + 1, // insertion
-        prev[i] + 1, // deletion
-        prev[i - 1] + cost, // substitution
-      );
-      rowMin = Math.min(rowMin, curr[i]);
-    }
-
-    // Early termination: if minimum in row exceeds threshold, no way to recover
-    if (rowMin > threshold) return threshold + 1;
-
-    [prev, curr] = [curr, prev];
-  }
-
-  return prev[short.length];
-}
-
-/**
  * Rank a single name against the query. Lower is better; `null` means no match.
- * Scoring hierarchy (lower is better):
  *
  * - 0 / 0.5: the query is a substring, at a word boundary or mid-word.
  * - 2–3.8: ordered subsequence. A mid-word start adds 0.3; gaps add 0.05 each,
  *   capped at 1.5.
  * - 4: every query character is present, ignoring order.
- * - 5+: smallest per-word edit distance that stays within 40% of the longer word.
  *
- * `useGroupSearchMembers` only calls this after the name has already passed the
- * character-count filter, so the edit-distance branch never admits a substitution
- * or a missing character into the public results. The counts argument is computed
- * once per name by that caller.
+ * A missing or substituted character is not a match. A substring or
+ * subsequence match already implies every character is present, so the
+ * character-count check is only needed for the final, order-free tier.
+ * The counts argument is computed once per name by the caller.
+ *
+ * Scores are rounded to two decimals so that sums such as `2 + 0.3 + gaps * 0.05`
+ * compare equal when they should, instead of differing by floating-point noise.
+ *
  * @param {string} normalizedName
  * @param {string} normalizedTerm
- * @param {Map<string, number>} nameCharCounts - Pre-computed character counts from normalizedName
+ * @param {Map<string, number>} nameCharCounts - Character counts of `normalizedName`.
  * @returns {number | null}
  */
 function scoreNormalizedName(normalizedName, normalizedTerm, nameCharCounts) {
@@ -178,39 +131,12 @@ function scoreNormalizedName(normalizedName, normalizedTerm, nameCharCounts) {
   if (info) {
     const boundaryBonus = info.startsAtWordBoundary ? 0 : 0.3;
     const gapPenalty = Math.min(info.gaps * 0.05, 1.5);
-    return 2 + boundaryBonus + gapPenalty;
+    return Math.round((2 + boundaryBonus + gapPenalty) * 100) / 100;
   }
 
-  // Every character present, order ignored. Counts were computed with the name.
+  // Every character present, order ignored.
   if (hasAllCharacters(normalizedTerm, nameCharCounts)) {
     return 4;
-  }
-
-  // Typo tolerance: edit distance between query words and name words.
-  // `editDistance` stops once a pair is known to miss its own threshold.
-  const termWords = normalizedTerm.split(" ").filter(Boolean);
-  const nameWords = normalizedName.split(" ");
-
-  let bestDistance = Infinity;
-
-  for (const termWord of termWords) {
-    for (const nameWord of nameWords) {
-      // Calculate threshold: 40% of the longer word's length
-      const threshold = Math.max(termWord.length, nameWord.length) * 0.4;
-
-      // A distance already within this pair's allowance cannot be beaten by it,
-      // so the pair is skipped. A stricter pair (smaller threshold) is still tried.
-      if (bestDistance <= threshold) continue;
-
-      const distance = editDistance(termWord, nameWord, threshold);
-      if (distance <= threshold) {
-        bestDistance = Math.min(bestDistance, distance);
-      }
-    }
-  }
-
-  if (bestDistance < Infinity) {
-    return 5 + bestDistance * 0.1;
   }
 
   return null;
@@ -218,12 +144,16 @@ function scoreNormalizedName(normalizedName, normalizedTerm, nameCharCounts) {
 
 /**
  * Search group members by normalized substring, ordered subsequence, or
- * unordered character match. Candidates must contain every query character;
- * the scoring helper's edit-distance fallback therefore does not broaden the
- * public result set to substitutions or missing characters.
+ * unordered character match. A name that is missing a query character, or that
+ * has one too few of a repeated character, is excluded. A substitution is not
+ * a match.
  *
  * Unaccented query letters match accented names, but explicitly accented
  * letters must occur with the same accent and multiplicity in the name.
+ *
+ * Results are ordered by score, then by normalized name length (shorter
+ * first), then by `localeCompare` on the normalized name. Members that still
+ * tie keep their original order, because `Array.prototype.sort` is stable.
  *
  * @param {import('vue').Ref<Array<{ id: string, name: string }>>} members
  * @returns {{
@@ -254,54 +184,38 @@ export function useGroupSearchMembers(members) {
     const normalizedTerm = normalizeForSearch(term);
     const requiredAccents = charCounts(accentedLetters(term));
 
-    // Single-pass scoring, filtering, and sorting
+    // Single-pass scoring and filtering, then a multi-key sort
     const scored = normalizedCache.value
       .reduce(
         /**
-         * @param {Array<{ member: { id: string, name: string }, compositeScore: number }>} results
+         * @param {Array<{ member: { id: string, name: string }, score: number, length: number, normalized: string }>} results
          */
         (results, entry) => {
-          // Initial check: exclude names that do not contain every query
-          // character before running the scoring mechanism.
+          // Exclude names that lack a required accented letter before scoring.
           for (const [letter, count] of requiredAccents) {
             if ((entry.accents.get(letter) ?? 0) < count) return results;
           }
-          if (!hasAllCharacters(normalizedTerm, entry.charCounts)) {
-            return results;
-          }
 
-          // Score the name against the normalized term
-          const primaryScore = scoreNormalizedName(
-            entry.normalized,
-            normalizedTerm,
-            entry.charCounts,
-          );
+          const score = scoreNormalizedName(entry.normalized, normalizedTerm, entry.charCounts);
 
-          // Early termination: skip entries that don't match at all
-          if (primaryScore === null) return results;
-
-          // Substring hits (score ≤ 1) outrank every weaker match. Shorter names
-          // rank slightly ahead of an equal score; the first character only breaks
-          // remaining ties, in code-unit order, not as a locale sort.
-          const isExactMatch = primaryScore <= 1;
-          const nameLengthPenalty = entry.normalized.length * 0.001;
-
-          const compositeScore =
-            primaryScore +
-            (isExactMatch ? -1000 : 0) +
-            nameLengthPenalty +
-            entry.normalized.charCodeAt(0) / 10000;
+          // No match at all
+          if (score === null) return results;
 
           results.push({
             member: entry.member,
-            compositeScore,
+            score,
+            length: entry.normalized.length,
+            normalized: entry.normalized,
           });
 
           return results;
         },
-        /** @type {Array<{ member: { id: string, name: string }, compositeScore: number }>} */ ([]),
+        /** @type {Array<{ member: { id: string, name: string }, score: number, length: number, normalized: string }>} */ ([]),
       )
-      .sort((a, b) => a.compositeScore - b.compositeScore);
+      .sort(
+        (a, b) =>
+          a.score - b.score || a.length - b.length || a.normalized.localeCompare(b.normalized),
+      );
 
     return scored.map((entry) => entry.member);
   });

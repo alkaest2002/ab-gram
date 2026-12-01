@@ -173,6 +173,85 @@ describe("useGroupSearchMembers", () => {
     expect(ids(filteredMembers)).toEqual(["alice", "pierpaolo", "carol"]);
   });
 
+  it("rejects a missing letter and still accepts an unordered spread of the same letters", () => {
+    const { query, filteredMembers } = setup([
+      { id: "anna", name: "Anna" },
+      { id: "anxa", name: "Anxa Brian" },
+    ]);
+
+    // "annx" is neither a substring nor a subsequence of "Anxa Brian", but
+    // every letter is present (the second "n" comes from "Brian"). "Anna"
+    // has no "x", so it is excluded. A closer typo is not ranked in.
+    query.value = "annx";
+
+    expect(ids(filteredMembers)).toEqual(["anxa"]);
+  });
+
+  it("requires a repeated query letter as many times as it was typed", () => {
+    const { query, filteredMembers } = setup([
+      { id: "bob", name: "Bob" },
+      { id: "bobby", name: "Bobby" },
+    ]);
+
+    query.value = "bbb";
+
+    expect(ids(filteredMembers)).toEqual(["bobby"]);
+  });
+
+  it("requires every word's letters, not a match against one word", () => {
+    const { query, filteredMembers } = setup([
+      { id: "alice", name: "Alice" },
+      { id: "both", name: "Alice Bob" },
+    ]);
+
+    query.value = "alice bob";
+
+    expect(ids(filteredMembers)).toEqual(["both"]);
+  });
+
+  it("ignores punctuation and repeated spaces in both the query and the name", () => {
+    const { query, filteredMembers } = setup([{ id: "pierpaolo", name: "Pierpaolo  Calanna" }]);
+
+    query.value = "pierpaolo, calanna";
+
+    expect(ids(filteredMembers)).toEqual(["pierpaolo"]);
+  });
+
+  it("ranks a boundary substring ahead of a mid-word one, then a subsequence, then an unordered match", () => {
+    const { query, filteredMembers } = setup([
+      { id: "unordered", name: "La" },
+      { id: "subsequence", name: "Carla" },
+      { id: "midword", name: "Palace" },
+      { id: "boundary", name: "Alan" },
+    ]);
+
+    query.value = "al";
+
+    expect(ids(filteredMembers)).toEqual(["boundary", "midword", "subsequence", "unordered"]);
+  });
+
+  it("ranks the shorter name first when two matches score the same", () => {
+    const { query, filteredMembers } = setup([
+      { id: "long", name: "Alanzo" },
+      { id: "short", name: "Alan" },
+    ]);
+
+    query.value = "al";
+
+    expect(ids(filteredMembers)).toEqual(["short", "long"]);
+  });
+
+  it("requires an explicit accent as many times as it was typed", () => {
+    const { query, filteredMembers } = setup([
+      { id: "one", name: "Àgata" },
+      { id: "two", name: "Àgàta" },
+    ]);
+
+    query.value = "àà";
+
+    expect(ids(filteredMembers)).toEqual(["two"]);
+  });
+
   it("reacts to query changes", () => {
     const { query, filteredMembers } = setup();
 
