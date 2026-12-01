@@ -23,7 +23,7 @@ import BasePage from "../BasePage.vue";
 // labels that are already spelled out in the report are omitted. Entries are
 // sorted alphabetically by code below.
 const GLOSSARY = [
-  // Moreno and SNA metrics.
+  // Get metrics with labels.
   ...getMetrics().filter(({ label }) => label),
 
   // SNA structures.
