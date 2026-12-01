@@ -54,6 +54,22 @@ export function readRawScore(metrics, memberIndex, metricIndex) {
 }
 
 /**
+ * Look up a raw score by member and metric ID.
+ *
+ * @param {{ ids?: (string | number)[], metrics?: string[], rawValuesById?: number[][] } | null} metrics
+ * @param {string | number} memberId - Member ID identifying the row.
+ * @param {string} metricId - Metric key identifying the column.
+ * @returns {number} The raw score, or NaN if either ID or the cell is missing.
+ */
+export function rawScoreById(metrics, memberId, metricId) {
+  return readRawScore(
+    metrics,
+    readMemberIndex(metrics, memberId),
+    readMetricIndex(metrics, metricId),
+  );
+}
+
+/**
  * Rank value at a member/metric cell, returning NaN when the cell is missing.
  *
  * @param {{ rankedValuesById?: number[][] } | null} metrics

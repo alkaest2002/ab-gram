@@ -2,7 +2,12 @@
 // SPDX-License-Identifier: MIT
 
 import { expect, it } from "vite-plus/test";
-import { formatValue, readMemberIndex, readMetricIndex } from "@/analysis/common/statsHelpers";
+import {
+  formatValue,
+  rawScoreById,
+  readMemberIndex,
+  readMetricIndex,
+} from "@/analysis/common/statsHelpers";
 import snaMetrics from "../../fixtures/snaMetrics.json";
 
 it.each([
@@ -21,6 +26,12 @@ it.each([
   ["pageRank", -1],
 ])("reads the metric column for %s", (id, expected) => {
   expect(readMetricIndex(snaMetrics, id)).toBe(expected);
+});
+
+it("reads a raw score by member and metric ID", () => {
+  expect(rawScoreById(snaMetrics, "F", "PageRank")).toBe(snaMetrics.rawValuesById[5][3]);
+  expect(rawScoreById(snaMetrics, "missing", "PageRank")).toBeNaN();
+  expect(rawScoreById(snaMetrics, "F", "missing")).toBeNaN();
 });
 
 it.each([

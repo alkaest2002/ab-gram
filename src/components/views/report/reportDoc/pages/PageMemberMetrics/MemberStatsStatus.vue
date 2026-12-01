@@ -12,6 +12,7 @@ import {
   readMemberIndex,
   readMetricIndex,
   readRawScore,
+  rawScoreById,
   formatValue,
 } from "@/analysis/common/statsHelpers";
 import { STATUS_UI } from "@/utils/report/sociometricStatusUI";
@@ -55,19 +56,13 @@ const sociometricStatus = computed(() => {
   };
 });
 
-const receivedLikesScore = computed(() => {
-  const metrics = props.morenoMetrics;
-  const memberIndex = readMemberIndex(metrics, props.memberId);
-  const metricIndex = readMetricIndex(metrics, bonusMetric.id);
-  return Number(readRawScore(metrics, memberIndex, metricIndex));
-});
+const receivedLikesScore = computed(() =>
+  Number(rawScoreById(props.morenoMetrics, props.memberId, bonusMetric.id)),
+);
 
-const receivedDislikesScore = computed(() => {
-  const metrics = props.morenoMetrics;
-  const memberIndex = readMemberIndex(metrics, props.memberId);
-  const metricIndex = readMetricIndex(metrics, malusMetric.id);
-  return Number(readRawScore(metrics, memberIndex, metricIndex));
-});
+const receivedDislikesScore = computed(() =>
+  Number(rawScoreById(props.morenoMetrics, props.memberId, malusMetric.id)),
+);
 
 // --- Watchers -----------
 

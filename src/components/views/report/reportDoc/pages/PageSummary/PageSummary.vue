@@ -11,7 +11,7 @@ import { computed, ref } from "vue";
 import {
   readMemberIndex,
   readMetricIndex,
-  readRawScore,
+  rawScoreById,
   readRankScore,
 } from "@/analysis/common/statsHelpers";
 
@@ -122,27 +122,16 @@ function compareStatus(a, b) {
 
 function buildCard(member) {
   // Moreno metrics are used only to read the sociometric status code, bonus, and malus.
-  const morenoIndex = readMemberIndex(props.morenoMetrics, member.id);
-  const statusIndex = readMetricIndex(props.morenoMetrics, statusMetric.id);
-  const statusCode = readRawScore(props.morenoMetrics, morenoIndex, statusIndex);
+  const statusCode = rawScoreById(props.morenoMetrics, member.id, statusMetric.id);
   const status = STATUS_UI[statusCode] ?? STATUS_UI["NaN"];
-
-  const bonus = readRawScore(
-    props.morenoMetrics,
-    morenoIndex,
-    readMetricIndex(props.morenoMetrics, bonusMetric.id),
-  );
-  const malus = readRawScore(
-    props.morenoMetrics,
-    morenoIndex,
-    readMetricIndex(props.morenoMetrics, malusMetric.id),
-  );
+  const bonus = rawScoreById(props.morenoMetrics, member.id, bonusMetric.id);
+  const malus = rawScoreById(props.morenoMetrics, member.id, malusMetric.id);
 
   // SNA metrics are used only to read the centrality ranks shown as dots.
-  const snaIndex = readMemberIndex(props.snaMetrics, member.id);
+  const snaMemberIndex = readMemberIndex(props.snaMetrics, member.id);
   const metrics = centralityMetrics.map(({ label, id }) => {
     const metricIndex = readMetricIndex(props.snaMetrics, id);
-    const rank = readRankScore(props.snaMetrics, snaIndex, metricIndex);
+    const rank = readRankScore(props.snaMetrics, snaMemberIndex, metricIndex);
     return { label, active: rank === 1 || rank === 2 || rank === 3, isFirst: rank === 1 };
   });
 
