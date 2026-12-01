@@ -26,24 +26,24 @@ const props = defineProps({
 // --- State --------------
 // SNA structure categories, each paired with the short label used on the page.
 const STRUCTURES_CONFIG = [
-  { key: "asymmetricDyads", label: "DYA" },
-  { key: "symmetricDyads", label: "DYS" },
-  { key: "cliques", label: "CLQ" },
-  { key: "weakComponents", label: "WCC" },
-  { key: "strongComponents", label: "SCC" },
-  { key: "strongComponentsWithReciprocalEdges", label: "SCM" },
-  { key: "louvainCommunities", label: "LVN" },
-  { key: "leidenCommunities", label: "LDN" },
+  { id: "asymmetricDyads", label: "DYA" },
+  { id: "symmetricDyads", label: "DYS" },
+  { id: "cliques", label: "CLQ" },
+  { id: "weakComponents", label: "WCC" },
+  { id: "strongComponents", label: "SCC" },
+  { id: "strongComponentsWithReciprocalEdges", label: "SCM" },
+  { id: "louvainCommunities", label: "LVN" },
+  { id: "leidenCommunities", label: "LDN" },
 ];
 
 // Each structure category exposes its `structures` list, where a structure is a
 // list of member ids. The shares count how many of that category's structures
 // contain the member (`cnt`) and the 0-1 fraction it is present in (`pct`).
-const structureShares = STRUCTURES_CONFIG.map(({ key, label }) => {
-  const list = props.likesStructures?.[key]?.structures ?? [];
+const structureShares = STRUCTURES_CONFIG.map(({ id, label }) => {
+  const list = props.likesStructures?.[id]?.structures ?? [];
   const count = list.filter((structure) => structure.includes(props.memberId)).length;
   const share = list.length === 0 ? 0 : count / list.length;
-  return { key, label, count, share };
+  return { id, label, count, share };
 });
 
 // --- Composables --------
@@ -65,7 +65,7 @@ const structureShares = STRUCTURES_CONFIG.map(({ key, label }) => {
     <div class="grid grid-cols-6 gap-[1mm]">
       <span
         v-for="item in structureShares"
-        :key="item.key"
+        :key="item.id"
         class="flex items-center justify-between rounded border border-line bg-canvas px-[1.25mm] py-[0.6mm]"
       >
         <span class="font-mono text-[9pt] font-medium text-muted">{{ item.label }}</span>
