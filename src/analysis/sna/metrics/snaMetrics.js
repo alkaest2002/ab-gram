@@ -64,7 +64,10 @@ const INDIVIDUAL_LEVEL_METRIC_KEYS = INDIVIDUAL_LEVEL_METRICS.map((metric) => me
  *   group-level metrics.
  */
 const computeGroupLevelMetrics = (graph) => {
+  // Needed upfront to compute derived metrics.
   const mutualEdges = groupMetrics.computeNumberOfMutualEdges(graph);
+
+  //   Compute all group-level metrics in one pass to avoid repeated graph traversals.
   const values = {
     numberOfNodes: groupMetrics.computeNumberOfNodes(graph),
     numberOfEdges: groupMetrics.computeNumberOfEdges(graph),
@@ -126,9 +129,14 @@ const computeIndividualLevelMetrics = (graph) => {
   const bridgingCentrality = individualMetrics.computeValenteFujimotoBridging(graph);
   const localClustering = individualMetrics.computeLocalClustering(graph);
   const coreNumber = individualMetrics.computeCoreNumber(graph);
+  const proximityToCentralNodes = individualMetrics.computeProximityToCentralNodes(graph, [
+    inDegreeCentrality,
+    pageRank,
+    hitsAuthority,
+  ]);
 
   // Map metric keys to the corresponding node-level score objects.
-  const metricByNode = {
+  const metricsByNode = {
     inDegreeCentrality,
     outDegreeCentrality,
     degreeCentrality,
@@ -141,16 +149,12 @@ const computeIndividualLevelMetrics = (graph) => {
     bridgingCentrality,
     localClustering,
     coreNumber,
-    proximityToCentralNodes: individualMetrics.computeProximityToCentralNodes(graph, [
-      degreeCentrality,
-      pageRank,
-      hitsAuthority,
-    ]),
+    proximityToCentralNodes,
   };
 
   // Stack every metric as a column, keeping the numpy array until export.
   const columns = INDIVIDUAL_LEVEL_METRIC_KEYS.map((key) => {
-    const arr = np.array(nodes.map((node) => metricByNode[key][node]));
+    const arr = np.array(nodes.map((node) => metricsByNode[key][node]));
     return arr.round(DECIMAL_PLACES);
   });
 
