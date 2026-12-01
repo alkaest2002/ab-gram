@@ -204,8 +204,7 @@ export const computeValenteFujimotoBridging = (graph) => {
   for (const node of nodes) scores[node] = 0;
   if (nodeCount < 3) return scores;
 
-  // Build a map of outgoing neighbors for each node to avoid repeated graph traversals
-  // in the form of a Map<string, string[]> for fast access to outgoing neighbors.
+  // Outgoing neighbours, once, so each cohesion BFS does not walk the graph API.
   const outgoingNeighbors = new Map(nodes.map((node) => [node, []]));
   graph.forEachEdge((_edge, _attributes, source, target) => {
     if (source !== target) outgoingNeighbors.get(source).push(target);

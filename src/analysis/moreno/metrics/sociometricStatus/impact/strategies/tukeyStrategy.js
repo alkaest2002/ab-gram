@@ -10,10 +10,10 @@ import {
 // Strategy parameters.
 const MIN_MEMBERS = 15;
 const MAX_MEMBERS = 35;
-const K = 1;
+const K = 1; // inner fences (k = 1), not Tukey's outer fences (k = 1.5)
 
 /**
- * Tukey strategy for 7–35 visible members: strict inner fences
+ * Tukey strategy for 15–35 visible members: strict inner fences
  * (Q1 - k*IQR, Q3 + k*IQR) over visible impacts. Values beyond a fence are
  * outliers; cutoffs are the nearest observed values strictly beyond each fence.
  *

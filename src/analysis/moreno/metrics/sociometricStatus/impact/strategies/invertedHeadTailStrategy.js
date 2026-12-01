@@ -7,7 +7,7 @@ import { finalizeSplit } from "@/analysis/moreno/metrics/sociometricStatus/impac
 // Strategy parameters.
 const MIN_MEMBERS = 7;
 const MAX_MEMBERS = 35;
-const MAX_TAIL_SHARE = 0.4;
+const MAX_TAIL_SHARE = 0.4; // mirrored Jiang stop: a low tail this large is no longer a tail
 
 /**
  * Inverted head/tail breaks: recursively split the light-tailed "tail" (values
@@ -33,7 +33,7 @@ const invertedHeadTailBreaks = (sorted) => {
 };
 
 /**
- * Inverted head/tail breaks strategy for 4–35 visible members: recursively
+ * Inverted head/tail breaks strategy for 7–35 visible members: recursively
  * carves the sparse low end, so this votes on the low cutoff and abstains on
  * the high side (high = Infinity).
  *

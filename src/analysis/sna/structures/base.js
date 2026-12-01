@@ -33,8 +33,8 @@ export const filterBySize = (structures) =>
  * `isMutual`. Self-loops are never visited: a member cannot form a
  * relationship with itself.
  *
- * @param {import("graphology").DirectedGraph} graph - The likes graph built by
- *   `createSnaNetwork`.
+ * @param {import("graphology").DirectedGraph} graph - A preference graph built by
+ *   `createSnaNetwork` (likes or dislikes).
  * @param {(source: string, target: string) => void} callback - Called once per
  *   reciprocal, non-loop edge.
  */
@@ -75,5 +75,15 @@ export const sortStructures = (structures) => {
 
 const compareMemberIds = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
-/** Order-independent key for a group of string member IDs. */
+/**
+ * Stable identity of a member group, independent of the order the ids were
+ * collected in.
+ *
+ * Used to collapse the same subgroup when several structure categories report
+ * it. `JSON.stringify` of the sorted ids keeps the key comparable with `Set`
+ * and free of delimiter collisions that a joined string would have.
+ *
+ * @param {Iterable<string>} group - Member ids, in any order.
+ * @returns {string} A key shared by every permutation of `group`.
+ */
 export const memberSetKey = (group) => JSON.stringify([...group].sort(compareMemberIds));

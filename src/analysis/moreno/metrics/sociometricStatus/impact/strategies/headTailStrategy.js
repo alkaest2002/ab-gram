@@ -7,7 +7,7 @@ import { finalizeSplit } from "@/analysis/moreno/metrics/sociometricStatus/impac
 // Strategy parameters.
 const MIN_MEMBERS = 7;
 const MAX_MEMBERS = 35;
-const MAX_HEAD_SHARE = 0.4;
+const MAX_HEAD_SHARE = 0.4; // Jiang's head/tail stop: a head this large is no longer a tail
 
 /**
  * Head/tail breaks: recursively split the heavy-tailed "head" (values above
@@ -33,7 +33,7 @@ const headTailBreaks = (sorted) => {
 };
 
 /**
- * Head/tail breaks strategy for 4–35 visible members: head/tail breaks only
+ * Head/tail breaks strategy for 7–35 visible members: head/tail breaks only
  * carves the heavy-tailed high end, so this votes on the high cutoff and
  * abstains on the low side (low = -Infinity).
  *

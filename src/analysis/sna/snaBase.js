@@ -44,33 +44,37 @@ function addMemberNodes(graph, members) {
  * @param {Member[]} members - Members to include in the graph.
  * @param {string} typeOfPreference - The type of relationship to build (e.g. "likes", "dislikes").
  * @returns {import("graphology").DirectedGraph} A directed graph whose nodes
- *   are the members and whose edges connect each member to the members they link to
+ *   are the members and whose edges run from each chooser to the members they
+ *   named. Every edge carries `isMutual`.
  */
 export const createSnaNetwork = (members, typeOfPreference) => {
-  // Create directed network, setting the allowSelfLoops option to false.
+  // Self-loops are refused: a member cannot nominate themselves.
   const network = new DirectedGraph({ allowSelfLoops: false });
 
   // Tag the network with its preference type so consumers (metrics, structures,
   // plots) can report which of "likes"/"dislikes" it represents.
   network.setAttribute("typeOfPreference", typeOfPreference);
 
-  // Add nodes to network.
+  // Nodes first, so every preference edge joins two existing members.
   addMemberNodes(network, members);
 
-  // Add edges to network.
+  // One directed edge per nomination. `mergeDirectedEdge` is idempotent, so a
+  // repeated id in a preference list does not create a parallel edge.
   members.forEach((member) => {
     member[typeOfPreference].forEach((typedId) => {
       network.mergeDirectedEdge(member.id, typedId);
     });
   });
 
-  // Mark edges as mutual if it's the case.
+  // `isMutual` is true when the reverse nomination exists. Downstream modules
+  // read this flag instead of probing for the reverse edge themselves.
   network.forEachDirectedEdge((edge, attributes, source, target) => {
     const isMutual = network.hasDirectedEdge(target, source);
     network.setEdgeAttribute(edge, "isMutual", isMutual);
   });
 
-  // Assign a random layout as the initial node coordinates.
+  // Starting coordinates only. SNA plots replace them with ForceAtlas2; nothing
+  // else should depend on this layout.
   random.assign(network);
 
   return network;

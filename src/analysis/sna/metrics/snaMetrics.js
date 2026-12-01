@@ -56,7 +56,6 @@ const INDIVIDUAL_LEVEL_METRIC_KEYS = INDIVIDUAL_LEVEL_METRICS.map((metric) => me
 /**
  * Compute the group-level metrics for a single preference graph.
  *
-
  * @param {import("graphology").DirectedGraph} graph - A preference graph built
  *   by `createSnaNetwork`.
  * @returns {import("numpy-ts").NDArray}
@@ -64,10 +63,11 @@ const INDIVIDUAL_LEVEL_METRIC_KEYS = INDIVIDUAL_LEVEL_METRICS.map((metric) => me
  *   group-level metrics.
  */
 const computeGroupLevelMetrics = (graph) => {
-  // Needed upfront to compute derived metrics.
+  // A mutual pair is two directed edges, so the pair count is half of this.
   const mutualEdges = groupMetrics.computeNumberOfMutualEdges(graph);
 
-  //   Compute all group-level metrics in one pass to avoid repeated graph traversals.
+  // Assemble the row. Each helper walks the graph on its own; this is not a
+  // single traversal.
   const values = {
     numberOfNodes: groupMetrics.computeNumberOfNodes(graph),
     numberOfEdges: groupMetrics.computeNumberOfEdges(graph),

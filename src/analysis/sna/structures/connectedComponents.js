@@ -7,14 +7,15 @@ import { connectedComponents, stronglyConnectedComponents } from "graphology-com
 import { filterBySize, forEachMutualEdge, sortStructures } from "./base.js";
 
 /**
- * Compute the strongly connected groups that only use reciprocal edges.
+ * Strongly connected groups that can be traversed on reciprocal edges alone.
  *
- * The graph is reduced to its reciprocal edges — the ones `createSnaNetwork`
- * flagged with `isMutual` — then its strongly connected components are computed.
- * Only components of at least `MIN_STRUCTURE_SIZE` members are returned.
+ * One-way nominations are dropped before the search, so a chain of unreturned
+ * preferences does not connect the group. "Strong" means every remaining
+ * member can reach every other by a directed path. Only components of at least
+ * `MIN_STRUCTURE_SIZE` members are returned.
  *
- * @param {import("graphology").DirectedGraph} graph - The likes graph built by
- *   `createSnaNetwork`.
+ * @param {import("graphology").DirectedGraph} graph - A preference graph built by
+ *   `createSnaNetwork` (likes or dislikes).
  * @returns {{ structures: string[][] }} The components, each as a list of member ids.
  */
 export const computeStrongComponentsWithReciprocalEdges = (graph) => {
@@ -32,11 +33,14 @@ export const computeStrongComponentsWithReciprocalEdges = (graph) => {
 };
 
 /**
- * Compute the strongly connected components of the graph, following the
- * direction of every edge. Only components of at least `MIN_STRUCTURE_SIZE`
- * members are returned.
+ * Strongly connected components, following every directed edge.
  *
- * @param {import("graphology").DirectedGraph} graph - The likes graph.
+ * Two members are in the same component when each can reach the other by a
+ * directed path (one-way nominations count). Only components of at least
+ * `MIN_STRUCTURE_SIZE` members are returned.
+ *
+ * @param {import("graphology").DirectedGraph} graph - A preference graph (likes
+ *   or dislikes).
  * @returns {{ structures: string[][] }} The components, each as a list of member ids.
  */
 export const computeStrongComponents = (graph) => ({
@@ -44,11 +48,14 @@ export const computeStrongComponents = (graph) => ({
 });
 
 /**
- * Compute the weakly connected components of the graph, ignoring the direction
- * of every edge. Only components of at least `MIN_STRUCTURE_SIZE` members are
- * returned.
+ * Weakly connected components, ignoring edge direction.
  *
- * @param {import("graphology").DirectedGraph} graph - The likes graph.
+ * Two members are connected when a path exists after treating every nomination
+ * as undirected, so a one-way chain still joins them. Only components of at
+ * least `MIN_STRUCTURE_SIZE` members are returned.
+ *
+ * @param {import("graphology").DirectedGraph} graph - A preference graph (likes
+ *   or dislikes).
  * @returns {{ structures: string[][] }} The components, each as a list of member ids.
  */
 export const computeWeakComponents = (graph) => {

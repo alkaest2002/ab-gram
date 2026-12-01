@@ -266,9 +266,9 @@ export const computeNetworkTransitivity = (graph) => {
   // single tie. Casting to undirected merges those mutual pairs into one edge.
   const undirected = toUndirected(graph);
 
-  // Sum the Simmelian strength of every edge. An edge's strength is the number
-  // of triangles it stands in. Each edge of a triangle counts for `1`.
-  // So that the sum of all edge strengths equals three times the number of closed triangles.
+  // An edge's Simmelian strength is the number of triangles it stands in.
+  // Summing them counts each triangle three times, which is the numerator of
+  // the global transitivity formula above.
   const strengths = simmelianStrength(undirected);
   const closedTriples = Object.values(strengths).reduce((total, strength) => total + strength, 0);
 

@@ -13,7 +13,15 @@ import { computeLouvainCommunities } from "./louvain.js";
 import { computeLeidenCommunities } from "./leiden.js";
 
 /**
- * Compute the SNA structures of a directed preference graph.
+ * Collect every reported subgroup of a directed preference graph.
+ *
+ * Dyads are unordered pairs: asymmetric (exactly one direction) and symmetric
+ * (both). Cliques are maximal complete subgraphs of the undirected projection.
+ * Strong components follow directed paths; the reciprocal variant follows only
+ * mutual edges; weak components ignore direction. Louvain runs on the directed
+ * graph, Leiden on its undirected projection, so the two modularities are not
+ * comparable. Closed and quasi-closed structures are then derived from these
+ * lists (see `closedStructures.js`), and closed dyads from the symmetric ones.
  *
  * @param {import("graphology").DirectedGraph} graph - A preference graph built
  *   by `createSnaNetwork`.

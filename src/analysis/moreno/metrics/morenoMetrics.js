@@ -42,7 +42,13 @@ const INDIVIDUAL_METRICS = getMetrics([
 ]);
 const INDIVIDUAL_LEVEL_METRIC_KEYS = INDIVIDUAL_METRICS.map((metric) => metric.id);
 
-/** Compute one row of group metrics in configured export order. */
+/**
+ * Compute one row of Moreno group metrics in `GROUP_LEVEL_METRIC_KEYS` order.
+ *
+ * @param {import("numpy-ts").NDArray} adjLikes - Likes adjacency matrix.
+ * @param {import("numpy-ts").NDArray} adjDislikes - Dislikes adjacency matrix.
+ * @returns {import("numpy-ts").NDArray} A `1` x `GROUP_LEVEL_METRIC_KEYS.length` row.
+ */
 const computeMorenoGroupLevelMetrics = (adjLikes, adjDislikes) => {
   const values = {
     cohesion: groupMetrics.computeCohesion(adjLikes),

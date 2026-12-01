@@ -4,18 +4,22 @@
 import * as np from "numpy-ts";
 import { computeRankedScores } from "./rankedScores.js";
 
+/**
+ * Decimal places used when rounding fractional SNA scores and when formatting
+ * compact report chips. Integers are shown verbatim by `formatValue`.
+ */
 export const DECIMAL_PLACES = 3;
 
 /**
- * Shared analysis helpers, including accessors for the individual metric
- * objects rendered on a member's report page. The metric objects share a columnar shape (see
+ * Cell, rank and formatting helpers for the individual metric tables on a
+ * member's report page.
+ *
+ * Moreno and SNA exports share one columnar shape (see
  * `src/analysis/moreno/metrics/morenoMetrics.js` and
  * `src/analysis/sna/metrics/snaMetrics.js`): `ids` lists the row labels,
  * `metrics` the column labels, and `rawValuesById` / `rankedValuesById` /
- * `rankedValuesByMetric` the numeric tables.
- *
- * Kept free of component dependencies so the member stats sub-components can
- * share the same cell/rank accessors and formatting without duplicating logic.
+ * `rankedValuesByMetric` the numeric tables. Kept free of component
+ * dependencies so the report sub-components share one implementation.
  */
 
 /**

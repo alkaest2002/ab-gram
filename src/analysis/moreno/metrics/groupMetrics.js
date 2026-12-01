@@ -128,7 +128,9 @@ export const computeConflictTypeII = (adjDislikes) => {
  *   $$ R^{+} = \frac{\frac{1}{2}\sum_{i,j} a_{ij}\,a_{ji}}{\sum_{i,j} a_{ij}} $$
  *
  * @param {import("numpy-ts").NDArray} adjLikes - Likes adjacency matrix.
- * @returns {number} The positive reciprocity index.
+ * @returns {number} The positive reciprocity index. `NaN` when the matrix has
+ *   no edges: unlike the type II indices, this ratio is not guarded against a
+ *   zero denominator.
  */
 export const computePositiveReciprocity = (adjLikes) => countMutualPairs(adjLikes) / adjLikes.sum();
 
@@ -140,7 +142,9 @@ export const computePositiveReciprocity = (adjLikes) => countMutualPairs(adjLike
  *   $$ R^{-} = \frac{\frac{1}{2}\sum_{i,j} d_{ij}\,d_{ji}}{\sum_{i,j} d_{ij}} $$
  *
  * @param {import("numpy-ts").NDArray} adjDislikes - Dislikes adjacency matrix.
- * @returns {number} The negative reciprocity index.
+ * @returns {number} The negative reciprocity index. `NaN` when the matrix has
+ *   no edges: unlike the type II indices, this ratio is not guarded against a
+ *   zero denominator.
  */
 export const computeNegativeReciprocity = (adjDislikes) =>
   countMutualPairs(adjDislikes) / adjDislikes.sum();

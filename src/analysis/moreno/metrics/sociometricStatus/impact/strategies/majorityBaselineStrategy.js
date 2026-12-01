@@ -6,7 +6,7 @@ import { finalizeSplit } from "@/analysis/moreno/metrics/sociometricStatus/impac
 
 const MIN_MEMBERS = 4;
 const MAX_MEMBERS = 6;
-const MIN_DISTANCE = 2;
+const MIN_DISTANCE = 2; // opinions a score must sit away from the majority baseline to be a tail
 
 /**
  * For 4–6 visible members, use the impact score shared by more than half the

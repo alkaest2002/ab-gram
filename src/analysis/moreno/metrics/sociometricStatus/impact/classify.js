@@ -6,8 +6,9 @@ import { IMPACT_STRATEGIES } from "@/analysis/moreno/metrics/sociometricStatus/i
 
 // ============================================================================
 // IMPACT CLASSIFICATION
-// Each threshold strategy votes for the members it flags on a finite side;
-// the final impact class is the majority vote across the active strategies.
+// Each strategy votes for the members it flags on a finite side (and for the
+// middle band, when both bounds are finite). The class is the plurality:
+// average needs a strict majority, and low beats high on a tie.
 // ============================================================================
 
 /**
@@ -36,7 +37,7 @@ const hasNumericThreshold = ({ low, high }) => isFinite(low) || isFinite(high);
  * }}
  */
 const classifyImpact = (impact, thresholds) => {
-  const none = np.zeros(impact.shape).astype("bool"); // all-false boolean array (impact is non-negative)
+  const none = np.zeros(impact.shape).astype("bool"); // all-false mask, same shape as `impact`
   const hasLow = isFinite(thresholds.low);
   const hasHigh = isFinite(thresholds.high);
 
@@ -109,8 +110,9 @@ export const classifyImpactByVote = (impact, impactVisibleSorted) => {
     thresholds: run(context),
   }));
 
-  // With few visible impacts there is no meaningful spread, so
-  // skip the vote and classify everyone as average.
+  // Fewer than four visible impacts is not a meaningful spread. Skip the
+  // vote (even if a strategy would have proposed a split) and classify
+  // everyone as average. Thresholds are still recorded for the research section.
   if (impactVisibleSorted.size < 4) {
     return { ...classifyAllAverage(impact), impactThresholds };
   }

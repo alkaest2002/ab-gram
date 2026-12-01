@@ -74,6 +74,8 @@ function bestLeiden(graph, runs = 5, rng = Math.random, maxIterations = 0) {
  */
 export const computeLeidenCommunities = (graph, { runs = 5, seed, maxIterations = 0 } = {}) => {
   if (graph.size === 0) {
+    // Modularity is zero and every member is their own community. Unlike the
+    // path below, these singletons are not dropped by the size filter.
     return {
       structures: sortStructures(graph.nodes().map((node) => [node])),
       modularity: 0,

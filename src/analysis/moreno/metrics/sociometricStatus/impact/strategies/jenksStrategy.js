@@ -6,9 +6,9 @@ import { finalizeSplit } from "@/analysis/moreno/metrics/sociometricStatus/impac
 
 const MIN_MEMBERS = 7;
 const MAX_MEMBERS = 35;
-const MIN_GVF = 0.75;
-const PREFERRED_K = 5;
-const FALLBACK_K = 3;
+const MIN_GVF = 0.75; // below this, the k-class fit does not explain enough variance to vote
+const PREFERRED_K = 5; // five classes; the three middle ones then collapse into "average"
+const FALLBACK_K = 3; // used when only three or four distinct impacts exist
 
 /**
  * Partition sorted values into k nonempty, contiguous classes by minimizing

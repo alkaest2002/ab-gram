@@ -198,6 +198,7 @@ export const computeReceivedPreferenceScore = (members, field, maxMembersCount) 
         const index = preferences.indexOf(member.id);
         if (index === -1) return total;
 
+        // 0-based `index` is position `p - 1`, so `M - index` is the report's `M - p + 1`.
         return total + (maxMembersCount - index);
       }, 0),
     ),

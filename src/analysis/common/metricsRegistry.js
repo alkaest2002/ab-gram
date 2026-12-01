@@ -12,10 +12,24 @@
  */
 
 /**
- * Shared analysis and report definitions keyed by exact column ID.
+ * Catalog of every column the analysis exports and the report renders,
+ * keyed by the exact column ID.
+ *
+ * IDs are case-sensitive and must match the keys the Moreno and SNA modules
+ * stack into (`PageRank` is not `pageRank`). `extendedLabel` is the Italian
+ * display name; `label` is the short report code, or `null` when the report
+ * has none. `rankDirection` is how `rankMetricColumns` orders the column:
+ * `"desc"` means a higher raw score ranks first, `"asc"` the reverse, and
+ * `null` leaves the column unranked. `proximityToCentralNodes` is the only
+ * ascending metric — a shorter hop count is better.
+ *
  * @type {Readonly<Record<string, Readonly<MetricDefinition>>>}
  */
 export const METRICS_BY_ID = Object.freeze({
+  // ---------------------------------------------------------------------------
+  // Moreno individual indices. Counts come from the adjacency matrices; bns
+  // and mls are order-weighted and cannot be recovered from those 0/1 matrices.
+  // ---------------------------------------------------------------------------
   gp: Object.freeze({
     id: "gp",
     source: "moreno",
@@ -118,7 +132,7 @@ export const METRICS_BY_ID = Object.freeze({
     type: "individual",
     rankDirection: "desc",
     extendedLabel: "Status sociometrico",
-    label: null,
+    label: null, // categorical code (0-8); the report names the status instead of printing a short code
   }),
   bns: Object.freeze({
     id: "bns",
@@ -136,6 +150,10 @@ export const METRICS_BY_ID = Object.freeze({
     extendedLabel: "Malus (rifiuti ricevuti)",
     label: "MLS",
   }),
+  // ---------------------------------------------------------------------------
+  // Moreno group indices. Type I normalizes by possible pairs, type II by
+  // the edges actually expressed.
+  // ---------------------------------------------------------------------------
   cohesion: Object.freeze({
     id: "cohesion",
     source: "moreno",
@@ -184,6 +202,10 @@ export const METRICS_BY_ID = Object.freeze({
     extendedLabel: "Indice di reciprocità negativa",
     label: null,
   }),
+  // ---------------------------------------------------------------------------
+  // SNA individual centralities. A likes and a dislikes graph each produce
+  // the same columns; the report labels below name the likes reading.
+  // ---------------------------------------------------------------------------
   inDegreeCentrality: Object.freeze({
     id: "inDegreeCentrality",
     source: "sna",
@@ -288,6 +310,9 @@ export const METRICS_BY_ID = Object.freeze({
     extendedLabel: "Distanza minima da un nodo centrale lungo la direzione delle scelte",
     label: "PC",
   }),
+  // ---------------------------------------------------------------------------
+  // SNA group summaries: degree distribution, then whole-network indices.
+  // ---------------------------------------------------------------------------
   numberOfNodes: Object.freeze({
     id: "numberOfNodes",
     source: "sna",

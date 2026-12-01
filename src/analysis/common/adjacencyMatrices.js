@@ -24,7 +24,8 @@ export const createAdjacencyMatrix = (members, preference) => {
     throw new Error(`Unknown preference "${String(preference)}". Expected "likes" or "dislikes".`);
   }
 
-  // Create a look-up table for member indices by ID (O(n) search).
+  // Index the roster once so each choice is placed in O(1), not by scanning
+  // the member list again.
   const indexById = new Map(members.map((member, index) => [member.id, index]));
 
   // Create the adjacency matrix initialized to 0.

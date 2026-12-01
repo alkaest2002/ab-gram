@@ -9,25 +9,6 @@ import { mulberry32 } from "../../common/statsHelpers.js";
 import { filterBySize, sortStructures } from "./base.js";
 
 /**
- * Directed community significance test.
- *
- * Preserves in each null graph:
- *   - The same nodes
- *   - Every node's in-degree and out-degree
- *   - The same number of mutual pairs
- *   - The same number of one-way edges
- *
- * Changes from the previous version:
- *   - Edges are keyed with integers (a * n + b) instead of JSON strings.
- *     Node IDs are mapped to indices 0..n-1 once, up front.
- *   - Validation of each null graph is optional (`validate`, off by default).
- *   - Each null graph keeps swapping until a target number of swaps has been
- *     ACCEPTED (not just attempted), so every null is well mixed.
- *     If a null cannot reach half of that target within the attempt cap, the
- *     test cannot claim significance (`significant` is false).
- */
-
-/**
  * Integer key of the directed edge `a -> b`, for node indices in `0..n-1`.
  *
  * @param {number} a - Source node index.
@@ -207,6 +188,13 @@ function nullEdges(edgesIn, n, target, cap, rng) {
 /**
  * Run the directed community significance test.
  *
+ * Not called by the analysis pipeline (`computeLouvainCommunities` is). Asks
+ * whether the observed modularity is higher than modularity on null graphs
+ * that preserve each node's in-degree and out-degree and the number of mutual
+ * pairs. A null only counts once it has accepted, not merely attempted, its
+ * target number of swaps; one that cannot reach half that target within the
+ * attempt cap blocks a significance claim.
+ *
  * @param {import("graphology").DirectedGraph} graph - The observed graph.
  * @param {object} [options] - Test configuration.
  * @param {number} [options.nulls=500] - Number of null graphs.
@@ -346,6 +334,8 @@ export function gate(
  */
 export const computeLouvainCommunities = (graph, { runs = 5, seed } = {}) => {
   if (graph.size === 0) {
+    // Modularity is zero and every member is their own community. Unlike the
+    // path below, these singletons are not dropped by the size filter.
     return {
       structures: sortStructures(graph.nodes().map((node) => [node])),
       modularity: 0,

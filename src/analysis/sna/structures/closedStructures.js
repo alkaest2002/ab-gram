@@ -4,10 +4,26 @@
 import { memberSetKey, MIN_STRUCTURE_SIZE } from "./base.js";
 
 /**
- * Classify proper subgroups by outgoing ties to nonmembers: zero (closed) or one (quasi-closed).
- * Modularity describes a full partition, so it is not copied to a filtered subset.
- * @param {import("graphology").DirectedGraph} graph
- * @param {Record<string, { structures: string[][] }>} categories
+ * Split the reported subgroups into closed and quasi-closed structures.
+ *
+ * A proper subgroup has at least `MIN_STRUCTURE_SIZE` members and leaves at
+ * least one non-isolate outside it. Isolates cannot send or receive ties, so
+ * a group that omits only them is not a proper subgroup of the active network.
+ *
+ * Classification uses outgoing nominations only:
+ * - closed: none leave the group
+ * - quasi-closed: exactly one leaves the group
+ * Two or more external nominations are neither. Incoming ties from outside
+ * are ignored, because closure is about the group's own outward reach.
+ *
+ * The same member set can appear in several categories and is classified once.
+ * Community modularity describes a full partition and is not copied onto these
+ * filtered subsets.
+ *
+ * @param {import("graphology").DirectedGraph} graph - The preference graph the
+ *   categories were computed on.
+ * @param {Record<string, { structures: string[][] }>} categories - Structure
+ *   lists to scan. Extra fields (such as modularity) are ignored.
  * @returns {{ closedStructures: { structures: string[][] },
  *   quasiClosedStructures: { structures: string[][] } }}
  */

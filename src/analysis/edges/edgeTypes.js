@@ -116,21 +116,19 @@ export const getEdgeTypes = (adjLikes, adjDislikes, memberIds) => {
   const dislikesBack = adjDislikes.T; // B dislikes A
   const noneBack = and(not(likesBack), not(dislikesBack)); // B neither likes nor dislikes A
 
-  // If A both likes and dislikes B, but B only likes A, only B -> A matches
-  // the mutual-like mask. Keep the pair regardless of its matrix order.
-  // Example: A both likes and dislikes B, while B only likes A.
-  // Only B -> A matches the mutual-like mask because A -> B fails `likesOnly`.
-  // Merge both directions before taking the upper triangle so the pair is kept once.
+  // Example: A both likes and dislikes B, while B only likes A. Only B -> A
+  // matches the mutual-like mask, because A -> B fails `likesOnly`. Merge both
+  // directions before the upper triangle so that pair is still kept once.
   const mutualPairs = (mask) => np.triu(np.logical_or(mask, mask.T), 1);
 
-  // HEALTHY EDGES
+  // HEALTHY EDGES: a reciprocated like, or a like the other member did not answer.
   const typeI = mutualPairs(and(likesOnly, likesBack)); // mutual like
   const typeII = and(likesOnly, noneBack); // one-sided like
 
-  // POTENTIALLY PROBLEMATIC EDGES
+  // POTENTIALLY PROBLEMATIC: an unanswered dislike, with no like the other way.
   const typeIII = and(dislikesOnly, noneBack); // one-sided dislike
 
-  // PROBLEMATIC EDGES
+  // PROBLEMATIC: mutual rejection, opposing feelings, or both feelings at once.
   const typeIV = mutualPairs(and(dislikesOnly, dislikesBack)); // mutual dislike
   const typeV = and(likesOnly, dislikesBack); // A likes B, B dislikes A
   const typeVI = and(dislikesOnly, likesBack); // A dislikes B, B likes A

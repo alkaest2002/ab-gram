@@ -19,7 +19,9 @@ const rankColumn = (column, higherRawScoreIsBetter) => {
   const missingScoreMask = columnScores.isnan();
   const nonMissingScores = np.extract(missingScoreMask.logical_not(), columnScores);
   const sortedUniqueScores = np.unique(nonMissingScores);
-  // One insertion index per original score; the index for NaN is not a rank.
+  // `searchsorted` gives the 0-based ascending rank of each score. A descending
+  // rank counts from the top (`size - index`); an ascending rank is 1-based
+  // (`index + 1`). The index NaN would occupy is discarded below.
   const insertionIndices = sortedUniqueScores.searchsorted(columnScores).astype("float64");
   const denseRanks = higherRawScoreIsBetter
     ? insertionIndices.negative().add(sortedUniqueScores.size)

@@ -12,7 +12,7 @@ const MAD_FLOOR = 0.5; // floor on the median absolute deviation
 const MAD_SCALE = 1.4826; // MAD -> normal-distribution standard-deviation scale
 
 /**
- * Robust z-score strategy for 7–35 visible members: flags values whose scaled
+ * Robust z-score strategy for 15–35 visible members: flags values whose scaled
  * distance from the median (median absolute deviation) exceeds Z_CUTOFF. More
  * resistant to outliers than Tukey's IQR fences.
  *

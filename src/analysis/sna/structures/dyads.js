@@ -11,8 +11,8 @@ import { forEachMutualEdge } from "./base.js";
  * `isMutual` when its reverse edge exists, so each non-mutual, non-loop edge
  * represents exactly one asymmetric dyad.
  *
- * @param {import("graphology").DirectedGraph} graph - The likes graph built by
- *   `createSnaNetwork`.
+ * @param {import("graphology").DirectedGraph} graph - A preference graph built by
+ *   `createSnaNetwork` (likes or dislikes).
  * @returns {{ structures: string[][] }} The dyads, each an `[a, b]` pair.
  */
 export const computeAsymmetricDyads = (graph) => {
@@ -38,8 +38,8 @@ export const computeAsymmetricDyads = (graph) => {
  * edge whose source sorts before its target guarantees each pair is emitted
  * exactly once, with a deterministic member order.
  *
- * @param {import("graphology").DirectedGraph} graph - The likes graph built by
- *   `createSnaNetwork`.
+ * @param {import("graphology").DirectedGraph} graph - A preference graph built by
+ *   `createSnaNetwork` (likes or dislikes).
  * @returns {{ structures: string[][] }} The dyads, each an `[a, b]` pair.
  */
 export const computeSymmetricDyads = (graph) => {
@@ -57,10 +57,17 @@ export const computeSymmetricDyads = (graph) => {
 };
 
 /**
- * Keep reciprocal pairs whose members send no other nominations.
- * @param {import("graphology").DirectedGraph} graph
- * @param {{ structures: string[][] }} [symmetricDyads]
- * @returns {{ structures: string[][] }}
+ * Closed dyads: reciprocal pairs whose members nominate nobody else.
+ *
+ * Each member's only outgoing nomination is the other member of the pair.
+ * Incoming nominations from outside the pair do not open it. The result keeps
+ * the order of `symmetricDyads`.
+ *
+ * @param {import("graphology").DirectedGraph} graph - A preference graph built by
+ *   `createSnaNetwork`.
+ * @param {{ structures: string[][] }} [symmetricDyads] - Symmetric dyads of the
+ *   same graph. Defaults to none, which yields no closed dyads.
+ * @returns {{ structures: string[][] }} The closed pairs, each an `[a, b]` pair.
  */
 export const computeClosedDyads = (graph, symmetricDyads = { structures: [] }) => ({
   structures: symmetricDyads.structures.filter(

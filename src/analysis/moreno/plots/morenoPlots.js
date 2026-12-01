@@ -194,12 +194,12 @@ const CANVAS_HEIGHT = CENTER_Y * 2;
 // Direction marker: a small filled triangle pointing back toward the ego.
 const TRIANGLE_SIZE = 8;
 
-// Stroke, fill, and label colors, per node kind. The ego at the center is drawn
-// dark gray over a light gray fill with a dark label; the remaining nodes use a
+// Stroke, fill, and label colors, per node kind. The ego at the center is a dark
+// gray stroke over a white fill, with a dark label; the remaining nodes use a
 // colored stroke — blue for like, red for dislike, gray for neutral — over a
 // white fill. Like and dislike labels inherit the stroke color, while the
 // neutral label is darkened for legibility.
-const EGO_STROKE_COLOR = "#333333";
+const EGO_STROKE_COLOR = "#333333"; // dark gray, not the white fill below
 const EGO_FILL_COLOR = "#FFFFFF";
 const EGO_LABEL_COLOR = "#333333";
 const DISLIKE_STROKE_COLOR = "#FF0000";
@@ -424,8 +424,9 @@ const regionLabelsMarkup = () =>
  * concentric regions, and the square canvas is padded so the outermost boundary
  * stays clear of the edges. Nodes are colored in priority order: red when the
  * node is disliked by the ego or dislikes the ego, blue when the node is liked
- * by the ego or likes the ego, and gray otherwise (neutral/difficult to reach). The ego
- * at the center is light gray, stroke and fill. A direct like
+ * by the ego or likes the ego, and gray otherwise (neutral or difficult to
+ * reach). The ego at the center has a dark gray stroke, a white fill and a
+ * dark label. A direct like
  * or dislike between the node and the ego additionally carries a small triangle
  * tangent to the node's circle: pointing toward the ego when the node feels
  * about the ego, and away from the ego when the ego likes or dislikes the node.
@@ -540,7 +541,7 @@ export const buildMorenoEgoPlot = (memberId, likesGraph, dislikesGraph, nodePath
     });
   });
 
-  // Region names, stacked vertically in the node-free right margin.
+  // Region names, stacked on the 12 o'clock line in the reserved north corridor.
   parts.push(regionLabelsMarkup());
 
   parts.push(`</svg>`);

@@ -1,22 +1,46 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
-// Thresholds convention: low-impact <=> value <= low, high-impact <=> value >= high.
-// An infinite bound means "that side is never flagged".
+/**
+ * Sentinel an impact strategy returns when it abstains.
+ *
+ * Inclusive convention used by every `{ low, high }` pair: low impact is
+ * `value <= low` and high impact is `value >= high`. An infinite bound never
+ * matches, so both bounds infinite means "no split".
+ *
+ * @type {Readonly<{ low: number, high: number }>}
+ */
 export const NO_SPLIT = Object.freeze({ low: -Infinity, high: Infinity });
 
-// ============================================================================
-// SOCIOMETRIC STATUS CODES
-// ============================================================================
+/**
+ * Integer codes written into the sociometric-status (`ss`) column.
+ *
+ * Numeric order follows the first-match decision tree in `assignStatus`, not
+ * a severity scale. `UNCLASSIFIED` is only the `np.select` default: valid
+ * inputs always match one of the other nine codes.
+ *
+ * @type {Readonly<{
+ *   UNCLASSIFIED: number,
+ *   ISOLATED: number,
+ *   IGNORED: number,
+ *   MARGINAL: number,
+ *   APPRECIATED: number,
+ *   POPULAR: number,
+ *   DISLIKED: number,
+ *   REJECTED: number,
+ *   AMBIVALENT: number,
+ *   CONTROVERSIAL: number,
+ * }>}
+ */
 export const SOCIOMETRIC_STATUS = Object.freeze({
-  UNCLASSIFIED: NaN, //  sociometric status not assignable
-  ISOLATED: 0, //  no opinions received, none given
-  IGNORED: 1, //  no opinions received, but gave opinions
-  MARGINAL: 2, //  low impact
-  APPRECIATED: 3, //  average impact, positive balance
-  POPULAR: 4, //  high impact, positive balance
-  DISLIKED: 5, //  average impact, negative balance
-  REJECTED: 6, //  high impact, negative balance
-  AMBIVALENT: 7, //  average impact, neutral balance
-  CONTROVERSIAL: 8, //  high impact, neutral balance
+  UNCLASSIFIED: NaN, // no rule matched (unreachable for valid input)
+  ISOLATED: 0, // no opinions received, none given
+  IGNORED: 1, // no opinions received, but gave opinions
+  MARGINAL: 2, // low impact (balance is ignored)
+  APPRECIATED: 3, // average impact, positive balance
+  POPULAR: 4, // high impact, positive balance
+  DISLIKED: 5, // average impact, negative balance
+  REJECTED: 6, // high impact, negative balance
+  AMBIVALENT: 7, // average impact, neutral balance
+  CONTROVERSIAL: 8, // high impact, neutral balance
 });

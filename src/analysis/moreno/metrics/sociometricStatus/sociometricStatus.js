@@ -66,43 +66,49 @@ const assignStatus = (visibilityClassification, impactClassification, balanceCla
  * - Isolated: impact = 0 and expressivity = 0
  * - Ignored:  impact = 0 and expressivity > 0
  *
- * IMPACT CLASSIFICATION (majority vote of the splitting strategies)
- * Low/high cutoffs are derived from members who received at least one opinion
- * (impact > 0), so isolated/ignored members don't drag the thresholds down.
- * Percentiles are nearest-rank, mirrored for the upper side so the bottom
- * p% and top p% always hold the same number of members. A tail whose
- * boundary value is not separated from its neighbour by at least one vote is
- * switched off (infinite bound) rather than kept.
- * Eight strategies each propose { low, high } cutoffs:
- * - Jenks (4..35 visible): Fisher-Jenks natural breaks into exactly three
- *   classes, gated by goodness of variance fit (GVF >= 0.75) and at least
- *   three distinct values.
- * - Largest gap (4..6 visible): splits at the two widest gaps into low /
- *   average / high tails.
- * - Head/tail (4..35 visible): recursive heavy-tailed-head split; votes only
- *   on the high cutoff (low = -Infinity).
- * - Inverted head/tail (4..35 visible): mirrored recursive low-tail split;
- *   votes only on the low cutoff (high = Infinity).
- * - Percentile (10..35 visible): nearest-rank 10th/90th percentiles,
- *   tie-trimmed.
- * - Tukey (7..35 visible): strict inner fences (Q1 - 1*IQR, Q3 + 1*IQR); a
- *   value exactly on a fence is not an outlier; abstains when IQR is zero.
- * - Robust z-score (7..35 visible): flags values beyond median +/-
- *   3.5 * 1.4826 * MAD (MAD floored at 0.5).
- * - Small group (exactly 4 visible): flags only the smaller side of the
- *   largest gap as the outlier tail when that gap is dominant.
- * For every supported visible group size from 4 through 35, at least three
- * strategies are eligible by size. Each strategy classifies every member
- * low/average/high; a strategy that
- * proposes no effective split (NO_SPLIT or thresholds that flag no visible
- * member) abstains from the vote. If every strategy abstains, everyone is
- * average. The final class per member is the plurality of the
- * non-abstaining strategies: average wins only if it has strictly more votes
- * than both low and high; otherwise low wins unless high has strictly more
- * votes than low.
- * Comparisons are inclusive (impact <= low, impact >= high) and low wins if
- * both ever apply. Cutoffs are observed values, so members tied with a cutoff
- * share its class (the tail can be larger than the nominal percentile).
+ * IMPACT CLASSIFICATION (plurality vote of the splitting strategies)
+ * Cutoffs are fitted only on members who received at least one opinion
+ * (impact > 0), so isolated and ignored members do not pull the thresholds
+ * down. Below four visible members there is no vote: everyone who is not
+ * isolated or ignored is average, though each strategy's proposal is still
+ * recorded. A proposal with both bounds infinite (`NO_SPLIT`) abstains.
+ * One-sided strategies vote only for the tail they flag; two-sided strategies
+ * also vote "average" for the middle band. Every proposal then passes through
+ * `finalizeSplit`: a tail whose boundary value is not separated from its
+ * neighbour by at least one vote is switched off (infinite bound), and a
+ * two-tail split whose middle does not outnumber each tail is reduced to the
+ * cheaper merge or dropped.
+ * Nine strategies each propose `{ low, high }` (see `impact/registry.js`):
+ * - Jenks (7..35 visible): five Fisher-Jenks classes, collapsed to low /
+ *   middle / high (three classes when only three or four distinct values
+ *   exist). Votes only when goodness of variance fit is at least 0.75.
+ * - Largest gap (4..6 visible): the two widest adjacent gaps. When the
+ *   second and third widest are tied, only the smaller side of a unique
+ *   widest gap is flagged.
+ * - Head/tail (7..35 visible): recursive heavy-tail split above the mean;
+ *   votes only on the high cutoff (`low` is -Infinity).
+ * - Inverted head/tail (7..35 visible): the same split below the mean;
+ *   votes only on the low cutoff (`high` is Infinity).
+ * - Percentile (15..35 visible): nearest-rank 15th and 85th, mirrored so
+ *   the two tails hold the same number of members, then tie-trimmed.
+ * - Tukey (15..35 visible): strict inner fences (Q1 - IQR, Q3 + IQR). A
+ *   value on a fence is not an outlier. Abstains when IQR is zero.
+ * - Robust z-score (15..35 visible): values beyond median ± 3.5 * 1.4826 *
+ *   MAD, with MAD floored at 0.5.
+ * - Small group (4..6 visible): the widest gap, leftmost on a tie, when it
+ *   spans at least two opinions and dominates the runner-up or the spread.
+ *   The smaller side is the tail; equal sides are low and high, with no
+ *   average band.
+ * - Majority baseline (4..6 visible): a score shared by a strict majority.
+ *   Scores at least two opinions below or above it vote low or high, and
+ *   the two sides qualify independently.
+ * For every visible size from 4 through 35 at least three strategies are
+ * eligible. If none of them proposes a numeric cutoff, everyone is average.
+ * Otherwise the class is the plurality of the votes cast: average wins only
+ * when it has strictly more votes than both low and high, and low beats high
+ * on a tie. A member nobody voted on is average. Comparisons are inclusive
+ * (`impact <= low`, `impact >= high`), so members tied with an observed
+ * cutoff share its class and a tail can be larger than the nominal percentile.
  *
  * BALANCE CLASSIFICATION (dynamic ratio threshold)
  * - Positive: rp > threshold x rr

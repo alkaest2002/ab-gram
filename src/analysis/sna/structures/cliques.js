@@ -8,7 +8,8 @@ import { filterBySize, sortStructures } from "./base.js";
  * it is connected to through an edge in either direction. Self-loops are
  * ignored.
  *
- * @param {import("graphology").DirectedGraph} graph - The likes graph.
+ * @param {import("graphology").DirectedGraph} graph - A preference graph (likes
+ *   or dislikes).
  * @returns {Map<string, Set<string>>} Node id -> set of adjacent node ids.
  */
 const buildUndirectedAdjacency = (graph) => {
@@ -111,7 +112,8 @@ const findMaximalCliques = (adjacency) => {
  * returned, so triads and larger groups are reported while pairs are left to
  * `dyads`.
  *
- * @param {import("graphology").DirectedGraph} graph - The likes graph.
+ * @param {import("graphology").DirectedGraph} graph - A preference graph (likes
+ *   or dislikes).
  * @returns {{ structures: string[][] }} The cliques, each as a list of member ids.
  */
 export const computeCliques = (graph) => {

@@ -39,12 +39,14 @@ function computeNodeInfo(graph) {
 /**
  * Run the full group analysis over a set of members.
  *
- * This is the entry point that combines every analysis step into a single
- * result. It builds the likes/dislikes adjacency matrices, classifies each
- * directed preference into an edge type, and computes both the Moreno and the
- * SNA (social network analysis) metrics at the group and individual level.
+ * Worker entry point (`src/workers/reportWorker.js`). The likes and dislikes
+ * matrices and directed graphs are built once and reused for edge
+ * classification, Moreno indices and ego plots, and SNA metrics, structures
+ * and plots. Likes SNA always runs. Dislikes SNA is skipped when that graph
+ * has no edges, but its per-node info is still returned.
  *
- * @param {Member[]} members - The members of the group being analysed.
+ * @param {import("./sna/snaBase.js").Member[]} members - The members of the
+ *   group being analysed.
  * @returns {{
  *   edgeTypes: object,
  *   morenoGroupLevelMetrics: object,
@@ -66,7 +68,7 @@ function computeNodeInfo(graph) {
  * }} The combined group analysis results.
  */
 export const getGroupAnalysis = (members) => {
-  // Map each member id to its row/column position in the adjacency matrices.
+  // Member ids in matrix row/column order, not a map of positions.
   const memberIndices = getMemberIndices(members);
 
   /////////////////////////////////////////////////////////////////////////////////////////
@@ -87,10 +89,11 @@ export const getGroupAnalysis = (members) => {
   // MORENO
   /////////////////////////////////////////////////////////////////////////////////////////
 
-  // Group-level Moreno metrics
+  // Cohesion, conflict and reciprocity of the two preference matrices.
   const morenoGroupLevelMetrics = morGroupLevel(adjLikes, adjDislikes);
 
-  // Individual-level Moreno metrics, one row per member (aligned with `memberIndices`).
+  // One row per member, aligned with `memberIndices`. Includes sociometric
+  // status and the impact thresholds that produced it.
   const morenoIndividualLevelMetrics = morIndividualLevel(
     adjLikes,
     adjDislikes,
@@ -102,14 +105,17 @@ export const getGroupAnalysis = (members) => {
   // once inside `getMorenoEgoPlots` and reused across members (caching).
   const morenoEgoGraphs = getMorenoEgoPlots(members, snaLikesNetwork, snaDislikesNetwork);
 
-  //////////////////////////////////////////////////////////////////////////////////////////
+  /////////////////////////////////////////////////////////////////////////////////////////
   // SNA
   /////////////////////////////////////////////////////////////////////////////////////////
 
-  // Group-level SNA metrics for the likes network.
+  // Likes SNA always runs, even when nobody likes anyone. An edgeless graph
+  // still has nodes, a plot and per-node info.
   const snaLikesGroupLevelMetrics = snaGroupLevel(snaLikesNetwork);
   const snaLikesStructures = getSnaStructures(snaLikesNetwork);
   const snaLikesIndividualLevelMetric = snaIndividualLevel(snaLikesNetwork);
+  // Rewrites each node's `x`/`y` on `snaLikesNetwork` (ForceAtlas2, in place).
+  // The network returned below is that laid-out graph, not the random start.
   const snaLikesPlots = getSnaPlot(snaLikesNetwork, "#0000FF");
   const snaLikesNodeInfo = computeNodeInfo(snaLikesNetwork);
 
@@ -123,11 +129,15 @@ export const getGroupAnalysis = (members) => {
   /** @type {ReturnType<typeof getSnaPlot>} */
   let snaDislikesPlots = [];
 
-  // If the dislikes network is not empty, compute its SNA metrics.
+  // `size` is the directed-edge count. With no dislike edges the metric,
+  // structure and plot fields stay empty rather than describing a graph of
+  // isolates. Node info is still collected so the emphasis UI can read every
+  // member's in-degree and mutual-edge flag.
   if (snaDislikesNetwork.size !== 0) {
     snaDislikesGroupLevelMetrics = snaGroupLevel(snaDislikesNetwork);
     snaDislikesStructures = getSnaStructures(snaDislikesNetwork);
     snaDislikesIndividualLevelMetric = snaIndividualLevel(snaDislikesNetwork);
+    // Same in-place layout rewrite as the likes plot above.
     snaDislikesPlots = getSnaPlot(snaDislikesNetwork, "#FF0000");
   }
   const snaDislikesNodeInfo = computeNodeInfo(snaDislikesNetwork);

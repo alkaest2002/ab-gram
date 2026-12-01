@@ -12,6 +12,20 @@ import { smallGroupStrategy } from "@/analysis/moreno/metrics/sociometricStatus/
 
 import { majorityBaselineStrategy } from "@/analysis/moreno/metrics/sociometricStatus/impact/strategies/majorityBaselineStrategy.js";
 
+/**
+ * Impact-classification strategies, in the order their proposals are reported.
+ *
+ * Order is not a priority: `classifyImpactByVote` counts every non-abstaining
+ * vote equally. Each `run` receives `{ impactVisibleSorted }` (impacts greater
+ * than zero, sorted ascending) and returns `{ low, high }`. `NO_SPLIT` abstains;
+ * any other pair votes. A strategy outside its member-count window must return
+ * `NO_SPLIT` itself — this list does not filter by size.
+ *
+ * @type {ReadonlyArray<{
+ *   name: string,
+ *   run: (context: { impactVisibleSorted: import("numpy-ts").NDArray }) => { low: number, high: number },
+ * }>}
+ */
 export const IMPACT_STRATEGIES = [
   { name: "jenks", run: jenksStrategy },
   { name: "largest gap", run: largestGapStrategy },
