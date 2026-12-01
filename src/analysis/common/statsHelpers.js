@@ -21,24 +21,23 @@ export const DECIMAL_PLACES = 3;
 /**
  * Row index of a member id inside a metric object's `ids` array.
  *
- * @param {string | number | null} memberId
- * @param {{ ids?: (string | number)[] } | null} metrics
+ * @param {{ ids?: (string | number)[] } | null} metric
+ * @param {string | number} id - Member id to find.
  * @returns {number} The member's row index, or `-1` when it is absent.
  */
-export function memberIndexIn(memberId, metrics) {
-  if (memberId == null) return -1;
-  return (metrics?.ids ?? []).indexOf(memberId);
+export function readMemberIndex(metric, id) {
+  return (metric?.ids ?? []).indexOf(id);
 }
 
 /**
  * Column index of a metric key inside a metric object's `metrics` array.
  *
- * @param {{ metrics?: string[] } | null} metrics
- * @param {string} key
+ * @param {{ metrics?: string[] } | null} metric
+ * @param {string} id - Metric key to find.
  * @returns {number} The metric's column index, or `-1` when it is absent.
  */
-export function metricIndexOf(metrics, key) {
-  return (metrics?.metrics ?? []).indexOf(key);
+export function readMetricIndex(metric, id) {
+  return (metric?.metrics ?? []).indexOf(id);
 }
 
 /**

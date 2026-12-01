@@ -8,7 +8,12 @@
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { computed, ref } from "vue";
 
-import { memberIndexIn, metricIndexOf, readRaw, readRank } from "@/analysis/common/statsHelpers";
+import {
+  readMemberIndex,
+  readMetricIndex,
+  readRaw,
+  readRank,
+} from "@/analysis/common/statsHelpers";
 
 import SummaryRow from "./SummaryRow.vue";
 import BasePage from "../BasePage.vue";
@@ -48,9 +53,11 @@ const centralityMetrics = getMetrics([
   "bridgingCentrality",
 ]);
 
-// Sortable columns for the summary list. Each maps a key to the label shown in
-// the on-screen sort controls (which are hidden in the printed report).
+// Get the Moreno metrics used to read the sociometric status code, bonus, and malus.
 const [statusMetric, bonusMetric, malusMetric] = getMetrics(["ss", "bns", "mls"]);
+
+// Define the sort fields for the summary table.
+// Each field has a key (used in the code) and a label (shown in the UI).
 const SORT_FIELDS = [
   { key: "id", label: "ID" },
   { key: "name", label: "Nome" },
@@ -114,25 +121,27 @@ function compareStatus(a, b) {
 }
 
 function buildCard(member) {
-  const morenoIndex = memberIndexIn(member.id, props.morenoMetrics);
-  const statusIndex = metricIndexOf(props.morenoMetrics, statusMetric.id);
+  // Moreno metrics are used only to read the sociometric status code, bonus, and malus.
+  const morenoIndex = readMemberIndex(props.morenoMetrics, member.id);
+  const statusIndex = readMetricIndex(props.morenoMetrics, statusMetric.id);
   const statusCode = readRaw(props.morenoMetrics, morenoIndex, statusIndex);
   const status = STATUS_UI[statusCode] ?? STATUS_UI["NaN"];
 
   const bonus = readRaw(
     props.morenoMetrics,
     morenoIndex,
-    metricIndexOf(props.morenoMetrics, bonusMetric.id),
+    readMetricIndex(props.morenoMetrics, bonusMetric.id),
   );
   const malus = readRaw(
     props.morenoMetrics,
     morenoIndex,
-    metricIndexOf(props.morenoMetrics, malusMetric.id),
+    readMetricIndex(props.morenoMetrics, malusMetric.id),
   );
 
-  const snaIndex = memberIndexIn(member.id, props.snaMetrics);
+  // SNA metrics are used only to read the centrality ranks shown as dots.
+  const snaIndex = readMemberIndex(props.snaMetrics, member.id);
   const metrics = centralityMetrics.map(({ label, id }) => {
-    const metricIndex = metricIndexOf(props.snaMetrics, id);
+    const metricIndex = readMetricIndex(props.snaMetrics, id);
     const rank = readRank(props.snaMetrics, snaIndex, metricIndex);
     return { label, active: rank === 1 || rank === 2 || rank === 3, isFirst: rank === 1 };
   });

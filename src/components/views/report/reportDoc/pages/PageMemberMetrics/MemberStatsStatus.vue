@@ -8,7 +8,12 @@
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { computed } from "vue";
 
-import { memberIndexIn, metricIndexOf, readRaw, formatValue } from "@/analysis/common/statsHelpers";
+import {
+  readMemberIndex,
+  readMetricIndex,
+  readRaw,
+  formatValue,
+} from "@/analysis/common/statsHelpers";
 import { STATUS_UI } from "@/utils/report/sociometricStatusUI";
 
 // --- Props --------------
@@ -35,8 +40,8 @@ const [statusMetric, bonusMetric, malusMetric] = getMetrics(["ss", "bns", "mls"]
 // --- Computed -----------
 const sociometricStatus = computed(() => {
   const metrics = props.morenoMetrics;
-  const memberIndex = memberIndexIn(props.memberId, metrics);
-  const metricIndex = metricIndexOf(metrics, statusMetric.id);
+  const memberIndex = readMemberIndex(metrics, props.memberId);
+  const metricIndex = readMetricIndex(metrics, statusMetric.id);
   if (memberIndex < 0 || metricIndex < 0) return null;
 
   const code = Number(readRaw(metrics, memberIndex, metricIndex));
@@ -52,15 +57,15 @@ const sociometricStatus = computed(() => {
 
 const receivedLikesScore = computed(() => {
   const metrics = props.morenoMetrics;
-  const memberIndex = memberIndexIn(props.memberId, metrics);
-  const metricIndex = metricIndexOf(metrics, bonusMetric.id);
+  const memberIndex = readMemberIndex(metrics, props.memberId);
+  const metricIndex = readMetricIndex(metrics, bonusMetric.id);
   return Number(readRaw(metrics, memberIndex, metricIndex));
 });
 
 const receivedDislikesScore = computed(() => {
   const metrics = props.morenoMetrics;
-  const memberIndex = memberIndexIn(props.memberId, metrics);
-  const metricIndex = metricIndexOf(metrics, malusMetric.id);
+  const memberIndex = readMemberIndex(metrics, props.memberId);
+  const metricIndex = readMetricIndex(metrics, malusMetric.id);
   return Number(readRaw(metrics, memberIndex, metricIndex));
 });
 

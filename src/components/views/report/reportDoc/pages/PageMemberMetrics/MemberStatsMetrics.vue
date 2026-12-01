@@ -8,8 +8,8 @@
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
 import {
-  memberIndexIn,
-  metricIndexOf,
+  readMemberIndex,
+  readMetricIndex,
   readRaw,
   readRank,
   readMaxRank,
@@ -57,8 +57,8 @@ function chunk(items, size) {
 
 function buildChip({ id, label, source }) {
   const metrics = source === "moreno" ? props.morenoMetrics : props.snaMetrics;
-  const memberIndex = memberIndexIn(props.memberId, metrics);
-  const metricIndex = metricIndexOf(metrics, id);
+  const memberIndex = readMemberIndex(metrics, props.memberId);
+  const metricIndex = readMetricIndex(metrics, id);
 
   return {
     label,

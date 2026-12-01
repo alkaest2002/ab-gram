@@ -6,7 +6,7 @@
 <script setup>
 // --- Imports ------------
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
-import { metricIndexOf } from "@/analysis/common/statsHelpers";
+import { readMetricIndex } from "@/analysis/common/statsHelpers";
 import { computed } from "vue";
 import SnaMetricsRow from "./SnaMetricsRow.vue";
 
@@ -40,7 +40,7 @@ const networkMetrics = getMetrics([
 const rows = computed(() => {
   const dislikes = props.typeOfSna === "dislikes";
   const [metric] = getMetrics([dislikes ? "conflict" : "cohesion"]);
-  const index = metricIndexOf(props.morenoMetrics, metric.id);
+  const index = readMetricIndex(props.morenoMetrics, metric.id);
   return [
     ...networkMetrics.map(({ id, extendedLabel }) => [extendedLabel, props.metrics[id]]),
     [metric.extendedLabel, props.morenoMetrics?.rawValuesById?.[0]?.[index]],

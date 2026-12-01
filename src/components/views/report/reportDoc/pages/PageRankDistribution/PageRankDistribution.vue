@@ -6,7 +6,7 @@
 <script setup>
 // --- Imports ------------
 import { computed } from "vue";
-import { metricIndexOf, readRank } from "@/analysis/common/statsHelpers";
+import { readMetricIndex, readRank } from "@/analysis/common/statsHelpers";
 import BasePage from "../BasePage.vue";
 import RankCircle from "./RankCircle.vue";
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
@@ -41,7 +41,7 @@ const rankDistributions = computed(() => {
 // --- Methods ------------
 function buildMetricRow({ id, label, source }) {
   const metrics = source === "moreno" ? props.morenoMetrics : props.snaMetrics;
-  const metricIndex = metricIndexOf(metrics, id);
+  const metricIndex = readMetricIndex(metrics, id);
 
   // Count members per rank; missing ranks are grouped under a dash.
   const memberCountsByRank = new Map();
