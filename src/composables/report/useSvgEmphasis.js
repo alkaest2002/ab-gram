@@ -12,9 +12,10 @@ import { watchEffect } from "vue";
  * set and flips `.is-dimmed` on matching elements. An edge is dimmed when its
  * source is dimmed, even if the target is not. Non-mutual edges also swap
  * `marker-end` between the accent and dimmed marker ids stored on the root
- * `<svg>`. When any nodes are dimmed, emphasized edges and the connected-node
- * circles are reordered for paint order. The SVG is not rebuilt, and the
- * isolated-node group is left where the plot put it.
+ * When any nodes are dimmed, the plot is restacked. Dimmed edges and the
+ * isolated-node group stay where the plot put them; emphasized edges, then
+ * dimmed connected nodes, then emphasized connected nodes are appended.
+ * Dimmed circles are meant to cover the edges under them. The SVG is not rebuilt.
  *
  * The effect uses `flush: 'post'` so it runs *after* Vue has patched the DOM,
  * guaranteeing that the `v-html` content is present when we query it.
@@ -67,17 +68,13 @@ export function useSvgEmphasis(containerRef, dimmedNodes, svgContent) {
         }
       });
 
-      // SVG has no z-index: paint order follows document order. Only elements
-      // that should sit higher are moved, by appending them to the root. Dimmed
-      // edges stay put. After the moves the root contains, in paint order:
-      // dimmed edges, the untouched isolated-node group, emphasized edges,
-      // dimmed connected nodes, emphasized connected nodes. Emphasized circles
-      // therefore cover emphasized edges, and both sit above the dimmed edges;
-      // dimmed circles cover the edges beneath them.
-      //
-      // Only the connected nodes (direct `<svg>` children) are reordered. The
-      // isolated nodes live inside a translated `<g>`; re-appending them to the
-      // root would drop that transform and shift them up into the graph.
+      // SVG has no z-index, so paint order is document order. Dimmed edges are
+      // left in place. The isolated nodes stay inside their translated `<g>`:
+      // appending them to the root would drop that transform and shift them up
+      // into the graph. Three appends then produce this back-to-front order:
+      // dimmed edges, isolated-node group, emphasized edges, dimmed connected
+      // nodes, emphasized connected nodes. Dimmed circles cover the edges under
+      // them, emphasized ones included. Emphasized circles paint last.
       if (dimmed.size > 0) {
         const edges = [...svg.querySelectorAll("[data-source]")];
         const nodes = [...svg.querySelectorAll("circle[data-node]")].filter(
