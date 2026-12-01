@@ -9,7 +9,8 @@ import { computed } from "vue";
 import { metricIndexOf, readRank } from "@/analysis/common/statsHelpers";
 import BasePage from "../BasePage.vue";
 import RankCircle from "./RankCircle.vue";
-import { MEMBER_METRICS } from "@/utils/report/memberMetricRows.js";
+import { getMetrics } from "@/analysis/common/metricsRegistry.js";
+import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
 
 // --- Props --------------
 const props = defineProps({
@@ -29,7 +30,7 @@ const props = defineProps({
 
 // --- Computed -----------
 const distribution = computed(() => {
-  const metrics = MEMBER_METRICS.map(buildMetricRow);
+  const metrics = getMetrics(MEMBER_REPORT_METRIC_IDS).map(buildMetricRow);
   return { metrics, rankShades: buildRankShades(metrics) };
 });
 
@@ -38,9 +39,9 @@ const distribution = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
-function buildMetricRow({ label, key, source }) {
+function buildMetricRow({ id, label, source }) {
   const metrics = source === "moreno" ? props.morenoMetrics : props.snaMetrics;
-  const metricIndex = metricIndexOf(metrics, key);
+  const metricIndex = metricIndexOf(metrics, id);
 
   // Count members per rank; missing ranks are grouped under a dash.
   const memberCountsByRank = new Map();

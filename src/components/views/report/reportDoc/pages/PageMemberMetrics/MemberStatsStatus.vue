@@ -5,6 +5,7 @@
 
 <script setup>
 // --- Imports ------------
+import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { computed } from "vue";
 
 import { memberIndexIn, metricIndexOf, readRaw, formatValue } from "@/analysis/common/statsHelpers";
@@ -27,13 +28,15 @@ const props = defineProps({
 
 // --- State --------------
 
+const [statusMetric, bonusMetric, malusMetric] = getMetrics(["ss", "bns", "mls"]);
+
 // --- Composables --------
 
 // --- Computed -----------
 const sociometricStatus = computed(() => {
   const metrics = props.morenoMetrics;
   const memberIndex = memberIndexIn(props.memberId, metrics);
-  const metricIndex = metricIndexOf(metrics, "ss");
+  const metricIndex = metricIndexOf(metrics, statusMetric.id);
   if (memberIndex < 0 || metricIndex < 0) return null;
 
   const code = Number(readRaw(metrics, memberIndex, metricIndex));
@@ -50,14 +53,14 @@ const sociometricStatus = computed(() => {
 const receivedLikesScore = computed(() => {
   const metrics = props.morenoMetrics;
   const memberIndex = memberIndexIn(props.memberId, metrics);
-  const metricIndex = metricIndexOf(metrics, "bns");
+  const metricIndex = metricIndexOf(metrics, bonusMetric.id);
   return Number(readRaw(metrics, memberIndex, metricIndex));
 });
 
 const receivedDislikesScore = computed(() => {
   const metrics = props.morenoMetrics;
   const memberIndex = memberIndexIn(props.memberId, metrics);
-  const metricIndex = metricIndexOf(metrics, "mls");
+  const metricIndex = metricIndexOf(metrics, malusMetric.id);
   return Number(readRaw(metrics, memberIndex, metricIndex));
 });
 
@@ -72,7 +75,7 @@ const receivedDislikesScore = computed(() => {
   <section v-if="sociometricStatus" class="min-w-0">
     <header class="mb-[2mm] border-b border-line pb-[0.5mm]">
       <h3 class="font-mono text-[9pt] font-bold uppercase tracking-[0.08em]">
-        Status sociometrico
+        {{ statusMetric.extendedLabel }}
       </h3>
     </header>
 
@@ -90,7 +93,7 @@ const receivedDislikesScore = computed(() => {
         <span
           class="flex items-center gap-[1mm] rounded border border-line bg-canvas px-[1.25mm] py-[0.6mm]"
         >
-          <span class="font-mono text-[9pt] font-medium text-muted">BNS</span>
+          <span class="font-mono text-[9pt] font-medium text-muted">{{ bonusMetric.label }}</span>
           <span class="font-mono text-[9pt] font-semibold leading-none">{{
             formatValue(receivedLikesScore)
           }}</span>
@@ -98,7 +101,7 @@ const receivedDislikesScore = computed(() => {
         <span
           class="flex items-center gap-[1mm] rounded border border-line bg-canvas px-[1.25mm] py-[0.6mm]"
         >
-          <span class="font-mono text-[9pt] font-medium text-muted">MLS</span>
+          <span class="font-mono text-[9pt] font-medium text-muted">{{ malusMetric.label }}</span>
           <span class="font-mono text-[9pt] font-semibold leading-none">{{
             formatValue(receivedDislikesScore)
           }}</span>

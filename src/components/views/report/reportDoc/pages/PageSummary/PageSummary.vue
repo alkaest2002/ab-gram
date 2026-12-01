@@ -5,6 +5,7 @@
 
 <script setup>
 // --- Imports ------------
+import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { computed, ref } from "vue";
 
 import { memberIndexIn, metricIndexOf, readRaw, readRank } from "@/analysis/common/statsHelpers";
@@ -36,23 +37,24 @@ const props = defineProps({
 // The centrality indicators, in the fixed reading order used by the row.
 // They map the compact label to the real SNA metric key, matching the member
 // metrics page.
-const CENTRALITY_METRICS_COMFIG = [
-  { label: "DG", key: "inDegreeCentrality" },
-  { label: "PK", key: "PageRank" },
-  { label: "HA", key: "hitsAuthority" },
-  { label: "HU", key: "hitsHub" },
-  { label: "BT", key: "betweennessCentrality" },
-  { label: "CL", key: "closenessCentrality" },
-  { label: "BD", key: "closenessBroadcastCentrality" },
-  { label: "BC", key: "bridgingCentrality" },
-];
+const centralityMetrics = getMetrics([
+  "inDegreeCentrality",
+  "PageRank",
+  "hitsAuthority",
+  "hitsHub",
+  "betweennessCentrality",
+  "closenessCentrality",
+  "closenessBroadcastCentrality",
+  "bridgingCentrality",
+]);
 
 // Sortable columns for the summary list. Each maps a key to the label shown in
 // the on-screen sort controls (which are hidden in the printed report).
+const [statusMetric, bonusMetric, malusMetric] = getMetrics(["ss", "bns", "mls"]);
 const SORT_FIELDS = [
   { key: "id", label: "ID" },
   { key: "name", label: "Nome" },
-  { key: "status", label: "Status sociometrico" },
+  { key: "status", label: statusMetric.extendedLabel },
 ];
 
 // The active ascending sort key (always one of the SORT_FIELDS keys).
@@ -112,25 +114,25 @@ function compareStatus(a, b) {
 }
 
 function buildCard(member) {
-  const memberIndex = memberIndexIn(member.id, props.morenoMetrics);
-  const statusIndex = metricIndexOf(props.morenoMetrics, "ss");
-  const statusCode = readRaw(props.morenoMetrics, memberIndex, statusIndex);
+  const morenoIndex = memberIndexIn(member.id, props.morenoMetrics);
+  const statusIndex = metricIndexOf(props.morenoMetrics, statusMetric.id);
+  const statusCode = readRaw(props.morenoMetrics, morenoIndex, statusIndex);
   const status = STATUS_UI[statusCode] ?? STATUS_UI["NaN"];
 
   const bonus = readRaw(
     props.morenoMetrics,
-    memberIndex,
-    metricIndexOf(props.morenoMetrics, "bns"),
+    morenoIndex,
+    metricIndexOf(props.morenoMetrics, bonusMetric.id),
   );
   const malus = readRaw(
     props.morenoMetrics,
-    memberIndex,
-    metricIndexOf(props.morenoMetrics, "mls"),
+    morenoIndex,
+    metricIndexOf(props.morenoMetrics, malusMetric.id),
   );
 
   const snaIndex = memberIndexIn(member.id, props.snaMetrics);
-  const metrics = CENTRALITY_METRICS_COMFIG.map(({ label, key }) => {
-    const metricIndex = metricIndexOf(props.snaMetrics, key);
+  const metrics = centralityMetrics.map(({ label, id }) => {
+    const metricIndex = metricIndexOf(props.snaMetrics, id);
     const rank = readRank(props.snaMetrics, snaIndex, metricIndex);
     return { label, active: rank === 1 || rank === 2 || rank === 3, isFirst: rank === 1 };
   });
@@ -181,12 +183,12 @@ function buildCard(member) {
             class="grid grid-cols-[minmax(0,1fr)_17mm_36mm_max-content] items-center gap-[3mm] min-h-[5mm] border-b border-line text-[8pt] font-medium text-muteid py-2"
           >
             <span>Membro</span>
-            <span class="text-center font-mono">BNS/MLS</span>
-            <span>Status sociometrico</span>
+            <span class="text-center font-mono"
+              >{{ bonusMetric.label }}/{{ malusMetric.label }}</span
+            >
+            <span>{{ statusMetric.extendedLabel }}</span>
             <div class="grid grid-flow-col auto-cols-[6mm] place-items-center font-mono">
-              <span v-for="metric in CENTRALITY_METRICS_COMFIG" :key="metric.key">{{
-                metric.label
-              }}</span>
+              <span v-for="metric in centralityMetrics" :key="metric.id">{{ metric.label }}</span>
             </div>
           </div>
 

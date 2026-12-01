@@ -5,6 +5,8 @@
 
 <script setup>
 // --- Imports ------------
+import { getMetrics } from "@/analysis/common/metricsRegistry.js";
+import { metricIndexOf } from "@/analysis/common/statsHelpers";
 import { computed } from "vue";
 import SnaMetricsRow from "./SnaMetricsRow.vue";
 
@@ -24,21 +26,24 @@ const props = defineProps({
 
 // --- State --------------
 
+const networkMetrics = getMetrics([
+  "networkDensity",
+  "networkFragmentation",
+  "networkCentralization",
+  "networkTransitivity",
+  "networkReciprocity",
+]);
+
 // --- Composables --------
 
 // --- Computed -----------
 const rows = computed(() => {
   const dislikes = props.typeOfSna === "dislikes";
+  const [metric] = getMetrics([dislikes ? "conflict" : "cohesion"]);
+  const index = metricIndexOf(props.morenoMetrics, metric.id);
   return [
-    ["Densità della rete", props.metrics.networkDensity],
-    ["Frammentazione della rete", props.metrics.networkFragmentation],
-    ["Centralizzazione della rete", props.metrics.networkCentralization],
-    ["Transitività della rete", props.metrics.networkTransitivity],
-    ["Reciprocità della rete", props.metrics.networkReciprocity],
-    [
-      dislikes ? "Indice di conflitto" : "Indice di coesione",
-      props.morenoMetrics?.rawValuesById?.[0]?.[dislikes ? 2 : 0],
-    ],
+    ...networkMetrics.map(({ id, extendedLabel }) => [extendedLabel, props.metrics[id]]),
+    [metric.extendedLabel, props.morenoMetrics?.rawValuesById?.[0]?.[index]],
   ].map(([label, value]) => ({ label, percent: Number(value ?? 0) * 100 }));
 });
 

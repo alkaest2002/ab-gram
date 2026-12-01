@@ -3,6 +3,7 @@
 
 import * as np from "numpy-ts";
 import { DECIMAL_PLACES, rankMetricColumns } from "@/analysis/common/statsHelpers";
+import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import * as groupMetrics from "./groupMetrics.js";
 import * as individualMetrics from "./individualMetrics.js";
 
@@ -10,78 +11,47 @@ import * as individualMetrics from "./individualMetrics.js";
 // METRIC DEFINITIONS
 //////////////////////////////////////////////////////////////////////////////////////////
 
-/*
-For both metric sets, position is the 1-based export column, independent of declaration order.
-Rank 1 goes to the highest value for descending metrics and the lowest for ascending metrics.
+const GROUP_LEVEL_METRICS = getMetrics([
+  "numberOfNodes",
+  "numberOfEdges",
+  "numberOfMutualEdges",
+  "numberOfMutualPairs",
+  "minOutDegree",
+  "Q1OutDegree",
+  "medianOutDegree",
+  "Q3OutDegree",
+  "maxOutDegree",
+  "IQROutDegree",
+  "minInDegree",
+  "Q1InDegree",
+  "medianInDegree",
+  "Q3InDegree",
+  "maxInDegree",
+  "IQRInDegree",
+  "networkDensity",
+  "networkCentralization",
+  "networkReciprocity",
+  "networkTransitivity",
+  "networkFragmentation",
+]);
+const GROUP_LEVEL_METRIC_KEYS = GROUP_LEVEL_METRICS.map((metric) => metric.id);
 
-Group metric definitions:
-- "numberOfNodes":         Number of members in the group.
-- "numberOfEdges":         Number of directed preference edges.
-- "numberOfMutualEdges":   Number of reciprocated directed edges (two per mutual pair).
-- "numberOfMutualPairs":   Number of member pairs with preferences in both directions, counted once per pair.
-- "minOutDegree":          Minimum out-degree across members.
-- "Q1OutDegree":           First quartile (Q1) of out-degrees.
-- "medianOutDegree":       Median out-degree across members.
-- "Q3OutDegree":           Third quartile (Q3) of out-degrees.
-- "maxOutDegree":          Maximum out-degree across members.
-- "IQROutDegree":          Interquartile range of out-degrees.
-- "minInDegree":           Minimum in-degree across members.
-- "Q1InDegree":            First quartile (Q1) of in-degrees.
-- "medianInDegree":        Median in-degree across members.
-- "Q3InDegree":            Third quartile (Q3) of in-degrees.
-- "maxInDegree":           Maximum in-degree across members.
-- "IQRInDegree":           Interquartile range of in-degrees.
-- "networkDensity":        Proportion of possible edges that exist.
-- "networkCentralization": Concentration of in-degree around the top node.
-- "networkReciprocity":    Proportion of edges that are reciprocated.
-- "networkTransitivity":   Global clustering coefficient.
-- "networkFragmentation":  Proportion of node pairs in different weakly connected components.
- */
-const GROUP_LEVEL_METRICS = {
-  numberOfNodes: { position: 1, rankOrder: "descending" },
-  numberOfEdges: { position: 2, rankOrder: "descending" },
-  numberOfMutualEdges: { position: 3, rankOrder: "descending" },
-  numberOfMutualPairs: { position: 4, rankOrder: "descending" },
-  minOutDegree: { position: 5, rankOrder: "descending" },
-  Q1OutDegree: { position: 6, rankOrder: "descending" },
-  medianOutDegree: { position: 7, rankOrder: "descending" },
-  Q3OutDegree: { position: 8, rankOrder: "descending" },
-  maxOutDegree: { position: 9, rankOrder: "descending" },
-  IQROutDegree: { position: 10, rankOrder: "descending" },
-  minInDegree: { position: 11, rankOrder: "descending" },
-  Q1InDegree: { position: 12, rankOrder: "descending" },
-  medianInDegree: { position: 13, rankOrder: "descending" },
-  Q3InDegree: { position: 14, rankOrder: "descending" },
-  maxInDegree: { position: 15, rankOrder: "descending" },
-  IQRInDegree: { position: 16, rankOrder: "descending" },
-  networkDensity: { position: 17, rankOrder: "descending" },
-  networkCentralization: { position: 18, rankOrder: "descending" },
-  networkReciprocity: { position: 19, rankOrder: "descending" },
-  networkTransitivity: { position: 20, rankOrder: "descending" },
-  networkFragmentation: { position: 21, rankOrder: "descending" },
-};
-const GROUP_LEVEL_METRIC_KEYS = Object.keys(GROUP_LEVEL_METRICS).sort(
-  (a, b) => GROUP_LEVEL_METRICS[a].position - GROUP_LEVEL_METRICS[b].position,
-);
-
-const INDIVIDUAL_LEVEL_METRICS = {
-  inDegreeCentrality: { position: 1, rankOrder: "descending" },
-  outDegreeCentrality: { position: 2, rankOrder: "descending" },
-  degreeCentrality: { position: 3, rankOrder: "descending" },
-  PageRank: { position: 4, rankOrder: "descending" },
-  hitsAuthority: { position: 5, rankOrder: "descending" },
-  hitsHub: { position: 6, rankOrder: "descending" },
-  betweennessCentrality: { position: 7, rankOrder: "descending" },
-  closenessCentrality: { position: 8, rankOrder: "descending" },
-  closenessBroadcastCentrality: { position: 9, rankOrder: "descending" },
-  bridgingCentrality: { position: 10, rankOrder: "descending" },
-  localClustering: { position: 11, rankOrder: "descending" },
-  coreNumber: { position: 12, rankOrder: "descending" },
-  proximityToCentralNodes: { position: 13, rankOrder: "ascending" },
-};
-const INDIVIDUAL_LEVEL_METRIC_KEYS = Object.keys(INDIVIDUAL_LEVEL_METRICS).sort(
-  (a, b) => INDIVIDUAL_LEVEL_METRICS[a].position - INDIVIDUAL_LEVEL_METRICS[b].position,
-);
+const INDIVIDUAL_LEVEL_METRICS = getMetrics([
+  "inDegreeCentrality",
+  "outDegreeCentrality",
+  "degreeCentrality",
+  "PageRank",
+  "hitsAuthority",
+  "hitsHub",
+  "betweennessCentrality",
+  "closenessCentrality",
+  "closenessBroadcastCentrality",
+  "bridgingCentrality",
+  "localClustering",
+  "coreNumber",
+  "proximityToCentralNodes",
+]);
+const INDIVIDUAL_LEVEL_METRIC_KEYS = INDIVIDUAL_LEVEL_METRICS.map((metric) => metric.id);
 
 /**
  * Compute the group-level metrics for a single preference graph.
@@ -218,7 +188,7 @@ const computeIndividualLevelMetrics = (graph) => {
  */
 export const getGroupLevelMetrics = (graph) => {
   const rawValues = computeGroupLevelMetrics(graph);
-  const rankedValues = rankMetricColumns(rawValues, GROUP_LEVEL_METRIC_KEYS, GROUP_LEVEL_METRICS);
+  const rankedValues = rankMetricColumns(rawValues, GROUP_LEVEL_METRICS);
 
   return {
     ids: [graph.getAttribute("typeOfPreference")],
@@ -254,11 +224,7 @@ export const getGroupLevelMetrics = (graph) => {
 export const getIndividualLevelMetrics = (graph) => {
   const nodes = graph.nodes();
   const rawValues = computeIndividualLevelMetrics(graph);
-  const rankedValues = rankMetricColumns(
-    rawValues,
-    INDIVIDUAL_LEVEL_METRIC_KEYS,
-    INDIVIDUAL_LEVEL_METRICS,
-  );
+  const rankedValues = rankMetricColumns(rawValues, INDIVIDUAL_LEVEL_METRICS);
 
   return {
     ids: nodes,

@@ -5,7 +5,8 @@
 
 <script setup>
 // --- Imports ------------
-import { MEMBER_METRICS } from "@/utils/report/memberMetricRows.js";
+import { getMetrics } from "@/analysis/common/metricsRegistry.js";
+import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
 import {
   memberIndexIn,
   metricIndexOf,
@@ -35,9 +36,7 @@ const props = defineProps({
 // --- State --------------
 // Metric chips grouped by row (Moreno indices then SNA centralities). Each row
 // holds six chips so the page lays out exactly six metrics per line.
-const metricChips = chunk(MEMBER_METRICS, 6).map((row) =>
-  row.map(({ label, key, source }) => buildChip(label, key, source)),
-);
+const metricChips = chunk(getMetrics(MEMBER_REPORT_METRIC_IDS), 6).map((row) => row.map(buildChip));
 
 // --- Composables --------
 
@@ -56,10 +55,10 @@ function chunk(items, size) {
   return chunks;
 }
 
-function buildChip(label, key, source) {
+function buildChip({ id, label, source }) {
   const metrics = source === "moreno" ? props.morenoMetrics : props.snaMetrics;
   const memberIndex = memberIndexIn(props.memberId, metrics);
-  const metricIndex = metricIndexOf(metrics, key);
+  const metricIndex = metricIndexOf(metrics, id);
 
   return {
     label,

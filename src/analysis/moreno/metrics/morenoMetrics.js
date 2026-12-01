@@ -2,77 +2,45 @@
 // SPDX-License-Identifier: MIT
 
 import * as np from "numpy-ts";
-import { rankMetricColumns } from "@/analysis/common/statsHelpers";
 import { MAX_MEMBERS_COUNT } from "@/utils/group/validationHelpers.js";
+import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import * as groupMetrics from "./groupMetrics.js";
 import * as individualMetrics from "./individualMetrics.js";
 import { computeSociometricStatus } from "./sociometricStatus/sociometricStatus.js";
+import { rankMetricColumns } from "@/analysis/common/statsHelpers";
 
 //////////////////////////////////////////////////////////////////////////////////////////
 // METRIC DEFINITIONS
 //////////////////////////////////////////////////////////////////////////////////////////
 
-/*
-Position is the 1-based export column for both metric sets. Rank 1 goes to the
-highest raw value for descending metrics and the lowest for ascending metrics.
+const GROUP_METRICS = getMetrics([
+  "cohesion",
+  "cohesionTypeII",
+  "conflict",
+  "conflictTypeII",
+  "positiveReciprocity",
+  "negativeReciprocity",
+]);
+const GROUP_LEVEL_METRIC_KEYS = GROUP_METRICS.map((metric) => metric.id);
 
-MORENO GROUP LEVEL METRICS
-- "cohesion":            Group cohesion index, type I (mutual like pairs / total possible pairs)
-- "cohesionTypeII":      Group cohesion index, type II (mutual like edges / total likes)
-- "conflict":            Group conflict index, type I (mutual dislike pairs / total possible pairs)
-- "conflictTypeII":      Group conflict index, type II (mutual dislike edges / total dislikes)
-- "positiveReciprocity": Positive reciprocity index (mutual like pairs / total likes)
-- "negativeReciprocity": Negative reciprocity index (mutual dislike pairs / total dislikes)
- */
-const GROUP_METRICS = {
-  cohesion: { position: 1, rankOrder: "descending" },
-  cohesionTypeII: { position: 2, rankOrder: "descending" },
-  conflict: { position: 3, rankOrder: "descending" },
-  conflictTypeII: { position: 4, rankOrder: "descending" },
-  positiveReciprocity: { position: 5, rankOrder: "descending" },
-  negativeReciprocity: { position: 6, rankOrder: "descending" },
-};
-
-/*
-MORENO INDIVIDUAL LEVEL METRICS
-- "rp": Received positive nominations (in-degree from likes adjacency matrix)
-- "rr": Received negative nominations (in-degree from dislikes adjacency matrix)
-- "gp": Given positive nominations (out-degree likes adjacency matrix)
-- "gr": Given negative nominations (out-degree from dislikes adjacency matrix)
-- "mp": Mutual positive connections (bidirectional positive edges)
-- "mr": Mutual negative connections (bidirectional negative edges)
-- "im": Impact index (rp + rr)
-- "bl": Balance index (rp - rr)
-- "ei": Expressivity index (gp + gr)
-- "or": Orientation index (gp - gr)
-- "ai": Affiliation index (bl + or)
-- "ii": Influence index (rp + mp)
-- "ss": Sociometric status (codes 0-8, see `computeSociometricStatus`)
-- "bns": Bonus, the order-weighted received likes (`individualMetrics.computeReceivedPreferenceScore`)
-- "mls": Malus, the order-weighted received dislikes (`individualMetrics.computeReceivedPreferenceScore`)
-*/
-const INDIVIDUAL_METRICS = {
-  rp: { position: 1, rankOrder: "descending" },
-  rr: { position: 2, rankOrder: "descending" },
-  gp: { position: 3, rankOrder: "descending" },
-  gr: { position: 4, rankOrder: "descending" },
-  mp: { position: 5, rankOrder: "descending" },
-  mr: { position: 6, rankOrder: "descending" },
-  im: { position: 7, rankOrder: "descending" },
-  bl: { position: 8, rankOrder: "descending" },
-  ei: { position: 9, rankOrder: "descending" },
-  or: { position: 10, rankOrder: "descending" },
-  ai: { position: 11, rankOrder: "descending" },
-  ii: { position: 12, rankOrder: "descending" },
-  ss: { position: 13, rankOrder: "descending" },
-  bns: { position: 14, rankOrder: "descending" },
-  mls: { position: 15, rankOrder: "descending" },
-};
-
-const orderedKeys = (definitions) =>
-  Object.keys(definitions).sort((a, b) => definitions[a].position - definitions[b].position);
-const GROUP_LEVEL_METRIC_KEYS = orderedKeys(GROUP_METRICS);
-const INDIVIDUAL_LEVEL_METRIC_KEYS = orderedKeys(INDIVIDUAL_METRICS);
+const INDIVIDUAL_METRICS = getMetrics([
+  "rp",
+  "rr",
+  "gp",
+  "gr",
+  "mp",
+  "mr",
+  "im",
+  "bl",
+  "ei",
+  "or",
+  "ai",
+  "ii",
+  "ss",
+  "bns",
+  "mls",
+]);
+const INDIVIDUAL_LEVEL_METRIC_KEYS = INDIVIDUAL_METRICS.map((metric) => metric.id);
 
 /** Compute one row of group metrics in configured export order. */
 const computeMorenoGroupLevelMetrics = (adjLikes, adjDislikes) => {
@@ -116,19 +84,12 @@ const computeIndividualLevelMetrics = (adjLikes, adjDislikes, members) => {
     };
   }
 
-  // Received nominations: column sums (how many members chose me).
   const rp = individualMetrics.computeReceivedPositive(adjLikes);
   const rr = individualMetrics.computeReceivedNegative(adjDislikes);
-
-  // Given nominations: row sums (how many members I chose).
   const gp = individualMetrics.computeGivenPositive(adjLikes);
   const gr = individualMetrics.computeGivenNegative(adjDislikes);
-
-  // Mutual connections: A[i][j] && A[j][i] === elementwise A * A^T.
   const mp = individualMetrics.computeMutualPositive(adjLikes);
   const mr = individualMetrics.computeMutualNegative(adjDislikes);
-
-  // Derived indices.
   const impact = individualMetrics.computeImpact(rp, rr);
   const balance = individualMetrics.computeBalance(rp, rr);
   const expressivity = individualMetrics.computeExpressivity(gp, gr);
@@ -210,7 +171,7 @@ const computeIndividualLevelMetrics = (adjLikes, adjDislikes, members) => {
  */
 export const getGroupLevelMetrics = (adjLikes, adjDislikes) => {
   const rawValues = computeMorenoGroupLevelMetrics(adjLikes, adjDislikes);
-  const rankedValues = rankMetricColumns(rawValues, GROUP_LEVEL_METRIC_KEYS, GROUP_METRICS);
+  const rankedValues = rankMetricColumns(rawValues, GROUP_METRICS);
 
   return {
     ids: ["group"],
@@ -260,11 +221,7 @@ export const getIndividualLevelMetrics = (adjLikes, adjDislikes, memberIndices, 
     adjDislikes,
     members,
   );
-  const rankedValues = rankMetricColumns(
-    rawValues,
-    INDIVIDUAL_LEVEL_METRIC_KEYS,
-    INDIVIDUAL_METRICS,
-  );
+  const rankedValues = rankMetricColumns(rawValues, INDIVIDUAL_METRICS);
 
   return {
     ids: memberIndices,

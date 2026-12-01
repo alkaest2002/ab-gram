@@ -131,19 +131,19 @@ export function mulberry32(seed) {
  * Rank each metric independently. Ties share a rank without gaps; NaN stays unranked.
  *
  * @param {import("numpy-ts").NDArray} values - Raw scores, with one column per metric.
- * @param {string[]} keys - Metric keys in the same order as the columns of `values`.
- * @param {Record<string, { rankOrder: "ascending" | "descending" }>} definitions - Rank direction
- *   by key: ascending gives the lowest score rank 1; descending gives it to the highest.
+ * @param {Array<{ rankDirection: "asc" | "desc" | null }>} metricRecords - Ordered columns; null leaves a column unranked.
  * @returns {import("numpy-ts").NDArray} Matrix of 1-based ranks aligned with `values`.
  */
-export const rankMetricColumns = (values, keys, definitions) => {
+export const rankMetricColumns = (values, metricRecords) => {
   if (values.size === 0) return computeRankedScores(values);
   return np.column_stack(
-    keys.map((key, index) =>
-      computeRankedScores(
-        values.slice(":", `${index}:${index + 1}`),
-        definitions[key].rankOrder === "descending",
-      ),
+    metricRecords.map(({ rankDirection }, index) =>
+      rankDirection === null
+        ? np.full([values.shape[0], 1], NaN)
+        : computeRankedScores(
+            values.slice(":", String(index) + ":" + (index + 1)),
+            rankDirection === "desc",
+          ),
     ),
   );
 };
