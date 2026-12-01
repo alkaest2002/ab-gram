@@ -25,6 +25,7 @@ export const MEMBER_METRICS = [
   { label: "CL", key: "closenessCentrality", source: "sna" },
   { label: "BD", key: "closenessBroadcastCentrality", source: "sna" },
   { label: "BC", key: "bridgingCentrality", source: "sna" },
-  { label: "CN", key: "coreNumber", source: "sna" },
   { label: "LC", key: "localClustering", source: "sna" },
+  { label: "CN", key: "coreNumber", source: "sna" },
+  { label: "PC", key: "proximityToCentralNodes", source: "sna" },
 ];

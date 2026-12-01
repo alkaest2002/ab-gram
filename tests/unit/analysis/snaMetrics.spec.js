@@ -6,6 +6,7 @@ import { describe, it, expect } from "vite-plus/test";
 
 import {
   computeBroadcastClosenessCentrality,
+  computeProximityToCentralNodes,
   computeValenteFujimotoBridging,
 } from "@/analysis/sna/metrics/individualMetrics.js";
 import { createSnaNetwork } from "@/analysis/sna/snaBase.js";
@@ -22,6 +23,21 @@ it("computes broadcast closeness along outgoing paths with reach adjustment", ()
     "likes",
   );
   expect(computeBroadcastClosenessCentrality(graph)).toEqual({ A: 2 / 3, B: 1 / 2, C: 0 });
+});
+
+it("measures outgoing hops to the nearest center, not hops from a center", () => {
+  const graph = new DirectedGraph();
+  graph.mergeDirectedEdge("start", "middle");
+  graph.mergeDirectedEdge("middle", "center");
+  graph.mergeDirectedEdge("center", "sink");
+  graph.mergeDirectedEdge("middle", "other");
+  expect(computeProximityToCentralNodes(graph, [{ center: 1 }, { other: 2 }])).toEqual({
+    start: 2,
+    middle: 1,
+    center: 0,
+    other: 0,
+    sink: NaN,
+  });
 });
 
 it("averages directed link losses but requires two distinct neighbors", () => {
@@ -72,8 +88,9 @@ const INDIVIDUAL_COLUMNS = [
   "closenessCentrality",
   "closenessBroadcastCentrality",
   "bridgingCentrality",
-  "coreNumber",
   "localClustering",
+  "coreNumber",
+  "proximityToCentralNodes",
 ];
 
 it("keeps non-convergent HITS scores unranked without affecting degree ranks", () => {
@@ -195,6 +212,21 @@ describe("getIndividualLevelMetrics", () => {
     // Ranks are column-wise, highest raw score first: in-degree raw [1, 0, 0, 0]
     // ranks the central node as 1 and every leaf as 2.
     expect(result.rankedValuesById.map((row) => row[inDegree])).toEqual([1, 2, 2, 2]);
+  });
+
+  it("ranks centers ahead of nodes one hop away", () => {
+    const graph = createSnaNetwork(
+      [
+        makeMember("center"),
+        ...Array.from({ length: 10 }, (_, i) => makeMember(`leaf${i}`, ["center"])),
+      ],
+      "likes",
+    );
+    const result = getIndividualLevelMetrics(graph);
+    const column = result.metrics.indexOf("proximityToCentralNodes");
+    const distances = result.rawValuesByMetric[column];
+    expect(new Set(distances)).toEqual(new Set([0, 1]));
+    expect(result.rankedValuesByMetric[column]).toEqual(distances.map((distance) => distance + 1));
   });
 
   it("leaves every individual metric undefined for a single-node graph", () => {
