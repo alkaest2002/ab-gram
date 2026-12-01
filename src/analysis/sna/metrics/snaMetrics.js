@@ -91,6 +91,8 @@ const computeGroupLevelMetrics = (graph) => {
     networkTransitivity: groupMetrics.computeNetworkTransitivity(graph),
     networkFragmentation: groupMetrics.computeNetworkFragmentation(graph),
   };
+
+  // Ensure the returned row is in the same order as `GROUP_LEVEL_METRIC_KEYS`.
   return np.array([GROUP_LEVEL_METRIC_KEYS.map((key) => values[key])]);
 };
 
