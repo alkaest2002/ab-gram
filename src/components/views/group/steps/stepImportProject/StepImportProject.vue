@@ -50,7 +50,7 @@ const importedSummary = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
-// Base64-decode a UTF-8 string, mirroring `encodeBase64` in useGroupDownloadArchive.
+// Base64-decode a UTF-8 string, mirroring `encodeBase64` in useDownload.
 function decodeBase64(value) {
   const binary = atob(value);
   const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));

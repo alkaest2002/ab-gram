@@ -2,6 +2,25 @@
 // SPDX-License-Identifier: MIT
 
 /**
+ * Base64-encode a string as UTF-8.
+ *
+ * `btoa` only accepts Latin-1, so the string is encoded to bytes first and
+ * those bytes are passed through. Chunked so a long string cannot exceed
+ * `String.fromCharCode`'s argument limit.
+ *
+ * @param {string} value
+ * @returns {string}
+ */
+export function encodeBase64(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}
+
+/**
  * Generate an ISO timestamp for filenames.
  * @returns {string} A filename-safe ISO timestamp (colons/dots replaced, milliseconds removed).
  */
@@ -63,8 +82,7 @@ export function useDownload() {
     let filenameWithExtension = addTimeStamp ? `${filename}-${getTimeStamp()}` : filename;
     filenameWithExtension += computeFileExtension(mimeType);
 
-    // `btoa` expects a Latin-1 string and throws if any character is above U+00FF.
-    const contentToDownload = encode ? btoa(content) : content;
+    const contentToDownload = encode ? encodeBase64(content) : content;
     const blob = new Blob([contentToDownload], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
