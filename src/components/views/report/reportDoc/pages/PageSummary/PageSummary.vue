@@ -39,6 +39,17 @@ const props = defineProps({
 
 // --- State --------------
 
+// Define the sort fields for the summary table.
+// Each field has a key (used in the code) and a label (shown in the UI).
+const SORT_FIELDS = [
+  { key: "memberId", label: "Id" },
+  { key: "memberName", label: "Nome" },
+  { key: "memberStatus", label: "Status sociometrico" },
+];
+
+// The active ascending sort key (always one of the SORT_FIELDS keys).
+const sortKey = ref("memberId");
+
 // The centrality indicators, in the fixed reading order used by the row.
 // They map the compact label to the real SNA metric key, matching the member
 // metrics page.
@@ -55,17 +66,6 @@ const centralityMetrics = getMetrics([
 
 // Get the Moreno metrics used to read the sociometric status code, bonus, and malus.
 const [statusMetric, bonusMetric, malusMetric] = getMetrics(["ss", "bns", "mls"]);
-
-// Define the sort fields for the summary table.
-// Each field has a key (used in the code) and a label (shown in the UI).
-const SORT_FIELDS = [
-  { key: "id", label: "ID" },
-  { key: "name", label: "Nome" },
-  { key: "status", label: statusMetric.extendedLabel },
-];
-
-// The active ascending sort key (always one of the SORT_FIELDS keys).
-const sortKey = ref("id");
 
 // --- Composables --------
 
@@ -91,16 +91,16 @@ function selectSort(key) {
 
 function compareCards(a, b, key) {
   switch (key) {
-    case "id":
-      return String(a.id).localeCompare(String(b.id), "it", {
+    case "memberId":
+      return String(a.memberId).localeCompare(String(b.memberId), "it", {
         numeric: true,
         sensitivity: "base",
       });
-    case "name":
-      return String(a.name ?? "").localeCompare(String(b.name ?? ""), "it", {
+    case "memberName":
+      return String(a.memberName ?? "").localeCompare(String(b.memberName ?? ""), "it", {
         sensitivity: "base",
       });
-    case "status":
+    case "memberStatus":
       return compareStatus(a, b);
     default:
       return 0;
@@ -108,42 +108,36 @@ function compareCards(a, b, key) {
 }
 
 function compareStatus(a, b) {
-  // Sort by the soft label first, then by bonus, then by malus.
+  // Sort by the soft label first.
   const byLabel = String(a.statusLabel ?? "").localeCompare(String(b.statusLabel ?? ""), "it", {
     sensitivity: "base",
   });
+  // If no tie, return the label comparison result.
   if (byLabel !== 0) return byLabel;
-
+  // Sort  by bonus (ascending).
   const byBonus = a.bonus - b.bonus;
+  // If no tie, return the bonus comparison result.
   if (byBonus !== 0) return byBonus;
-
+  // Sort by malus (descending).
   return a.malus - b.malus;
 }
 
-function buildCard(member) {
+function buildCard({ id: memberId, name: memberName }) {
   // Moreno metrics are used only to read the sociometric status code, bonus, and malus.
-  const statusCode = rawScoreById(props.morenoMetrics, member.id, statusMetric.id);
-  const status = STATUS_UI[statusCode] ?? STATUS_UI["NaN"];
-  const bonus = rawScoreById(props.morenoMetrics, member.id, bonusMetric.id);
-  const malus = rawScoreById(props.morenoMetrics, member.id, malusMetric.id);
+  const statusCode = rawScoreById(props.morenoMetrics, memberId, statusMetric.id);
+  const { labelSoft: statusLabel, text: statusClass } = STATUS_UI[statusCode] ?? STATUS_UI["NaN"];
+  const bonus = rawScoreById(props.morenoMetrics, memberId, bonusMetric.id);
+  const malus = rawScoreById(props.morenoMetrics, memberId, malusMetric.id);
 
   // SNA metrics are used only to read the centrality ranks shown as dots.
-  const snaMemberIndex = readMemberIndex(props.snaMetrics, member.id);
+  const snaMemberIndex = readMemberIndex(props.snaMetrics, memberId);
   const metrics = centralityMetrics.map(({ label, id }) => {
     const metricIndex = readMetricIndex(props.snaMetrics, id);
     const rank = readRankScore(props.snaMetrics, snaMemberIndex, metricIndex);
     return { label, active: rank === 1 || rank === 2 || rank === 3, isFirst: rank === 1 };
   });
 
-  return {
-    id: member.id,
-    name: member.name,
-    statusLabel: status.labelSoft,
-    statusClass: status.text,
-    bonus,
-    malus,
-    metrics,
-  };
+  return { memberId, memberName, statusLabel, statusClass, bonus, malus, metrics };
 }
 </script>
 
@@ -167,7 +161,7 @@ function buildCard(member) {
               v-for="field in SORT_FIELDS"
               :key="field.key"
               type="button"
-              class="inline-flex items-center rounded-full px-[2.5mm] py-[0.6mm] text-[8pt] font-medium transition-colors"
+              class="inline-flex items-center rounded-md px-[3mm] py-[1mm] text-[8pt] font-medium transition-colors"
               :class="sortKey === field.key ? 'bg-line' : 'bg-white'"
               :aria-pressed="sortKey === field.key"
               @click="selectSort(field.key)"
@@ -192,7 +186,7 @@ function buildCard(member) {
 
           <SummaryRow
             v-for="card in sortedCards"
-            :key="card.id"
+            :key="card.memberId"
             :card="card"
             :class="{ 'py-[1.5mm]': sortedCards.length < 25 }"
           />

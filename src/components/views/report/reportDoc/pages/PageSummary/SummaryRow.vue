@@ -18,9 +18,9 @@ defineProps({
     <div class="flex flex-1 items-center gap-[1.5mm] min-w-0">
       <span
         class="inline-flex h-[4.6mm] min-w-[6mm] shrink-0 items-center justify-center px-[1mm] border border-ink rounded font-mono text-[7pt] font-semibold leading-none text-ink"
-        >{{ card.id }}</span
+        >{{ card.memberId }}</span
       >
-      <span class="min-w-0 truncate text-[9pt] text-ink">{{ card.name }}</span>
+      <span class="min-w-0 truncate text-[9pt] text-ink">{{ card.memberName }}</span>
     </div>
 
     <span
