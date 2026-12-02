@@ -4,11 +4,21 @@
 -->
 
 <script setup>
+// --- Imports ------------
 import GroupChoicesIcon from "../../ui/icons/GroupChoicesIcon.vue";
 import GroupGroupIcon from "../../ui/icons/GroupGroupIcon.vue";
 import GroupInterventionIcon from "../../ui/icons/GroupInterventionIcon.vue";
 import GroupReportIcon from "../../ui/icons/GroupReportIcon.vue";
 
+// --- Props --------------
+
+// --- Emits --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- State --------------
 const steps = [
   {
     title: "Gruppo",
@@ -31,6 +41,16 @@ const steps = [
     icon: GroupInterventionIcon,
   },
 ];
+
+// --- Composables --------
+
+// --- Computed -----------
+
+// --- Watchers -----------
+
+// --- Lifecycle ----------
+
+// --- Methods ------------
 </script>
 
 <template>

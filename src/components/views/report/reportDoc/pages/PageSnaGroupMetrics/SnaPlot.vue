@@ -239,7 +239,8 @@ function regenerateLayout(changes) {
 
 /* De-emphasized (dimmed) nodes and edges: the `.is-dimmed` class is toggled by
    the `useSvgEmphasis` composable. Circles get a light gray and labels switch
-   to a darker gray; edges (and their arrowheads) become fully transparent. */
+   from white to ink. Edges are hidden here (`opacity: 0`); arrowheads are made
+   transparent by swapping `marker-end` in that composable, not by this rule. */
 .plot-svg :deep(circle.is-dimmed) {
   fill: #cecece;
   stroke: #cecece;

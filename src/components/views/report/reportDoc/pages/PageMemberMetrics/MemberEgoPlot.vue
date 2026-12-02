@@ -38,7 +38,7 @@ defineProps({
 </template>
 
 <style scoped>
-/* Top band: 65% of the content cell. */
+/* Top band: 62% of the content cell. */
 .top-band {
   flex: 0 0 62%;
   min-height: 0;

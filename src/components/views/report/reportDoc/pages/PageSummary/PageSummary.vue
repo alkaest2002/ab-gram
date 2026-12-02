@@ -114,11 +114,11 @@ function compareStatus(a, b) {
   });
   // If no tie, return the label comparison result.
   if (byLabel !== 0) return byLabel;
-  // Sort  by bonus (ascending).
+  // Sort by bonus (ascending).
   const byBonus = a.bonus - b.bonus;
   // If no tie, return the bonus comparison result.
   if (byBonus !== 0) return byBonus;
-  // Sort by malus (descending).
+  // Sort by malus (ascending).
   return a.malus - b.malus;
 }
 

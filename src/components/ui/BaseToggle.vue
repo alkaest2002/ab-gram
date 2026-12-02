@@ -44,9 +44,8 @@ const layoutClasses = {
 };
 
 // Track/thumb sizes, written out in full so Tailwind sees them.
-// The thumb (`after:`) is sized larger than the track height so it pokes out
-// above and below the rail; the track width keeps 2 × thumb + 2 × inset so the
-// `translate-x-full` slide still lands flush against each end.
+// The thumb (`after:`) is taller than the track, so it pokes out above and
+// below the rail. `peer-checked:after:translate-x-full` slides it by its own width.
 const sizeClasses = {
   sm: "h-2 w-9 after:size-4",
   md: "h-4 w-11 after:size-8",

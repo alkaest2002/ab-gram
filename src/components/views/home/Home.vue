@@ -35,11 +35,8 @@ import Featurettes from "@/components/views/home/Featurettes.vue";
 
 <template>
   <!--
-      The page is laid out as a vertical group running down the centre:
-      numbered nodes (circles styled like the members of the graph) joined by
-      directed edges. The call to action is the filled "star" node and the
-      discord card is the dashed "isolated" one — the member nobody has
-      chosen yet.
+      Centred column of home sections: hero, group preview, steps, featurettes,
+      then the Discord and brochure cards.
     -->
   <div class="page home py-12 sm:py-16">
     <div class="flex flex-col items-center gap-16 text-center sm:gap-16">

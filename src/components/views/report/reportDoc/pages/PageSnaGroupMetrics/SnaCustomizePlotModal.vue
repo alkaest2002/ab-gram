@@ -52,8 +52,8 @@ const tabs = [
 const activeTab = ref("emphasize");
 
 // --- Composables --------
-// Own the open/closed state locally. The `canClose` guard keeps the dialog
-// locked while a regeneration is running so it force-closes cleanly on success.
+// Own the open/closed state locally. `canClose` blocks a normal close while a
+// regeneration is running; `snaPlotModalForceClose` bypasses that guard.
 const plotModal = useDisclosure(false, {
   canClose: () => !props.snaPlotIsRegenerating,
 });
@@ -62,6 +62,8 @@ const plotModal = useDisclosure(false, {
 // regeneration, where the `snaPlotIsRegenerating` prop may still read as `true` in the
 // same tick the worker finishes.
 const snaPlotModalForceClose = () => (plotModal.isOpen.value = false);
+
+// --- Computed -----------
 
 // --- Watchers -----------
 // Start each open on the first tab, so a previous session's selection never

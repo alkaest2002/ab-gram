@@ -58,10 +58,6 @@ const emit = defineEmits(["update:modelValue"]);
 // --- Stores -------------
 
 // --- State --------------
-// Members that can actually be chosen: everyone except the subject themselves.
-const selectableMembers = computed(() =>
-  props.members.filter((member) => member.id !== props.selfId),
-);
 
 // Ref to input field
 const inputEl = useTemplateRef("input");
@@ -79,6 +75,12 @@ const { selectedIds, toggle, toggleFiltered } = useGroupPreferencesSelection({
   modelValue,
   emit,
 });
+
+// --- Computed -----------
+// Members that can actually be chosen: everyone except the subject themselves.
+const selectableMembers = computed(() =>
+  props.members.filter((member) => member.id !== props.selfId),
+);
 
 // Optimize: use a Set for faster lookups.
 const selected = computed(() => new Set(selectedIds.value));

@@ -30,9 +30,8 @@
 <template>
   <!--
       Print-document layout: no site chrome. On screen the A4 sheets are centred
-      over a faint neutral backdrop so their edges read as paper; in print the
-      backdrop and padding vanish and each sheet maps 1:1 onto an A4 page (see
-      the @page rule below).
+      in the viewport; in print the padding vanishes and each sheet maps 1:1
+      onto an A4 page (see the @page rule below).
     -->
   <main class="min-h-dvh px-6 py-10 print:min-h-0 print:bg-transparent print:p-0">
     <div class="mx-auto w-full max-w-[210mm] print:max-w-none">

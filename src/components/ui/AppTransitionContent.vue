@@ -34,8 +34,8 @@ defineProps({
 </script>
 
 <template>
-  <!-- Enter-only fade: the outgoing element is removed immediately (no leave
-         animation), so each instance is self-contained and two transitions on
+  <!-- Enter-only fade and a slight rise (`translate-y-1`). No leave classes, so
+         the outgoing element is removed immediately and two transitions on
          different parts of the tree can never race each other. -->
   <Transition
     :appear="appear"

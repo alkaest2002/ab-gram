@@ -28,7 +28,7 @@ const route = useRoute();
 // --- Stores -------------
 
 // --- State --------------
-// Each menu entry maps to its hand-drawn icon (see src/components/ui/icons/).
+// Each menu entry maps to its icon (see src/components/ui/icons/).
 const navIcons = {
   group: NavAppIcon,
   docs: NavDocsIcon,
@@ -44,6 +44,8 @@ const { navItems } = useNavItems("header");
 // --- Watchers -----------
 // Navigating closes the collapsed menu.
 watch(() => route.fullPath, navMenu.close);
+
+// --- Lifecycle ----------
 
 // --- Methods ------------
 // A header item is active on its own route and on any child route.

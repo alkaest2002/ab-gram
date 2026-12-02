@@ -50,7 +50,7 @@ onBeforeUnmount(clear);
 </script>
 
 <template>
-  <!-- Two columns: sidebar on the left, page content on the right. -->
+  <!-- Sidebar is hidden below `lg`; from `lg` it sits left of the page content. -->
   <div class="flex w-full flex-col gap-10 px-6 py-10 lg:flex-row lg:gap-14">
     <aside class="hidden w-full shrink-0 lg:block lg:w-64">
       <DocsSidebar />

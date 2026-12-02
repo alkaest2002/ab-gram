@@ -155,7 +155,7 @@
               <text class="name name-above" y="-26">Dario</text>
             </g>
 
-            <!-- Name to the side, like Gina's: Fabio's arrow comes in from below. -->
+            <!-- Name sits to the left of the node. -->
             <g transform="translate(104 250)">
               <circle class="dot" r="26" />
               <text class="initial" dy="0.34em">E</text>
@@ -175,7 +175,7 @@
               <text class="name name-side" x="26" dy="0.34em">Gina</text>
             </g>
 
-            <!-- The isolated one: dashed outline, outside the group's ring. -->
+            <!-- Outside the ring: Iris chooses Gina, who rejects her. -->
             <g transform="translate(510 342)">
               <circle class="dot" r="24" />
               <text class="initial" dy="0.34em">I</text>
@@ -232,8 +232,8 @@
   mask-image: radial-gradient(ellipse at 50% 45%, #000 55%, transparent 88%);
 }
 
-/* Beyond 560px the drawing doesn't grow: at its natural size one
-   viewBox unit equals one pixel, so the names stay at the intended size. */
+/* The drawing stops growing at 600px. The viewBox is 560 units wide, so one
+   unit equals one pixel only while the rendered width is 560px. */
 .graph-svg {
   display: block;
   width: 100%;

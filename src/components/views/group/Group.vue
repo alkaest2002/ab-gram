@@ -59,9 +59,8 @@ const stepProps = computed(() => {
   return {};
 });
 
-// Only "group-edit-member" is emitted; binding it to every step
-// makes Vue try to fall through the listener on the others (e.g. StepCreateProject,
-// which renders a fragment root) and triggers a warning. Attach it conditionally.
+// Navigation listeners are bound on every step. `group-edit-member` is bound
+// only on the summary step, which is the only step that emits it.
 const stepListeners = computed(() => {
   const listeners = {
     "group-go-to-step": changeComponent,

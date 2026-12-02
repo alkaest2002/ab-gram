@@ -61,7 +61,7 @@ const { goToStep, restart } = useGroupNavigation(emit);
 const currentMember = computed(() => members.value[currentIndex.value] ?? null);
 
 // Likes/dislikes and their "not expressed" flags are mutually exclusive: picking
-// at least one member clears the flag, ticking the flag clears the list. These.
+// at least one member clears the flag, ticking the flag clears the list.
 const currentLikes = writableMemberField("likes", [], (value) => {
   if (value.length > 0) currentNoLikes.value = false;
 });

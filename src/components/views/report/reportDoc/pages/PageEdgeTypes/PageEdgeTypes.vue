@@ -23,8 +23,8 @@ const props = defineProps({
 // --- State --------------
 // The seven relationship types are shown in a fixed reading order, grouped by
 // the three severity tiers used in the analysis. Each edge is presented as the
-// directed `A -> B` pair it is stored as, with no de-duplication of mutual
-// types: typeI and typeIV therefore list both `[A, B]` and `[B, A]`.
+// directed `[A, B]` pair it is stored as. Mutual types are stored once, via the
+// upper triangle, so typeI and typeIV list one direction per pair.
 const EDGE_TYPES_CONFIG = [
   {
     id: "healthy",

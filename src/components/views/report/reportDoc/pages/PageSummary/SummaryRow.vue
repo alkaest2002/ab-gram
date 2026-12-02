@@ -4,11 +4,31 @@
 -->
 
 <script setup>
+// --- Imports ------------
 import { formatValue } from "@/analysis/common/statsHelpers";
 
+// --- Props --------------
 defineProps({
   card: { type: Object, required: true },
 });
+
+// --- Emits --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- State --------------
+
+// --- Composables --------
+
+// --- Computed -----------
+
+// --- Watchers -----------
+
+// --- Lifecycle ----------
+
+// --- Methods ------------
 </script>
 
 <template>

@@ -24,12 +24,29 @@ const props = defineProps({
   accentColor: { type: String, default: "" },
 });
 
+// --- Emits --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- State --------------
+
+// --- Composables --------
+
+// --- Computed -----------
 const metrics = computed(() => {
   const values = props.snaMetrics?.rawValuesById?.[0] ?? [];
   return Object.fromEntries(
     (props.snaMetrics?.metrics ?? []).map((key, i) => [key, values[i] ?? 0]),
   );
 });
+
+// --- Watchers -----------
+
+// --- Lifecycle ----------
+
+// --- Methods ------------
 </script>
 
 <template>
@@ -48,7 +65,7 @@ const metrics = computed(() => {
 </template>
 
 <style scoped>
-/* Stats band: 40% of the content cell, vertically centered. */
+/* Stats band: 40% of the content cell. */
 .sna-stats {
   flex: 0 0 40%;
   min-height: 0;

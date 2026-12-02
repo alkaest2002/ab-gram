@@ -35,8 +35,8 @@ const EDGE_TYPES_CONFIG = [
 ];
 
 // `memberInEdges` is keyed by member id and holds a `{ count, share }` per edge
-// type: the number of the member's edges of that type (`count`) and its 0-1 share
-// of the member's total edges (`share`).
+// type: the count credited in that type (`count`) and its 0-1 share of the
+// member's counts across all types (`share`).
 const edgeShares = (() => {
   const shares = props.edgeTypes?.memberInEdges?.[props.memberId] ?? {};
   return EDGE_TYPES_CONFIG.map(({ id, label }) => {

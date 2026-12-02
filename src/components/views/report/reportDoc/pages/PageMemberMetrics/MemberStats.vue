@@ -12,8 +12,7 @@ import MemberStatsStatus from "./MemberStatsStatus.vue";
 
 // --- Props --------------
 const props = defineProps({
-  // The id of the member these stats belong to, used to look up their row in
-  // each metric object's `ids` array.
+  // The id of the member these stats belong to.
   memberId: { type: [String, Number], default: null },
   // Individual-level Moreno metrics (likes + dislikes combined).
   morenoMetrics: { type: Object, default: () => ({}) },

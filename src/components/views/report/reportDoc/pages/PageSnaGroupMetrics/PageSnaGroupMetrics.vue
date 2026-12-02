@@ -50,6 +50,16 @@ const config = SNA_CONFIG[props.typeOfSna] ?? SNA_CONFIG.likes;
 // Reuse the plot's own accent so the metric bars and legend stay in the same
 // hue as the graph, falling back to the type-specific color otherwise.
 const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
+
+// --- Composables --------
+
+// --- Computed -----------
+
+// --- Watchers -----------
+
+// --- Lifecycle ----------
+
+// --- Methods ------------
 </script>
 
 <template>
@@ -80,8 +90,9 @@ const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
 </template>
 
 <style scoped>
-/* The content cell is split 2/3 – 1/3 with flexbox. Flex and percentage heights
-   work here because the content cell has a definite height (see BasePage). */
+/* Column flex container. The plot and stats bands set their own flex bases
+   (60% / 40%). Those percentages resolve because the content cell has a
+   definite height (see BasePage). */
 .sna-layout {
   height: 100%;
   display: flex;
