@@ -111,7 +111,9 @@ import PrivacySidebar from "@/components/views/privacy/PrivacySidebar.vue";
       </section>
 
       <section class="space-y-3">
-        <h2 id="base-giuridica" class="scroll-mt-24">3 Su quali basi vengono trattati i dati</h2>
+        <h2 id="base-giuridica" class="scroll-mt-24">
+          3 Su quale base giuridiche vengono trattati i dati
+        </h2>
         <p>Il GDPR richiede un motivo giuridico per utilizzare dati personali. In questo caso:</p>
         <ul class="list-disc space-y-1 pl-6">
           <li>

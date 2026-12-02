@@ -16,9 +16,9 @@
 
 // --- State --------------
 const sections = [
-  { id: "titolare", label: "1 Chi gestisce il sito e come contattarlo" },
-  { id: "dati-trattati", label: "2 Quali dati vengono utilizzati e perché" },
-  { id: "base-giuridica", label: "3 Su quali basi vengono trattati i dati" },
+  { id: "titolare", label: "1 Chi gestisce il sito" },
+  { id: "dati-trattati", label: "2 Quali dati vengono utilizzati" },
+  { id: "base-giuridica", label: "3 Base giuridica" },
   {
     id: "servizi-terze-parti",
     label: "4 Servizi esterni",
