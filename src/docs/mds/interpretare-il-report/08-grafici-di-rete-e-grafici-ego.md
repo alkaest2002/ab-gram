@@ -69,7 +69,7 @@ I comandi disponibili sono:
 
 - **Tutti visibili** — ripristina tutti i nodi al colore originale.
 - **Tutti nascosti** — attenua tutti i nodi.
-- **Archi entranti ≥ N** — mette in evidenza solo i nodi che ricevono almeno
+- **Leagami entranti ≥ N** — mette in evidenza solo i nodi che ricevono almeno
   N scelte (o rifiuti).
 
 È inoltre possibile fare clic sui cerchietti dei singoli nodi per attivarne o
