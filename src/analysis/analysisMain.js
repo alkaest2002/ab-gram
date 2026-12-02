@@ -27,9 +27,11 @@ import { getMorenoEgoPlots } from "./moreno/plots/morenoPlots.js";
  * @returns {Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>}
  */
 function computeNodeInfo(graph, nodesMetrics) {
+  // Dislikes with no edges skip individual metrics, so this table may be empty.
+  // Degree and mutual-edge fields still come from the graph itself.
+  const nodeMetricNames = nodesMetrics?.metrics ?? [];
   return graph.nodes().map((node, nodeIndex) => {
-    const nodeMetricNames = nodesMetrics.metrics;
-    const nodeMetricValues = nodesMetrics.rawValuesById[nodeIndex];
+    const nodeMetricValues = nodesMetrics?.rawValuesById?.[nodeIndex] ?? [];
     const nodeMetrics = Object.fromEntries(
       nodeMetricNames.map((name, i) => [name, nodeMetricValues[i]]),
     );
