@@ -133,7 +133,7 @@ export const computeHits = (graph) => {
     return hits(graph);
   } catch (error) {
     if (error.message !== "graphology-metrics/centrality/hits: failed to converge.") throw error;
-    console.error(error);
+    // NaN is the fallback. Do not log: this runs in the report worker.
     return {
       authorities: Object.fromEntries(nodes.map((node) => [node, NaN])),
       hubs: Object.fromEntries(nodes.map((node) => [node, NaN])),
