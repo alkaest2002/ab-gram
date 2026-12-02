@@ -106,10 +106,9 @@ I due download hanno scopi diversi:
 - **Scarica progetto** produce l'archivio `.txt`, completo di nomi e legami sociometrici,
   da importare per riprendere il lavoro. È offuscato, non cifrato.
 - **JSON**, nella barra dei comandi del report, produce un file `.json`
-  pensato per ulteriori analisi. I nomi sono sostituiti con `[REDACTED]`,
-  anche negli attributi dei nodi delle reti esportate; identificativi,
-  legami sociometrici e risultati dell'analisi restano disponibili. Non sostituisce
-  l'archivio da usare con **Importa progetto**.
+  pensato per ulteriori analisi. I nomi dei membri sono sostituiti con
+  `<REDACTED>`; identificativi, legami sociometrici e risultati dell'analisi
+  restano disponibili. Non sostituisce l'archivio da usare con **Importa progetto**.
 
 Il JSON non è cifrato e la rimozione dei nomi **non garantisce l'anonimato**:
 i legami sociometrici e le altre informazioni possono consentire di riconoscere le

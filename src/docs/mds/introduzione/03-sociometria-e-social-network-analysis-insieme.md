@@ -182,7 +182,7 @@ $$
 n(n-1) = 17 \times 16 = 272
 $$
 
-I legami sono **dirette** perché la scelta di Anna verso Luca è distinta
+I legami sono **diretti** perché la scelta di Anna verso Luca è distinta
 da quella di Luca verso Anna. Se le scelte positive rilevate sono 143, la
 densità della rete positiva è:
 

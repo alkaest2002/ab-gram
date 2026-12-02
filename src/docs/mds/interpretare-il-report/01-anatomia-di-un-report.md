@@ -37,7 +37,7 @@ descrittivi e non diagnostici.
 
 ### 1.2 Elenco dei membri
 
-Elenca tutti i membri del gruppo con il rispettivo identificativo numerico.
+Elenca tutti i membri del gruppo con il rispettivo identificativo.
 Gli identificativi qui assegnati sono quelli usati in tutto il resto del
 report.
 

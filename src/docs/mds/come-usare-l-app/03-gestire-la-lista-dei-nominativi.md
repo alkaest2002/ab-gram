@@ -44,8 +44,7 @@ Alcune cose da sapere sugli ID:
   persona in uno spazio ridotto, ad esempio nelle rappresentazioni sintetiche
   del sociogramma.
 
-Per questo motivo, quando consulti il sociogramma non cercare regole dietro
-alla numerazione: due persone con ID vicini non hanno necessariamente
+Per questo motivo, quando consulti il sociogramma non cercare un significato nell’ordine degli identificativi: due persone con identificativi consecutivi non hanno necessariamente
 qualcosa in comune.
 
 ## 3 Controlli automatici

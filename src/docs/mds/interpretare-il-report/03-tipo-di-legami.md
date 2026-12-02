@@ -55,9 +55,9 @@ $$
 a_{ij} \land \neg b_{ij} \land a_{ji}
 $$
 
-Se nessuno dei due esprime rifiuti, entrambe le direzioni appartengono a T1.
-La definizione non esclude un eventuale rifiuto di $j$ verso $i$: in quel caso
-la direzione $i \to j$ appartiene anche a T5.
+Se nessuno dei due esprime rifiuti, la coppia è T1 e il report la elenca una
+sola volta. La definizione non esclude un eventuale rifiuto di $j$ verso $i$:
+in quel caso la direzione $i \to j$ appartiene anche a T5.
 
 ### 3.2 T2 — Scelte non reciproche
 
@@ -67,13 +67,24 @@ $$
 a_{ij} \land \neg b_{ij} \land \neg a_{ji} \land \neg b_{ji}
 $$
 
-### 3.4 T3 — Rifiuti non reciproci
+### 3.3 T3 — Rifiuti non reciproci
 
 $i$ rifiuta $j$ senza sceglierlo; $j$ non esprime né scelta né rifiuto verso $i$.
 
 $$
 b_{ij} \land \neg a_{ij} \land \neg a_{ji} \land \neg b_{ji}
 $$
+
+### 3.4 T4 — Rifiuti reciproci
+
+$i$ rifiuta $j$ senza sceglierlo, e $j$ rifiuta $i$.
+
+$$
+b_{ij} \land \neg a_{ij} \land b_{ji}
+$$
+
+Il report elenca la coppia una sola volta. Se $j$ sceglie anche $i$, la
+direzione $i \to j$ appartiene anche a T6.
 
 ### 3.5 T5 — Scelte contraccambiate da rifiuti
 

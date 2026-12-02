@@ -70,10 +70,9 @@ Nella barra dei comandi del report trovi anche i pulsanti **PDF** e **JSON**.
 ### 4.1 Scaricare il JSON per l'analisi
 
 Il pulsante **JSON** scarica i dati del report in un formato pensato per
-ulteriori analisi con strumenti esterni. I nomi nell'esportazione sono **oscurati**:
-i nomi sono sostituiti con `[REDACTED]`, sia nell'elenco dei membri sia negli
-attributi dei nodi delle reti esportate. Gli identificativi dei membri,
-i legami sociometrici e i risultati dell'analisi vengono mantenuti.
+ulteriori analisi con strumenti esterni. I nomi dei membri sono sostituiti con
+`<REDACTED>`. Gli identificativi, le scelte e i rifiuti, i grafici e i risultati
+dell'analisi restano leggibili: i nodi delle reti riportano l'identificativo, non il nome.
 
 L'oscuramento riguarda solo il JSON scaricato: il report visualizzato e
 il PDF continuano a contenere i nomi. Il JSON non è un archivio per riprendere

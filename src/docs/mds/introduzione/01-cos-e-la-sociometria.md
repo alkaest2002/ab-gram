@@ -42,7 +42,7 @@ Le risposte vengono organizzate e rappresentate attraverso due strumenti:
 
 - la **matrice sociometrica**, una tabella in cui righe e colonne corrispondono
   ai membri del gruppo e le celle registrano le scelte e i rifiuti;
-- il **sociogramma**, una rappresentazione grafica in cui le persone sono nodi i legami sono frecce, orientate da chi esprime una preferenza a chi la
+- il **sociogramma**, una rappresentazione grafica in cui le persone sono nodi e i legami sono frecce, orientate da chi esprime una preferenza a chi la
   riceve.
 
 Una scelta non è necessariamente ricambiata: Anna può scegliere Bea senza che

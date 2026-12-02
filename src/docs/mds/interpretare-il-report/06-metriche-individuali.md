@@ -37,7 +37,7 @@ Per orientarsi nelle formule, basta ricordare che:
 - il prodotto $a_{ij} a_{ji}$ vale $1$ solo se $i$ sceglie $j$ **e** $j$ sceglie
   $i$, cioè se la scelta è **reciproca**.
 
-### 1.1 scelte: date (GP), ricevute (RP) e reciproche (MP)
+### 1.1 Scelte: date (GP), ricevute (RP) e reciproche (MP)
 
 - **Scelte date positive** ($gp_i$): quante scelte ha espresso.
 
@@ -369,7 +369,7 @@ Per esempio, con tre vicini e una sola coppia collegata, LC vale $1/3$. Se nessu
 
 ### 2.9 PC (distanza dai nodi centrali)
 
-**PC** indica il numero minimo di passi necessari per raggiungere un nodo centrale seguendo le frecce delle scelte. Per individuare i nodi centrali, l'app prende fino a tre membri per ciascuna di tre misure: grado totale (scelte date e ricevute), PageRank e autorità HITS. Per ogni misura considera i punteggi disponibili più alti; a parità di punteggio mantiene l'ordine dei membri. Chi compare in più elenchi conta una sola volta.
+**PC** indica il numero minimo di passi necessari per raggiungere un nodo centrale seguendo le frecce delle scelte. Per individuare i nodi centrali, l'app prende fino a tre membri per ciascuna di tre misure: centralità di grado entrante (la stessa misura del riquadro DG, cioè le scelte ricevute), PageRank e autorità HITS. Per ogni misura considera i punteggi finiti più alti; a parità di punteggio mantiene l'ordine dei membri. Chi compare in più elenchi conta una sola volta.
 
 Se Ada sceglie Bruno e Bruno sceglie Carla, che è un nodo centrale, Ada può raggiungere Carla in due passi. Se Ada non è centrale e non sceglie direttamente alcun nodo centrale, il suo PC è quindi 2. **Una distanza minore precede una maggiore**: i nodi centrali hanno PC 0 e rango 1. Se da un membro non parte alcun percorso verso un nodo centrale, PC e rango non sono disponibili.
 
@@ -391,7 +391,7 @@ $3 \to 2$, $3 \to 4$, $4 \to 1$). La tabella segue l’ordine del report. Per PK
 | BC — Centralità di ponte        |         1/9          |         1/18         |          19/216          |          19/216          |
 | LC                              |          1           |          1           |            1             |            1             |
 | CN                              |          3           |          3           |            3             |            3             |
-| PC — Distanza dai nodi centrali |          0           |          0           |            0             |            0             |
+| PC — Distanza dai nodi centrali |          0           |          0           |            1             |            0             |
 
 Qualche esempio di come si arriva ai numeri:
 
@@ -420,7 +420,7 @@ Qualche esempio di come si arriva ai numeri:
   $3/5$. È il valore più basso dell'esempio.
 - **CN.** Sommando scelte date e ricevute, i quattro membri hanno rispettivamente $4, 4, 3, 3$ legami: l’intero gruppo è quindi un nucleo di ordine $3$. Per ottenere un nucleo di ordine $4$ bisognerebbe escludere i membri $3$ e $4$. Resterebbero $1$ e $2$, con la sola scelta reciproca: due legami ciascuno, non quattro. La CN è dunque $3$ per tutti e quattro. A parità di punteggio condividono il rango $1$, che è anche il rango massimo.
 
-- **PC.** Per grado totale (scelte date e ricevute) i primi tre sono $1, 2, 3$: il $3$ e il $4$ sono a pari merito, ma il $3$ precede il $4$ nell’elenco. Sia per PageRank sia per autorità HITS, i primi tre sono invece $1, 2, 4$, in ordine diverso. L’unione comprende tutti e quattro i membri: ciascuno è già un nodo centrale, quindi ha distanza $0$ e rango $1$.
+- **PC.** Per la centralità di grado entrante i primi tre sono $1, 2, 4$: hanno tutti $2/3$, e il $3$ resta fuori perché ha $1/3$. Sia per PageRank sia per autorità HITS i primi tre sono anch’essi $1, 2, 4$, in ordine diverso. Il $3$ non è quindi un nodo centrale. Raggiunge il $2$ e il $4$ in un passo, quindi ha PC $= 1$; gli altri tre hanno PC $= 0$. Nella classifica una distanza minore precede: i tre centri condividono il rango $1$ e il membro $3$ ha rango $4$.
 
 ## 3 In sintesi: quale metrica scegliere?
 

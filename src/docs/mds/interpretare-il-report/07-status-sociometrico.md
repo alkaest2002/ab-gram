@@ -261,7 +261,7 @@ ciascun metodo esprime un voto oppure si astiene. Prevale la classe con il
    disattivato) il metodo **si astiene** e non esprime alcun voto. Se un valore
    soddisfa entrambe le condizioni, prevale "basso".
 2. Per ogni numerosità supportata ($4 \le N \le 35$), almeno tre metodi sono
-   ammessi in base alla numerosità: con $N = 4$ sono largest gap, `majorityBaselineStrategy` e
+   ammessi in base alla numerosità: con $N = 4$ sono largest gap, majority baseline e
    small groups.
    Un metodo ammesso che **non individua alcuna divisione** ($L = -\infty$, $H = +\infty$) **si astiene del tutto**: non
    partecipa al voto. Se _tutti_ i metodi si astengono, non c'è alcuna divisione
@@ -439,22 +439,22 @@ $N = 7$. Calcoliamo le soglie proposte dai nove metodi.
   Restano solo due membri nella fascia media contro cinque nella coda bassa: il metodo si astiene.
 - **Percentili.** Con $N = 7 < 15$ il metodo non è ammesso e si astiene.
 - **Tukey e robust z-score.** Con soli sette membri visibili entrambi si astengono: ne servono almeno quindici.
-- **`majorityBaselineStrategy` e Small groups.** Entrambi si applicano solo con 4–6 membri visibili: con $N = 7$ si astengono.
+- **Majority baseline e Small groups.** Entrambi si applicano solo con 4–6 membri visibili: con $N = 7$ si astengono.
 
 Etichettando i sette membri in ordine di membro (basso/medio/alto) si ottiene:
 
-| Metodo                     | Etichette                                         |
-| -------------------------- | ------------------------------------------------- |
-| Jenks                      | $+1, +1, \cdot, \cdot, \cdot, \cdot, \cdot$       |
-| Largest gap                | _si astiene_                                      |
-| Head/tail                  | $+1, +1, \cdot, \cdot, \cdot, \cdot, \cdot$       |
-| Inverted head/tail         | _si astiene_                                      |
-| Percentili                 | _si astiene_                                      |
-| Tukey                      | _si astiene_                                      |
-| Robust z-score             | _si astiene_                                      |
-| `majorityBaselineStrategy` | _si astiene_                                      |
-| Small groups               | _si astiene_                                      |
-| **Voto**                   | **alto, alto, medio, medio, medio, medio, medio** |
+| Metodo             | Etichette                                         |
+| ------------------ | ------------------------------------------------- |
+| Jenks              | $+1, +1, \cdot, \cdot, \cdot, \cdot, \cdot$       |
+| Largest gap        | _si astiene_                                      |
+| Head/tail          | $+1, +1, \cdot, \cdot, \cdot, \cdot, \cdot$       |
+| Inverted head/tail | _si astiene_                                      |
+| Percentili         | _si astiene_                                      |
+| Tukey              | _si astiene_                                      |
+| Robust z-score     | _si astiene_                                      |
+| Majority baseline  | _si astiene_                                      |
+| Small groups       | _si astiene_                                      |
+| **Voto**           | **alto, alto, medio, medio, medio, medio, medio** |
 
 Nella tabella, $\cdot$ indica un membro su cui il metodo si astiene (non vota).
 I membri $1$ e $2$ ricevono ciascuno due voti per l’impatto alto: uno da Jenks e uno da head/tail. Gli altri cinque non ricevono voti e restano a impatto medio.
@@ -552,22 +552,22 @@ $N = 7$. Calcoliamo le soglie proposte dai nove metodi.
   Restano solo due membri nella fascia media contro cinque nella coda bassa: il metodo si astiene.
 - **Percentili.** Con $N = 7 < 15$ il metodo non è ammesso e si astiene.
 - **Tukey e robust z-score.** Con soli sette membri visibili entrambi si astengono: ne servono almeno quindici.
-- **`majorityBaselineStrategy` e Small groups.** Entrambi si applicano solo con 4–6 membri visibili: con $N = 7$ si astengono.
+- **Majority baseline e Small groups.** Entrambi si applicano solo con 4–6 membri visibili: con $N = 7$ si astengono.
 
 Etichettando i sette membri in ordine di membro (basso/medio/alto) si ottiene:
 
-| Metodo                     | Etichette                                         |
-| -------------------------- | ------------------------------------------------- |
-| Jenks                      | $\cdot, \cdot, \cdot, +1, +1, \cdot, \cdot$       |
-| largest gap                | _si astiene_                                      |
-| head/tail                  | $\cdot, \cdot, \cdot, +1, +1, \cdot, \cdot$       |
-| inverted head/tail         | _si astiene_                                      |
-| percentili                 | _si astiene_                                      |
-| Tukey                      | _si astiene_                                      |
-| robust z-score             | _si astiene_                                      |
-| `majorityBaselineStrategy` | _si astiene_                                      |
-| small groups               | _si astiene_                                      |
-| **Voto**                   | **medio, medio, medio, alto, alto, medio, medio** |
+| Metodo             | Etichette                                         |
+| ------------------ | ------------------------------------------------- |
+| Jenks              | $\cdot, \cdot, \cdot, +1, +1, \cdot, \cdot$       |
+| largest gap        | _si astiene_                                      |
+| head/tail          | $\cdot, \cdot, \cdot, +1, +1, \cdot, \cdot$       |
+| inverted head/tail | _si astiene_                                      |
+| percentili         | _si astiene_                                      |
+| Tukey              | _si astiene_                                      |
+| robust z-score     | _si astiene_                                      |
+| majority baseline  | _si astiene_                                      |
+| small groups       | _si astiene_                                      |
+| **Voto**           | **medio, medio, medio, alto, alto, medio, medio** |
 
 Nella tabella, $\cdot$ indica un membro su cui il metodo si astiene (non vota).
 I membri $4$ e $5$ ricevono ciascuno due voti per l’impatto alto: uno da Jenks e uno da head/tail. Gli altri cinque non ricevono voti e restano a impatto medio.

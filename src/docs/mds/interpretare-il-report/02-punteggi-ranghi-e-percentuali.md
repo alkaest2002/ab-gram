@@ -25,7 +25,7 @@ riservatezza e la nota sui limiti interpretativi del report.
 
 ## 2 Elenco dei membri
 
-Elenca i membri con il rispettivo identificativo numerico e il nome. Gli
+Elenca i membri con il rispettivo identificativo e il nome. Gli
 identificativi non sono punteggi: servono soltanto a riconoscere ogni membro
 nelle pagine successive.
 
@@ -87,7 +87,7 @@ documentazione dedicata ai grafici.
 
 Le prime due righe mostrano i dodici **indici di Moreno** (GP, GR, RP, RR, MP, MR;
 IM, BL, EI, OR, AI, II). Seguono le **metriche SNA**: DG, PK, HA, HU, BT e CL
-nella terza riga; BD, CN e LC nella quarta. Ogni riquadro contiene:
+nella terza riga; BD, BC, LC, CN e PC nella quarta. Ogni riquadro contiene:
 
 - il **punteggio grezzo**: intero per gli indici di Moreno e per CN, arrotondato
   a due decimali per le altre metriche SNA;

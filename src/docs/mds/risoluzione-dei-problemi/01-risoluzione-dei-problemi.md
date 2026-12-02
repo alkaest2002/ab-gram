@@ -191,8 +191,9 @@ generazione.
 
 **Soluzione**
 
-- Usa il pulsante **Rigenera il grafico** (in basso a destra del grafico, visibile
-  a schermo) per ricalcolare la disposizione e aprire i parametri di layout.
+- Usa il pulsante **+** in basso a destra del grafico (visibile a schermo) per
+  aprire i parametri di layout, poi **Rigenera grafico** per ricalcolare la
+  disposizione.
 - Aumenta lo **Scaling ratio** per ottenere un grafico più **arioso**, con i
   gruppi più distanziati e leggibili; abbassalo per una disposizione più
   compatta. È il primo valore da ritoccare con i gruppi numerosi.

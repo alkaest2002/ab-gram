@@ -69,7 +69,7 @@ I comandi disponibili sono:
 
 - **Tutti visibili** — ripristina tutti i nodi al colore originale.
 - **Tutti nascosti** — attenua tutti i nodi.
-- **Leagami entranti ≥ N** — mette in evidenza solo i nodi che ricevono almeno
+- **Legami entranti ≥ N** — mette in evidenza solo i nodi che ricevono almeno
   N scelte (o rifiuti).
 
 È inoltre possibile fare clic sui cerchietti dei singoli nodi per attivarne o
@@ -87,7 +87,7 @@ ricalcolare la disposizione dei nodi regolando due parametri:
   raccolto, valori troppo alti ne schiacciano la struttura nascondendo i
   sottogruppi.
 
-Premendo **Rigenera** l'algoritmo viene rieseguito con i nuovi parametri.
+Premendo **Rigenera grafico** l'algoritmo viene rieseguito con i nuovi parametri.
 Poiché la disposizione iniziale è casuale, rigenerare il grafico anche con gli
 stessi parametri può produrre un layout diverso: prova più volte finché non
 ottieni una disposizione leggibile. La rigenerazione cambia il disegno, non
@@ -102,8 +102,8 @@ al centro e dispone tutti gli altri intorno a lui.
 ### 2.1 Il centro e gli anelli
 
 - Il membro analizzato sta al centro.
-- Gli altri membri sono collocati su cinque anelli concentrici, in base a
-  ai percorsi di scelta che partono dal membro centrale, con un trattamento
+- Gli altri membri sono collocati su cinque anelli concentrici, in base ai
+  percorsi di scelta che partono dal membro centrale, con un trattamento
   specifico per i membri da lui rifiutati:
 
 | Anello | Sigla  | Significato                                  |
@@ -132,7 +132,7 @@ Il colore del bordo di un nodo indica il tipo di legame con il membro centrale:
 
 - Rosso: rifiuto, in una delle due direzioni.
 - Blu: scelta, in una delle due direzioni.
-- Nero: nessuna scelta né rifiuto diretti.
+- Grigio scuro: nessuna scelta né rifiuto diretti.
 
 ### 2.3 I triangoli di direzione
 
