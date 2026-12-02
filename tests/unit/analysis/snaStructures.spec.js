@@ -97,6 +97,7 @@ describe("getSnaStructures", () => {
       "closedStructures",
       "quasiClosedStructures",
       "closedDyads",
+      "memberInStructures",
     ]);
     // The triangle fills the graph, and dyads are too small to qualify.
     expect(result.closedStructures).toEqual({ structures: [] });
@@ -199,6 +200,31 @@ describe("getSnaStructures", () => {
 
     expect(asymmetricDyads.structures).toEqual([["a", "c"]]);
     expect(symmetricDyads.structures).toEqual([["a", "b"]]);
+  });
+
+  it("counts each member's memberships as a share of the category", () => {
+    const members = [makeMember("a", ["b", "c"]), makeMember("b", ["a"]), makeMember("c", [])];
+    const result = getSnaStructures(createSnaNetwork(members, "likes"));
+
+    // One row per node, including a member absent from a category.
+    expect(Object.keys(result.memberInStructures)).toEqual(["a", "b", "c"]);
+    for (const category of Object.keys(result)) {
+      if (category === "memberInStructures") continue;
+      const list = result[category].structures;
+      for (const memberId of ["a", "b", "c"]) {
+        const count = list.filter((structure) => structure.includes(memberId)).length;
+        expect(result.memberInStructures[memberId][category]).toEqual({
+          count,
+          share: list.length === 0 ? 0 : count / list.length,
+        });
+      }
+    }
+
+    // The known dyads: one asymmetric pair credits a and c, one symmetric pair credits a and b.
+    expect(result.memberInStructures.a.asymmetricDyads).toEqual({ count: 1, share: 1 });
+    expect(result.memberInStructures.b.asymmetricDyads).toEqual({ count: 0, share: 0 });
+    expect(result.memberInStructures.a.symmetricDyads).toEqual({ count: 1, share: 1 });
+    expect(result.memberInStructures.c.symmetricDyads).toEqual({ count: 0, share: 0 });
   });
 
   it("drops strong and weak components smaller than three members", () => {

@@ -147,7 +147,8 @@ describe("getEdgeTypes", () => {
       expect(result[mutual]).toEqual([["a", "b"]]);
       expect(result[directed]).toEqual([[ids[1 - mixed], ids[mixed]]]);
       expect(result.typeVII).toEqual([[ids[mixed], ids[1 - mixed]]]);
-      for (const id of ids) expect(result.memberInEdges[id][mutual]).toEqual({ cnt: 1, pct: 0.5 });
+      for (const id of ids)
+        expect(result.memberInEdges[id][mutual]).toEqual({ count: 1, share: 0.5 });
     }
   });
 
@@ -286,42 +287,42 @@ describe("getEdgeTypes", () => {
     );
 
     expect(result.memberInEdges.a).toEqual({
-      typeI: { cnt: 0, pct: 0 },
-      typeII: { cnt: 1, pct: 0.5 },
-      typeIII: { cnt: 0, pct: 0 },
-      typeIV: { cnt: 1, pct: 0.5 },
-      typeV: { cnt: 0, pct: 0 },
-      typeVI: { cnt: 0, pct: 0 },
-      typeVII: { cnt: 0, pct: 0 },
+      typeI: { count: 0, share: 0 },
+      typeII: { count: 1, share: 0.5 },
+      typeIII: { count: 0, share: 0 },
+      typeIV: { count: 1, share: 0.5 },
+      typeV: { count: 0, share: 0 },
+      typeVI: { count: 0, share: 0 },
+      typeVII: { count: 0, share: 0 },
     });
     // `b` only receives a one-sided like; it never chooses anyone, so it has
     // no attributed edges of its own.
     expect(result.memberInEdges.b).toEqual({
-      typeI: { cnt: 0, pct: 0 },
-      typeII: { cnt: 0, pct: 0 },
-      typeIII: { cnt: 0, pct: 0 },
-      typeIV: { cnt: 0, pct: 0 },
-      typeV: { cnt: 0, pct: 0 },
-      typeVI: { cnt: 0, pct: 0 },
-      typeVII: { cnt: 0, pct: 0 },
+      typeI: { count: 0, share: 0 },
+      typeII: { count: 0, share: 0 },
+      typeIII: { count: 0, share: 0 },
+      typeIV: { count: 0, share: 0 },
+      typeV: { count: 0, share: 0 },
+      typeVI: { count: 0, share: 0 },
+      typeVII: { count: 0, share: 0 },
     });
     expect(result.memberInEdges.c).toEqual({
-      typeI: { cnt: 0, pct: 0 },
-      typeII: { cnt: 0, pct: 0 },
-      typeIII: { cnt: 0, pct: 0 },
-      typeIV: { cnt: 1, pct: 1 },
-      typeV: { cnt: 0, pct: 0 },
-      typeVI: { cnt: 0, pct: 0 },
-      typeVII: { cnt: 0, pct: 0 },
+      typeI: { count: 0, share: 0 },
+      typeII: { count: 0, share: 0 },
+      typeIII: { count: 0, share: 0 },
+      typeIV: { count: 1, share: 1 },
+      typeV: { count: 0, share: 0 },
+      typeVI: { count: 0, share: 0 },
+      typeVII: { count: 0, share: 0 },
     });
     expect(result.memberInEdges.d).toEqual({
-      typeI: { cnt: 0, pct: 0 },
-      typeII: { cnt: 0, pct: 0 },
-      typeIII: { cnt: 0, pct: 0 },
-      typeIV: { cnt: 0, pct: 0 },
-      typeV: { cnt: 0, pct: 0 },
-      typeVI: { cnt: 0, pct: 0 },
-      typeVII: { cnt: 0, pct: 0 },
+      typeI: { count: 0, share: 0 },
+      typeII: { count: 0, share: 0 },
+      typeIII: { count: 0, share: 0 },
+      typeIV: { count: 0, share: 0 },
+      typeV: { count: 0, share: 0 },
+      typeVI: { count: 0, share: 0 },
+      typeVII: { count: 0, share: 0 },
     });
   });
 
@@ -339,13 +340,13 @@ describe("getEdgeTypes", () => {
     );
 
     const zeroShares = {
-      typeI: { cnt: 0, pct: 0 },
-      typeII: { cnt: 0, pct: 0 },
-      typeIII: { cnt: 0, pct: 0 },
-      typeIV: { cnt: 0, pct: 0 },
-      typeV: { cnt: 0, pct: 0 },
-      typeVI: { cnt: 0, pct: 0 },
-      typeVII: { cnt: 0, pct: 0 },
+      typeI: { count: 0, share: 0 },
+      typeII: { count: 0, share: 0 },
+      typeIII: { count: 0, share: 0 },
+      typeIV: { count: 0, share: 0 },
+      typeV: { count: 0, share: 0 },
+      typeVI: { count: 0, share: 0 },
+      typeVII: { count: 0, share: 0 },
     };
 
     expect(result.memberInEdges.a).toEqual(zeroShares);

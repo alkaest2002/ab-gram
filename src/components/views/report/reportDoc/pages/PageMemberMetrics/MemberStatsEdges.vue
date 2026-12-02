@@ -26,26 +26,26 @@ const props = defineProps({
 // Relationship edge types T1..T6 (typeVII is intentionally omitted), each paired
 // with the short label used on the page.
 const EDGE_TYPES_CONFIG = [
-  { key: "typeI", label: "T1" },
-  { key: "typeII", label: "T2" },
-  { key: "typeIII", label: "T3" },
-  { key: "typeIV", label: "T4" },
-  { key: "typeV", label: "T5" },
-  { key: "typeVI", label: "T6" },
+  { id: "typeI", label: "T1" },
+  { id: "typeII", label: "T2" },
+  { id: "typeIII", label: "T3" },
+  { id: "typeIV", label: "T4" },
+  { id: "typeV", label: "T5" },
+  { id: "typeVI", label: "T6" },
 ];
 
-// `memberInEdges` is keyed by member id and holds a `{ cnt, pct }` per edge
-// type: the number of the member's edges of that type (`cnt`) and its 0-1 share
-// of the member's total edges (`pct`).
+// `memberInEdges` is keyed by member id and holds a `{ count, share }` per edge
+// type: the number of the member's edges of that type (`count`) and its 0-1 share
+// of the member's total edges (`share`).
 const edgeShares = (() => {
   const shares = props.edgeTypes?.memberInEdges?.[props.memberId] ?? {};
-  return EDGE_TYPES_CONFIG.map(({ key, label }) => {
-    const value = shares[key] ?? {};
+  return EDGE_TYPES_CONFIG.map(({ id, label }) => {
+    const value = shares[id] ?? {};
     return {
-      key,
+      id,
       label,
-      count: Number(value.cnt ?? 0),
-      share: Number(value.pct ?? 0),
+      count: Number(value.count ?? 0),
+      share: Number(value.share ?? 0),
     };
   });
 })();
@@ -71,7 +71,7 @@ const edgeShares = (() => {
     <div class="flex gap-[1mm]">
       <span
         v-for="item in edgeShares"
-        :key="item.key"
+        :key="item.id"
         class="flex flex-1 items-center justify-between rounded border border-line bg-canvas px-[1.25mm] py-[0.6mm]"
       >
         <span class="font-mono text-[9pt] font-medium text-muted">{{ item.label }}</span>

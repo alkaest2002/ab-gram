@@ -21,39 +21,105 @@ import { getMorenoEgoPlots } from "./moreno/plots/morenoPlots.js";
  *
  * Returns a plain array (structured-clone safe) so it survives the worker
  * boundary. Each entry carries the node id, whether it participates in at
- * least one mutual edge, its in- and out-degree, and the raw individual-level
- * scores from every metric table passed in.
+ * least one mutual edge, and its in- and out-degree, read from the graph and
+ * left unprefixed. Metric scores and member counts are flattened onto the same
+ * object, prefixed by source so the keys cannot collide: `sna_`, `moreno_`,
+ * `edges_`, `structures_`.
  *
  * Tables share keys (`metrics`, `rawValuesById`), so they must not be spread
- * into one object. Columns are concatenated in argument order and zipped onto
- * the node by row index (`graph.nodes()` order, which matches member order).
- * A table without a `metrics` array is skipped: an edgeless dislikes graph
- * still gets Moreno scores, and degree fields still come from the graph.
+ * into one object. Columns are zipped onto the node by row index
+ * (`graph.nodes()` order, which matches member order). A table without a
+ * `metrics` array is skipped: an edgeless dislikes graph still gets Moreno
+ * scores, and degree fields still come from the graph.
+ *
+ * Edge and structure counts are already keyed by member id. Each category
+ * becomes two numbers (`edges_typeICount` / `edges_typeIShare`,
+ * `structures_asymmetricDyadsCount` / `structures_asymmetricDyadsShare`, …).
+ * A missing row spreads nothing, so an edgeless dislikes graph still gets edge
+ * counts and no structure categories.
  *
  * @param {import("graphology").DirectedGraph} graph
- * @param {...{ metrics?: string[], rawValuesById?: number[][] }} metricTables
+ * @param {{
+ *   sna?: { metrics?: string[], rawValuesById?: number[][] },
+ *   moreno?: { metrics?: string[], rawValuesById?: number[][] },
+ *   edges?: Record<string, Record<string, { count: number, share: number }>>,
+ *   structures?: Record<string, Record<string, { count: number, share: number }>>,
+ * }} [sources]
  * @returns {Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number} & Record<string, number>>}
  */
-function computeNodeInfo(graph, ...metricTables) {
-  const sources = metricTables.filter((table) => Array.isArray(table?.metrics));
-  const nodeMetricNames = sources.flatMap((table) => table.metrics);
+function computeNodeInfo(graph, sources = {}) {
+  // Metric tables, labeled by source. A table with no `metrics` array is
+  // skipped, so an edgeless dislikes graph still receives Moreno scores without
+  // inventing SNA columns.
+  const metricSources = [
+    ["sna", sources.sna],
+    ["moreno", sources.moreno],
+  ].filter(([, table]) => Array.isArray(table?.metrics));
+
+  // Edge and structure counts, keyed by member id. A missing map spreads nothing.
+  const { edges = {}, structures = {} } = sources;
+
+  // One row per node, in `graph.nodes()` order (the same order as the tables).
   return graph.nodes().map((node, nodeIndex) => {
-    const nodeMetricValues = sources.flatMap((table) => table.rawValuesById?.[nodeIndex] ?? []);
-    const nodeMetrics = Object.fromEntries(
-      nodeMetricNames.map((name, i) => [name, nodeMetricValues[i]]),
+    // Zip this node's raw scores, prefixed by the table they came from.
+    const nodeMetrics = Object.assign(
+      {},
+      ...metricSources.map(([prefix, table]) => prefixMetricRow(prefix, table, nodeIndex)),
     );
+
+    // Mutual when any outgoing edge is reciprocated.
     let hasMutualEdge = false;
     graph.forEachOutEdge(node, (_edge, attrs) => {
       if (attrs.isMutual) hasMutualEdge = true;
     });
+
     return {
+      // Graph fields stay unprefixed: the emphasis UI reads these directly.
       id: node,
       inDegree: graph.inDegree(node),
       outDegree: graph.outDegree(node),
       hasMutualEdge,
       ...nodeMetrics,
+      // Flatten `{ count, share }` to scalars so the node stays a flat record.
+      ...flattenMemberCounts("edges", edges[node]),
+      ...flattenMemberCounts("structures", structures[node]),
     };
   });
+}
+
+/**
+ * Zip one metric-table row onto prefixed scalar fields.
+ *
+ * `inDegreeCentrality` from the `sna` table becomes `sna_inDegreeCentrality`.
+ * A short row leaves the missing columns `undefined` rather than shifting later ones.
+ *
+ * @param {string} prefix
+ * @param {{ metrics?: string[], rawValuesById?: number[][] }} table
+ * @param {number} nodeIndex
+ * @returns {Record<string, number>}
+ */
+function prefixMetricRow(prefix, table, nodeIndex) {
+  const values = table.rawValuesById?.[nodeIndex] ?? [];
+  return Object.fromEntries(table.metrics.map((name, i) => [`${prefix}_${name}`, values[i]]));
+}
+
+/**
+ * Turn one member's `{ count, share }` categories into prefixed scalar fields.
+ *
+ * `edges` + `typeI: { count: 1, share: 0.5 }` becomes
+ * `edges_typeICount: 1, edges_typeIShare: 0.5`. A missing row yields no fields.
+ *
+ * @param {string} prefix
+ * @param {Record<string, { count?: number, share?: number }> | undefined} counts
+ * @returns {Record<string, number>}
+ */
+function flattenMemberCounts(prefix, counts = {}) {
+  return Object.fromEntries(
+    Object.entries(counts).flatMap(([category, value]) => [
+      [`${prefix}_${category}Count`, value?.count ?? 0],
+      [`${prefix}_${category}Share`, value?.share ?? 0],
+    ]),
+  );
 }
 
 /**
@@ -165,18 +231,23 @@ export const getGroupAnalysis = (members) => {
     snaDislikesPlots = getSnaPlot(snaDislikesNetwork, "#FF0000");
   }
 
-  // Zip each graph's SNA scores with Moreno scores. The tables stay separate:
-  // a spread would overwrite `metrics` / `rawValuesById` and drop the SNA columns.
-  const snaLikesNodeInfo = computeNodeInfo(
-    snaLikesNetwork,
-    snaLikesIndividualLevelMetrics,
-    morenoIndividualLevelMetrics,
-  );
-  const snaDislikesNodeInfo = computeNodeInfo(
-    snaDislikesNetwork,
-    snaDislikesIndividualLevelMetrics,
-    morenoIndividualLevelMetrics,
-  );
+  // Zip each graph's SNA scores with Moreno scores. Sources stay separate and
+  // are prefixed (`sna_`, `moreno_`, `edges_`, `structures_`) so a shared column
+  // name cannot overwrite another. Edge types are not per graph, so both node
+  // lists carry them. Structure counts follow the graph; an edgeless dislikes
+  // graph has none.
+  const snaLikesNodeInfo = computeNodeInfo(snaLikesNetwork, {
+    sna: snaLikesIndividualLevelMetrics,
+    moreno: morenoIndividualLevelMetrics,
+    edges: edgeTypes.memberInEdges,
+    structures: snaLikesStructures.memberInStructures,
+  });
+  const snaDislikesNodeInfo = computeNodeInfo(snaDislikesNetwork, {
+    sna: snaDislikesIndividualLevelMetrics,
+    moreno: morenoIndividualLevelMetrics,
+    edges: edgeTypes.memberInEdges,
+    structures: snaDislikesStructures.memberInStructures,
+  });
 
   return {
     edgeTypes,

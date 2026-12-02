@@ -26,27 +26,30 @@ const makeMember = (id, likes = [], dislikes = []) => ({
 });
 
 /**
- * Each node should carry every raw individual-level column, in table order.
- * A spread of the two tables would drop the SNA columns and fail this.
+ * Each node should carry every raw individual-level column, prefixed by the
+ * table it came from (`sna_`, `moreno_`). An unprefixed copy would mean the
+ * sources were mixed.
  *
  * @param {Array<Record<string, unknown>>} nodeInfo
- * @param {...{ ids?: string[], metrics?: string[], rawValuesById?: number[][] }} tables
+ * @param {...{ prefix: string, table: { ids?: string[], metrics?: string[], rawValuesById?: number[][] } }} sources
  */
-function expectZippedNodeMetrics(nodeInfo, ...tables) {
-  const sources = tables.filter((table) => Array.isArray(table?.metrics));
-  const names = sources.flatMap((table) => table.metrics);
+function expectZippedNodeMetrics(nodeInfo, ...sources) {
+  const present = sources.filter(({ table }) => Array.isArray(table?.metrics));
 
-  expect(names.length).toBeGreaterThan(0);
-  for (const table of sources) {
+  expect(present.length).toBeGreaterThan(0);
+  for (const { table } of present) {
     expect(nodeInfo.map((node) => node.id)).toEqual(table.ids);
   }
 
   nodeInfo.forEach((node, nodeIndex) => {
-    const values = sources.flatMap((table) => table.rawValuesById?.[nodeIndex] ?? []);
-    expect(values).toHaveLength(names.length);
-    names.forEach((name, metricIndex) => {
-      expect(node[name]).toEqual(values[metricIndex]);
-    });
+    for (const { prefix, table } of present) {
+      const values = table.rawValuesById?.[nodeIndex] ?? [];
+      expect(values).toHaveLength(table.metrics.length);
+      table.metrics.forEach((name, metricIndex) => {
+        expect(node[`${prefix}_${name}`]).toEqual(values[metricIndex]);
+        expect(node).not.toHaveProperty(name);
+      });
+    }
     expect(node).not.toHaveProperty("rawValuesById");
     expect(node).not.toHaveProperty("impactThresholds");
   });
@@ -138,19 +141,23 @@ describe("getGroupAnalysis", () => {
         hasMutualEdge: expect.any(Boolean),
         inDegree: expect.any(Number),
         outDegree: expect.any(Number),
-        inDegreeCentrality: expect.any(Number),
-        rp: expect.any(Number),
+        sna_inDegreeCentrality: expect.any(Number),
+        moreno_rp: expect.any(Number),
+        edges_typeICount: expect.any(Number),
+        edges_typeIShare: expect.any(Number),
+        structures_asymmetricDyadsCount: expect.any(Number),
+        structures_asymmetricDyadsShare: expect.any(Number),
       }),
     );
     expectZippedNodeMetrics(
       result.snaLikesNodeInfo,
-      result.snaLikesIndividualLevelMetrics,
-      result.morenoIndividualLevelMetrics,
+      { prefix: "sna", table: result.snaLikesIndividualLevelMetrics },
+      { prefix: "moreno", table: result.morenoIndividualLevelMetrics },
     );
     expectZippedNodeMetrics(
       result.snaDislikesNodeInfo,
-      result.snaDislikesIndividualLevelMetrics,
-      result.morenoIndividualLevelMetrics,
+      { prefix: "sna", table: result.snaDislikesIndividualLevelMetrics },
+      { prefix: "moreno", table: result.morenoIndividualLevelMetrics },
     );
   });
 
@@ -218,7 +225,9 @@ describe("getGroupAnalysis", () => {
     const members = [makeMember("a", ["b"]), makeMember("b", ["a"])];
 
     const {
+      edgeTypes,
       morenoIndividualLevelMetrics,
+      snaLikesStructures,
       snaLikesIndividualLevelMetrics,
       snaLikesNodeInfo,
       snaDislikesGroupLevelMetrics,
@@ -233,14 +242,27 @@ describe("getGroupAnalysis", () => {
     expect(snaDislikesIndividualLevelMetrics).toEqual({});
     expect(snaDislikesPlots).toEqual([]);
     expect(snaDislikesNodeInfo).toHaveLength(2);
-    expect(snaDislikesNodeInfo[0]).not.toHaveProperty("inDegreeCentrality");
-    expect(snaDislikesNodeInfo[0]).toHaveProperty("rp");
+    expect(snaDislikesNodeInfo[0]).not.toHaveProperty("sna_inDegreeCentrality");
+    expect(snaDislikesNodeInfo[0]).toHaveProperty("moreno_rp");
+    // Edge counts are shared; structure counts follow the graph that produced them.
+    // Both are flattened to prefixed scalars, not left as `{ count, share }`.
+    expect(snaLikesNodeInfo[0].edges_typeICount).toBe(edgeTypes.memberInEdges.a.typeI.count);
+    expect(snaLikesNodeInfo[0].edges_typeIShare).toBe(edgeTypes.memberInEdges.a.typeI.share);
+    expect(snaLikesNodeInfo[0]).not.toHaveProperty("typeICount");
+    expect(snaLikesNodeInfo[0].structures_symmetricDyadsCount).toBe(
+      snaLikesStructures.memberInStructures.a.symmetricDyads.count,
+    );
+    expect(snaDislikesNodeInfo[0].edges_typeICount).toBe(edgeTypes.memberInEdges.a.typeI.count);
+    expect(snaDislikesNodeInfo[0]).not.toHaveProperty("structures_symmetricDyadsCount");
     expectZippedNodeMetrics(
       snaLikesNodeInfo,
-      snaLikesIndividualLevelMetrics,
-      morenoIndividualLevelMetrics,
+      { prefix: "sna", table: snaLikesIndividualLevelMetrics },
+      { prefix: "moreno", table: morenoIndividualLevelMetrics },
     );
-    expectZippedNodeMetrics(snaDislikesNodeInfo, morenoIndividualLevelMetrics);
+    expectZippedNodeMetrics(snaDislikesNodeInfo, {
+      prefix: "moreno",
+      table: morenoIndividualLevelMetrics,
+    });
   });
 
   it("computes dislikes SNA metrics, structures and plots when dislikes exist", () => {
@@ -280,11 +302,11 @@ describe("getGroupAnalysis", () => {
     expect(snaDislikesPlots).toHaveLength(1);
     expect(snaDislikesPlots[0].typeOfPreference).toBe("dislikes");
     expect(snaDislikesPlots[0].accentColor).toBe("#FF0000");
-    expect(snaDislikesNodeInfo[0]).toHaveProperty("inDegreeCentrality");
+    expect(snaDislikesNodeInfo[0]).toHaveProperty("sna_inDegreeCentrality");
     expectZippedNodeMetrics(
       snaDislikesNodeInfo,
-      snaDislikesIndividualLevelMetrics,
-      morenoIndividualLevelMetrics,
+      { prefix: "sna", table: snaDislikesIndividualLevelMetrics },
+      { prefix: "moreno", table: morenoIndividualLevelMetrics },
     );
   });
 

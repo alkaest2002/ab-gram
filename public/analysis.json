@@ -545,19 +545,35 @@
     "tentativePsychologicalMeaning": "Signals at least one instance of shared liking or shared dislike."
   },
   {
-    "id": "edges.memberInEdges.cnt",
+    "id": "edges.memberInEdges.count",
     "type": "metric",
     "scope": "member",
     "measures": "Counts by relationship type (I:mutual like; II:like with no return nomination; III:dislike with no return nomination; IV:mutual dislike; V:like returned by a dislike; VI:dislike returned by a like; VII:both like and dislike sent to the same peer). Types I and IV credit both members once per unordered pair; other types credit only the sender. A sender making both nominations is classified only as VII; an ambivalent response can credit two types.",
-    "comparisonMetrics": ["edges.memberInEdges.pct", "moreno.mp", "moreno.mr"],
+    "comparisonMetrics": ["edges.memberInEdges.share", "moreno.mp", "moreno.mr"],
     "tentativePsychologicalMeaning": "May suggest which relationship patterns recur for this member, such as mutual liking or mismatched preferences."
   },
   {
-    "id": "edges.memberInEdges.pct",
+    "id": "edges.memberInEdges.share",
     "type": "metric",
     "scope": "member",
     "measures": "For each of the seven types, its credited count divided by the sum of this member’s credited counts, not distinct edges. Zero when there are no credits.",
-    "comparisonMetrics": ["edges.memberInEdges.cnt"],
+    "comparisonMetrics": ["edges.memberInEdges.count"],
     "tentativePsychologicalMeaning": "May suggest which patterns predominate among this member’s credited ties."
+  },
+  {
+    "id": "structures.memberInStructures.count",
+    "type": "metric",
+    "scope": "member",
+    "measures": "For each structure category, how many of that category's structures list this member. A structure credits every listed member once. Empty categories count as zero.",
+    "comparisonMetrics": ["structures.memberInStructures.share"],
+    "tentativePsychologicalMeaning": "May suggest how often this member sits inside each kind of subgroup."
+  },
+  {
+    "id": "structures.memberInStructures.share",
+    "type": "metric",
+    "scope": "member",
+    "measures": "For each structure category, this member's count divided by the number of structures in that category, not by the member's total memberships. Zero when the category is empty.",
+    "comparisonMetrics": ["structures.memberInStructures.count"],
+    "tentativePsychologicalMeaning": "May suggest how widely this member is represented within each kind of subgroup."
   }
 ]
