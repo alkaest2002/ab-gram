@@ -18,9 +18,9 @@ const SYMMETRIC_TYPES = new Set(["typeI", "typeIV"]);
  *
  * @param {string[]} memberIds
  * @param {Record<string, string[][]>} edgeTypes - Edge lists keyed by type name.
- * @returns {Record<string, Record<string, {cnt: number, pct: number}>>}
- *   `result[memberId][edgeType].cnt` is the count credited to the member in that type.
- *   `pct` is `cnt` divided by the sum of the member's counts across all types,
+ * @returns {Record<string, Record<string, {count: number, share: number}>>}
+ *   `result[memberId][edgeType].count` is the count credited to the member in that type.
+ *   `share` is `count` divided by the sum of the member's counts across all types,
  *   or 0 if that sum is 0. An edge credited in two types contributes to both counts.
  */
 const computeMemberInEdges = (memberIds, edgeTypes) => {
@@ -47,8 +47,8 @@ const computeMemberInEdges = (memberIds, edgeTypes) => {
     const total = typeNames.reduce((sum, type) => sum + counts[type], 0);
     for (const type of typeNames) {
       counts[type] = {
-        cnt: total === 0 ? 0 : counts[type],
-        pct: total === 0 ? 0 : counts[type] / total,
+        count: counts[type],
+        share: total === 0 ? 0 : counts[type] / total,
       };
     }
   }
@@ -79,11 +79,11 @@ const computeMemberInEdges = (memberIds, edgeTypes) => {
  * @returns {{
  *   typeI: string[][], typeII: string[][], typeIII: string[][],
  *   typeIV: string[][], typeV: string[][], typeVI: string[][], typeVII: string[][],
- *   memberInEdges: Record<string, Record<string, {cnt: number, pct: number}>>
+ *   memberInEdges: Record<string, Record<string, {count: number, share: number}>>
  * }}
  *   Seven edge lists, each holding `[aId, bId]` member-id pairs, plus
- *   `memberInEdges[memberId][type]`: the count credited in that type (`cnt`) and
- *   its share of the member's counts across all types (`pct`, or 0 if none).
+ *   `memberInEdges[memberId][type]`: the count credited in that type (`count`) and
+ *   its share of the member's counts across all types (`share`, or 0 if none).
  *   `typeI` and `typeIV` credit both members once per unordered pair within the
  *   type; all other types credit only the choosing member (`A`).
  *

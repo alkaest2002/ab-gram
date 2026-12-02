@@ -21,11 +21,11 @@ const props = defineProps({
   snaMetrics: { type: Object, default: () => ({}) },
   // `getEdgeTypes` result, exposing `memberInEdges`.
   edgeTypes: { type: Object, default: () => ({}) },
-  // `getSnaStructures` result for the choice ("likes") network, exposing the
-  // structure lists per category.
+  // `getSnaStructures` result for the choice ("likes") network, exposing
+  // `memberInStructures`.
   likesStructures: { type: Object, default: () => ({}) },
   // `getSnaStructures` result for the rejection ("dislikes") network, exposing
-  // the structure lists per category.
+  // `memberInStructures`.
   dislikesStructures: { type: Object, default: () => ({}) },
 });
 

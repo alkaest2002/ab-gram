@@ -9,11 +9,11 @@ import { formatShare } from "@/analysis/common/statsHelpers";
 
 // --- Props --------------
 const props = defineProps({
-  // The id of the member these stats belong to, used to test their presence in
-  // each structure list.
+  // The id of the member these stats belong to, used to look up their row in
+  // `memberInStructures`.
   memberId: { type: [String, Number], default: null },
-  // `getSnaStructures` result for the choice ("likes") network, exposing the
-  // structure lists per category.
+  // `getSnaStructures` result for the choice ("likes") network, exposing
+  // `memberInStructures`.
   likesStructures: { type: Object, default: () => ({}) },
 });
 
@@ -36,15 +36,21 @@ const STRUCTURES_CONFIG = [
   { id: "leidenCommunities", label: "LDN" },
 ];
 
-// Each structure category exposes its `structures` list, where a structure is a
-// list of member ids. The shares count how many of that category's structures
-// contain the member (`cnt`) and the 0-1 fraction it is present in (`pct`).
-const structureShares = STRUCTURES_CONFIG.map(({ id, label }) => {
-  const list = props.likesStructures?.[id]?.structures ?? [];
-  const count = list.filter((structure) => structure.includes(props.memberId)).length;
-  const share = list.length === 0 ? 0 : count / list.length;
-  return { id, label, count, share };
-});
+// `memberInStructures` is keyed by member id and holds a `{ count, share }` per
+// category: how many of that category's structures list the member (`count`)
+// and that count's 0-1 share of the category (`share`).
+const structureShares = (() => {
+  const shares = props.likesStructures?.memberInStructures?.[props.memberId] ?? {};
+  return STRUCTURES_CONFIG.map(({ id, label }) => {
+    const value = shares[id] ?? {};
+    return {
+      id,
+      label,
+      count: Number(value.count ?? 0),
+      share: Number(value.share ?? 0),
+    };
+  });
+})();
 
 // --- Composables --------
 
