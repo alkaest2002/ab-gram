@@ -1,9 +1,7 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
-import * as np from "numpy-ts";
 import { describe, expect, it } from "vite-plus/test";
-import { rankMetricColumns } from "@/analysis/common/statsHelpers.js";
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 
 const categories = [
@@ -57,21 +55,5 @@ describe("metric registry", () => {
 
   it.each(["unknown", "toString"])("rejects unknown ID %s", (id) => {
     expect(() => getMetrics(["gp", id])).toThrow(RangeError);
-  });
-});
-
-describe("rankMetricColumns", () => {
-  it("uses rankDirection per column and leaves null directions unranked", () => {
-    const values = np.array([
-      [20, 20, 20],
-      [30, 30, 30],
-      [10, 10, 10],
-    ]);
-    const records = [{ rankDirection: "asc" }, { rankDirection: "desc" }, { rankDirection: null }];
-    expect(rankMetricColumns(values, records).tolist()).toEqual([
-      [2, 2, NaN],
-      [3, 1, NaN],
-      [1, 3, NaN],
-    ]);
   });
 });

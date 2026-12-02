@@ -18,7 +18,7 @@
  * IDs are case-sensitive and must match the keys the Moreno and SNA modules
  * stack into (`PageRank` is not `pageRank`). `extendedLabel` is the Italian
  * display name; `label` is the short report code, or `null` when the report
- * has none. `rankDirection` is how `rankMetricColumns` orders the column:
+ * has none. `rankDirection` is how `rankColumns` orders the column:
  * `"desc"` means a higher raw score ranks first, `"asc"` the reverse, and
  * `null` leaves the column unranked. `proximityToCentralNodes` is the only
  * ascending metric — a shorter hop count is better.

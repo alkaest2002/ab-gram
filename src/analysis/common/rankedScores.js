@@ -30,6 +30,35 @@ const rankColumn = (column, higherRawScoreIsBetter) => {
 };
 
 /**
+ * Rank each metric column independently.
+ *
+ * `metricRecords[i].rankDirection` selects how column `i` is ranked: `"desc"`
+ * gives the highest raw score rank 1, `"asc"` the reverse, and `null` leaves
+ * the column unranked. Ties share a rank without gaps; NaN stays unranked.
+ *
+ * @param {import("numpy-ts").NDArray} values - Raw scores, with one column per metric.
+ * @param {Array<{ rankDirection: "asc" | "desc" | null }>} metricRecords - Ordered
+ *   columns; null leaves a column unranked.
+ * @returns {import("numpy-ts").NDArray} Matrix of 1-based ranks aligned with `values`.
+ */
+export const rankColumns = (values, metricRecords) => {
+  // If the input is empty, return an empty array with the same shape.
+  if (values.size === 0) return computeRankedScores(values);
+
+  // Stack every metric as a column, keeping the numpy array until export.
+  return np.column_stack(
+    metricRecords.map(({ rankDirection }, index) =>
+      rankDirection === null
+        ? np.full([values.shape[0], 1], NaN)
+        : computeRankedScores(
+            values.slice(":", String(index) + ":" + (index + 1)),
+            rankDirection === "desc",
+          ),
+    ),
+  );
+};
+
+/**
  * Compute dense ranks for every column of a matrix.
  *
  * Each column is ranked independently against its sorted unique values: ties

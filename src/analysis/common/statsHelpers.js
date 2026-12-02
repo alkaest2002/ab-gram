@@ -1,9 +1,6 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
-import * as np from "numpy-ts";
-import { computeRankedScores } from "./rankedScores.js";
-
 /**
  * Decimal places used when rounding fractional SNA scores and when formatting
  * compact report chips. Integers are shown verbatim by `formatValue`.
@@ -145,27 +142,3 @@ export function mulberry32(seed) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-/**
- * Rank each metric independently. Ties share a rank without gaps; NaN stays unranked.
- *
- * @param {import("numpy-ts").NDArray} values - Raw scores, with one column per metric.
- * @param {Array<{ rankDirection: "asc" | "desc" | null }>} metricRecords - Ordered columns; null leaves a column unranked.
- * @returns {import("numpy-ts").NDArray} Matrix of 1-based ranks aligned with `values`.
- */
-export const rankMetricColumns = (values, metricRecords) => {
-  // If the input is empty, return an empty array with the same shape.
-  if (values.size === 0) return computeRankedScores(values);
-
-  // Stack every metric as a column, keeping the numpy array until export.
-  return np.column_stack(
-    metricRecords.map(({ rankDirection }, index) =>
-      rankDirection === null
-        ? np.full([values.shape[0], 1], NaN)
-        : computeRankedScores(
-            values.slice(":", String(index) + ":" + (index + 1)),
-            rankDirection === "desc",
-          ),
-    ),
-  );
-};

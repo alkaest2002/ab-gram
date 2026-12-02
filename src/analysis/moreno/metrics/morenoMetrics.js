@@ -7,7 +7,7 @@ import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import * as groupMetrics from "./groupMetrics.js";
 import * as individualMetrics from "./individualMetrics.js";
 import { computeSociometricStatus } from "./sociometricStatus/sociometricStatus.js";
-import { rankMetricColumns } from "@/analysis/common/statsHelpers";
+import { rankColumns } from "@/analysis/common/rankedScores.js";
 
 //////////////////////////////////////////////////////////////////////////////////////////
 // METRIC DEFINITIONS
@@ -154,7 +154,7 @@ const computeIndividualLevelMetrics = (adjLikes, adjDislikes, members) => {
  */
 export const getGroupLevelMetrics = (adjLikes, adjDislikes) => {
   const rawValues = computeMorenoGroupLevelMetrics(adjLikes, adjDislikes);
-  const rankedValues = rankMetricColumns(rawValues, GROUP_METRICS);
+  const rankedValues = rankColumns(rawValues, GROUP_METRICS);
 
   return {
     ids: ["group"],
@@ -204,7 +204,7 @@ export const getIndividualLevelMetrics = (adjLikes, adjDislikes, memberIndices, 
     adjDislikes,
     members,
   );
-  const rankedValues = rankMetricColumns(rawValues, INDIVIDUAL_METRICS);
+  const rankedValues = rankColumns(rawValues, INDIVIDUAL_METRICS);
 
   return {
     ids: memberIndices,

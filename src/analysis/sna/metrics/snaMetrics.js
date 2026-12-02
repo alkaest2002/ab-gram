@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 
 import * as np from "numpy-ts";
-import { DECIMAL_PLACES, rankMetricColumns } from "@/analysis/common/statsHelpers";
+import { DECIMAL_PLACES } from "@/analysis/common/statsHelpers";
+import { rankColumns } from "@/analysis/common/rankedScores.js";
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import * as groupMetrics from "./groupMetrics.js";
 import * as individualMetrics from "./individualMetrics.js";
@@ -194,7 +195,7 @@ const computeIndividualLevelMetrics = (graph) => {
  */
 export const getGroupLevelMetrics = (graph) => {
   const rawValues = computeGroupLevelMetrics(graph);
-  const rankedValues = rankMetricColumns(rawValues, GROUP_LEVEL_METRICS);
+  const rankedValues = rankColumns(rawValues, GROUP_LEVEL_METRICS);
 
   return {
     ids: [graph.getAttribute("typeOfPreference")],
@@ -230,7 +231,7 @@ export const getGroupLevelMetrics = (graph) => {
 export const getIndividualLevelMetrics = (graph) => {
   const nodes = graph.nodes();
   const rawValues = computeIndividualLevelMetrics(graph);
-  const rankedValues = rankMetricColumns(rawValues, INDIVIDUAL_LEVEL_METRICS);
+  const rankedValues = rankColumns(rawValues, INDIVIDUAL_LEVEL_METRICS);
 
   return {
     ids: nodes,

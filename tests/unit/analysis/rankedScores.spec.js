@@ -4,7 +4,7 @@
 import { describe, it, expect } from "vite-plus/test";
 import * as np from "numpy-ts";
 
-import { computeRankedScores } from "@/analysis/common/rankedScores.js";
+import { computeRankedScores, rankColumns } from "@/analysis/common/rankedScores.js";
 
 describe("computeRankedScores", () => {
   it("ranks a 1-D array descending (higher is better) with 1-based dense ranks by default", () => {
@@ -68,5 +68,21 @@ describe("computeRankedScores", () => {
     expect(() => computeRankedScores(threeDimensional)).toThrow(
       "computeRankedScores expects a 1-D or 2-D array",
     );
+  });
+});
+
+describe("rankColumns", () => {
+  it("uses rankDirection per column and leaves null directions unranked", () => {
+    const values = np.array([
+      [20, 20, 20],
+      [30, 30, 30],
+      [10, 10, 10],
+    ]);
+    const records = [{ rankDirection: "asc" }, { rankDirection: "desc" }, { rankDirection: null }];
+    expect(rankColumns(values, records).tolist()).toEqual([
+      [2, 2, NaN],
+      [3, 1, NaN],
+      [1, 3, NaN],
+    ]);
   });
 });
