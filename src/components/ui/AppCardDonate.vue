@@ -7,13 +7,14 @@
 // --- Imports ------------
 import HeartIcon from "@/components/ui/icons/HeartIcon.vue";
 import BaseCard from "@/components/ui/BaseCard.vue";
-import BaseClickButton from "@/components/ui/BaseClickButton.vue";
+import BaseLinkButton from "@/components/ui/BaseLinkButton.vue";
 
 // --- Props --------------
 defineProps({
   buttonVariant: {
     type: String,
     default: "solid",
+    validator: (value) => ["solid", "outline", "red"].includes(value),
   },
 });
 
@@ -35,7 +36,6 @@ const donationUrl = "https://donate.stripe.com/4gM6oH21z5ov7Yq59pcV201";
 // --- Lifecycle ----------
 
 // --- Methods ------------
-const openDonation = () => window.open(donationUrl, "_blank", "noopener,noreferrer");
 </script>
 
 <template>
@@ -46,12 +46,17 @@ const openDonation = () => window.open(donationUrl, "_blank", "noopener,noreferr
     Offrici un caffè con una piccola donazione volontaria e libera, tramite &copy; Stripe.
 
     <template #actions>
-      <BaseClickButton :button-variant="buttonVariant" @click="openDonation">
+      <BaseLinkButton
+        :href="donationUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        :button-variant="buttonVariant"
+      >
         <template #icon>
           <HeartIcon size="size-4" />
         </template>
         Dona con Stripe
-      </BaseClickButton>
+      </BaseLinkButton>
     </template>
   </BaseCard>
 </template>

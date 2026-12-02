@@ -7,13 +7,14 @@
 // --- Imports ------------
 import DiscordIcon from "@/components/ui/icons/DiscordIcon.vue";
 import BaseCard from "@/components/ui/BaseCard.vue";
-import BaseClickButton from "@/components/ui/BaseClickButton.vue";
+import BaseLinkButton from "@/components/ui/BaseLinkButton.vue";
 
 // --- Props --------------
 defineProps({
   buttonVariant: {
     type: String,
     default: "outline",
+    validator: (value) => ["solid", "outline", "red"].includes(value),
   },
 });
 
@@ -35,7 +36,6 @@ const discordUrl = "https://discord.com/channels/1562511213198577874/15625112139
 // --- Lifecycle ----------
 
 // --- Methods ------------
-const openDiscord = () => window.open(discordUrl, "_blank", "noopener,noreferrer");
 </script>
 
 <template>
@@ -46,12 +46,17 @@ const openDiscord = () => window.open(discordUrl, "_blank", "noopener,noreferrer
     Unisciti alla community su Discord per fare domande e restare aggiornato sul progetto.
 
     <template #actions>
-      <BaseClickButton :button-variant="buttonVariant" @click="openDiscord">
+      <BaseLinkButton
+        :href="discordUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        :button-variant="buttonVariant"
+      >
         <template #icon>
           <DiscordIcon size="size-4" fill-class="fill-current" stroke-class="stroke-none" />
         </template>
         Apri Discord
-      </BaseClickButton>
+      </BaseLinkButton>
     </template>
   </BaseCard>
 </template>

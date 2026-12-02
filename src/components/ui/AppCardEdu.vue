@@ -5,8 +5,8 @@
 
 <script setup>
 // --- Imports ------------
-import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 import BaseCard from "@/components/ui/BaseCard.vue";
+import BaseLinkButton from "@/components/ui/BaseLinkButton.vue";
 import FileIcon from "@/components/ui/icons/FileIcon.vue";
 
 // --- Props --------------
@@ -14,6 +14,7 @@ defineProps({
   buttonVariant: {
     type: String,
     default: "outline",
+    validator: (value) => ["solid", "outline", "red"].includes(value),
   },
 });
 
@@ -35,7 +36,6 @@ const brochureUrl = `${import.meta.env.BASE_URL}ab-gram%20depliant.pdf`;
 // --- Lifecycle ----------
 
 // --- Methods ------------
-const openBrochure = () => window.open(brochureUrl, "_blank", "noopener,noreferrer");
 </script>
 
 <template>
@@ -46,12 +46,17 @@ const openBrochure = () => window.open(brochureUrl, "_blank", "noopener,noreferr
     Se questo progetto ti è stato utile, segnalalo al Ministero dell'Istruzione e del Merito.
 
     <template #actions>
-      <BaseClickButton :button-variant="buttonVariant" @click="openBrochure">
+      <BaseLinkButton
+        :href="brochureUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        :button-variant="buttonVariant"
+      >
         <template #icon>
           <FileIcon size="size-4" />
         </template>
         Apri il dépliant
-      </BaseClickButton>
+      </BaseLinkButton>
     </template>
   </BaseCard>
 </template>

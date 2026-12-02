@@ -11,8 +11,13 @@ import { RouterLink } from "vue-router";
 
 // --- Props --------------
 const props = defineProps({
+  /** Internal route. Renders a `RouterLink`. Ignored when `href` is set. */
   to: { type: [String, Object], default: null },
+  /** External or file URL. Renders an `<a>`. */
+  href: { type: String, default: null },
   replace: { type: Boolean, default: false },
+  target: { type: String, default: null },
+  rel: { type: String, default: null },
   buttonVariant: {
     type: String,
     default: "solid",
@@ -39,6 +44,14 @@ const variantClasses = {
 // --- Computed -----------
 const classes = computed(() => ["btn", variantClasses[props.buttonVariant]]);
 
+// An href is a real link. `to` stays a router link. Otherwise fall back to a
+// button so callers that omit both still get a clickable control.
+const tag = computed(() => {
+  if (props.href) return "a";
+  if (props.to) return RouterLink;
+  return "button";
+});
+
 // --- Watchers -----------
 
 // --- Lifecycle ----------
@@ -48,9 +61,12 @@ const classes = computed(() => ["btn", variantClasses[props.buttonVariant]]);
 
 <template>
   <component
-    :is="to ? RouterLink : 'button'"
-    :to="to ?? undefined"
-    :replace="to ? replace : undefined"
+    :is="tag"
+    :href="href || undefined"
+    :to="!href && to ? to : undefined"
+    :replace="!href && to ? replace : undefined"
+    :target="href ? target || undefined : undefined"
+    :rel="href ? rel || undefined : undefined"
     :class="classes"
   >
     <slot name="icon" />

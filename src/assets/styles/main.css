@@ -95,6 +95,10 @@
       transition-colors disabled:cursor-not-allowed disabled:opacity-40;
   }
 
+  a.btn {
+    @apply no-underline;
+  }
+
   .btn-solid {
     @apply bg-ink text-white;
   }
