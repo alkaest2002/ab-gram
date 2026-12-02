@@ -5,8 +5,12 @@
 
 <script setup>
 // --- Imports ------------
+import { storeToRefs } from "pinia";
+
 import AppCardEdu from "@/components/ui/AppCardEdu.vue";
 import AppCardDonate from "@/components/ui/AppCardDonate.vue";
+
+import { useAppStore } from "@/stores/app";
 
 import packageJson from "../../../package.json";
 
@@ -17,6 +21,7 @@ import packageJson from "../../../package.json";
 // --- Routers ------------
 
 // --- Stores -------------
+const { version: appVersion } = storeToRefs(useAppStore());
 
 // --- State --------------
 // Runtime dependencies, read from package.json so this page never drifts from
@@ -79,7 +84,7 @@ const dependencies = [...names]
   <div class="page">
     <section class="space-y-8">
       <header class="space-y-2">
-        <p class="eyebrow">Dettagli tecnici</p>
+        <p class="eyebrow">AB-Gram ver. {{ appVersion }}</p>
         <h1>Cosa si nasconde sotto il cofano?</h1>
       </header>
 
