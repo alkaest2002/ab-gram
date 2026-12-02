@@ -58,10 +58,13 @@ export const createSnaNetwork = (members, typeOfPreference) => {
   // Nodes first, so every preference edge joins two existing members.
   addMemberNodes(network, members);
 
-  // One directed edge per nomination. `mergeDirectedEdge` is idempotent, so a
-  // repeated id in a preference list does not create a parallel edge.
+  // One directed edge per nomination. Skip a missing list, a self-nomination
+  // and an id that is not a node: those throw from `mergeDirectedEdge` and would
+  // abort the whole analysis. `mergeDirectedEdge` is idempotent, so a repeated
+  // id does not create a parallel edge.
   members.forEach((member) => {
-    member[typeOfPreference].forEach((typedId) => {
+    (member[typeOfPreference] ?? []).forEach((typedId) => {
+      if (typedId === member.id || !network.hasNode(typedId)) return;
       network.mergeDirectedEdge(member.id, typedId);
     });
   });

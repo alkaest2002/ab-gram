@@ -112,6 +112,17 @@ describe("getGroupAnalysis", () => {
     expect(result.snaDislikesNodeInfo).toHaveLength(11);
   });
 
+  it("keeps analysing when a nomination is a self-choice or an unknown id", () => {
+    const members = [makeMember("a", ["a", "ghost", "b"]), makeMember("b", ["a"])];
+
+    expect(() => getGroupAnalysis(members)).not.toThrow();
+    const { edgeTypes, morenoIndividualLevelMetrics } = getGroupAnalysis(members);
+
+    expect(edgeTypes.typeI).toEqual([["a", "b"]]);
+    expect(edgeTypes.typeVII).toEqual([]);
+    expect(morenoIndividualLevelMetrics.ids).toEqual(["a", "b"]);
+  });
+
   it("classifies the mutual like between the two members", () => {
     const members = [makeMember("a", ["b"]), makeMember("b", ["a"])];
 

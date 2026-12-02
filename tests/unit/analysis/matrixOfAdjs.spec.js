@@ -43,6 +43,15 @@ describe("createAdjacencyMatrix", () => {
       [0, 0],
     ]);
   });
+
+  it("ignores a self-nomination", () => {
+    const members = [makeMember("a", ["a", "b"]), makeMember("b", [])];
+
+    expect(createAdjacencyMatrix(members, "likes").tolist()).toEqual([
+      [0, 1],
+      [0, 0],
+    ]);
+  });
 });
 
 describe("createAdjacencyMatrices", () => {

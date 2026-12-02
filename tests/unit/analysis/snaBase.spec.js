@@ -61,6 +61,23 @@ describe("createSnaNetwork", () => {
     expect(dislikesNetwork.getAttribute("typeOfPreference")).toBe("dislikes");
   });
 
+  it("drops a self-nomination and an unknown id instead of throwing", () => {
+    const members = [
+      { id: "a", name: "a", likes: ["a", "ghost", "b"], dislikes: [] },
+      { id: "b", name: "b", dislikes: ["a"] },
+    ];
+
+    const likesNetwork = createSnaNetwork(members, "likes");
+    const dislikesNetwork = createSnaNetwork(members, "dislikes");
+
+    expect(likesNetwork.order).toBe(2);
+    expect(likesNetwork.size).toBe(1);
+    expect(likesNetwork.hasDirectedEdge("a", "b")).toBe(true);
+    expect(likesNetwork.hasDirectedEdge("a", "a")).toBe(false);
+    expect(dislikesNetwork.size).toBe(1);
+    expect(dislikesNetwork.hasDirectedEdge("b", "a")).toBe(true);
+  });
+
   it("returns a valid graphology DirectedGraph instance", () => {
     const likesNetwork = createSnaNetwork(getHogwartsMembers(), "likes");
 

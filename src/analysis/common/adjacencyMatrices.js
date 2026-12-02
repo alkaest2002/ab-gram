@@ -32,11 +32,12 @@ export const createAdjacencyMatrix = (members, preference) => {
   const size = members.length;
   const matrix = np.zeros([size, size]);
 
-  // Flat row-major indices of every directed choice.
+  // Flat row-major indices of every directed choice. A missing list, an unknown
+  // id and a self-nomination are dropped, matching `createSnaNetwork`.
   const flatChoices = members.flatMap((member, i) =>
-    member[preference]
+    (member[preference] ?? [])
       .map((id) => indexById.get(id))
-      .filter((index) => index !== undefined)
+      .filter((index) => index !== undefined && index !== i)
       .map((index) => i * size + index),
   );
 
