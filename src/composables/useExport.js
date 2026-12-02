@@ -84,6 +84,28 @@ function getPath(snapshot, path) {
 }
 
 /**
+ * Order exclusions so a splice cannot invalidate a path still to be removed.
+ *
+ * Longer paths come first, so a nested key is deleted before its parent.
+ * Numeric indexes of the same array are removed from the end.
+ *
+ * @param {string[]} left
+ * @param {string[]} right
+ * @returns {number}
+ */
+function compareExcludedPaths(left, right) {
+  const shared = Math.min(left.length, right.length);
+  for (let index = 0; index < shared; index++) {
+    if (left[index] === right[index]) continue;
+    const leftIndex = Number(left[index]);
+    const rightIndex = Number(right[index]);
+    if (Number.isInteger(leftIndex) && Number.isInteger(rightIndex)) return rightIndex - leftIndex;
+    return left[index] < right[index] ? -1 : 1;
+  }
+  return right.length - left.length;
+}
+
+/**
  * Copy one selected path into `target`.
  *
  * Intermediate objects are created as needed. An intermediate array is sized to
@@ -129,7 +151,8 @@ export function useExport() {
    * An empty `includeProps` keeps the whole snapshot; otherwise only the listed
    * paths are copied. Missing paths are ignored. Array holes left by a partial
    * include stay `null`; excluding an array element `splice`s it out instead.
-   * The same store name cannot appear twice in one call.
+   * Every exclude path is resolved before any splice, so a later index is not
+   * shifted by an earlier one. The same store name cannot appear twice in one call.
    *
    * @param {StoreExportOptions[]} selections
    * @returns {Record<string, object>}
@@ -158,16 +181,17 @@ export function useExport() {
       for (const expression of includeProps) {
         for (const path of matchPaths(snapshot, expression)) includePath(selected, snapshot, path);
       }
-      // Later matches first: splicing an array from the end keeps earlier
-      // indices valid, and a parent key is not deleted before a nested path
-      // that the same expression also matched.
-      for (const expression of excludeProps) {
-        for (const path of matchPaths(selected, expression).reverse()) {
-          const parent = getPath(selected, path.slice(0, -1));
-          const key = path[path.length - 1];
-          if (Array.isArray(parent)) parent.splice(Number(key), 1);
-          else delete parent[key];
-        }
+      // Resolve every expression first. A later expression would otherwise see
+      // indexes shifted by an earlier splice. Delete children before parents,
+      // and higher array indexes before lower ones, so each path still names
+      // the element it matched.
+      const excludedPaths = excludeProps.flatMap((expression) => matchPaths(selected, expression));
+      excludedPaths.sort(compareExcludedPaths);
+      for (const path of excludedPaths) {
+        const parent = getPath(selected, path.slice(0, -1));
+        const key = path[path.length - 1];
+        if (Array.isArray(parent)) parent.splice(Number(key), 1);
+        else delete parent[key];
       }
       // Same child-before-parent order as exclusion. A parent replaced with
       // "<REDACTED>" can no longer be walked to redact a nested match.

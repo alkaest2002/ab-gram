@@ -125,6 +125,15 @@ describe("useExport", () => {
     ).toEqual([{ name: "Carol", id: "2" }]);
   });
 
+  it("removes every listed array index, even across expressions", () => {
+    const report = useReportStore();
+    report.research = { nested: ["a", "b", "c", "d"] };
+    const result = useExport().exportStores([
+      { store: "report", excludeProps: [".research.nested[0]", ".research.nested[2]"] },
+    ]);
+    expect(result.report.research.nested).toEqual(["b", "d"]);
+  });
+
   it("rejects invalid redaction expressions", () => {
     expect(() => useExport().exportStores([{ store: "app", redactProps: ["version"] }])).toThrow(
       "Invalid export path",
