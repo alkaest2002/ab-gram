@@ -67,9 +67,11 @@ function printReport() {
 }
 
 function downloadReport() {
+  const shouldNotRedact = import.meta.env.DEV;
+  const redactProps = shouldNotRedact ? [] : [".members[].name"];
   const reportData = exportStores([
     { store: "app", includeProps: [".version"] },
-    { store: "group", redactProps: [".members[].name"] },
+    { store: "group", redactProps },
     { store: "report", excludeProps: [".morenoIndividualLevelMetrics.impactThresholds"] },
   ]);
   downloadJson(reportData, "report-data", "application/json", true, false);
