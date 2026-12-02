@@ -294,15 +294,33 @@ describe("getSnaStructures", () => {
     expect(Number.isFinite(leidenCommunities.modularity)).toBe(true);
   });
 
-  it("returns singleton communities and q = 0 for an edgeless graph", () => {
+  it("reports no communities and q = 0 for an edgeless graph", () => {
     const members = [makeMember("a"), makeMember("b"), makeMember("c")];
     const likesNetwork = createSnaNetwork(members, "likes");
 
     const { louvainCommunities, leidenCommunities } = getSnaStructures(likesNetwork);
 
     expect(louvainCommunities.modularity).toBe(0);
-    expect(louvainCommunities.structures).toEqual([["a"], ["b"], ["c"]]);
+    expect(louvainCommunities.structures).toEqual([]);
     expect(leidenCommunities.modularity).toBe(0);
-    expect(leidenCommunities.structures).toEqual([["a"], ["b"], ["c"]]);
+    expect(leidenCommunities.structures).toEqual([]);
+  });
+
+  it("returns the same communities when the same graph is analysed twice", () => {
+    const members = [
+      makeMember("a", ["b", "c", "d"]),
+      makeMember("b", ["a"]),
+      makeMember("c", ["d"]),
+      makeMember("d", ["c", "a"]),
+      makeMember("e", ["a", "b"]),
+      makeMember("f", ["e"]),
+    ];
+    const likesNetwork = createSnaNetwork(members, "likes");
+
+    const first = getSnaStructures(likesNetwork);
+    const second = getSnaStructures(likesNetwork);
+
+    expect(second.louvainCommunities).toEqual(first.louvainCommunities);
+    expect(second.leidenCommunities).toEqual(first.leidenCommunities);
   });
 });

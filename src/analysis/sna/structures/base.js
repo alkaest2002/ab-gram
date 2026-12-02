@@ -15,6 +15,11 @@
 export const MIN_STRUCTURE_SIZE = 3;
 
 /**
+ * Fixed seed for analysis that would otherwise call Math.random, so the same input always yields the same result.
+ */
+export const RANDOM_SEED = 1;
+
+/**
  * Keep only the structures with at least `MIN_STRUCTURE_SIZE` members.
  *
  * Shared by every category (other than dyads) so the size rule lives in one

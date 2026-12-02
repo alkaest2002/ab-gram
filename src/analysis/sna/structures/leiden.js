@@ -5,7 +5,7 @@ import leiden from "@alessandro-afloarei/graphology-communities-leiden";
 import { toUndirected } from "graphology-operators";
 
 import { mulberry32 } from "../../common/statsHelpers.js";
-import { filterBySize, sortStructures } from "./base.js";
+import { RANDOM_SEED, filterBySize, sortStructures } from "./base.js";
 
 /**
  * Run Leiden several times and keep the best result, with its communities.
@@ -72,17 +72,16 @@ function bestLeiden(graph, runs = 5, rng = Math.random, maxIterations = 0) {
  * @returns {{ structures: string[][], modularity: number }} The communities and
  *   their modularity.
  */
-export const computeLeidenCommunities = (graph, { runs = 5, seed, maxIterations = 0 } = {}) => {
+export const computeLeidenCommunities = (
+  graph,
+  { runs = 5, seed = RANDOM_SEED, maxIterations = 0 } = {},
+) => {
   if (graph.size === 0) {
-    // Modularity is zero and every member is their own community. Unlike the
-    // path below, these singletons are not dropped by the size filter.
-    return {
-      structures: sortStructures(graph.nodes().map((node) => [node])),
-      modularity: 0,
-    };
+    // No edges means no community. Singletons would fail the size filter too.
+    return { structures: [], modularity: 0 };
   }
 
-  const rng = seed === undefined ? Math.random : mulberry32(seed);
+  const rng = mulberry32(seed);
   const { q, communities } = bestLeiden(graph, runs, rng, maxIterations);
 
   return {

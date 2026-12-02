@@ -6,7 +6,7 @@ import louvain from "graphology-communities-louvain";
 import * as np from "numpy-ts";
 
 import { mulberry32 } from "../../common/statsHelpers.js";
-import { filterBySize, sortStructures } from "./base.js";
+import { RANDOM_SEED, filterBySize, sortStructures } from "./base.js";
 
 /**
  * Integer key of the directed edge `a -> b`, for node indices in `0..n-1`.
@@ -332,17 +332,13 @@ export function gate(
  * @returns {{ structures: string[][], modularity: number }} The communities and
  *   their modularity.
  */
-export const computeLouvainCommunities = (graph, { runs = 5, seed } = {}) => {
+export const computeLouvainCommunities = (graph, { runs = 5, seed = RANDOM_SEED } = {}) => {
   if (graph.size === 0) {
-    // Modularity is zero and every member is their own community. Unlike the
-    // path below, these singletons are not dropped by the size filter.
-    return {
-      structures: sortStructures(graph.nodes().map((node) => [node])),
-      modularity: 0,
-    };
+    // No edges means no community. Singletons would fail the size filter too.
+    return { structures: [], modularity: 0 };
   }
 
-  const rng = seed === undefined ? Math.random : mulberry32(seed);
+  const rng = mulberry32(seed);
   const { q, communities } = bestLouvain(graph, runs, rng);
 
   return {

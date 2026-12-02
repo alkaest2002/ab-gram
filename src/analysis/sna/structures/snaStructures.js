@@ -11,6 +11,7 @@ import {
 } from "./connectedComponents.js";
 import { computeLouvainCommunities } from "./louvain.js";
 import { computeLeidenCommunities } from "./leiden.js";
+import { RANDOM_SEED } from "./base.js";
 
 /**
  * Collect every reported subgroup of a directed preference graph.
@@ -27,7 +28,8 @@ import { computeLeidenCommunities } from "./leiden.js";
  *   by `createSnaNetwork`.
  * @param {{ runs?: number, seed?: number, maxIterations?: number }} [options] -
  *   Community-detection options (`runs` restarts, `seed` for reproducible
- *   results, `maxIterations` to bound the Leiden runtime).
+ *   results, `maxIterations` to bound the Leiden runtime). `seed` defaults to
+ *   `RANDOM_SEED`, so a repeated call on the same graph is deterministic.
  * @returns {{
  *   asymmetricDyads: { structures: string[][] },
  *   symmetricDyads: { structures: string[][] },
@@ -43,6 +45,7 @@ import { computeLeidenCommunities } from "./leiden.js";
  * }} Full results plus closed and quasi-closed subsets deduplicated across source categories.
  */
 export const getSnaStructures = (graph, options = {}) => {
+  const communityOptions = { seed: RANDOM_SEED, ...options };
   const categories = {
     asymmetricDyads: computeAsymmetricDyads(graph),
     symmetricDyads: computeSymmetricDyads(graph),
@@ -50,8 +53,8 @@ export const getSnaStructures = (graph, options = {}) => {
     strongComponentsWithReciprocalEdges: computeStrongComponentsWithReciprocalEdges(graph),
     strongComponents: computeStrongComponents(graph),
     weakComponents: computeWeakComponents(graph),
-    louvainCommunities: computeLouvainCommunities(graph, options),
-    leidenCommunities: computeLeidenCommunities(graph, options),
+    louvainCommunities: computeLouvainCommunities(graph, communityOptions),
+    leidenCommunities: computeLeidenCommunities(graph, communityOptions),
   };
   return {
     ...categories,
