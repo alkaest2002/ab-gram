@@ -90,8 +90,8 @@ function buildChip({ id, label, source }) {
             <span class="font-mono text-[9pt] font-medium text-muted">{{ chip.label }}</span>
             <span class="font-mono text-[7.5pt] font-semibold">{{ formatValue(chip.raw) }}</span>
           </span>
-          <span class="flex bg-gray-200 px-[2mm] py-[.5mm] rounded">
-            <span class="flex grow justify-center items-center gap-2">
+          <span class="w-10 flex bg-gray-200 px-[2mm] py-[.8mm] rounded">
+            <span class="flex grow justify-end items-center gap-1">
               <span class="font-mono text-[9pt] font-bold leading-none">{{
                 formatValue(chip.rank)
               }}</span>
