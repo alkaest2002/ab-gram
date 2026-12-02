@@ -70,7 +70,7 @@ function downloadReport() {
   const reportData = exportStores([
     { store: "app", includeProps: [".version"] },
     { store: "group", redactProps: [".members[].name"] },
-    { store: "report" },
+    { store: "report", excludeProps: [".morenoIndividualLevelMetrics.impactThresholds"] },
   ]);
   downloadJson(reportData, "report-data", "application/json", true, false);
 }
