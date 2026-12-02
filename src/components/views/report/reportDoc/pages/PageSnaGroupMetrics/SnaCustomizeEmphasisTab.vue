@@ -131,7 +131,7 @@ function submit() {
             :disabled="snaPlotIsRegenerating"
             size="sm"
           >
-            <span class="text-[9pt]">Archi entranti ≥</span>
+            <span class="text-[9pt]">Legami entranti ≥</span>
           </BaseToggle>
           <input
             v-model.number="minInDegree"
