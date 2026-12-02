@@ -62,6 +62,13 @@ const emit = defineEmits(["update:modelValue"]);
 // Ref to input field
 const inputEl = useTemplateRef("input");
 
+// --- Computed -----------
+// Members that can actually be chosen: everyone except the subject themselves.
+// Declared before the search composable, which reads the list during setup.
+const selectableMembers = computed(() =>
+  props.members.filter((member) => member.id !== props.selfId),
+);
+
 // --- Composables --------
 // Search state and the ranked result list, shared via the search composable.
 const { query, filteredMembers } = useGroupSearchMembers(selectableMembers);
@@ -75,12 +82,6 @@ const { selectedIds, toggle, toggleFiltered } = useGroupPreferencesSelection({
   modelValue,
   emit,
 });
-
-// --- Computed -----------
-// Members that can actually be chosen: everyone except the subject themselves.
-const selectableMembers = computed(() =>
-  props.members.filter((member) => member.id !== props.selfId),
-);
 
 // Optimize: use a Set for faster lookups.
 const selected = computed(() => new Set(selectedIds.value));
