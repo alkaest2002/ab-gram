@@ -21,17 +21,24 @@ import { getMorenoEgoPlots } from "./moreno/plots/morenoPlots.js";
  *
  * Returns a plain array (structured-clone safe) so it survives the worker
  * boundary. Each entry carries the node id, whether it participates in at
- * least one mutual edge, and its in- and out-degree.
+ * least one mutual edge, its in- and out-degree, and the raw individual-level
+ * scores from every metric table passed in.
+ *
+ * Tables share keys (`metrics`, `rawValuesById`), so they must not be spread
+ * into one object. Columns are concatenated in argument order and zipped onto
+ * the node by row index (`graph.nodes()` order, which matches member order).
+ * A table without a `metrics` array is skipped: an edgeless dislikes graph
+ * still gets Moreno scores, and degree fields still come from the graph.
  *
  * @param {import("graphology").DirectedGraph} graph
- * @returns {Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>}
+ * @param {...{ metrics?: string[], rawValuesById?: number[][] }} metricTables
+ * @returns {Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number} & Record<string, number>>}
  */
-function computeNodeInfo(graph, nodesMetrics) {
-  // Dislikes with no edges skip individual metrics, so this table may be empty.
-  // Degree and mutual-edge fields still come from the graph itself.
-  const nodeMetricNames = nodesMetrics?.metrics ?? [];
+function computeNodeInfo(graph, ...metricTables) {
+  const sources = metricTables.filter((table) => Array.isArray(table?.metrics));
+  const nodeMetricNames = sources.flatMap((table) => table.metrics);
   return graph.nodes().map((node, nodeIndex) => {
-    const nodeMetricValues = nodesMetrics?.rawValuesById?.[nodeIndex] ?? [];
+    const nodeMetricValues = sources.flatMap((table) => table.rawValuesById?.[nodeIndex] ?? []);
     const nodeMetrics = Object.fromEntries(
       nodeMetricNames.map((name, i) => [name, nodeMetricValues[i]]),
     );
@@ -75,8 +82,8 @@ function computeNodeInfo(graph, nodesMetrics) {
  *   snaDislikesIndividualLevelMetrics: object,
  *   snaLikesPlots: object[],
  *   snaDislikesPlots: object[],
- *   snaLikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>,
- *   snaDislikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>,
+ *   snaLikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number} & Record<string, number>>,
+ *   snaDislikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number} & Record<string, number>>,
  *   research?: {
  *     sociometricStatus: {
  *       impactThresholds: Array<{ strategy: string, thresholds: { low: number, high: number } }>,
@@ -158,11 +165,17 @@ export const getGroupAnalysis = (members) => {
     snaDislikesPlots = getSnaPlot(snaDislikesNetwork, "#FF0000");
   }
 
-  // Add node info
-  const snaLikesNodeInfo = computeNodeInfo(snaLikesNetwork, snaLikesIndividualLevelMetrics);
+  // Zip each graph's SNA scores with Moreno scores. The tables stay separate:
+  // a spread would overwrite `metrics` / `rawValuesById` and drop the SNA columns.
+  const snaLikesNodeInfo = computeNodeInfo(
+    snaLikesNetwork,
+    snaLikesIndividualLevelMetrics,
+    morenoIndividualLevelMetrics,
+  );
   const snaDislikesNodeInfo = computeNodeInfo(
     snaDislikesNetwork,
     snaDislikesIndividualLevelMetrics,
+    morenoIndividualLevelMetrics,
   );
 
   return {

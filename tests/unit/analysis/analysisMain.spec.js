@@ -25,6 +25,33 @@ const makeMember = (id, likes = [], dislikes = []) => ({
   dislikes,
 });
 
+/**
+ * Each node should carry every raw individual-level column, in table order.
+ * A spread of the two tables would drop the SNA columns and fail this.
+ *
+ * @param {Array<Record<string, unknown>>} nodeInfo
+ * @param {...{ ids?: string[], metrics?: string[], rawValuesById?: number[][] }} tables
+ */
+function expectZippedNodeMetrics(nodeInfo, ...tables) {
+  const sources = tables.filter((table) => Array.isArray(table?.metrics));
+  const names = sources.flatMap((table) => table.metrics);
+
+  expect(names.length).toBeGreaterThan(0);
+  for (const table of sources) {
+    expect(nodeInfo.map((node) => node.id)).toEqual(table.ids);
+  }
+
+  nodeInfo.forEach((node, nodeIndex) => {
+    const values = sources.flatMap((table) => table.rawValuesById?.[nodeIndex] ?? []);
+    expect(values).toHaveLength(names.length);
+    names.forEach((name, metricIndex) => {
+      expect(node[name]).toEqual(values[metricIndex]);
+    });
+    expect(node).not.toHaveProperty("rawValuesById");
+    expect(node).not.toHaveProperty("impactThresholds");
+  });
+}
+
 describe("getGroupAnalysis", () => {
   it("combines every analysis step over the Hogwarts roster", () => {
     const result = getGroupAnalysis(getHogwartsMembers());
@@ -103,13 +130,28 @@ describe("getGroupAnalysis", () => {
     expect(result.snaDislikesPlots[0].typeOfPreference).toBe("dislikes");
     expect(result.snaDislikesPlots[0].accentColor).toBe("#FF0000");
 
-    // Node info: one entry per member with plain emphasis metadata.
+    // Node info zips SNA and Moreno raw scores. Both graphs have edges here.
     expect(result.snaLikesNodeInfo).toHaveLength(11);
-    expect(result.snaLikesNodeInfo[0]).toHaveProperty("id");
-    expect(result.snaLikesNodeInfo[0]).toHaveProperty("hasMutualEdge");
-    expect(result.snaLikesNodeInfo[0]).toHaveProperty("inDegree");
-    expect(result.snaLikesNodeInfo[0]).toHaveProperty("outDegree");
-    expect(result.snaDislikesNodeInfo).toHaveLength(11);
+    expect(result.snaLikesNodeInfo[0]).toEqual(
+      expect.objectContaining({
+        id: "A",
+        hasMutualEdge: expect.any(Boolean),
+        inDegree: expect.any(Number),
+        outDegree: expect.any(Number),
+        inDegreeCentrality: expect.any(Number),
+        rp: expect.any(Number),
+      }),
+    );
+    expectZippedNodeMetrics(
+      result.snaLikesNodeInfo,
+      result.snaLikesIndividualLevelMetrics,
+      result.morenoIndividualLevelMetrics,
+    );
+    expectZippedNodeMetrics(
+      result.snaDislikesNodeInfo,
+      result.snaDislikesIndividualLevelMetrics,
+      result.morenoIndividualLevelMetrics,
+    );
   });
 
   it("keeps analysing when a nomination is a self-choice or an unknown id", () => {
@@ -176,6 +218,9 @@ describe("getGroupAnalysis", () => {
     const members = [makeMember("a", ["b"]), makeMember("b", ["a"])];
 
     const {
+      morenoIndividualLevelMetrics,
+      snaLikesIndividualLevelMetrics,
+      snaLikesNodeInfo,
       snaDislikesGroupLevelMetrics,
       snaDislikesStructures,
       snaDislikesIndividualLevelMetrics,
@@ -188,17 +233,27 @@ describe("getGroupAnalysis", () => {
     expect(snaDislikesIndividualLevelMetrics).toEqual({});
     expect(snaDislikesPlots).toEqual([]);
     expect(snaDislikesNodeInfo).toHaveLength(2);
+    expect(snaDislikesNodeInfo[0]).not.toHaveProperty("inDegreeCentrality");
+    expect(snaDislikesNodeInfo[0]).toHaveProperty("rp");
+    expectZippedNodeMetrics(
+      snaLikesNodeInfo,
+      snaLikesIndividualLevelMetrics,
+      morenoIndividualLevelMetrics,
+    );
+    expectZippedNodeMetrics(snaDislikesNodeInfo, morenoIndividualLevelMetrics);
   });
 
   it("computes dislikes SNA metrics, structures and plots when dislikes exist", () => {
     const members = [makeMember("a", [], ["b"]), makeMember("b", [], ["a"])];
 
     const {
+      morenoIndividualLevelMetrics,
       snaLikesGroupLevelMetrics,
       snaDislikesGroupLevelMetrics,
       snaDislikesStructures,
       snaDislikesIndividualLevelMetrics,
       snaDislikesPlots,
+      snaDislikesNodeInfo,
     } = getGroupAnalysis(members);
 
     // With no likes edges, the two members are fully disconnected.
@@ -225,6 +280,12 @@ describe("getGroupAnalysis", () => {
     expect(snaDislikesPlots).toHaveLength(1);
     expect(snaDislikesPlots[0].typeOfPreference).toBe("dislikes");
     expect(snaDislikesPlots[0].accentColor).toBe("#FF0000");
+    expect(snaDislikesNodeInfo[0]).toHaveProperty("inDegreeCentrality");
+    expectZippedNodeMetrics(
+      snaDislikesNodeInfo,
+      snaDislikesIndividualLevelMetrics,
+      morenoIndividualLevelMetrics,
+    );
   });
 
   it("produces a likes plot with the blue accent color", () => {
