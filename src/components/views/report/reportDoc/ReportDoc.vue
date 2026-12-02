@@ -103,7 +103,7 @@ const members = computed(() => props.reportData?.membersData?.members ?? []);
       :member="member"
       :ego-plot="egoPlotByMemberId[member.id] ?? null"
       :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
-      :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetric ?? {}"
+      :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
       :edge-types="reportData.analysisData?.edgeTypes ?? {}"
       :likes-structures="reportData.analysisData?.snaLikesStructures ?? {}"
       :dislikes-structures="reportData.analysisData?.snaDislikesStructures ?? {}"
@@ -111,11 +111,11 @@ const members = computed(() => props.reportData?.membersData?.members ?? []);
     <PageSummary
       :members-data="reportData.membersData"
       :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
-      :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetric ?? {}"
+      :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
     />
     <PageRankDistribution
       :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
-      :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetric ?? {}"
+      :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
     />
     <PageGlossary />
   </div>

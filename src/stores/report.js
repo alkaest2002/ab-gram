@@ -36,7 +36,7 @@ export const useReportStore = defineStore("report", () => {
   const snaLikesStructures = ref({});
 
   /** @type {import("vue").Ref<object>} Individual-level SNA metric for likes. */
-  const snaLikesIndividualLevelMetric = ref({});
+  const snaLikesIndividualLevelMetrics = ref({});
 
   /** @type {import("vue").Ref<object>} Group-level SNA metrics for dislikes. Empty when that graph has no edges. */
   const snaDislikesGroupLevelMetrics = ref({});
@@ -45,7 +45,7 @@ export const useReportStore = defineStore("report", () => {
   const snaDislikesStructures = ref({});
 
   /** @type {import("vue").Ref<object>} Individual-level SNA metric for dislikes. Empty when that graph has no edges. */
-  const snaDislikesIndividualLevelMetric = ref({});
+  const snaDislikesIndividualLevelMetrics = ref({});
 
   /** @type {import("vue").Ref<SnaPlot[]>} SNA likes plots. */
   const snaLikesPlots = ref([]);
@@ -85,10 +85,10 @@ export const useReportStore = defineStore("report", () => {
     morenoEgoGraphs.value = value.morenoEgoGraphs ?? [];
     snaLikesGroupLevelMetrics.value = value.snaLikesGroupLevelMetrics ?? {};
     snaLikesStructures.value = value.snaLikesStructures ?? {};
-    snaLikesIndividualLevelMetric.value = value.snaLikesIndividualLevelMetric ?? {};
+    snaLikesIndividualLevelMetrics.value = value.snaLikesIndividualLevelMetrics ?? {};
     snaDislikesGroupLevelMetrics.value = value.snaDislikesGroupLevelMetrics ?? {};
     snaDislikesStructures.value = value.snaDislikesStructures ?? {};
-    snaDislikesIndividualLevelMetric.value = value.snaDislikesIndividualLevelMetric ?? {};
+    snaDislikesIndividualLevelMetrics.value = value.snaDislikesIndividualLevelMetrics ?? {};
     snaLikesPlots.value = value.snaLikesPlots ?? [];
     snaDislikesPlots.value = value.snaDislikesPlots ?? [];
     snaLikesNodeInfo.value = value.snaLikesNodeInfo ?? [];
@@ -124,11 +124,11 @@ export const useReportStore = defineStore("report", () => {
         morenoIndividualLevelMetrics: morenoIndividualLevelMetrics.value,
         morenoEgoGraphs: morenoEgoGraphs.value,
         snaLikesGroupLevelMetrics: snaLikesGroupLevelMetrics.value,
-        snaLikesIndividualLevelMetric: snaLikesIndividualLevelMetric.value,
+        snaLikesIndividualLevelMetrics: snaLikesIndividualLevelMetrics.value,
         snaLikesStructures: snaLikesStructures.value,
         snaLikesPlots: snaLikesPlots.value,
         snaDislikesGroupLevelMetrics: snaDislikesGroupLevelMetrics.value,
-        snaDislikesIndividualLevelMetric: snaDislikesIndividualLevelMetric.value,
+        snaDislikesIndividualLevelMetrics: snaDislikesIndividualLevelMetrics.value,
         snaDislikesStructures: snaDislikesStructures.value,
         snaDislikesPlots: snaDislikesPlots.value,
         snaLikesNodeInfo: snaLikesNodeInfo.value,
@@ -150,10 +150,10 @@ export const useReportStore = defineStore("report", () => {
     morenoEgoGraphs.value = [];
     snaLikesGroupLevelMetrics.value = {};
     snaLikesStructures.value = {};
-    snaLikesIndividualLevelMetric.value = {};
+    snaLikesIndividualLevelMetrics.value = {};
     snaDislikesGroupLevelMetrics.value = {};
     snaDislikesStructures.value = {};
-    snaDislikesIndividualLevelMetric.value = {};
+    snaDislikesIndividualLevelMetrics.value = {};
     snaLikesPlots.value = [];
     snaDislikesPlots.value = [];
     snaLikesNodeInfo.value = [];
@@ -168,11 +168,11 @@ export const useReportStore = defineStore("report", () => {
     morenoIndividualLevelMetrics,
     morenoEgoGraphs,
     snaLikesGroupLevelMetrics,
-    snaLikesIndividualLevelMetric,
+    snaLikesIndividualLevelMetrics,
     snaLikesStructures,
     snaLikesPlots,
     snaDislikesGroupLevelMetrics,
-    snaDislikesIndividualLevelMetric,
+    snaDislikesIndividualLevelMetrics,
     snaDislikesStructures,
     snaDislikesPlots,
     snaLikesNodeInfo,

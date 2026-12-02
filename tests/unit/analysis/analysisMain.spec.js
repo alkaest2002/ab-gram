@@ -35,11 +35,11 @@ describe("getGroupAnalysis", () => {
     expect(result).toHaveProperty("morenoEgoGraphs");
     expect(result).toHaveProperty("snaLikesStructures");
     expect(result).toHaveProperty("snaLikesGroupLevelMetrics");
-    expect(result).toHaveProperty("snaLikesIndividualLevelMetric");
+    expect(result).toHaveProperty("snaLikesIndividualLevelMetrics");
     expect(result).toHaveProperty("snaLikesPlots");
     expect(result).toHaveProperty("snaDislikesStructures");
     expect(result).toHaveProperty("snaDislikesGroupLevelMetrics");
-    expect(result).toHaveProperty("snaDislikesIndividualLevelMetric");
+    expect(result).toHaveProperty("snaDislikesIndividualLevelMetrics");
     expect(result).toHaveProperty("snaDislikesPlots");
     expect(result).toHaveProperty("snaLikesNodeInfo");
     expect(result).toHaveProperty("snaDislikesNodeInfo");
@@ -69,7 +69,7 @@ describe("getGroupAnalysis", () => {
     // and dislikes, so both SNA pipelines are populated.
     expect(result.snaLikesGroupLevelMetrics.rawValuesById[0][0]).toBe(11);
     expect(result.snaDislikesGroupLevelMetrics.ids).toEqual(["dislikes"]);
-    expect(result.snaLikesIndividualLevelMetric.ids).toEqual([
+    expect(result.snaLikesIndividualLevelMetrics.ids).toEqual([
       "A",
       "B",
       "C",
@@ -82,7 +82,7 @@ describe("getGroupAnalysis", () => {
       "J",
       "K",
     ]);
-    expect(result.snaDislikesIndividualLevelMetric.ids).toEqual([
+    expect(result.snaDislikesIndividualLevelMetrics.ids).toEqual([
       "A",
       "B",
       "C",
@@ -167,14 +167,14 @@ describe("getGroupAnalysis", () => {
     const {
       snaDislikesGroupLevelMetrics,
       snaDislikesStructures,
-      snaDislikesIndividualLevelMetric,
+      snaDislikesIndividualLevelMetrics,
       snaDislikesPlots,
       snaDislikesNodeInfo,
     } = getGroupAnalysis(members);
 
     expect(snaDislikesGroupLevelMetrics).toEqual({});
     expect(snaDislikesStructures).toEqual({});
-    expect(snaDislikesIndividualLevelMetric).toEqual({});
+    expect(snaDislikesIndividualLevelMetrics).toEqual({});
     expect(snaDislikesPlots).toEqual([]);
     expect(snaDislikesNodeInfo).toHaveLength(2);
   });
@@ -186,7 +186,7 @@ describe("getGroupAnalysis", () => {
       snaLikesGroupLevelMetrics,
       snaDislikesGroupLevelMetrics,
       snaDislikesStructures,
-      snaDislikesIndividualLevelMetric,
+      snaDislikesIndividualLevelMetrics,
       snaDislikesPlots,
     } = getGroupAnalysis(members);
 
@@ -210,7 +210,7 @@ describe("getGroupAnalysis", () => {
     expect(snaDislikesStructures.louvainCommunities.modularity).toBeCloseTo(0, 10);
     expect(snaDislikesStructures.leidenCommunities.structures).toEqual([]);
     expect(snaDislikesStructures.leidenCommunities.modularity).toBeCloseTo(0, 10);
-    expect(snaDislikesIndividualLevelMetric.ids).toEqual(["a", "b"]);
+    expect(snaDislikesIndividualLevelMetrics.ids).toEqual(["a", "b"]);
     expect(snaDislikesPlots).toHaveLength(1);
     expect(snaDislikesPlots[0].typeOfPreference).toBe("dislikes");
     expect(snaDislikesPlots[0].accentColor).toBe("#FF0000");
