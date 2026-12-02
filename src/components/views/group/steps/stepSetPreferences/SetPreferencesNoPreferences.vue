@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { computed } from "vue";
+import { computed, useId } from "vue";
 
 // --- Props --------------
 const props = defineProps({
@@ -31,6 +31,7 @@ const emit = defineEmits(["update:modelValue"]);
 // --- Stores -------------
 
 // --- State --------------
+const inputName = useId();
 
 // --- Composables --------
 
@@ -57,6 +58,7 @@ const checked = computed({
     <label class="flex items-start gap-3">
       <input
         type="checkbox"
+        :name="inputName"
         class="mt-0.5 size-4 shrink-0"
         :class="tone === 'likes' ? 'accent-accent' : 'accent-reject'"
         v-model="checked"

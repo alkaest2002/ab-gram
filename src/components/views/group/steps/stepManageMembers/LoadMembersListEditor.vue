@@ -151,7 +151,7 @@ function addMember() {
     <div v-else class="rounded-lg border border-line">
       <ol class="list-none divide-y divide-line">
         <li
-          v-for="member in members"
+          v-for="(member, index) in members"
           :key="member.id"
           class="flex items-center gap-3 px-3 transition-colors"
         >
@@ -161,6 +161,8 @@ function addMember() {
 
           <input
             class="truncate"
+            :name="`ab-member-${index}`"
+            autocomplete="off"
             :data-member-id="member.id"
             :value="member.name"
             :readonly="!isEditing(member)"

@@ -136,6 +136,8 @@ function submit() {
           <input
             v-model.number="minInDegree"
             type="number"
+            name="min-in-degree"
+            autocomplete="off"
             min="0"
             :max="maxInDegree"
             step="1"

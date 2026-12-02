@@ -71,6 +71,7 @@ function handleClose() {
     role="tabpanel"
     aria-labelledby="sna-tab-button-layout"
     class="mt-5 flex min-h-0 flex-1 flex-col"
+    autocomplete="off"
     @submit.prevent="submit"
   >
     <div class="min-h-0 flex-1 overflow-y-auto">
@@ -80,6 +81,8 @@ function handleClose() {
           <input
             v-model.number="scalingRatio"
             type="number"
+            name="scaling-ratio"
+            autocomplete="off"
             step="0.1"
             min="0"
             :disabled="snaPlotIsRegenerating"
@@ -91,6 +94,8 @@ function handleClose() {
           <input
             v-model.number="gravity"
             type="number"
+            name="gravity"
+            autocomplete="off"
             step="0.1"
             min="0"
             :disabled="snaPlotIsRegenerating"

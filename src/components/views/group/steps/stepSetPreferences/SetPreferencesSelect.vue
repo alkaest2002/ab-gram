@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { computed, toRef, useTemplateRef } from "vue";
+import { computed, toRef, useId, useTemplateRef } from "vue";
 
 import WarningIcon from "@/components/ui/icons/WarningIcon.vue";
 
@@ -61,6 +61,7 @@ const emit = defineEmits(["update:modelValue"]);
 
 // Ref to input field
 const inputEl = useTemplateRef("input");
+const searchName = useId();
 
 // --- Computed -----------
 // Members that can actually be chosen: everyone except the subject themselves.
@@ -150,6 +151,8 @@ defineExpose({ focus, isFocused });
       ref="input"
       v-model="query"
       type="text"
+      :name="searchName"
+      autocomplete="off"
       class="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink transition-colors outline-none focus:border-accent"
       placeholder="Cerca un nome…"
       :aria-label="`Cerca tra i membri per ${label}`"
@@ -171,6 +174,7 @@ defineExpose({ focus, isFocused });
         >
           <input
             type="checkbox"
+            :name="`${preference}-${member.id}`"
             class="size-4 shrink-0"
             :class="preference === 'likes' ? 'accent-accent' : 'accent-reject'"
             :checked="isChecked(member)"

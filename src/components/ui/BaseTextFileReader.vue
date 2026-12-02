@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { ref } from "vue";
+import { ref, useId } from "vue";
 
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
@@ -31,6 +31,7 @@ const emit = defineEmits(["file-selected", "file-read", "file-read-error"]);
 // --- State --------------
 const fileInput = ref(null);
 const fileName = ref(null);
+const inputName = useId();
 
 // --- Composables --------
 // Streams the file instead of loading it all at once, so a huge file is never
@@ -81,6 +82,7 @@ async function onFileChange(event) {
     <input
       ref="fileInput"
       type="file"
+      :name="inputName"
       accept=".txt,text/plain"
       class="sr-only"
       aria-label="Carica un file di testo"

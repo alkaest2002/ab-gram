@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { computed } from "vue";
+import { computed, useId } from "vue";
 
 // --- Props --------------
 const props = defineProps({
@@ -43,6 +43,9 @@ const layoutClasses = {
   right: "flex-row",
 };
 
+// Unique per instance, so the field is identifiable and instances never collide.
+const inputName = useId();
+
 // Track/thumb sizes, written out in full so Tailwind sees them.
 // The thumb (`after:`) is taller than the track, so it pokes out above and
 // below the rail. `peer-checked:after:translate-x-full` slides it by its own width.
@@ -76,7 +79,13 @@ const checked = computed({
       disabled ? 'cursor-not-allowed! opacity-50' : 'cursor-pointer',
     ]"
   >
-    <input v-model="checked" type="checkbox" class="peer sr-only" :disabled="disabled" />
+    <input
+      v-model="checked"
+      type="checkbox"
+      :name="inputName"
+      class="peer sr-only"
+      :disabled="disabled"
+    />
 
     <span
       aria-hidden="true"
