@@ -98,6 +98,22 @@ describe("useGroupTextReader", () => {
     expect(lines.value).toEqual(["a", "b", "c", "d"]);
   });
 
+  it("keeps a CRLF that is split across chunks as one line ending", async () => {
+    const { lines, readFile } = setup();
+
+    await readFile(makeChunkedFile(["hello\r", "\nworld"]));
+
+    expect(lines.value).toEqual(["hello", "world"]);
+  });
+
+  it("still treats a trailing CR as a line ending when the stream ends", async () => {
+    const { lines, readFile } = setup();
+
+    await readFile(makeChunkedFile(["hello\r"]));
+
+    expect(lines.value).toEqual(["hello"]);
+  });
+
   it("keeps empty lines between newlines", async () => {
     const { lines, readFile } = setup();
 

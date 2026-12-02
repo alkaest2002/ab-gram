@@ -221,10 +221,16 @@ export function useGroupTextReader(textFileToRead, options = {}) {
 
         try {
           const chunk = decoder.decode(value, { stream: true });
-          const chunkLines = (remainder + chunk).split(/\r\n|\r|\n/);
+          // A trailing CR may be the first half of a CRLF that the next chunk
+          // completes. Hold it back so it is not consumed as its own line ending.
+          let pending = remainder + chunk;
+          const heldCarriageReturn = pending.endsWith("\r");
+          if (heldCarriageReturn) pending = pending.slice(0, -1);
+          const chunkLines = pending.split(/\r\n|\r|\n/);
 
           // The last element has no trailing newline: carry it to the next chunk.
           remainder = chunkLines.pop();
+          if (heldCarriageReturn) remainder += "\r";
 
           for (const line of chunkLines) {
             // Use character-aware truncation to avoid breaking multi-byte sequences.
@@ -257,9 +263,18 @@ export function useGroupTextReader(textFileToRead, options = {}) {
         console.warn(warningMsg);
       }
 
-      // Only add remainder if it's not empty and we haven't hit the line limit.
+      // A CR held back for a following LF is a line ending now that the stream
+      // has ended. Split it here; a remainder with no newline is one last line.
       if (remainder && (!hasLineLimit || lines.value.length < maxLines)) {
-        lines.value.push(hasLineLengthLimit ? truncateLine(remainder, maxLineLength) : remainder);
+        const finalLines = remainder.split(/\r\n|\r|\n/);
+        const tail = finalLines.pop();
+        for (const line of finalLines) {
+          lines.value.push(hasLineLengthLimit ? truncateLine(line, maxLineLength) : line);
+          if (hasLineLimit && lines.value.length >= maxLines) break;
+        }
+        if (tail && (!hasLineLimit || lines.value.length < maxLines)) {
+          lines.value.push(hasLineLengthLimit ? truncateLine(tail, maxLineLength) : tail);
+        }
       }
     } catch (err) {
       // Catch any unexpected errors during the read process
