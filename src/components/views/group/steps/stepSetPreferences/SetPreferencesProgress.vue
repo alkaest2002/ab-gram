@@ -47,11 +47,14 @@ const remainingMembersCount = computed(() => totalCount.value - completedMembers
   <!-- One-line meter: mono fraction, hairline bar, remaining count. -->
   <div
     class="flex items-center justify-between gap-4"
-    role="img"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    :aria-valuenow="completedPercentage"
     :aria-label="`Completato ${completedPercentage}%, ${remainingMembersCount} da compilare`"
   >
     <!-- Left: compact progress (fraction + short bar). -->
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-2" aria-hidden="true">
       <p class="font-mono text-xs text-ink tabular-nums">
         {{ completedMembersCount }}<span class="text-muted">/{{ totalCount }}</span>
       </p>
@@ -65,6 +68,6 @@ const remainingMembersCount = computed(() => totalCount.value - completedMembers
     </div>
 
     <!-- Right: remaining count. -->
-    <p class="text-xs text-muted">{{ remainingMembersCount }} da compilare</p>
+    <p class="text-xs text-muted" aria-hidden="true">{{ remainingMembersCount }} da compilare</p>
   </div>
 </template>
