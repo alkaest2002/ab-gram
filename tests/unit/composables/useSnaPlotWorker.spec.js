@@ -184,6 +184,40 @@ describe("useSnaPlotWorker", () => {
     expect(api.isPlotRegenerating.value).toBe(false);
   });
 
+  it("terminates the worker when the payload cannot be snapshotted", () => {
+    const { api, worker, onSuccess, onError } = setup();
+    const members = [];
+    members.push({ self: members });
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    api.regeneratePlot({ ...makePayload(), members });
+
+    expect(onError).toHaveBeenCalledWith("Impossibile preparare i dati del grafico.");
+    expect(onSuccess).not.toHaveBeenCalled();
+    expect(worker.postMessage).not.toHaveBeenCalled();
+    expect(worker.terminate).toHaveBeenCalledTimes(1);
+    expect(api.isPlotRegenerating.value).toBe(false);
+
+    api.regeneratePlot(makePayload());
+    expect(api.isPlotRegenerating.value).toBe(true);
+  });
+
+  it("terminates the worker when posting the payload fails", () => {
+    const { api, worker, onSuccess, onError } = setup();
+    worker.postMessage.mockImplementation(() => {
+      throw new Error("clone failed");
+    });
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    api.regeneratePlot(makePayload());
+
+    expect(onError).toHaveBeenCalledWith("Impossibile avviare la rigenerazione del grafico.");
+    expect(onSuccess).not.toHaveBeenCalled();
+    expect(worker.terminate).toHaveBeenCalledTimes(1);
+    expect(api.isPlotRegenerating.value).toBe(false);
+    expect(consoleError).toHaveBeenCalled();
+  });
+
   it("reports an error when worker instantiation fails", () => {
     const { api, onError } = setup();
     const error = new Error("blocked");

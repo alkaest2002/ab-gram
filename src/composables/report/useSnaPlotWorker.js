@@ -69,6 +69,26 @@ export function useSnaPlotWorker({ onSuccess, onError } = {}) {
 
     isPlotRegenerating.value = true;
 
+    // A plain snapshot, so structured clone does not drag Vue proxies across
+    // the worker boundary. Built before handlers are attached: a throw must not
+    // leave the worker running with the in-flight flag stuck.
+    let message;
+    try {
+      message = {
+        members: JSON.parse(JSON.stringify(members)),
+        accentColor,
+        config: {
+          typeOfPreference: typeOfSna,
+          settings,
+        },
+      };
+    } catch (err) {
+      console.error("Failed to snapshot SNA plot payload:", err);
+      stopRegeneratingPlot();
+      onError?.("Impossibile preparare i dati del grafico.");
+      return;
+    }
+
     worker.onmessage = (event) => {
       const { data } = event;
       stopRegeneratingPlot();
@@ -85,16 +105,13 @@ export function useSnaPlotWorker({ onSuccess, onError } = {}) {
       onError?.("Impossibile rigenerare il grafico.");
     };
 
-    // Hand the worker a plain, non-reactive snapshot of the members so it can
-    // be structured-cloned without dragging Vue proxies across the boundary.
-    worker.postMessage({
-      members: JSON.parse(JSON.stringify(members)),
-      accentColor,
-      config: {
-        typeOfPreference: typeOfSna,
-        settings,
-      },
-    });
+    try {
+      worker.postMessage(message);
+    } catch (err) {
+      console.error("Failed to post SNA plot payload:", err);
+      stopRegeneratingPlot();
+      onError?.("Impossibile avviare la rigenerazione del grafico.");
+    }
   }
 
   onBeforeUnmount(stopRegeneratingPlot);
