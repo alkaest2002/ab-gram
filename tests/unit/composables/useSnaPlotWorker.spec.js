@@ -192,6 +192,10 @@ describe("useSnaPlotWorker", () => {
 
     api.regeneratePlot({ ...makePayload(), members });
 
+    expect(consoleError).toHaveBeenCalledWith(
+      "Failed to snapshot SNA plot payload:",
+      expect.any(Error),
+    );
     expect(onError).toHaveBeenCalledWith("Impossibile preparare i dati del grafico.");
     expect(onSuccess).not.toHaveBeenCalled();
     expect(worker.postMessage).not.toHaveBeenCalled();
