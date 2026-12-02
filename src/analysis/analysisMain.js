@@ -26,17 +26,23 @@ import { getMorenoEgoPlots } from "./moreno/plots/morenoPlots.js";
  * @param {import("graphology").DirectedGraph} graph
  * @returns {Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>}
  */
-function computeNodeInfo(graph) {
-  return graph.nodes().map((node) => {
+function computeNodeInfo(graph, nodesMetrics) {
+  return graph.nodes().map((node, nodeIndex) => {
+    const nodeMetricNames = nodesMetrics.metrics;
+    const nodeMetricValues = nodesMetrics.rawValuesById[nodeIndex];
+    const nodeMetrics = Object.fromEntries(
+      nodeMetricNames.map((name, i) => [name, nodeMetricValues[i]]),
+    );
     let hasMutualEdge = false;
     graph.forEachOutEdge(node, (_edge, attrs) => {
       if (attrs.isMutual) hasMutualEdge = true;
     });
     return {
       id: node,
-      hasMutualEdge,
       inDegree: graph.inDegree(node),
       outDegree: graph.outDegree(node),
+      hasMutualEdge,
+      ...nodeMetrics,
     };
   });
 }
@@ -63,8 +69,8 @@ function computeNodeInfo(graph) {
  *   snaDislikesGroupLevelMetrics: object,
  *   snaLikesStructures: object,
  *   snaDislikesStructures: object,
- *   snaLikesIndividualLevelMetric: object,
- *   snaDislikesIndividualLevelMetric: object,
+ *   snaLikesIndividualLevelMetrics: object,
+ *   snaDislikesIndividualLevelMetrics: object,
  *   snaLikesPlots: object[],
  *   snaDislikesPlots: object[],
  *   snaLikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>,
@@ -123,11 +129,10 @@ export const getGroupAnalysis = (members) => {
   // still has nodes, a plot and per-node info.
   const snaLikesGroupLevelMetrics = snaGroupLevel(snaLikesNetwork);
   const snaLikesStructures = getSnaStructures(snaLikesNetwork);
-  const snaLikesIndividualLevelMetric = snaIndividualLevel(snaLikesNetwork);
+  const snaLikesIndividualLevelMetrics = snaIndividualLevel(snaLikesNetwork);
   // Rewrites each node's `x`/`y` on `snaLikesNetwork` (ForceAtlas2, in place)
   // before the plot and node info are read from it. The graph itself is not returned.
   const snaLikesPlots = getSnaPlot(snaLikesNetwork, "#0000FF");
-  const snaLikesNodeInfo = computeNodeInfo(snaLikesNetwork);
 
   // Initialize SNA metrics for the dislikes network.
   /** @type {ReturnType<typeof snaGroupLevel> | Record<string, never>} */
@@ -135,7 +140,7 @@ export const getGroupAnalysis = (members) => {
   /** @type {ReturnType<typeof getSnaStructures> | Record<string, never>} */
   let snaDislikesStructures = {};
   /** @type {ReturnType<typeof snaIndividualLevel> | Record<string, never>} */
-  let snaDislikesIndividualLevelMetric = {};
+  let snaDislikesIndividualLevelMetrics = {};
   /** @type {ReturnType<typeof getSnaPlot>} */
   let snaDislikesPlots = [];
 
@@ -146,11 +151,17 @@ export const getGroupAnalysis = (members) => {
   if (snaDislikesNetwork.size !== 0) {
     snaDislikesGroupLevelMetrics = snaGroupLevel(snaDislikesNetwork);
     snaDislikesStructures = getSnaStructures(snaDislikesNetwork);
-    snaDislikesIndividualLevelMetric = snaIndividualLevel(snaDislikesNetwork);
+    snaDislikesIndividualLevelMetrics = snaIndividualLevel(snaDislikesNetwork);
     // Same in-place layout rewrite as the likes plot above.
     snaDislikesPlots = getSnaPlot(snaDislikesNetwork, "#FF0000");
   }
-  const snaDislikesNodeInfo = computeNodeInfo(snaDislikesNetwork);
+
+  // Add node info
+  const snaLikesNodeInfo = computeNodeInfo(snaLikesNetwork, snaLikesIndividualLevelMetrics);
+  const snaDislikesNodeInfo = computeNodeInfo(
+    snaDislikesNetwork,
+    snaDislikesIndividualLevelMetrics,
+  );
 
   return {
     edgeTypes,
@@ -159,12 +170,12 @@ export const getGroupAnalysis = (members) => {
     morenoEgoGraphs,
     snaLikesStructures,
     snaLikesGroupLevelMetrics,
-    snaLikesIndividualLevelMetric,
+    snaLikesIndividualLevelMetrics,
     snaLikesPlots,
     snaLikesNodeInfo,
     snaDislikesStructures,
     snaDislikesGroupLevelMetrics,
-    snaDislikesIndividualLevelMetric,
+    snaDislikesIndividualLevelMetrics,
     snaDislikesPlots,
     snaDislikesNodeInfo,
     // Research metadata is debugging-only. Production builds omit the field so
