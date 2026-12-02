@@ -36,22 +36,16 @@ defineEmits(["group-edit-member"]);
 </script>
 
 <template>
-  <div
-    class="card group relative min-w-0 cursor-pointer space-y-4 p-5 transition-[border-color,box-shadow] duration-200 hover:border-gray/40 hover:shadow-sm focus-visible:border-accent focus-visible:outline-accent motion-reduce:transition-none"
-    role="button"
-    tabindex="0"
-    :aria-label="`Modifica le preferenze di ${member.name}`"
-    @click="$emit('group-edit-member', member.id)"
-    @keydown.enter.prevent="$emit('group-edit-member', member.id)"
-    @keydown.space.prevent="$emit('group-edit-member', member.id)"
-  >
-    <span
-      class="absolute top-4 right-4 inline-flex h-7 items-center gap-1.5 rounded-md bg-ink/5 px-2 font-mono text-[12px] font-medium text-muted"
-      aria-hidden="true"
+  <div class="card group relative min-w-0 space-y-4 p-5">
+    <button
+      type="button"
+      class="absolute top-4 right-4 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md bg-ink/5 px-2 font-mono text-[12px] font-medium text-muted transition-colors hover:bg-ink/10 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      :aria-label="`Modifica le preferenze di ${member.name}`"
+      @click="$emit('group-edit-member', member.id)"
     >
-      <span class="text-muted/70">ID</span>
-      <span class="text-ink font-bold">{{ member.id }}</span>
-    </span>
+      <span class="text-muted/70" aria-hidden="true">ID</span>
+      <span class="font-bold text-ink">{{ member.id }}</span>
+    </button>
 
     <div class="flex min-h-8 items-center gap-2.5 pr-18">
       <svg
