@@ -43,22 +43,27 @@ describe("getGroupAnalysis", () => {
     expect(result).toHaveProperty("snaDislikesPlots");
     expect(result).toHaveProperty("snaLikesNodeInfo");
     expect(result).toHaveProperty("snaDislikesNodeInfo");
-    expect(result).toHaveProperty("research");
     expect(result).not.toHaveProperty("snaLikesNetwork");
     expect(result).not.toHaveProperty("snaDislikesNetwork");
 
-    // Research exposes the impact thresholds every strategy proposed.
-    expect(result.research).toHaveProperty("sociometricStatus");
-    expect(result.research.sociometricStatus.impactThresholds).toHaveLength(9);
-    expect(result.research.sociometricStatus.impactThresholds[0]).toEqual(
-      expect.objectContaining({
-        strategy: expect.any(String),
-        thresholds: expect.objectContaining({
-          low: expect.any(Number),
-          high: expect.any(Number),
+    // Research is debugging-only and is omitted outside development.
+    // `import.meta.env.DEV` is true under Vitest, so the field is present here.
+    if (import.meta.env.DEV) {
+      expect(result).toHaveProperty("research");
+      expect(result.research).toHaveProperty("sociometricStatus");
+      expect(result.research.sociometricStatus.impactThresholds).toHaveLength(9);
+      expect(result.research.sociometricStatus.impactThresholds[0]).toEqual(
+        expect.objectContaining({
+          strategy: expect.any(String),
+          thresholds: expect.objectContaining({
+            low: expect.any(Number),
+            high: expect.any(Number),
+          }),
         }),
-      }),
-    );
+      );
+    } else {
+      expect(result).not.toHaveProperty("research");
+    }
 
     // Eleven members flow through every step, and the roster contains both likes
     // and dislikes, so both SNA pipelines are populated.
@@ -103,6 +108,7 @@ describe("getGroupAnalysis", () => {
     expect(result.snaLikesNodeInfo[0]).toHaveProperty("id");
     expect(result.snaLikesNodeInfo[0]).toHaveProperty("hasMutualEdge");
     expect(result.snaLikesNodeInfo[0]).toHaveProperty("inDegree");
+    expect(result.snaLikesNodeInfo[0]).toHaveProperty("outDegree");
     expect(result.snaDislikesNodeInfo).toHaveLength(11);
   });
 

@@ -53,10 +53,10 @@ export const useReportStore = defineStore("report", () => {
   /** @type {import("vue").Ref<SnaPlot[]>} SNA dislikes plots. Empty when that graph has no edges. */
   const snaDislikesPlots = ref([]);
 
-  /** @type {import("vue").Ref<Array<{id: string, hasMutualEdge: boolean, inDegree: number}>>} Per-node metadata for likes emphasis UI. */
+  /** @type {import("vue").Ref<Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>>} Per-node metadata for likes emphasis UI. */
   const snaLikesNodeInfo = ref([]);
 
-  /** @type {import("vue").Ref<Array<{id: string, hasMutualEdge: boolean, inDegree: number}>>} Per-node metadata for dislikes emphasis UI. */
+  /** @type {import("vue").Ref<Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>>} Per-node metadata for dislikes emphasis UI. */
   const snaDislikesNodeInfo = ref([]);
 
   /** @type {import("vue").Ref<Research>} Research/debugging metadata produced by the analysis. */

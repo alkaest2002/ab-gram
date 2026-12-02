@@ -21,10 +21,10 @@ import { getMorenoEgoPlots } from "./moreno/plots/morenoPlots.js";
  *
  * Returns a plain array (structured-clone safe) so it survives the worker
  * boundary. Each entry carries the node id, whether it participates in at
- * least one mutual edge, and its in-degree.
+ * least one mutual edge, and its in- and out-degree.
  *
  * @param {import("graphology").DirectedGraph} graph
- * @returns {Array<{id: string, hasMutualEdge: boolean, inDegree: number}>}
+ * @returns {Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>}
  */
 function computeNodeInfo(graph) {
   return graph.nodes().map((node) => {
@@ -32,7 +32,12 @@ function computeNodeInfo(graph) {
     graph.forEachOutEdge(node, (_edge, attrs) => {
       if (attrs.isMutual) hasMutualEdge = true;
     });
-    return { id: node, hasMutualEdge, inDegree: graph.inDegree(node) };
+    return {
+      id: node,
+      hasMutualEdge,
+      inDegree: graph.inDegree(node),
+      outDegree: graph.outDegree(node),
+    };
   });
 }
 
@@ -62,10 +67,15 @@ function computeNodeInfo(graph) {
  *   snaDislikesIndividualLevelMetric: object,
  *   snaLikesPlots: object[],
  *   snaDislikesPlots: object[],
- *   snaLikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number}>,
- *   snaDislikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number}>,
- *   research: object,
- * }} The combined group analysis results.
+ *   snaLikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>,
+ *   snaDislikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>,
+ *   research?: {
+ *     sociometricStatus: {
+ *       impactThresholds: Array<{ strategy: string, thresholds: { low: number, high: number } }>,
+ *     },
+ *   },
+ * }} The combined group analysis results. `research` is included only when
+ *   `import.meta.env.DEV` is true; production results omit the field.
  */
 export const getGroupAnalysis = (members) => {
   // Member ids in matrix row/column order, not a map of positions.
@@ -132,7 +142,7 @@ export const getGroupAnalysis = (members) => {
   // `size` is the directed-edge count. With no dislike edges the metric,
   // structure and plot fields stay empty rather than describing a graph of
   // isolates. Node info is still collected so the emphasis UI can read every
-  // member's in-degree and mutual-edge flag.
+  // member's in-degree, out-degree and mutual-edge flag.
   if (snaDislikesNetwork.size !== 0) {
     snaDislikesGroupLevelMetrics = snaGroupLevel(snaDislikesNetwork);
     snaDislikesStructures = getSnaStructures(snaDislikesNetwork);
@@ -141,14 +151,6 @@ export const getGroupAnalysis = (members) => {
     snaDislikesPlots = getSnaPlot(snaDislikesNetwork, "#FF0000");
   }
   const snaDislikesNodeInfo = computeNodeInfo(snaDislikesNetwork);
-
-  // Research metadata: the impact-classification thresholds each strategy
-  // proposed, surfaced for the report's research/debugging section.
-  const research = {
-    sociometricStatus: {
-      impactThresholds: morenoIndividualLevelMetrics.impactThresholds ?? [],
-    },
-  };
 
   return {
     edgeTypes,
@@ -165,6 +167,18 @@ export const getGroupAnalysis = (members) => {
     snaDislikesIndividualLevelMetric,
     snaDislikesPlots,
     snaDislikesNodeInfo,
-    research,
+    // Research metadata is debugging-only. Production builds omit the field so
+    // the impact-classification thresholds never leave the worker response.
+    // Vite statically replaces `import.meta.env.DEV`, so this object is dropped
+    // from the production bundle.
+    ...(import.meta.env.DEV
+      ? {
+          research: {
+            sociometricStatus: {
+              impactThresholds: morenoIndividualLevelMetrics.impactThresholds ?? [],
+            },
+          },
+        }
+      : {}),
   };
 };

@@ -58,7 +58,7 @@ export function cloneEmphasisFilter(filter) {
  * Owns the emphasis filter intent and derives `dimmedNodes` (the nodes to dim)
  * in a single place.
  *
- * @param {import("vue").Ref<Array<{id: string, hasMutualEdge: boolean, inDegree: number}>>} nodeInfo
+ * @param {import("vue").Ref<Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>>} nodeInfo
  *   Reactive array of per-node metadata (from the report store).
  * @returns {{
  *   emphasis: EmphasisFilterState,
