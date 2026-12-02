@@ -77,18 +77,3 @@ export const sortStructures = (structures) => {
 
   return sorted;
 };
-
-const compareMemberIds = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
-
-/**
- * Stable identity of a member group, independent of the order the ids were
- * collected in.
- *
- * Used to collapse the same subgroup when several structure categories report
- * it. `JSON.stringify` of the sorted ids keeps the key comparable with `Set`
- * and free of delimiter collisions that a joined string would have.
- *
- * @param {Iterable<string>} group - Member ids, in any order.
- * @returns {string} A key shared by every permutation of `group`.
- */
-export const memberSetKey = (group) => JSON.stringify([...group].sort(compareMemberIds));
