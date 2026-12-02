@@ -97,8 +97,8 @@ const assignStatus = (visibilityClassification, impactClassification, balanceCla
  *   MAD, with MAD floored at 0.5.
  * - Small group (4..6 visible): the widest gap, leftmost on a tie, when it
  *   spans at least two opinions and dominates the runner-up or the spread.
- *   The smaller side is the tail; equal sides are low and high, with no
- *   average band.
+ *   The smaller side is the tail. Equal sides leave no average band, so the
+ *   proposal abstains.
  * - Majority baseline (4..6 visible): a score shared by a strict majority.
  *   Scores at least two opinions below or above it vote low or high, and
  *   the two sides qualify independently.

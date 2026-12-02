@@ -22,8 +22,8 @@ const SPREAD_FACTOR = 0.5; // ...or >= this fraction of the group's spread.
  *
  * If fewer members lie to the left of the gap, set only the low cutoff
  * (high = Infinity). If fewer lie to the right, set only the high cutoff
- * (low = -Infinity). If the counts are equal, set both cutoffs: the left
- * group is low and the right group is high, with no average group.
+ * (low = -Infinity). Equal sides have no average band, so `finalizeSplit`
+ * abstains (`NO_SPLIT`) instead of treating both sides as tails.
  *
  * @param {{ impactVisibleSorted: import("numpy-ts").NDArray }} context - Sorted visible impacts.
  * @returns {{ low: number, high: number }} Proposed cutoffs, or NO_SPLIT.
@@ -70,7 +70,7 @@ export const smallGroupStrategy = ({ impactVisibleSorted }) => {
   const rightCount = visibleGroupSize - leftCount;
 
   // ========================================================================
-  // SEPARATION CHECK — validate the smaller tail, or both for equal sides.
+  // SEPARATION CHECK — validate the smaller tail. Equal sides abstain.
   // ========================================================================
   if (leftCount < rightCount) {
     return finalizeSplit(impactVisibleSorted, split, Infinity);
