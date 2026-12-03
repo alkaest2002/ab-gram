@@ -62,6 +62,7 @@ const emit = defineEmits(["update:modelValue"]);
 // Ref to input field
 const inputEl = useTemplateRef("input");
 const searchName = useId();
+const memberListId = useId();
 
 // --- Computed -----------
 // Members that can actually be chosen: everyone except the subject themselves.
@@ -156,6 +157,7 @@ defineExpose({ focus, isFocused });
       class="w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink transition-colors outline-none focus:border-accent"
       placeholder="Cerca un nome…"
       :aria-label="`Cerca tra i membri per ${label}`"
+      :aria-controls="memberListId"
       @keydown.left="onSearchArrow"
       @keydown.right="onSearchArrow"
       @keydown.enter="onSearchEnter"
@@ -166,6 +168,7 @@ defineExpose({ focus, isFocused });
 
     <ul
       v-else-if="filteredMembers.length > 0"
+      :id="memberListId"
       class="list-none divide-y divide-line rounded-lg border border-line"
     >
       <li v-for="member in filteredMembers" :key="member.id">

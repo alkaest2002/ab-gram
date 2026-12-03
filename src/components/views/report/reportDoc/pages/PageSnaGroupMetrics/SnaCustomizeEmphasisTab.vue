@@ -14,6 +14,9 @@ import BaseToggle from "@/components/ui/BaseToggle.vue";
 
 // --- Props --------------
 const props = defineProps({
+  // True while another tab is selected. `v-show` keeps this panel mounted, so
+  // the inactive panel must also leave the accessibility tree.
+  tabHidden: { type: Boolean, default: false },
   // Whether a regeneration is running: disables the emphasis controls.
   snaPlotIsRegenerating: { type: Boolean, default: false },
   snaPlotRegenerationError: { type: String, default: "" },
@@ -114,6 +117,7 @@ function handleClose() {
     id="sna-tab-panel-emphasize"
     role="tabpanel"
     aria-labelledby="sna-tab-button-emphasize"
+    :aria-hidden="tabHidden || undefined"
     class="mt-5 flex min-h-0 flex-1 flex-col"
     autocomplete="off"
     @submit.prevent="submit"
@@ -145,6 +149,7 @@ function handleClose() {
             type="number"
             name="min-in-degree"
             autocomplete="off"
+            aria-label="Legami entranti minimi"
             min="0"
             :max="maxInDegree"
             step="1"
@@ -179,10 +184,7 @@ function handleClose() {
     </div>
 
     <div class="flex shrink-0 gap-3 pt-5">
-      <BaseClickButton
-        class="flex-1 px-3 py-1 text-xs"
-        @click="handleClose"
-      >
+      <BaseClickButton class="flex-1 px-3 py-1 text-xs" @click="handleClose">
         Annulla
       </BaseClickButton>
       <BaseClickButton class="flex-1 px-3 py-1 text-xs" type="submit" buttonVariant="solid">

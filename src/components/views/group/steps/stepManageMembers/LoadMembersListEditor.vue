@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, nextTick, ref, useId, watch } from "vue";
 
 import { getMembersNameIssues } from "@/utils/group/memberHelpers";
 import { MEMBERS_INDICES } from "@/utils/group/validationHelpers";
@@ -33,6 +33,7 @@ const emit = defineEmits(["group-update-member", "group-add-member", "group-remo
 // editable. Enter commits the change, Esc (or clicking away) cancels it by restoring the previous name.
 const editingId = ref(null);
 const originalName = ref(null);
+const namesLabelId = useId();
 
 // --- Composables --------
 
@@ -129,7 +130,7 @@ function addMember() {
 <template>
   <div class="space-y-6">
     <div v-if="members.length > 0">
-      <p class="eyebrow">Elenco dei nomi</p>
+      <p :id="namesLabelId" class="eyebrow">Elenco dei nomi</p>
       <p class="mt-1 text-sm text-muted">
         {{
           editingId !== null
@@ -149,7 +150,7 @@ function addMember() {
     <p v-if="members.length === 0" class="text-sm text-muted">Nessun membro caricato.</p>
 
     <div v-else class="rounded-lg border border-line">
-      <ol class="list-none divide-y divide-line">
+      <ol class="list-none divide-y divide-line" :aria-labelledby="namesLabelId">
         <li
           v-for="(member, index) in members"
           :key="member.id"

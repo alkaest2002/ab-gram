@@ -42,6 +42,7 @@ defineProps({
   <nav
     v-if="prev || next"
     class="mt-14 flex items-center justify-between gap-6 border-t border-line pt-6"
+    aria-label="Pagine della documentazione"
   >
     <div class="min-w-0">
       <RouterLink v-if="prev" :to="prev.path" class="group block text-left">

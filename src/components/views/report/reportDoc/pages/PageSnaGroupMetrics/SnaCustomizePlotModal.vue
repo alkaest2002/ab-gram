@@ -176,6 +176,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
         <!-- ── Emphasis tab ───────────────────────────────────────── -->
         <SnaCustomizeEmphasisTab
           v-show="activeTab === 'emphasize'"
+          :tab-hidden="activeTab !== 'emphasize'"
           :sna-plot-emphasis-config="snaPlotConfig.emphasis"
           :sna-plot-is-regenerating="snaPlotIsRegenerating"
           :sna-plot-regeneration-error="snaPlotRegenerationError"
@@ -187,6 +188,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
         <!-- ── Layout tab ─────────────────────────────────────────── -->
         <SnaCustomizeLayoutTab
           v-show="activeTab === 'layout'"
+          :tab-hidden="activeTab !== 'layout'"
           :sna-plot-layout-config="snaPlotConfig.layout"
           :sna-plot-is-regenerating="snaPlotIsRegenerating"
           :sna-plot-regeneration-error="snaPlotRegenerationError"

@@ -63,6 +63,7 @@ const isActive = (path) => route.path === path || route.path.startsWith(`${path}
       <AppLogo />
 
       <button
+        type="button"
         class="relative z-50 rounded-md p-2 text-ink transition-colors hover:bg-ink/5 sm:hidden"
         :aria-expanded="navMenu.isOpen.value"
         aria-controls="main-nav"

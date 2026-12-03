@@ -85,6 +85,7 @@ const checked = computed({
       :name="inputName"
       class="peer sr-only"
       :disabled="disabled"
+      role="switch"
     />
 
     <span

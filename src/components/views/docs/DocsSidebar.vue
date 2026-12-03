@@ -31,7 +31,7 @@ import { navigation } from "@/docs/navigation";
 </script>
 
 <template>
-  <nav aria-label="Documentation" class="space-y-1 text-sm text-muted select-none">
+  <nav aria-label="Documentazione" class="space-y-1 text-sm text-muted select-none">
     <details v-for="section in navigation" :key="section.folder" class="group" open>
       <summary
         class="flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-2 font-semibold text-ink transition-colors hover:bg-ink/5 [&::-webkit-details-marker]:hidden"

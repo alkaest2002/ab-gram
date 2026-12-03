@@ -11,6 +11,9 @@ import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
 // --- Props --------------
 const props = defineProps({
+  // True while another tab is selected. `v-show` keeps this panel mounted, so
+  // the inactive panel must also leave the accessibility tree.
+  tabHidden: { type: Boolean, default: false },
   // Whether a regeneration is running: disables the inputs while the plot is
   // being rebuilt off the main thread.
   snaPlotIsRegenerating: { type: Boolean, default: false },
@@ -70,6 +73,7 @@ function handleClose() {
     id="sna-tab-panel-layout"
     role="tabpanel"
     aria-labelledby="sna-tab-button-layout"
+    :aria-hidden="tabHidden || undefined"
     class="mt-5 flex min-h-0 flex-1 flex-col"
     autocomplete="off"
     @submit.prevent="submit"

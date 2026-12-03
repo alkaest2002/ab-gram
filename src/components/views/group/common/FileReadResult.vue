@@ -50,7 +50,7 @@ const hasResult = computed(() => props.count !== null);
           <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </span>
-      <div class="min-w-0 pt-0.5">
+      <div class="min-w-0 pt-0.5" aria-atomic="true">
         <slot />
       </div>
     </div>

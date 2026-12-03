@@ -5,10 +5,12 @@
 
 <script setup>
 // --- Imports ------------
+import { computed } from "vue";
+
 import { formatValue } from "@/analysis/common/statsHelpers";
 
 // --- Props --------------
-defineProps({
+const props = defineProps({
   card: { type: Object, required: true },
 });
 
@@ -23,6 +25,25 @@ defineProps({
 // --- Composables --------
 
 // --- Computed -----------
+// One label for the whole dot row, so a screen reader announces the metric
+// group once instead of one image per dot.
+const metricsLabel = computed(() => {
+  const metrics = props.card.metrics ?? [];
+  if (metrics.length === 0) return "Indicatori di centralità";
+
+  const details = metrics
+    .map((metric) => {
+      const state = metric.isFirst
+        ? "primo"
+        : metric.active
+          ? "nei primi tre"
+          : "non nei primi tre";
+      return `${metric.label}: ${state}`;
+    })
+    .join(", ");
+
+  return `Indicatori di centralità. ${details}`;
+});
 
 // --- Watchers -----------
 
@@ -55,13 +76,16 @@ defineProps({
       {{ card.statusLabel }}
     </span>
 
-    <div class="grid grid-flow-col auto-cols-[6mm] place-items-center">
+    <div
+      class="grid grid-flow-col auto-cols-[6mm] place-items-center"
+      role="img"
+      :aria-label="metricsLabel"
+    >
       <span
         v-for="metric in card.metrics"
         :key="metric.label"
         class="inline-flex items-center"
-        role="img"
-        :aria-label="`${metric.label}: ${metric.active ? 'nei primi tre' : 'non nei primi tre'}`"
+        aria-hidden="true"
       >
         <span
           class="h-[2.2mm] w-[2.2mm] shrink-0 rounded-full"
