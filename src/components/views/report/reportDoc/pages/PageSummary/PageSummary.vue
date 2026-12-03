@@ -143,7 +143,7 @@ function buildCard({ id: memberId, name: memberName }) {
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 id="summary" class="text-[16pt]">Sintesi</h2>
+      <h2 id="summary" class="text-report-title">Sintesi</h2>
     </template>
 
     <template #default>
@@ -153,14 +153,14 @@ function buildCard({ id: memberId, name: memberName }) {
           <div
             class="pb-[2.5mm] flex shrink-0 flex-wrap items-center gap-[2mm] border-b border-line justify-end"
           >
-            <span class="text-[8pt] font-medium uppercase tracking-wider text-muted">
+            <span class="text-report-caption font-medium uppercase tracking-wider text-muted">
               Ordina:
             </span>
             <button
               v-for="field in SORT_FIELDS"
               :key="field.key"
               type="button"
-              class="inline-flex items-center rounded-md px-[3mm] py-[1mm] text-[8pt] font-medium transition-colors"
+              class="inline-flex items-center rounded-md px-[3mm] py-[1mm] text-report-caption font-medium transition-colors"
               :class="sortKey === field.key ? 'bg-line' : 'bg-white'"
               :aria-pressed="sortKey === field.key"
               @click="selectSort(field.key)"
@@ -171,7 +171,7 @@ function buildCard({ id: memberId, name: memberName }) {
 
           <div
             v-if="sortedCards.length"
-            class="grid grid-cols-[minmax(0,1fr)_17mm_36mm_max-content] items-center gap-[3mm] min-h-[5mm] border-b border-line text-[8pt] font-medium text-muteid py-2"
+            class="grid grid-cols-[minmax(0,1fr)_17mm_36mm_max-content] items-center gap-[3mm] min-h-[5mm] border-b border-line text-report-caption font-medium text-muteid py-2"
           >
             <span>Membro</span>
             <span class="text-center font-mono"

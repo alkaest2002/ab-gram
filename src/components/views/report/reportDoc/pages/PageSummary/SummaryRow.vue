@@ -37,21 +37,21 @@ defineProps({
   >
     <div class="flex flex-1 items-center gap-[1.5mm] min-w-0">
       <span
-        class="inline-flex h-[4.6mm] min-w-[6mm] shrink-0 items-center justify-center px-[1mm] border border-ink rounded font-mono text-[7pt] font-semibold leading-none text-ink"
+        class="inline-flex h-[4.6mm] min-w-[6mm] shrink-0 items-center justify-center px-[1mm] border border-ink rounded font-mono text-report-caption font-semibold leading-none text-ink"
         >{{ card.memberId }}</span
       >
-      <span class="min-w-0 truncate text-[9pt] text-ink">{{ card.memberName }}</span>
+      <span class="min-w-0 truncate text-report-body text-ink">{{ card.memberName }}</span>
     </div>
 
     <span
       class="flex items-center justify-center rounded border border-line bg-canvas px-[1.25mm] py-[0.6mm]"
     >
-      <span class="font-mono text-[8pt] leading-none"
+      <span class="font-mono text-report-caption leading-none"
         >{{ formatValue(card.bonus) }}/{{ formatValue(card.malus) }}</span
       >
     </span>
 
-    <span class="leading-[1.15] font-medium text-[9pt]" :class="card.statusClass">
+    <span class="leading-[1.15] font-medium text-report-body" :class="card.statusClass">
       {{ card.statusLabel }}
     </span>
 

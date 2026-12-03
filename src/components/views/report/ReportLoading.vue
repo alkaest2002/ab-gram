@@ -36,7 +36,7 @@ const emit = defineEmits(["stop-generating-report"]);
       <div class="space-y-3">
         <p class="font-mono text-xs font-medium tracking-widest uppercase text-muted">Report</p>
         <h2 class="text-3xl">Generazione in corso</h2>
-        <p class="mx-auto max-w-[46ch] text-base sm:text-[1.0625rem]">
+        <p class="mx-auto max-w-[46ch] text-lg">
           Il report è in fase di generazione. L'operazione può richiedere qualche istante.
         </p>
       </div>

@@ -56,7 +56,7 @@ const rows = computed(() => {
 <template>
   <tbody>
     <SnaMetricsRow v-for="{ label, percent } in rows" :key="label" :label="label">
-      <div class="font-display text-[12pt] font-bold text-ink whitespace-nowrap">
+      <div class="font-display text-report-figure font-bold text-ink whitespace-nowrap">
         {{ percent.toFixed(1).replace(".", ",") }}%
       </div>
       <div class="mt-[0.75mm] h-0.5 w-full overflow-hidden rounded-full bg-line">

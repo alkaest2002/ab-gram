@@ -51,7 +51,7 @@ const props = defineProps({
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 :id="`member${props.member.id}`" class="text-[16pt] truncate">
+      <h2 :id="`member${props.member.id}`" class="text-report-title truncate">
         <span class="text-muted">Membro {{ props.member.id }} |</span>
         {{ props.member.name }}
       </h2>
@@ -73,7 +73,9 @@ const props = defineProps({
         />
       </div>
 
-      <p v-else class="font-mono text-[9pt] text-muted italic">nessun grafico ego disponibile</p>
+      <p v-else class="font-mono text-report-body text-muted italic">
+        nessun grafico ego disponibile
+      </p>
     </template>
   </BasePage>
 </template>

@@ -100,17 +100,17 @@ const categories = computed(() => {
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 id="snaStructures" class="text-[16pt]">{{ pageTitle }}</h2>
+      <h2 id="snaStructures" class="text-report-title">{{ pageTitle }}</h2>
     </template>
 
     <template #default>
       <div class="flex h-full flex-col gap-[6mm] overflow-hidden">
         <section v-for="category in categories" :key="category.key" class="shrink-0">
           <header class="flex items-baseline justify-between border-b border-line">
-            <h3 class="font-mono text-[9pt] font-medium tracking-widest text-muted uppercase">
+            <h3 class="font-mono text-report-body font-medium tracking-widest text-muted uppercase">
               {{ category.title }}
             </h3>
-            <span class="font-mono text-[9pt] font-semibold text-ink">
+            <span class="font-mono text-report-body font-semibold text-ink">
               {{ category.entries.length }}
             </span>
           </header>
@@ -120,14 +120,14 @@ const categories = computed(() => {
               <span
                 v-for="(entry, index) in category.entries"
                 :key="`${category.key}-${index}`"
-                class="inline-flex items-center rounded-lg border-gray-200 bg-gray-200 px-[2.5mm] font-mono text-[9pt] font-semibold text-muted"
+                class="inline-flex items-center rounded-lg border-gray-200 bg-gray-200 px-[2.5mm] font-mono text-report-body font-semibold text-muted"
               >
                 {{ entry }}
               </span>
             </div>
           </div>
 
-          <p v-else class="pt-[2mm] font-mono text-[9pt] text-muted italic">
+          <p v-else class="pt-[2mm] font-mono text-report-body text-muted italic">
             nessuna struttura di questo tipo
           </p>
         </section>

@@ -52,7 +52,7 @@ const features = [
     <header class="mx-auto space-y-6">
       <p class="eyebrow">Perché AB-Gram</p>
       <h2
-        class="mx-auto max-w-[22ch] font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.08] font-bold tracking-tight text-balance text-ink"
+        class="mx-auto max-w-[22ch] font-display text-section leading-[1.08] font-bold tracking-tight text-balance text-ink"
       >
         Un breve
         <span class="block">

@@ -68,7 +68,7 @@ const entries = [...GLOSSARY].sort((a, b) =>
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 id="glossary" class="text-[16pt]">Glossario</h2>
+      <h2 id="glossary" class="text-report-title">Glossario</h2>
     </template>
 
     <template #default>
@@ -79,11 +79,11 @@ const entries = [...GLOSSARY].sort((a, b) =>
           class="flex items-center gap-[2mm] py-[.5mm] border-b border-line last:border-b-0"
         >
           <dt
-            class="w-[8mm] shrink-0 whitespace-nowrap font-mono text-[9pt] font-semibold tracking-wider text-ink"
+            class="w-[8mm] shrink-0 whitespace-nowrap font-mono text-report-body font-semibold tracking-wider text-ink"
           >
             {{ entry.label }}
           </dt>
-          <dd class="min-w-0 text-[9pt] leading-[1.35] text-muted">
+          <dd class="min-w-0 text-report-body leading-[1.35] text-muted">
             {{ entry.extendedLabel }}
           </dd>
         </div>

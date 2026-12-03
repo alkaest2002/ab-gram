@@ -39,7 +39,7 @@ defineEmits(["group-edit-member"]);
   <div class="card group relative min-w-0 space-y-4 p-5">
     <button
       type="button"
-      class="absolute top-4 right-4 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md bg-ink/5 px-2 font-mono text-[12px] font-medium text-muted transition-colors hover:bg-ink/10 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      class="absolute top-4 right-4 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md bg-ink/5 px-2 font-mono text-micro font-medium text-muted transition-colors hover:bg-ink/10 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       :aria-label="`Modifica le preferenze di ${member.name}`"
       @click="$emit('group-edit-member', member.id)"
     >
@@ -75,10 +75,10 @@ defineEmits(["group-edit-member"]);
           <span class="font-mono tabular-nums">{{ member.likes.length }}</span>
           {{ member.likes.length === 1 ? "Scelta" : "Scelte" }}
         </p>
-        <p v-if="member.likes.length" class="wrap-anywhere text-[13px] leading-snug text-muted">
+        <p v-if="member.likes.length" class="wrap-anywhere text-xs leading-snug text-muted">
           {{ member.likesText }}
         </p>
-        <p v-else class="text-[13px] leading-snug text-muted">Nessuna scelta</p>
+        <p v-else class="text-xs leading-snug text-muted">Nessuna scelta</p>
       </div>
 
       <div class="min-w-0 space-y-0.5">
@@ -86,10 +86,10 @@ defineEmits(["group-edit-member"]);
           <span class="font-mono tabular-nums">{{ member.dislikes.length }}</span>
           {{ member.dislikes.length === 1 ? "Rifiuto" : "Rifiuti" }}
         </p>
-        <p v-if="member.dislikes.length" class="wrap-anywhere text-[13px] leading-snug text-muted">
+        <p v-if="member.dislikes.length" class="wrap-anywhere text-xs leading-snug text-muted">
           {{ member.dislikesText }}
         </p>
-        <p v-else class="text-[13px] leading-snug text-muted">Nessun rifiuto</p>
+        <p v-else class="text-xs leading-snug text-muted">Nessun rifiuto</p>
       </div>
     </div>
   </div>

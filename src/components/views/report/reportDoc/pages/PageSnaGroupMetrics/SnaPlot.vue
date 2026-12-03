@@ -164,7 +164,7 @@ function regenerateLayout(changes) {
             class="inline-block h-[2.5mm] w-[2.5mm] rounded-full"
             :style="{ backgroundColor: accentColor }"
           ></span>
-          <span class="font-mono text-[7.5pt] text-muted">Membro</span>
+          <span class="font-mono text-report-caption text-muted">Membro</span>
         </span>
         <span class="inline-flex items-center gap-[1.5mm]">
           <svg class="h-auto w-[4.5mm]" viewBox="0 0 22 12" aria-hidden="true">
@@ -176,18 +176,18 @@ function regenerateLayout(changes) {
               stroke-width="1"
             />
           </svg>
-          <span class="font-mono text-[7.5pt] text-muted">{{ legend.directed }}</span>
+          <span class="font-mono text-report-caption text-muted">{{ legend.directed }}</span>
         </span>
         <span class="inline-flex items-center gap-[1.5mm]">
           <span
             class="inline-block h-[1mm] w-[4.5mm] rounded-full"
             :style="{ backgroundColor: accentColor }"
           ></span>
-          <span class="font-mono text-[7.5pt] text-muted">{{ legend.mutual }}</span>
+          <span class="font-mono text-report-caption text-muted">{{ legend.mutual }}</span>
         </span>
         <span class="inline-flex items-center gap-[1.5mm]">
           <span class="inline-block h-[2.5mm] w-[2.5mm] rounded-full bg-black"></span>
-          <span class="font-mono text-[7.5pt] text-muted">Membro isolato</span>
+          <span class="font-mono text-report-caption text-muted">Membro isolato</span>
         </span>
       </div>
     </div>

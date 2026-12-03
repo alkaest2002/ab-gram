@@ -66,7 +66,9 @@ const structureShares = (() => {
 <template>
   <section class="min-w-0">
     <header class="mb-[2mm] border-b border-line pb-[0.5mm]">
-      <h3 class="font-mono text-[9pt] font-bold uppercase tracking-widest">Strutture interne</h3>
+      <h3 class="font-mono text-report-body font-bold uppercase tracking-widest">
+        Strutture interne
+      </h3>
     </header>
     <div class="grid grid-cols-6 gap-[1mm]">
       <span
@@ -74,10 +76,12 @@ const structureShares = (() => {
         :key="item.id"
         class="flex items-center justify-between rounded border border-line bg-canvas px-[1.25mm] py-[0.6mm]"
       >
-        <span class="font-mono text-[9pt] font-medium text-muted">{{ item.label }}</span>
+        <span class="font-mono text-report-body font-medium text-muted">{{ item.label }}</span>
         <span class="flex items-center gap-[1mm]">
-          <span class="font-mono text-[9pt] font-semibold leading-none">{{ item.count }}</span>
-          <span class="font-mono text-[7pt] leading-none text-muted">{{
+          <span class="font-mono text-report-body font-semibold leading-none">{{
+            item.count
+          }}</span>
+          <span class="font-mono text-report-caption leading-none text-muted">{{
             formatShare(item.share)
           }}</span>
         </span>

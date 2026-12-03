@@ -97,9 +97,7 @@ const dependencies = [...names]
       </p>
 
       <div class="card">
-        <h2 class="font-mono font-bold text-[11pt] tracking-widest text-muted uppercase">
-          Dipendenze
-        </h2>
+        <h2 class="eyebrow">Dipendenze</h2>
         <div class="mt-6 overflow-x-auto">
           <table class="w-full text-left">
             <thead>

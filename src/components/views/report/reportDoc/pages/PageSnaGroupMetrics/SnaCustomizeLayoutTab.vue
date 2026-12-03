@@ -77,7 +77,7 @@ function handleClose() {
     <div class="min-h-0 flex-1 overflow-y-auto">
       <div class="flex items-end gap-3">
         <label class="flex-1">
-          <span class="text-[9pt] text-muted">Scaling ratio</span>
+          <span class="text-xs text-muted">Scaling ratio</span>
           <input
             v-model.number="scalingRatio"
             type="number"
@@ -86,11 +86,11 @@ function handleClose() {
             step="0.1"
             min="0"
             :disabled="snaPlotIsRegenerating"
-            class="mt-1 w-full rounded border border-line bg-canvas px-2 py-1 text-[9pt] text-ink outline-none transition-colors focus:border-ink disabled:opacity-50"
+            class="mt-1 w-full rounded border border-line bg-canvas px-2 py-1 text-xs text-ink outline-none transition-colors focus:border-ink disabled:opacity-50"
           />
         </label>
         <label class="flex-1">
-          <span class="text-[9pt] text-muted">Gravity</span>
+          <span class="text-xs text-muted">Gravity</span>
           <input
             v-model.number="gravity"
             type="number"
@@ -99,24 +99,24 @@ function handleClose() {
             step="0.1"
             min="0"
             :disabled="snaPlotIsRegenerating"
-            class="mt-1 w-full rounded border border-line bg-canvas px-2 py-1 text-[9pt] text-ink outline-none transition-colors focus:border-ink disabled:opacity-50"
+            class="mt-1 w-full rounded border border-line bg-canvas px-2 py-1 text-xs text-ink outline-none transition-colors focus:border-ink disabled:opacity-50"
           />
         </label>
       </div>
-      <p v-if="snaPlotRegenerationError" class="mt-2 text-[8pt] text-reject">
+      <p v-if="snaPlotRegenerationError" class="mt-2 text-xs text-reject">
         {{ snaPlotRegenerationError }}
       </p>
     </div>
 
     <div class="flex shrink-0 gap-3 pt-5">
       <BaseClickButton
-        class="flex-1 px-3 py-1 text-[9pt]"
+        class="flex-1 px-3 py-1 text-xs"
         buttonVariant="outline"
         @click="handleClose"
       >
         Annulla
       </BaseClickButton>
-      <BaseClickButton class="flex-1 px-3 py-1 text-[9pt]" type="submit" buttonVariant="solid">
+      <BaseClickButton class="flex-1 px-3 py-1 text-xs" type="submit" buttonVariant="solid">
         Rigenera grafico
       </BaseClickButton>
     </div>

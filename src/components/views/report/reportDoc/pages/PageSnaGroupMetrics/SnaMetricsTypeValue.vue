@@ -35,7 +35,7 @@ const typeOfMutualPreference = computed(() =>
 const round = (value) => Math.round(Number(value ?? 0));
 </script>
 <template>
-  <tbody class="font-display text-[12pt] font-bold text-ink whitespace-nowrap">
+  <tbody class="font-display text-report-figure font-bold text-ink whitespace-nowrap">
     <SnaMetricsRow :label="`Membri · ${typeOfPreference} · ${typeOfMutualPreference}`"
       >{{ round(metrics.numberOfNodes) }} · {{ round(metrics.numberOfEdges) }} ·
       {{ round(metrics.numberOfMutualPairs) }}</SnaMetricsRow

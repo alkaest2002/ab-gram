@@ -245,7 +245,7 @@
 .graph-caption {
   border-top: 1px solid var(--color-line);
   padding: 0.8125rem 1.25rem;
-  font-size: 0.8125rem;
+  font-size: var(--text-xs);
   color: var(--color-muted);
 }
 
@@ -294,7 +294,7 @@
 
 .initial {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: var(--text-sm);
   font-weight: 500;
   text-anchor: middle;
   fill: var(--color-ink);
@@ -312,7 +312,7 @@
 .name {
   --name-gap: 10px;
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--text-sm);
   text-anchor: middle;
   fill: var(--color-muted);
   stroke: #fff;

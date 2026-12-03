@@ -123,7 +123,7 @@ function submit() {
             :disabled="snaPlotIsRegenerating"
             size="sm"
           >
-            <span class="text-[9pt]">Tutti visibili</span>
+            <span class="text-xs">Tutti visibili</span>
           </BaseToggle>
           <BaseToggle
             v-model="minInDegreeActive"
@@ -131,7 +131,7 @@ function submit() {
             :disabled="snaPlotIsRegenerating"
             size="sm"
           >
-            <span class="text-[9pt]">Legami entranti ≥</span>
+            <span class="text-xs">Legami entranti ≥</span>
           </BaseToggle>
           <input
             v-model.number="minInDegree"
@@ -142,7 +142,7 @@ function submit() {
             :max="maxInDegree"
             step="1"
             :disabled="!minInDegreeActive"
-            class="w-14 rounded border border-line bg-canvas px-2 py-1 text-[9pt] text-ink outline-none transition-colors focus:border-ink disabled:opacity-50"
+            class="w-14 rounded border border-line bg-canvas px-2 py-1 text-xs text-ink outline-none transition-colors focus:border-ink disabled:opacity-50"
           />
         </div>
 
@@ -152,7 +152,7 @@ function submit() {
             v-for="node in snaPlotNodeInfo"
             :key="node.id"
             type="button"
-            class="inline-flex size-6 items-center justify-center rounded-full border text-[6.5pt] font-semibold leading-none transition-all hover:opacity-80"
+            class="inline-flex size-6 items-center justify-center rounded-full border text-micro font-semibold leading-none transition-all hover:opacity-80"
             :class="
               !dimmedNodes.has(node.id)
                 ? 'border-transparent bg-[#404040] text-white'
@@ -170,13 +170,13 @@ function submit() {
 
     <div class="flex shrink-0 gap-3 pt-5">
       <BaseClickButton
-        class="flex-1 px-3 py-1 text-[9pt]"
+        class="flex-1 px-3 py-1 text-xs"
         button-variant="outline"
         @click="emit('sna-plot-close-modal')"
       >
         Annulla
       </BaseClickButton>
-      <BaseClickButton class="flex-1 px-3 py-1 text-[9pt]" button-variant="solid" @click="submit">
+      <BaseClickButton class="flex-1 px-3 py-1 text-xs" button-variant="solid" @click="submit">
         Mostra grafico
       </BaseClickButton>
     </div>

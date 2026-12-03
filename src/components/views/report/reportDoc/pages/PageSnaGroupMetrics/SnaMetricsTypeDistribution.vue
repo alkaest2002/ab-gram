@@ -68,7 +68,7 @@ const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };
   padding: 0 1.6mm 0.6mm;
   border-bottom: 1px solid var(--color-line);
   font-family: var(--font-mono);
-  font-size: 6.5pt;
+  font-size: var(--text-report-micro);
   font-weight: 500;
   letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
@@ -79,7 +79,7 @@ const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };
 .boxplot td {
   padding: 0.6mm 1.6mm 0;
   font-family: var(--font-display);
-  font-size: 9pt;
+  font-size: var(--text-report-body);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;

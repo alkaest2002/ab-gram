@@ -38,7 +38,7 @@ const columns = useColumns(members);
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 id="listOfPreferences" class="text-[16pt]">Scelte e rifiuti</h2>
+      <h2 id="listOfPreferences" class="text-report-title">Scelte e rifiuti</h2>
     </template>
 
     <template #default>
@@ -48,7 +48,7 @@ const columns = useColumns(members);
             <li v-for="row in column" :key="row.id" class="py-1">
               <div class="flex items-start gap-x-2.5">
                 <span
-                  class="inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded-md border border-ink px-1.5 font-mono text-[10pt] font-semibold text-ink"
+                  class="inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded-md border border-ink px-1.5 font-mono text-report-label font-semibold text-ink"
                 >
                   {{ row.id }}
                 </span>
@@ -57,20 +57,20 @@ const columns = useColumns(members);
                   <span
                     v-for="like in row.likes"
                     :key="`l-${like}`"
-                    class="inline-flex h-5 items-center rounded-md border border-accent px-1.5 font-mono text-[10pt] font-medium text-accent"
+                    class="inline-flex h-5 items-center rounded-md border border-accent px-1.5 font-mono text-report-label font-medium text-accent"
                   >
                     + {{ like }}
                   </span>
                   <span
                     v-for="dislike in row.dislikes"
                     :key="`d-${dislike}`"
-                    class="inline-flex h-5 items-center rounded-md border border-reject px-1.5 font-mono text-[10pt] font-medium text-reject"
+                    class="inline-flex h-5 items-center rounded-md border border-reject px-1.5 font-mono text-report-label font-medium text-reject"
                   >
                     - {{ dislike }}
                   </span>
                   <span
                     v-if="!row.likes.length && !row.dislikes.length"
-                    class="inline-flex h-6 items-center font-mono text-[10pt] text-muted"
+                    class="inline-flex h-6 items-center font-mono text-report-label text-muted"
                   >
                     —
                   </span>

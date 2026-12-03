@@ -38,7 +38,7 @@ const columns = useColumns(members);
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 id="listOfMembers" class="text-[16pt]">Nominativi</h2>
+      <h2 id="listOfMembers" class="text-report-title">Nominativi</h2>
     </template>
 
     <template #default>
@@ -51,7 +51,7 @@ const columns = useColumns(members);
               class="flex items-center gap-x-2.5 py-[1pt]"
             >
               <span
-                class="inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded-md border border-ink px-1.5 font-mono text-[10pt] font-semibold text-ink"
+                class="inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded-md border border-ink px-1.5 font-mono text-report-label font-semibold text-ink"
               >
                 {{ member.id }}
               </span>

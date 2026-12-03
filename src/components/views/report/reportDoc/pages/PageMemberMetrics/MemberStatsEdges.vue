@@ -64,7 +64,9 @@ const edgeShares = (() => {
 <template>
   <section class="min-w-0">
     <header class="mb-[2mm] border-b border-line pb-[0.5mm]">
-      <h3 class="font-mono text-[9pt] font-bold uppercase tracking-widest">Legami sociometrici</h3>
+      <h3 class="font-mono text-report-body font-bold uppercase tracking-widest">
+        Legami sociometrici
+      </h3>
     </header>
     <div class="flex gap-[1mm]">
       <span
@@ -72,10 +74,12 @@ const edgeShares = (() => {
         :key="item.id"
         class="flex flex-1 items-center justify-between rounded border border-line bg-canvas px-[1.25mm] py-[0.6mm]"
       >
-        <span class="font-mono text-[9pt] font-medium text-muted">{{ item.label }}</span>
+        <span class="font-mono text-report-body font-medium text-muted">{{ item.label }}</span>
         <span class="flex items-center gap-[1mm]">
-          <span class="font-mono text-[9pt] font-semibold leading-none">{{ item.count }}</span>
-          <span class="font-mono text-[7pt] leading-none text-muted">{{
+          <span class="font-mono text-report-body font-semibold leading-none">{{
+            item.count
+          }}</span>
+          <span class="font-mono text-report-caption leading-none text-muted">{{
             formatShare(item.share)
           }}</span>
         </span>

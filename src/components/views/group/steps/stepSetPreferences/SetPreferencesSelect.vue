@@ -184,7 +184,7 @@ defineExpose({ focus, isFocused });
           <span class="truncate text-ink">{{ member.name }}</span>
           <span
             v-if="isConflicting(member)"
-            class="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[0.65rem] font-medium text-muted"
+            class="ml-auto inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 font-mono text-micro font-medium text-muted"
             title="Selezionato sia tra le scelte che tra i rifiuti"
           >
             <WarningIcon size="size-4" :stroke-width="2" />

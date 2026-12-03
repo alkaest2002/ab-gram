@@ -95,7 +95,7 @@ function toDisplayEdges(edges) {
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 id="edgeTypes" class="text-[16pt]">Tipi di legami</h2>
+      <h2 id="edgeTypes" class="text-report-title">Tipi di legami</h2>
     </template>
 
     <template #default>
@@ -103,7 +103,7 @@ function toDisplayEdges(edges) {
         <section v-for="category in categories" :key="category.id" class="shrink-0 pl-[1mm]">
           <header class="flex items-baseline justify-between border-b border-line">
             <h3
-              class="inline-flex items-center gap-[1.5mm] font-mono text-[9pt] font-semibold tracking-widest uppercase"
+              class="inline-flex items-center gap-[1.5mm] font-mono text-report-body font-semibold tracking-widest uppercase"
               :class="category.labelColor"
             >
               <span
@@ -112,7 +112,7 @@ function toDisplayEdges(edges) {
               ></span>
               {{ category.label }}
             </h3>
-            <span class="font-mono text-[9pt] font-semibold text-ink">
+            <span class="font-mono text-report-body font-semibold text-ink">
               {{ category.total }}
             </span>
           </header>
@@ -121,7 +121,7 @@ function toDisplayEdges(edges) {
             <div v-for="type in category.types" :key="type.id" class="first:pt-0 mb-[1.5mm]">
               <div v-if="type.edges.length">
                 <div class="flex items-baseline justify-between">
-                  <p class="font-mono text-[8pt] font-medium text-muted">
+                  <p class="font-mono text-report-caption font-medium text-muted">
                     {{ type.label }}: {{ type.edges.length }}
                   </p>
                 </div>
@@ -130,14 +130,16 @@ function toDisplayEdges(edges) {
                   <span
                     v-for="edge in type.edges"
                     :key="edge.id"
-                    class="inline-flex items-center rounded-lg border-gray-200 bg-gray-200 px-[2.5mm] font-mono text-[9pt] font-semibold text-muted"
+                    class="inline-flex items-center rounded-lg border-gray-200 bg-gray-200 px-[2.5mm] font-mono text-report-body font-semibold text-muted"
                   >
                     {{ edge.text }}
                   </span>
                 </div>
               </div>
               <div v-else>
-                <p class="font-mono text-[8pt] font-medium text-muted">{{ type.label }}: 0</p>
+                <p class="font-mono text-report-caption font-medium text-muted">
+                  {{ type.label }}: 0
+                </p>
               </div>
             </div>
           </div>

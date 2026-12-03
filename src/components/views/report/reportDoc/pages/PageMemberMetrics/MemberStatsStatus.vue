@@ -74,7 +74,7 @@ const receivedDislikesScore = computed(() =>
 <template>
   <section v-if="sociometricStatus" class="min-w-0">
     <header class="mb-[2mm] border-b border-line pb-[0.5mm]">
-      <h3 class="font-mono text-[9pt] font-bold uppercase tracking-widest">
+      <h3 class="font-mono text-report-body font-bold uppercase tracking-widest">
         {{ statusMetric.extendedLabel }}
       </h3>
     </header>
@@ -82,27 +82,31 @@ const receivedDislikesScore = computed(() =>
     <div class="flex items-center justify-between gap-[2.5mm]">
       <div class="min-w-0">
         <p class="font-display leading-none">
-          <span class="font-medium text-[10pt]" :class="sociometricStatus.tone.text">{{
+          <span class="font-medium text-report-label" :class="sociometricStatus.tone.text">{{
             sociometricStatus.labelSoft
           }}</span>
-          <span class="text-[9pt] text-muted mx-2">&rarr;</span>
-          <span class="text-[9pt] text-muted">{{ sociometricStatus.description }}</span>
+          <span class="text-report-body text-muted mx-2">&rarr;</span>
+          <span class="text-report-body text-muted">{{ sociometricStatus.description }}</span>
         </p>
       </div>
       <div class="flex shrink-0 items-center gap-[1mm]">
         <span
           class="flex items-center gap-[1mm] rounded border border-line bg-canvas px-[1.25mm] py-[0.6mm]"
         >
-          <span class="font-mono text-[9pt] font-medium text-muted">{{ bonusMetric.label }}</span>
-          <span class="font-mono text-[9pt] font-semibold leading-none">{{
+          <span class="font-mono text-report-body font-medium text-muted">{{
+            bonusMetric.label
+          }}</span>
+          <span class="font-mono text-report-body font-semibold leading-none">{{
             formatValue(receivedLikesScore)
           }}</span>
         </span>
         <span
           class="flex items-center gap-[1mm] rounded border border-line bg-canvas px-[1.25mm] py-[0.6mm]"
         >
-          <span class="font-mono text-[9pt] font-medium text-muted">{{ malusMetric.label }}</span>
-          <span class="font-mono text-[9pt] font-semibold leading-none">{{
+          <span class="font-mono text-report-body font-medium text-muted">{{
+            malusMetric.label
+          }}</span>
+          <span class="font-mono text-report-body font-semibold leading-none">{{
             formatValue(receivedDislikesScore)
           }}</span>
         </span>

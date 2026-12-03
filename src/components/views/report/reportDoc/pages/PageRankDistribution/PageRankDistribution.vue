@@ -84,7 +84,7 @@ function buildRankShades(metrics) {
 <template>
   <BasePage>
     <template #pageTitle
-      ><h2 id="rankDistribution" class="text-[16pt]">Distribuzione dei ranghi</h2></template
+      ><h2 id="rankDistribution" class="text-report-title">Distribuzione dei ranghi</h2></template
     >
     <template #default>
       <!-- Rank distribution by metric -->
@@ -94,7 +94,9 @@ function buildRankShades(metrics) {
           :key="metric.label"
           class="flex items-center gap-[2mm] border-b border-line pb-[2mm]"
         >
-          <span class="w-[8mm] shrink-0 font-mono text-[9.5pt] font-bold">{{ metric.label }}</span>
+          <span class="w-[8mm] shrink-0 font-mono text-report-body font-bold">{{
+            metric.label
+          }}</span>
           <span class="flex flex-1 flex-wrap items-center gap-[.4mm]">
             <RankCircle
               v-for="(rank, index) in metric.ranks"
@@ -102,7 +104,7 @@ function buildRankShades(metrics) {
               :rank="rank"
               :rank-shades="rankDistributions.rankShades"
             />
-            <span v-if="!metric.ranks.length" class="text-[8pt] text-muted"
+            <span v-if="!metric.ranks.length" class="text-report-caption text-muted"
               >Nessun rango disponibile</span
             >
           </span>

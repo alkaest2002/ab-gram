@@ -138,10 +138,10 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
 
         <!-- ── Header: title ─────────────────────────────────────── -->
         <div class="pr-10">
-          <h3 id="sna-customize-title" class="font-display text-[11pt] font-bold text-ink">
+          <h3 id="sna-customize-title" class="font-display text-lg font-bold text-ink">
             Personalizza il grafico
           </h3>
-          <p class="mt-1.5 text-[9pt] leading-snug text-muted">
+          <p class="mt-1.5 text-xs leading-snug text-muted">
             Metti in evidenza una parte della rete o rigenera la disposizione dei nodi.
           </p>
         </div>
@@ -160,7 +160,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
             role="tab"
             :aria-selected="activeTab === tab.id"
             :aria-controls="`sna-tab-panel-${tab.id}`"
-            class="-mb-px border-b-2 px-3 py-1 text-[8pt] font-medium transition-colors"
+            class="-mb-px border-b-2 px-3 py-1 text-xs font-medium transition-colors"
             :class="
               activeTab === tab.id
                 ? 'border-ink text-ink'

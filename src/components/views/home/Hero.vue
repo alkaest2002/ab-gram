@@ -34,7 +34,7 @@
     </p>
 
     <h1
-      class="mx-auto mt-6 max-w-[18ch] font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.04] font-bold tracking-tighter text-balance text-ink"
+      class="mx-auto mt-6 max-w-[18ch] font-display text-hero leading-[1.04] font-bold tracking-tighter text-balance text-ink"
     >
       Analizza le
       <em class="block">

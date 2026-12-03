@@ -72,7 +72,7 @@ function buildChip({ id, label, source }) {
 <template>
   <section class="min-w-0">
     <header class="mb-[2mm] border-b border-line pb-[0.5mm]">
-      <h3 class="font-mono text-[10pt] font-bold uppercase tracking-widest">Metriche</h3>
+      <h3 class="font-mono text-report-label font-bold uppercase tracking-widest">Metriche</h3>
     </header>
 
     <div class="flex flex-col gap-[1mm]">
@@ -87,15 +87,17 @@ function buildChip({ id, label, source }) {
           class="flex items-center justify-between gap-[1mm] rounded border border-line bg-canvas px-[1.25mm] py-[0.6mm]"
         >
           <span class="flex min-w-0 items-center gap-[1mm]">
-            <span class="font-mono text-[9pt] font-medium text-muted">{{ chip.label }}</span>
-            <span class="font-mono text-[7.5pt] font-semibold">{{ formatValue(chip.raw) }}</span>
+            <span class="font-mono text-report-body font-medium text-muted">{{ chip.label }}</span>
+            <span class="font-mono text-report-caption font-semibold">{{
+              formatValue(chip.raw)
+            }}</span>
           </span>
           <span class="w-10 flex bg-gray-200 px-[2mm] py-[.8mm] rounded">
             <span class="flex grow justify-end items-center gap-1">
-              <span class="font-mono text-[9pt] font-bold leading-none">{{
+              <span class="font-mono text-report-body font-bold leading-none">{{
                 formatValue(chip.rank)
               }}</span>
-              <span class="font-mono text-[7pt] leading-none text-muted">{{
+              <span class="font-mono text-report-caption leading-none text-muted">{{
                 formatValue(chip.maxRank)
               }}</span>
             </span>
