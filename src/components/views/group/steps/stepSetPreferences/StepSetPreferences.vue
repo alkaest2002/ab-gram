@@ -233,7 +233,7 @@ function handleWindowKeydown(event) {
           <SetPreferencesColumn
             ref="likes"
             preference-type="likes"
-            v-model="currentLikes"
+            v-model:selected-ids="currentLikes"
             v-model:no-preferences="currentNoLikes"
             :members="members"
             :member-name="currentMember?.name"
@@ -243,7 +243,7 @@ function handleWindowKeydown(event) {
           <SetPreferencesColumn
             ref="dislikes"
             preference-type="dislikes"
-            v-model="currentDislikes"
+            v-model:selected-ids="currentDislikes"
             v-model:no-preferences="currentNoDislikes"
             :members="members"
             :member-name="currentMember?.name"

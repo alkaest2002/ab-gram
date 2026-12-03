@@ -22,8 +22,8 @@ const props = defineProps({
     required: true,
     validator: (value) => ["likes", "dislikes"].includes(value),
   },
-  /** Member ids currently selected. Bound with `v-model`. */
-  modelValue: { type: Array, default: () => [] },
+  /** Member ids currently selected. Bound with `v-model:selected-ids`. */
+  selectedIds: { type: Array, default: () => [] },
   /**
    * Whether the subject declared no preference of this type. Bound with
    * `v-model:no-preferences`.
@@ -40,7 +40,7 @@ const props = defineProps({
 });
 
 // --- Emits --------------
-const emit = defineEmits(["update:modelValue", "update:noPreferences"]);
+const emit = defineEmits(["update:selectedIds", "update:noPreferences"]);
 
 // --- Routers ------------
 
@@ -63,10 +63,10 @@ const noneCheckboxLabel = computed(() =>
 // Selecting at least one member clears the "not expressed" flag, and ticking
 // the flag clears the list. The parent stays the store; this only pairs the
 // two writes.
-const selectedIds = computed({
-  get: () => props.modelValue,
+const selectedMemberIds = computed({
+  get: () => props.selectedIds,
   set: (value) => {
-    emit("update:modelValue", value);
+    emit("update:selectedIds", value);
     if (value.length > 0 && props.noPreferences) emit("update:noPreferences", false);
   },
 });
@@ -75,7 +75,7 @@ const declaredNone = computed({
   get: () => props.noPreferences,
   set: (value) => {
     emit("update:noPreferences", value);
-    if (value && props.modelValue.length > 0) emit("update:modelValue", []);
+    if (value && props.selectedIds.length > 0) emit("update:selectedIds", []);
   },
 });
 
@@ -103,7 +103,7 @@ defineExpose({ none, input });
     <SetPreferencesCount
       :label="label"
       :preference-type="preferenceType"
-      :count="modelValue.length"
+      :count="selectedIds.length"
       :none="noPreferences"
     />
 
@@ -123,7 +123,7 @@ defineExpose({ none, input });
       ref="searchInput"
       :label="label"
       :preference-type="preferenceType"
-      v-model="selectedIds"
+      v-model="selectedMemberIds"
       :members="members"
       :self-id="selfId"
       :opposing-ids="opposingIds"
