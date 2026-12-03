@@ -52,7 +52,7 @@ onMounted(() => {
           taller than its band is clipped rather than growing the page onto a
           second sheet.
         -->
-    <table class="page-table">
+    <table class="page-table" role="presentation">
       <tbody>
         <tr class="page-row page-row--header">
           <td class="page-cell page-cell--header">

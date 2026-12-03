@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { RouterLink } from "vue-router";
+import { RouterLink, useRoute } from "vue-router";
 
 import { navigation } from "@/docs/navigation";
 
@@ -14,6 +14,7 @@ import { navigation } from "@/docs/navigation";
 // --- Emits --------------
 
 // --- Routers ------------
+const route = useRoute();
 
 // --- Stores -------------
 
@@ -57,6 +58,7 @@ import { navigation } from "@/docs/navigation";
             :to="item.path"
             class="block rounded-md px-3 py-1.5 transition-colors hover:text-ink"
             active-class="font-medium text-accent"
+            :aria-current="route.path === item.path ? 'page' : undefined"
           >
             {{ item.title }}
           </RouterLink>

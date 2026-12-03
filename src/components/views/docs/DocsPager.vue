@@ -41,31 +41,35 @@ defineProps({
 <template>
   <nav
     v-if="prev || next"
-    class="mt-14 flex items-center justify-between gap-6 border-t border-line pt-6"
+    class="mt-14 border-t border-line pt-6"
     aria-label="Pagine della documentazione"
   >
-    <div class="min-w-0">
-      <RouterLink v-if="prev" :to="prev.path" class="group block text-left">
-        <span class="block text-xs font-medium tracking-wider text-muted uppercase">
-          indietro
-        </span>
-        <span
-          class="mt-1 block truncate font-medium text-ink transition-colors group-hover:text-accent"
-        >
-          {{ prev.title }}
-        </span>
-      </RouterLink>
-    </div>
+    <ul class="flex items-center justify-between gap-6">
+      <li class="min-w-0 leading-normal">
+        <RouterLink v-if="prev" :to="prev.path" class="group block text-left">
+          <span class="block text-xs font-medium tracking-wider text-muted uppercase">
+            indietro
+          </span>
+          <span
+            class="mt-1 block truncate font-medium text-ink transition-colors group-hover:text-accent"
+          >
+            {{ prev.title }}
+          </span>
+        </RouterLink>
+      </li>
 
-    <div class="min-w-0 text-right">
-      <RouterLink v-if="next" :to="next.path" class="group block text-right">
-        <span class="block text-xs font-medium tracking-wider text-muted uppercase"> avanti </span>
-        <span
-          class="mt-1 block truncate font-medium text-ink transition-colors group-hover:text-accent"
-        >
-          {{ next.title }}
-        </span>
-      </RouterLink>
-    </div>
+      <li class="min-w-0 text-right leading-normal">
+        <RouterLink v-if="next" :to="next.path" class="group block text-right">
+          <span class="block text-xs font-medium tracking-wider text-muted uppercase">
+            avanti
+          </span>
+          <span
+            class="mt-1 block truncate font-medium text-ink transition-colors group-hover:text-accent"
+          >
+            {{ next.title }}
+          </span>
+        </RouterLink>
+      </li>
+    </ul>
   </nav>
 </template>

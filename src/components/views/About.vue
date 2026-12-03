@@ -100,19 +100,27 @@ const dependencies = [...names]
         <h2 class="eyebrow">Dipendenze</h2>
         <div class="mt-6 overflow-x-auto">
           <table class="w-full text-left">
+            <caption class="sr-only">
+              Librerie che fanno funzionare AB-Gram
+            </caption>
             <thead>
               <tr class="border-b border-line">
                 <th
+                  scope="col"
                   class="py-2 pr-4 font-mono text-xs font-medium tracking-widest text-muted uppercase"
                 >
                   Libreria
                 </th>
                 <th
+                  scope="col"
                   class="py-2 pr-4 font-mono text-xs font-medium tracking-widest text-muted uppercase"
                 >
                   Versione
                 </th>
-                <th class="py-2 font-mono text-xs font-medium tracking-widest text-muted uppercase">
+                <th
+                  scope="col"
+                  class="py-2 font-mono text-xs font-medium tracking-widest text-muted uppercase"
+                >
                   Repository
                 </th>
               </tr>

@@ -80,21 +80,22 @@ async function onFileChange(event) {
 <template>
   <div class="space-y-3">
     <input
+      :id="inputName"
       ref="fileInput"
       type="file"
       :name="inputName"
       accept=".txt,text/plain"
       class="sr-only"
-      aria-label="Carica un file di testo"
+      :aria-describedby="`${inputName}-hint`"
       @change="onFileChange"
     />
 
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <p class="eyebrow">
+        <label :for="inputName" class="eyebrow block leading-relaxed">
           <slot name="label">{{ fileName ? "Carica un altro file" : "Carica un file" }}</slot>
-        </p>
-        <p class="mt-1 text-sm text-muted">
+        </label>
+        <p :id="`${inputName}-hint`" class="mt-1 text-sm text-muted">
           <slot> Il file deve contenere dati validi. </slot>
         </p>
       </div>

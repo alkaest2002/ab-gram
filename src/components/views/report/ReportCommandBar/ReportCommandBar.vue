@@ -79,8 +79,9 @@ function downloadReport() {
 </script>
 
 <template>
-  <nav
+  <div
     class="fixed inset-x-0 bottom-0 z-30 flex justify-center gap-1 px-6 pb-6 [--command-surface:var(--color-ink)] print:hidden"
+    role="toolbar"
     aria-label="Comandi del report"
   >
     <button
@@ -139,5 +140,5 @@ function downloadReport() {
     >
       <span class="text-xs leading-none font-semibold tracking-wide text-canvas">JSON</span>
     </button>
-  </nav>
+  </div>
 </template>

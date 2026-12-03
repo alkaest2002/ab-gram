@@ -52,11 +52,11 @@ onBeforeUnmount(() => {
       <h1>
         <slot name="title"> Ops! Qualcosa è andato storto </slot>
       </h1>
-      <p class="mx-auto max-w-[52ch] text-sm">
+      <div class="mx-auto max-w-[52ch] text-sm leading-relaxed text-ink">
         <slot name="text" :notifyData="appStore.notifyData">
           Se pensi che si tratti di un bug, segnala il problema al gestore del sito.
         </slot>
-      </p>
+      </div>
     </div>
 
     <div class="mt-10 flex w-full flex-col items-center gap-4">
