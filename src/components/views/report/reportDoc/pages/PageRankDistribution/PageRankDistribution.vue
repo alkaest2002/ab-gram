@@ -70,14 +70,14 @@ function buildMetricRow({ id, label, source }) {
 
 function buildRankShades(metrics) {
   // Use the largest rank frequency so shades are comparable across metrics.
-  // A single cell stays on the line color; denser ranks step toward ink.
+  // A single cell stays white; denser ranks step toward ink.
   const memberCounts = metrics.flatMap(({ ranks }) => ranks.map(({ memberCount }) => memberCount));
   const shadeCount = Math.max(1, ...memberCounts);
-  const line = Number.parseInt(palette.line.slice(1, 3), 16);
+  const canvas = Number.parseInt(palette.canvas.slice(1, 3), 16);
   const ink = Number.parseInt(palette.ink.slice(1, 3), 16);
   return Array.from({ length: shadeCount }, (_, shadeIndex) => {
     const mix = shadeCount === 1 ? 0 : shadeIndex / (shadeCount - 1);
-    const channel = Math.round(line + (ink - line) * mix);
+    const channel = Math.round(canvas + (ink - canvas) * mix);
     return {
       backgroundColor: `rgb(${channel}, ${channel}, ${channel})`,
       color: channel < 150 ? palette.canvas : palette.ink,
