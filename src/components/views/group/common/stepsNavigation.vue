@@ -105,36 +105,10 @@ const handleDownload = () => {
         </BaseClickButton>
       </BaseTooltip>
 
-      <BaseTooltip v-show="showPrevious" label="Passaggio precedente">
-        <BaseClickButton
-          button-variant="outline"
-          :disabled="!enablePrevious"
-          @click="$emit('group-navigation-previous')"
-        >
-          <template #icon>
-            <svg
-              class="size-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
-          </template>
-          Indietro
-        </BaseClickButton>
-      </BaseTooltip>
-    </div>
-
-    <BaseTooltip v-show="showNext" label="Passaggio successivo">
       <BaseClickButton
         button-variant="outline"
-        :disabled="!enableNext"
-        @click="$emit('group-navigation-next')"
+        :disabled="!enablePrevious"
+        @click="$emit('group-navigation-previous')"
       >
         <template #icon>
           <svg
@@ -147,11 +121,33 @@ const handleDownload = () => {
             stroke-linejoin="round"
             aria-hidden="true"
           >
-            <path d="M9 6l6 6-6 6" />
+            <path d="M15 18l-6-6 6-6" />
           </svg>
         </template>
-        Avanti
+        Indietro
       </BaseClickButton>
-    </BaseTooltip>
+    </div>
+
+    <BaseClickButton
+      button-variant="outline"
+      :disabled="!enableNext"
+      @click="$emit('group-navigation-next')"
+    >
+      <template #icon>
+        <svg
+          class="size-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </template>
+      Avanti
+    </BaseClickButton>
   </div>
 </template>
