@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import forceAtlas2 from "graphology-layout-forceatlas2";
+import { palette } from "@/palette.js";
 
 //////////////////////////////////////////////////////////////////////////////////////////
 // CONFIGURATION
@@ -29,11 +30,11 @@ const ARROW_STROKE_WIDTH = 1;
 // Spacing between consecutive isolated nodes, horizontally and vertically.
 const ISOLATED_GAP = 8;
 
-// Member ids inside a node are white, for contrast against the colored circle.
-const NODE_LABEL_COLOR = "#FFFFFF";
+// Member ids inside a node are canvas, for contrast against the colored circle.
+const NODE_LABEL_COLOR = palette.canvas;
 
-// Isolated nodes are drawn in black.
-const ISOLATED_NODE_COLOR = "#000000";
+// Isolated nodes are drawn in ink, with no preference color of their own.
+const ISOLATED_NODE_COLOR = palette.ink;
 
 // Dimmed (de-emphasized) arrowhead markers are transparent. The dimmed edge
 // line itself is hidden via `.is-dimmed { opacity: 0 }` (see `useSvgEmphasis`),

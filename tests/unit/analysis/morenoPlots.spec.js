@@ -3,6 +3,7 @@
 
 import { describe, it, expect, vi } from "vite-plus/test";
 
+import { palette } from "@/palette.js";
 import { createSnaNetwork } from "@/analysis/sna/snaBase.js";
 import {
   buildMorenoEgoPlot,
@@ -123,7 +124,7 @@ describe("morenoPlots", () => {
       expect(svg.endsWith("</svg>")).toBe(true);
 
       // Every node — the ego plus b, c, d, e, f — is filled white.
-      expect(countOccurrences(svg, "fill='#FFFFFF'")).toBe(6);
+      expect(countOccurrences(svg, `fill='${palette.canvas}'`)).toBe(6);
 
       // Six dashed boundaries separate the center (ego) and the five rings.
       expect(countOccurrences(svg, "fill='none'")).toBe(6);
@@ -131,9 +132,9 @@ describe("morenoPlots", () => {
       // d dislikes the ego (red stroke), b is liked by the ego and e likes the
       // ego (blue stroke), and the ego plus the neutral c and f use a dark gray
       // stroke. The stroke-width distinguishes nodes from the dashed boundaries.
-      expect(svg).toContain("stroke='#FF0000'");
-      expect(svg).toContain("stroke='#0000FF'");
-      expect(svg).toContain("stroke='#333333' stroke-width='2'");
+      expect(svg).toContain(`stroke='${palette.reject}'`);
+      expect(svg).toContain(`stroke='${palette.accent}'`);
+      expect(svg).toContain(`stroke='${palette.ink}' stroke-width='2'`);
 
       // Direct relationships carry a direction marker: a likes b (outward),
       // d dislikes the ego (inward) and e likes the ego (inward).
@@ -254,10 +255,10 @@ describe("morenoPlots", () => {
 
       // a likes b (blue stroke + blue outward marker) and c dislikes a (red
       // stroke + red inward marker): two direction markers in total.
-      expect(svg).toContain("stroke='#0000FF'");
-      expect(svg).toContain("stroke='#FF0000'");
-      expect(svg).toContain("fill='#0000FF'");
-      expect(svg).toContain("fill='#FF0000'");
+      expect(svg).toContain(`stroke='${palette.accent}'`);
+      expect(svg).toContain(`stroke='${palette.reject}'`);
+      expect(svg).toContain(`fill='${palette.accent}'`);
+      expect(svg).toContain(`fill='${palette.reject}'`);
       expect(countOccurrences(svg, "<polygon")).toBe(2);
     });
 
@@ -290,8 +291,8 @@ describe("morenoPlots", () => {
 
       // a dislikes b, so b is red, sits on ring 5 (radius 360), and carries a
       // red outward direction marker (the ego points at b).
-      expect(bNode).toContain("stroke='#FF0000'");
-      expect(svg).toContain("<polygon fill='#FF0000'");
+      expect(bNode).toContain(`stroke='${palette.reject}'`);
+      expect(svg).toContain(`<polygon fill='${palette.reject}'`);
       const radiusOf = (attrs) =>
         Math.hypot(
           coordinate(attrs, "cx") - coordinate(ego, "cx"),

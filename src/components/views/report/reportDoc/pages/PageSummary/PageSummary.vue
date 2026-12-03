@@ -161,7 +161,7 @@ function buildCard({ id: memberId, name: memberName }) {
               :key="field.key"
               type="button"
               class="inline-flex items-center rounded-md px-[3mm] py-[1mm] text-report-caption font-medium transition-colors"
-              :class="sortKey === field.key ? 'bg-line' : 'bg-white'"
+              :class="sortKey === field.key ? 'bg-line' : 'bg-canvas'"
               :aria-pressed="sortKey === field.key"
               @click="selectSort(field.key)"
             >

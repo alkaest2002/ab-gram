@@ -43,7 +43,7 @@ onMounted(() => {
 
 <template>
   <section
-    class="report-page rounded-lg bg-canvas border border-gray-200 shadow-lg print:rounded-none print:shadow-none"
+    class="report-page rounded-lg bg-canvas border border-line shadow-lg print:rounded-none print:shadow-none"
   >
     <!--
           Every page is a single-column, borderless layout table: header, an

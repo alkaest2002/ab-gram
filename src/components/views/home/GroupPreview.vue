@@ -208,7 +208,7 @@
 .graph {
   border: 1px solid var(--color-line);
 
-  background: #fff;
+  background: var(--color-canvas);
   overflow: hidden;
 }
 
@@ -277,7 +277,7 @@
 
 /* --- nodes --- */
 .dot {
-  fill: #fff;
+  fill: var(--color-canvas);
   stroke: var(--color-ink);
   stroke-width: 1.4;
 }
@@ -315,7 +315,7 @@
   font-size: var(--text-sm);
   text-anchor: middle;
   fill: var(--color-muted);
-  stroke: #fff;
+  stroke: var(--color-canvas);
   stroke-width: 4.5;
   paint-order: stroke;
 }

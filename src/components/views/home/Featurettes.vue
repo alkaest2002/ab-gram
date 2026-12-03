@@ -67,7 +67,7 @@ const features = [
 
     <ul class="mx-auto w-full">
       <li v-for="feature in features" :key="feature.id" class="flex flex-col items-center py-6">
-        <span class="text-black" aria-hidden="true">
+        <span class="text-ink" aria-hidden="true">
           <PiggyIcon
             v-if="feature.id === 'free'"
             size="size-18"

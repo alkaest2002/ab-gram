@@ -16,6 +16,7 @@ vi.mock("@/analysis/sna/plots/snaPlots.js", () => ({
 }));
 
 import { getGroupAnalysis } from "@/analysis/analysisMain.js";
+import { palette } from "@/palette.js";
 import { getHogwartsMembers } from "../../fixtures/hogwarts.js";
 
 const makeMember = (id, likes = [], dislikes = []) => ({
@@ -128,10 +129,10 @@ describe("getGroupAnalysis", () => {
     expect(result.morenoEgoGraphs).toHaveLength(11);
     expect(result.snaLikesPlots).toHaveLength(1);
     expect(result.snaLikesPlots[0].typeOfPreference).toBe("likes");
-    expect(result.snaLikesPlots[0].accentColor).toBe("#0000FF");
+    expect(result.snaLikesPlots[0].accentColor).toBe(palette.accent);
     expect(result.snaDislikesPlots).toHaveLength(1);
     expect(result.snaDislikesPlots[0].typeOfPreference).toBe("dislikes");
-    expect(result.snaDislikesPlots[0].accentColor).toBe("#FF0000");
+    expect(result.snaDislikesPlots[0].accentColor).toBe(palette.reject);
 
     // Node info zips SNA and Moreno raw scores. Both graphs have edges here.
     expect(result.snaLikesNodeInfo).toHaveLength(11);
@@ -301,7 +302,7 @@ describe("getGroupAnalysis", () => {
     expect(snaDislikesIndividualLevelMetrics.ids).toEqual(["a", "b"]);
     expect(snaDislikesPlots).toHaveLength(1);
     expect(snaDislikesPlots[0].typeOfPreference).toBe("dislikes");
-    expect(snaDislikesPlots[0].accentColor).toBe("#FF0000");
+    expect(snaDislikesPlots[0].accentColor).toBe(palette.reject);
     expect(snaDislikesNodeInfo[0]).toHaveProperty("sna_inDegreeCentrality");
     expectZippedNodeMetrics(
       snaDislikesNodeInfo,
@@ -317,7 +318,7 @@ describe("getGroupAnalysis", () => {
 
     expect(snaLikesPlots).toHaveLength(1);
     expect(snaLikesPlots[0].typeOfPreference).toBe("likes");
-    expect(snaLikesPlots[0].accentColor).toBe("#0000FF");
+    expect(snaLikesPlots[0].accentColor).toBe(palette.accent);
   });
 
   it("always produces a likes plot, even when the likes graph is empty", () => {
@@ -327,6 +328,6 @@ describe("getGroupAnalysis", () => {
 
     expect(snaLikesPlots).toHaveLength(1);
     expect(snaLikesPlots[0].typeOfPreference).toBe("likes");
-    expect(snaLikesPlots[0].accentColor).toBe("#0000FF");
+    expect(snaLikesPlots[0].accentColor).toBe(palette.accent);
   });
 });

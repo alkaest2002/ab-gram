@@ -10,6 +10,7 @@ import { readMetricIndex, readRankScore } from "@/analysis/common/statsHelpers";
 import BasePage from "../BasePage.vue";
 import RankCircle from "./RankCircle.vue";
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
+import { palette } from "@/palette.js";
 import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
 
 // --- Props --------------
@@ -69,13 +70,17 @@ function buildMetricRow({ id, label, source }) {
 
 function buildRankShades(metrics) {
   // Use the largest rank frequency so shades are comparable across metrics.
+  // A single cell stays on the line color; denser ranks step toward ink.
   const memberCounts = metrics.flatMap(({ ranks }) => ranks.map(({ memberCount }) => memberCount));
   const shadeCount = Math.max(1, ...memberCounts);
+  const line = Number.parseInt(palette.line.slice(1, 3), 16);
+  const ink = Number.parseInt(palette.ink.slice(1, 3), 16);
   return Array.from({ length: shadeCount }, (_, shadeIndex) => {
-    const gray = Math.round(255 - (shadeIndex / (shadeCount - 1 || 1)) * 204);
+    const mix = shadeCount === 1 ? 0 : shadeIndex / (shadeCount - 1);
+    const channel = Math.round(line + (ink - line) * mix);
     return {
-      backgroundColor: `rgb(${gray}, ${gray}, ${gray})`,
-      color: gray < 150 ? "#ffffff" : "var(--color-ink)",
+      backgroundColor: `rgb(${channel}, ${channel}, ${channel})`,
+      color: channel < 150 ? palette.canvas : palette.ink,
     };
   });
 }

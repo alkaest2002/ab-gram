@@ -130,7 +130,7 @@ function toDisplayEdges(edges) {
                   <span
                     v-for="edge in type.edges"
                     :key="edge.id"
-                    class="inline-flex items-center rounded-lg border-gray-200 bg-gray-200 px-[2.5mm] font-mono text-report-body font-semibold text-muted"
+                    class="inline-flex items-center rounded-lg border-line bg-line px-[2.5mm] font-mono text-report-body font-semibold text-muted"
                   >
                     {{ edge.text }}
                   </span>

@@ -120,7 +120,7 @@ const categories = computed(() => {
               <span
                 v-for="(entry, index) in category.entries"
                 :key="`${category.key}-${index}`"
-                class="inline-flex items-center rounded-lg border-gray-200 bg-gray-200 px-[2.5mm] font-mono text-report-body font-semibold text-muted"
+                class="inline-flex items-center rounded-lg border-line bg-line px-[2.5mm] font-mono text-report-body font-semibold text-muted"
               >
                 {{ entry }}
               </span>

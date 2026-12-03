@@ -1,6 +1,8 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+import { palette } from "@/palette.js";
+
 //////////////////////////////////////////////////////////////////////////////////////////
 // MORENO PLOTS
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -199,19 +201,19 @@ const TRIANGLE_SIZE = 8;
 // colored stroke — blue for like, red for dislike, gray for neutral — over a
 // white fill. Like and dislike labels inherit the stroke color, while the
 // neutral label is darkened for legibility.
-const EGO_STROKE_COLOR = "#333333"; // dark gray, not the white fill below
-const EGO_FILL_COLOR = "#FFFFFF";
-const EGO_LABEL_COLOR = "#333333";
-const DISLIKE_STROKE_COLOR = "#FF0000";
-const DISLIKE_FILL_COLOR = "#FFFFFF";
-const REACHABLE_STROKE_COLOR = "#0000FF";
-const REACHABLE_FILL_COLOR = "#FFFFFF";
-const NEUTRAL_STROKE_COLOR = "#333333";
-const NEUTRAL_FILL_COLOR = "#FFFFFF";
-const NEUTRAL_LABEL_COLOR = "#333333";
+const EGO_STROKE_COLOR = palette.ink; // ink, not the canvas fill below
+const EGO_FILL_COLOR = palette.canvas;
+const EGO_LABEL_COLOR = palette.ink;
+const DISLIKE_STROKE_COLOR = palette.reject;
+const DISLIKE_FILL_COLOR = palette.canvas;
+const REACHABLE_STROKE_COLOR = palette.accent;
+const REACHABLE_FILL_COLOR = palette.canvas;
+const NEUTRAL_STROKE_COLOR = palette.ink;
+const NEUTRAL_FILL_COLOR = palette.canvas;
+const NEUTRAL_LABEL_COLOR = palette.ink;
 
 // Dashed boundary circles separating the concentric regions.
-const BOUNDARY_COLOR = "#333333";
+const BOUNDARY_COLOR = palette.ink;
 const BOUNDARY_STROKE_WIDTH = 1;
 const BOUNDARY_DASH = "4 4";
 
@@ -220,7 +222,7 @@ const BOUNDARY_DASH = "4 4";
 // names correspond one-to-one with the five rings in `buildMorenoEgoPlot`.
 const REGION_LABELS = ["0MU", "0HP", "1HP", "2HP+", "DTR"];
 const REGION_LABEL_FONT_SIZE = 13;
-const REGION_LABEL_COLOR = "#333333";
+const REGION_LABEL_COLOR = palette.ink;
 
 // Angular gap (in radians) reserved at the 12 o'clock position so the stacked
 // region labels never collide with a node. Nodes are distributed over the

@@ -20,6 +20,7 @@
   --text-report-title: 16pt;
   --text-report-display: 28pt;
 
+  /* Keep in step with `src/palette.js`. SVG plots cannot read these tokens. */
   --color-canvas: #ffffff;
   --color-ink: #333333;
   --color-muted: #5b5a63;
@@ -101,7 +102,7 @@
   }
 
   .card {
-    @apply space-y-3 rounded-lg border border-line bg-white p-6;
+    @apply space-y-3 rounded-lg border border-line bg-canvas p-6;
   }
 
   .btn {
@@ -114,7 +115,7 @@
   }
 
   .btn-solid {
-    @apply bg-ink text-white;
+    @apply bg-ink text-canvas;
   }
 
   .btn-solid:not(:disabled):hover {
@@ -126,11 +127,11 @@
   }
 
   .btn-outline:not(:disabled):hover {
-    @apply bg-ink text-white;
+    @apply bg-ink text-canvas;
   }
 
   .btn-red {
-    @apply bg-reject text-white;
+    @apply bg-reject text-canvas;
   }
 
   .btn-red:not(:disabled):hover {
@@ -160,7 +161,7 @@ body::-webkit-scrollbar {
 }
 
 blockquote p {
-  color: #666666;
+  color: var(--color-muted);
 }
 
 .prose {

@@ -32,7 +32,7 @@ defineProps({
 </script>
 
 <template>
-  <div class="relative overflow-hidden rounded-lg border border-line bg-white">
+  <div class="relative overflow-hidden rounded-lg border border-line bg-canvas">
     <div
       v-if="showAccent"
       class="absolute inset-x-0 top-0 h-0.5 bg-linear-to-r from-accent to-reject"

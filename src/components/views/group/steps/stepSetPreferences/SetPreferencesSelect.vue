@@ -153,7 +153,7 @@ defineExpose({ focus, isFocused });
       type="text"
       :name="searchName"
       autocomplete="off"
-      class="w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink transition-colors outline-none focus:border-accent"
+      class="w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink transition-colors outline-none focus:border-accent"
       placeholder="Cerca un nome…"
       :aria-label="`Cerca tra i membri per ${label}`"
       @keydown.left="onSearchArrow"

@@ -155,8 +155,8 @@ function submit() {
             class="inline-flex size-6 items-center justify-center rounded-full border text-micro font-semibold leading-none transition-all hover:opacity-80"
             :class="
               !dimmedNodes.has(node.id)
-                ? 'border-transparent bg-[#404040] text-white'
-                : 'border-[#d4d4d4] bg-white text-[#737373]'
+                ? 'border-transparent bg-ink text-canvas'
+                : 'border-line bg-canvas text-muted'
             "
             :title="node.id"
             :aria-pressed="!dimmedNodes.has(node.id)"

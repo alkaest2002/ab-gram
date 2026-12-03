@@ -92,7 +92,7 @@ function buildChip({ id, label, source }) {
               formatValue(chip.raw)
             }}</span>
           </span>
-          <span class="w-10 flex bg-gray-200 px-[2mm] py-[.8mm] rounded">
+          <span class="w-10 flex bg-line px-[2mm] py-[.8mm] rounded">
             <span class="flex grow justify-end items-center gap-1">
               <span class="font-mono text-report-body font-bold leading-none">{{
                 formatValue(chip.rank)

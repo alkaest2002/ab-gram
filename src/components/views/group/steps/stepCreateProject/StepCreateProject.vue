@@ -74,7 +74,7 @@ function startFromScratch(step) {
     </section>
 
     <section
-      class="rounded-lg border border-line bg-white text-muted p-5"
+      class="rounded-lg border border-line bg-canvas text-muted p-5"
       role="note"
       aria-label="Avviso"
     >

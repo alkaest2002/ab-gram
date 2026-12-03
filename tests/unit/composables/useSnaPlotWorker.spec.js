@@ -4,6 +4,7 @@
 import { afterEach, describe, it, expect, vi } from "vite-plus/test";
 import { createRenderer, defineComponent } from "vue";
 
+import { palette } from "@/palette.js";
 import { useSnaPlotWorker } from "@/composables/report/useSnaPlotWorker";
 
 const { createSnaPlotWorker } = vi.hoisted(() => ({
@@ -23,7 +24,7 @@ const makeWorker = () => ({
 
 const makePayload = () => ({
   members: [{ id: "a", name: "A", likes: [], dislikes: [] }],
-  accentColor: "#2563eb",
+  accentColor: palette.accent,
   typeOfSna: "likes",
   settings: { scalingRatio: 1, gravity: 1 },
 });
@@ -102,7 +103,7 @@ describe("useSnaPlotWorker", () => {
     expect(worker.postMessage).toHaveBeenCalledTimes(1);
 
     const [message] = worker.postMessage.mock.calls[0];
-    expect(message.accentColor).toBe("#2563eb");
+    expect(message.accentColor).toBe(palette.accent);
     expect(message.config).toEqual({
       typeOfPreference: "likes",
       settings: { scalingRatio: 1, gravity: 1 },

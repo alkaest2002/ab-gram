@@ -52,11 +52,11 @@ const visibleSections = computed(() => {
 
 <template>
   <ul>
-    <li v-for="section in visibleSections" :key="section.label" class="text-xs text-white">
+    <li v-for="section in visibleSections" :key="section.label" class="text-xs text-canvas">
       <RouterLink
         v-if="section.hash"
         :to="{ hash: section.hash }"
-        class="block rounded-xl px-2 py-1 hover:bg-white/10 focus-visible:bg-white/15 focus-visible:outline-white"
+        class="block rounded-xl px-2 py-1 hover:bg-canvas/10 focus-visible:bg-canvas/15 focus-visible:outline-canvas"
         @click="emit('select')"
       >
         {{ section.label }}
@@ -64,7 +64,7 @@ const visibleSections = computed(() => {
       <button
         v-else
         type="button"
-        class="flex w-full items-center justify-between rounded-xl px-2 py-1 hover:bg-white/10 focus-visible:bg-white/15 focus-visible:outline-white"
+        class="flex w-full items-center justify-between rounded-xl px-2 py-1 hover:bg-canvas/10 focus-visible:bg-canvas/15 focus-visible:outline-canvas"
         @click="emit('show-members')"
       >
         {{ section.label }} <span aria-hidden="true">›</span>

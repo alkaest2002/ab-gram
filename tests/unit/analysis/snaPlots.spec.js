@@ -11,6 +11,7 @@ vi.mock("graphology-layout-forceatlas2", () => ({
   default: { assign: () => {} },
 }));
 
+import { palette } from "@/palette.js";
 import { createSnaNetwork } from "@/analysis/sna/snaBase.js";
 import { getSnaPlot } from "@/analysis/sna/plots/snaPlots.js";
 
@@ -26,11 +27,11 @@ describe("getSnaPlot", () => {
     const members = [makeMember("a", ["b"]), makeMember("b", ["a"])];
     const likesNetwork = createSnaNetwork(members, "likes");
 
-    const plots = getSnaPlot(likesNetwork, "#0000FF");
+    const plots = getSnaPlot(likesNetwork, palette.accent);
 
     expect(plots).toHaveLength(1);
     expect(plots[0].typeOfPreference).toBe("likes");
-    expect(plots[0].accentColor).toBe("#0000FF");
+    expect(plots[0].accentColor).toBe(palette.accent);
     expect(plots[0].svg).toContain("<svg");
     expect(plots[0].svg).toContain("</svg>");
   });
@@ -39,11 +40,11 @@ describe("getSnaPlot", () => {
     const members = [makeMember("a", [], ["b"]), makeMember("b", [], ["a"])];
     const dislikesNetwork = createSnaNetwork(members, "dislikes");
 
-    const plots = getSnaPlot(dislikesNetwork, "#FF0000");
+    const plots = getSnaPlot(dislikesNetwork, palette.reject);
 
     expect(plots).toHaveLength(1);
     expect(plots[0].typeOfPreference).toBe("dislikes");
-    expect(plots[0].accentColor).toBe("#FF0000");
+    expect(plots[0].accentColor).toBe(palette.reject);
     expect(plots[0].svg).toContain("<svg");
     expect(plots[0].svg).toContain("</svg>");
   });
@@ -52,7 +53,7 @@ describe("getSnaPlot", () => {
     const members = [makeMember("a", ["b"]), makeMember("b", ["a"])];
     const likesNetwork = createSnaNetwork(members, "likes");
 
-    const plots = getSnaPlot(likesNetwork, "#0000FF");
+    const plots = getSnaPlot(likesNetwork, palette.accent);
     const svg = plots[0].svg;
 
     // Two members => two circles and two labels.
@@ -71,7 +72,7 @@ describe("getSnaPlot", () => {
     const members = [makeMember("a", ["b"]), makeMember("b", ["a"]), makeMember("c", ["a"])];
     const likesNetwork = createSnaNetwork(members, "likes");
 
-    const plots = getSnaPlot(likesNetwork, "#0000FF");
+    const plots = getSnaPlot(likesNetwork, palette.accent);
     const svg = plots[0].svg;
 
     // Every connected node has data-node on both its circle and text.
@@ -93,8 +94,8 @@ describe("getSnaPlot", () => {
     const members = [makeMember("a", ["b"], ["b"]), makeMember("b")];
     const markerIds = [];
     for (const [type, color] of [
-      ["likes", "#0000FF"],
-      ["dislikes", "#FF0000"],
+      ["likes", palette.accent],
+      ["dislikes", palette.reject],
     ]) {
       // A fresh module instance models each worker starting its own counter.
       vi.resetModules();
@@ -114,13 +115,13 @@ describe("getSnaPlot", () => {
     const members = [makeMember("a", ["b"]), makeMember("b")];
     const likesNetwork = createSnaNetwork(members, "likes");
 
-    const plots = getSnaPlot(likesNetwork, "#0000FF");
+    const plots = getSnaPlot(likesNetwork, palette.accent);
     const svg = plots[0].svg;
 
     // Two markers: one accent-colored, one transparent (dimmed edges are
     // hidden entirely, so the arrowhead must be invisible too).
     expect(svg.match(/<marker /g)).toHaveLength(2);
-    expect(svg).toContain("stroke='#0000FF'");
+    expect(svg).toContain(`stroke='${palette.accent}'`);
     expect(svg).toContain("stroke='transparent'");
   });
 });

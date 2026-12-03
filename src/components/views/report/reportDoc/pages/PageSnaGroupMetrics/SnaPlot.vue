@@ -186,7 +186,7 @@ function regenerateLayout(changes) {
           <span class="font-mono text-report-caption text-muted">{{ legend.mutual }}</span>
         </span>
         <span class="inline-flex items-center gap-[1.5mm]">
-          <span class="inline-block h-[2.5mm] w-[2.5mm] rounded-full bg-black"></span>
+          <span class="inline-block h-[2.5mm] w-[2.5mm] rounded-full bg-ink"></span>
           <span class="font-mono text-report-caption text-muted">Membro isolato</span>
         </span>
       </div>
@@ -242,14 +242,14 @@ function regenerateLayout(changes) {
    from white to ink. Edges are hidden here (`opacity: 0`); arrowheads are made
    transparent by swapping `marker-end` in that composable, not by this rule. */
 .plot-svg :deep(circle.is-dimmed) {
-  fill: #cecece;
-  stroke: #cecece;
+  fill: var(--color-line);
+  stroke: var(--color-line);
   stroke-width: 1;
 }
 .plot-svg :deep(line.is-dimmed) {
   opacity: 0;
 }
 .plot-svg :deep(text.is-dimmed) {
-  fill: #333;
+  fill: var(--color-ink);
 }
 </style>

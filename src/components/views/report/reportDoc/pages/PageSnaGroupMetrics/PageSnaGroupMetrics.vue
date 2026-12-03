@@ -5,6 +5,7 @@
 
 <script setup>
 // --- Imports ------------
+import { palette } from "@/palette.js";
 import BasePage from "../BasePage.vue";
 import SnaPlot from "./SnaPlot.vue";
 import SnaMetrics from "./SnaMetrics.vue";
@@ -31,16 +32,15 @@ const emit = defineEmits(["regenerate-sna-plot"]);
 // --- Stores -------------
 
 // --- State --------------
-// Per-type page details: the network plot is drawn with a hard-coded accent in
-// `analysisMain` (`#0000FF` for likes, `#FF0000` for dislikes), so the fallback
-// below only kicks in when the plot carries no accent of its own.
+// Per-type page details. The plot carries its own accent; the fallback
+// below only kicks in when it does not.
 const SNA_CONFIG = {
   likes: {
-    accentColor: "#2563eb",
+    accentColor: palette.accent,
     pageTitle: "Rete delle scelte",
   },
   dislikes: {
-    accentColor: "#dc2626",
+    accentColor: palette.reject,
     pageTitle: "Rete dei rifiuti",
   },
 };

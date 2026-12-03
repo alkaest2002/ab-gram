@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { describe, it, expect, vi } from "vite-plus/test";
+import { palette } from "@/palette.js";
 
 // Capture the ForceAtlas2 options so the forwarded settings can be asserted.
 const { forceAtlas2Assign } = vi.hoisted(() => ({ forceAtlas2Assign: vi.fn() }));
@@ -30,14 +31,14 @@ describe("snaPlotWorker", () => {
 
     handleMessage({
       members: [makeMember("a", ["b"]), makeMember("b", ["a"])],
-      accentColor: "#0000FF",
+      accentColor: palette.accent,
       config: { typeOfPreference: "likes" },
     });
 
     const [message] = postMessage.mock.calls[0];
     expect(message.svg).toContain("<svg");
     expect(message.svg).toContain("</svg>");
-    expect(message.svg).toContain("#0000FF");
+    expect(message.svg).toContain(palette.accent);
   });
 
   it("plots the configured preference type", async () => {
@@ -45,7 +46,7 @@ describe("snaPlotWorker", () => {
 
     handleMessage({
       members: [makeMember("a", [], ["b"]), makeMember("b", [], ["a"])],
-      accentColor: "#FF0000",
+      accentColor: palette.reject,
       config: { typeOfPreference: "dislikes" },
     });
 
@@ -59,7 +60,7 @@ describe("snaPlotWorker", () => {
 
     handleMessage({
       members: [makeMember("a", ["b"]), makeMember("b", [])],
-      accentColor: "#0000FF",
+      accentColor: palette.accent,
       config: {
         typeOfPreference: "likes",
         settings: { scalingRatio: 2, gravity: 0.5 },

@@ -80,7 +80,7 @@ function downloadReport() {
 
 <template>
   <nav
-    class="fixed inset-x-0 bottom-0 z-30 flex justify-center gap-1 px-6 pb-6 [--command-surface:#323232] print:hidden"
+    class="fixed inset-x-0 bottom-0 z-30 flex justify-center gap-1 px-6 pb-6 [--command-surface:var(--color-ink)] print:hidden"
     aria-label="Comandi del report"
   >
     <button
@@ -90,7 +90,7 @@ function downloadReport() {
       title="Torna al sociogramma"
       @click="goBack"
     >
-      <ArrowLeftIcon :size="'size-7'" :stroke-class="'stroke-white'" />
+      <ArrowLeftIcon :size="'size-7'" :stroke-class="'stroke-canvas'" />
     </button>
     <div ref="mapAnchor" class="relative flex" @keydown.esc="mapButton.focus()">
       <button
@@ -104,7 +104,7 @@ function downloadReport() {
         @click="reportMap.toggle"
       >
         <svg
-          class="size-7 text-white"
+          class="size-7 text-canvas"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -128,7 +128,7 @@ function downloadReport() {
       title="Genera PDF"
       @click="printReport"
     >
-      <span class="text-xs leading-none font-semibold tracking-wide text-white">PDF</span>
+      <span class="text-xs leading-none font-semibold tracking-wide text-canvas">PDF</span>
     </button>
     <button
       type="button"
@@ -137,7 +137,7 @@ function downloadReport() {
       title="Scarica JSON"
       @click="downloadReport"
     >
-      <span class="text-xs leading-none font-semibold tracking-wide text-white">JSON</span>
+      <span class="text-xs leading-none font-semibold tracking-wide text-canvas">JSON</span>
     </button>
   </nav>
 </template>

@@ -13,6 +13,7 @@ import {
 } from "./sna/metrics/snaMetrics.js";
 import { getSnaStructures } from "./sna/structures/snaStructures.js";
 import { getSnaPlot } from "./sna/plots/snaPlots.js";
+import { palette } from "@/palette.js";
 import { createSnaNetwork } from "./sna/snaBase.js";
 import { getMorenoEgoPlots } from "./moreno/plots/morenoPlots.js";
 
@@ -207,7 +208,7 @@ export const getGroupAnalysis = (members) => {
   const snaLikesIndividualLevelMetrics = snaIndividualLevel(snaLikesNetwork);
   // Rewrites each node's `x`/`y` on `snaLikesNetwork` (ForceAtlas2, in place)
   // before the plot and node info are read from it. The graph itself is not returned.
-  const snaLikesPlots = getSnaPlot(snaLikesNetwork, "#0000FF");
+  const snaLikesPlots = getSnaPlot(snaLikesNetwork, palette.accent);
 
   // Initialize SNA metrics for the dislikes network.
   /** @type {ReturnType<typeof snaGroupLevel> | Record<string, never>} */
@@ -228,7 +229,7 @@ export const getGroupAnalysis = (members) => {
     snaDislikesStructures = getSnaStructures(snaDislikesNetwork);
     snaDislikesIndividualLevelMetrics = snaIndividualLevel(snaDislikesNetwork);
     // Same in-place layout rewrite as the likes plot above.
-    snaDislikesPlots = getSnaPlot(snaDislikesNetwork, "#FF0000");
+    snaDislikesPlots = getSnaPlot(snaDislikesNetwork, palette.reject);
   }
 
   // Zip each graph's SNA scores with Moreno scores. Sources stay separate and

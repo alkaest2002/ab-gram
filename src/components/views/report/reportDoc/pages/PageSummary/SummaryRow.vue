@@ -66,7 +66,7 @@ defineProps({
         <span
           class="h-[2.2mm] w-[2.2mm] shrink-0 rounded-full"
           :class="[
-            metric.active ? 'bg-accent' : 'bg-gray-300',
+            metric.active ? 'bg-accent' : 'bg-line',
             { 'outline outline-accent outline-offset-1': metric.isFirst },
           ]"
         ></span>

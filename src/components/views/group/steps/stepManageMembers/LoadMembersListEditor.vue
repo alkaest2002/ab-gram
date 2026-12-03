@@ -103,7 +103,7 @@ function cancelEditing() {
 
 function inputClass(member) {
   return isEditing(member)
-    ? `w-full border border-line bg-white px-3 py-2 text-sm text-ink transition-colors focus:border-accent outline-none`
+    ? `w-full border border-line bg-canvas px-3 py-2 text-sm text-ink transition-colors focus:border-accent outline-none`
     : `w-full border border-transparent bg-transparent px-3 py-2 text-sm text-ink transition-colors outline-none`;
 }
 
@@ -204,7 +204,7 @@ function addMember() {
       <button
         v-if="hasAvailableIndices"
         type="button"
-        class="flex w-full items-center justify-center rounded-b-lg border-t border-line px-3 py-2 text-gray-600 transition-colors bg-ink/5 disabled:cursor-not-allowed disabled:opacity-40"
+        class="flex w-full items-center justify-center rounded-b-lg border-t border-line px-3 py-2 text-muted transition-colors bg-ink/5 disabled:cursor-not-allowed disabled:opacity-40"
         :disabled="!canAddMember"
         aria-label="Aggiungi membro"
         @click="addMember"
