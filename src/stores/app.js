@@ -9,7 +9,7 @@ import { defineStore } from "pinia";
  */
 export const useAppStore = defineStore("app", () => {
   /** Release version. Bump when the app is rebuilt for a new release. */
-  const initialVersion = "1.2.2";
+  const initialVersion = "1.2.4";
 
   /** @type {import("vue").Ref<string>} Version embedded in generated reports. */
   const version = ref(initialVersion);
