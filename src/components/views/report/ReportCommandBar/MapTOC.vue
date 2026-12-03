@@ -56,7 +56,7 @@ const visibleSections = computed(() => {
       <RouterLink
         v-if="section.hash"
         :to="{ hash: section.hash }"
-        class="block rounded-xl px-2 py-1 hover:bg-canvas/10 focus-visible:bg-canvas/15 focus-visible:outline-canvas"
+        class="block rounded-xl px-2 py-1 hover:bg-canvas/10 focus-visible:bg-canvas/15"
         @click="emit('select')"
       >
         {{ section.label }}
@@ -64,7 +64,7 @@ const visibleSections = computed(() => {
       <button
         v-else
         type="button"
-        class="flex w-full items-center justify-between rounded-xl px-2 py-1 hover:bg-canvas/10 focus-visible:bg-canvas/15 focus-visible:outline-canvas"
+        class="flex w-full items-center justify-between rounded-xl px-2 py-1 hover:bg-canvas/10 focus-visible:bg-canvas/15"
         @click="emit('show-members')"
       >
         {{ section.label }} <span aria-hidden="true">›</span>

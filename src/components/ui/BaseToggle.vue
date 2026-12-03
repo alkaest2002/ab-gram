@@ -90,7 +90,7 @@ const checked = computed({
 
     <span
       aria-hidden="true"
-      class="relative inline-flex shrink-0 rounded-full bg-line transition-colors after:absolute after:inset-s-0.5 after:top-1/2 after:-translate-y-1/2 after:rounded-full after:bg-canvas after:border after:border-muted/50 after:shadow-sm after:transition-transform peer-checked:bg-ink peer-checked:after:border-ink peer-checked:after:translate-x-full peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 rtl:peer-checked:after:-translate-x-full"
+      class="relative inline-flex shrink-0 rounded-full bg-line transition-colors after:absolute after:inset-s-0.5 after:top-1/2 after:-translate-y-1/2 after:rounded-full after:bg-canvas after:border after:border-muted/50 after:shadow-sm after:transition-transform peer-checked:bg-ink peer-checked:after:border-ink peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full"
       :class="sizeClasses[size]"
     ></span>
 

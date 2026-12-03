@@ -33,7 +33,7 @@ const emit = defineEmits(["select", "back"]);
 <template>
   <button
     type="button"
-    class="mb-1 rounded-xl px-2 py-1 text-xs text-canvas hover:bg-canvas/10 focus-visible:outline-canvas"
+    class="mb-1 rounded-xl px-2 py-1 text-xs text-canvas hover:bg-canvas/10"
     @click="emit('back')"
   >
     <span aria-hidden="true">‹</span> Indice del report
@@ -44,7 +44,7 @@ const emit = defineEmits(["select", "back"]);
         :to="{ hash: `#member${member.id}` }"
         :title="member.name"
         :aria-label="`Membro ${member.id}: ${member.name}`"
-        class="block rounded-lg bg-canvas/5 py-1.5 hover:bg-canvas/10 focus-visible:bg-canvas/15 focus-visible:outline-canvas"
+        class="block rounded-lg bg-canvas/5 py-1.5 hover:bg-canvas/10 focus-visible:bg-canvas/15"
         @click="emit('select')"
       >
         {{ member.id }}

@@ -39,7 +39,7 @@ defineEmits(["group-edit-member"]);
   <div class="card group relative min-w-0 space-y-4 p-5">
     <button
       type="button"
-      class="absolute top-4 right-4 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md bg-ink/5 px-2 font-mono text-micro font-medium text-muted transition-colors hover:bg-ink/10 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      class="absolute top-4 right-4 inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-md bg-ink/5 px-2 font-mono text-micro font-medium text-muted transition-colors hover:bg-ink/10 hover:text-ink"
       :aria-label="`Modifica le preferenze di ${member.name}`"
       @click="$emit('group-edit-member', member.id)"
     >

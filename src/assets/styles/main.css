@@ -82,8 +82,9 @@
     @apply text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent;
   }
 
+  :focus,
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    outline: none;
   }
 
   button,
