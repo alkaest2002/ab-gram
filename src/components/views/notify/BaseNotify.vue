@@ -49,7 +49,7 @@ onBeforeUnmount(() => {
       <WarningIcon size="size-18" :stroke-width="1.5" />
     </slot>
 
-    <div class="mt-3 space-y-3">
+    <div class="mt-1 space-y-3">
       <p class="eyebrow">
         Errore <span class="font-extrabold"><slot name="errorNumber">400</slot></span>
       </p>
