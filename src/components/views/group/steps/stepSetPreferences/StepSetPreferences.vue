@@ -204,14 +204,14 @@ function handleWindowKeydown(event) {
         </div>
 
         <SetPreferencesCarousel
-          :current-index="currentIndex"
           :current-member="currentMember"
+          :current-index="currentIndex"
           :members-count="members.length"
           :can-go-previous="carouselCanGoPreviousMember"
           :can-go-next="carouselCanGoNextMember"
+          class="mb-9"
           @carousel-previous="carouselGoPreviousMember"
           @carousel-next="carouselGoNextMember"
-          class="mb-9"
         />
 
         <!-- The subject's likes and dislikes. -->
@@ -224,8 +224,8 @@ function handleWindowKeydown(event) {
             v-model="currentLikes"
             :members="members"
             :no-preferences="currentNoLikes"
-            :opposing-ids="currentDislikes"
             :self-id="currentMember?.id"
+            :opposing-ids="currentDislikes"
           />
 
           <!-- Dislikes-->
@@ -236,8 +236,8 @@ function handleWindowKeydown(event) {
             v-model="currentDislikes"
             :members="members"
             :no-preferences="currentNoDislikes"
-            :opposing-ids="currentLikes"
             :self-id="currentMember?.id"
+            :opposing-ids="currentLikes"
           />
         </div>
 
@@ -264,14 +264,14 @@ function handleWindowKeydown(event) {
 
         <SetPreferencesCarousel
           v-show="membersCount > 8"
-          :current-index="currentIndex"
           :current-member="currentMember"
+          :current-index="currentIndex"
           :members-count="members.length"
           :can-go-previous="carouselCanGoPreviousMember"
           :can-go-next="carouselCanGoNextMember"
+          class="mt-9"
           @carousel-previous="carouselGoPreviousMember"
           @carousel-next="carouselGoNextMember"
-          class="mt-9"
         />
 
         <!-- Progress: percentage of members whose data has been collected. -->

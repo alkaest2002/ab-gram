@@ -123,8 +123,8 @@ function onFileReadError({ message }) {
   <StepsNavigation
     :enable-previous="true"
     :enable-next="hasImported"
-    :enable-archive="hasImported"
     :enable-restart="hasImported"
+    :enable-archive="hasImported"
     @group-navigation-previous="goToStep('createProject')"
     @group-navigation-next="goToStep('manageMembers')"
     @group-navigation-restart="restart"

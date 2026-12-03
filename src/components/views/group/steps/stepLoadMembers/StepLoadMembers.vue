@@ -97,8 +97,8 @@ function onFileReadError({ message }) {
     <div class="h-px w-full bg-line" aria-hidden="true"></div>
 
     <BaseTextFileReader
-      :max-line-length="maxMemberNameLength"
       :max-lines="maxMembersCount"
+      :max-line-length="maxMemberNameLength"
       @file-selected="onFileSelected"
       @file-read="onFileRead"
       @file-read-error="onFileReadError"
@@ -116,8 +116,8 @@ function onFileReadError({ message }) {
   <StepsNavigation
     :enable-previous="true"
     :enable-next="hasLoaded"
-    :enable-archive="hasLoaded"
     :enable-restart="hasLoaded"
+    :enable-archive="hasLoaded"
     @group-navigation-previous="goToStep('createProject')"
     @group-navigation-next="goToStep('manageMembers')"
     @group-navigation-restart="restart"

@@ -177,10 +177,10 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
         <SnaCustomizeEmphasisTab
           v-show="activeTab === 'emphasize'"
           :tab-hidden="activeTab !== 'emphasize'"
-          :sna-plot-emphasis-config="snaPlotConfig.emphasis"
           :sna-plot-is-regenerating="snaPlotIsRegenerating"
           :sna-plot-regeneration-error="snaPlotRegenerationError"
           :sna-plot-node-info="snaPlotNodeInfo"
+          :sna-plot-emphasis-config="snaPlotConfig.emphasis"
           @sna-plot-regenerate-emphasis="regenerateEmphasis"
           @sna-plot-close-modal="plotModal.close"
         />
@@ -189,9 +189,9 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
         <SnaCustomizeLayoutTab
           v-show="activeTab === 'layout'"
           :tab-hidden="activeTab !== 'layout'"
-          :sna-plot-layout-config="snaPlotConfig.layout"
           :sna-plot-is-regenerating="snaPlotIsRegenerating"
           :sna-plot-regeneration-error="snaPlotRegenerationError"
+          :sna-plot-layout-config="snaPlotConfig.layout"
           @sna-plot-regenerate-layout="regenerateLayout"
           @sna-plot-close-modal="plotModal.close"
         />

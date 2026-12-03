@@ -76,8 +76,8 @@ const canGoNext = computed(
   <StepsNavigation
     :enable-previous="true"
     :enable-next="canGoNext"
-    :enable-archive="canGoNext"
     :enable-restart="canGoNext"
+    :enable-archive="canGoNext"
     @group-navigation-previous="goToStep('createProject')"
     @group-navigation-next="goToStep('setPreferences')"
     @group-navigation-restart="restart"
