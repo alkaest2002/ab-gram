@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
-import { palette } from "@/palette.js";
+import { palette } from "@/utils/palette.js";
 
 //////////////////////////////////////////////////////////////////////////////////////////
 // MORENO PLOTS

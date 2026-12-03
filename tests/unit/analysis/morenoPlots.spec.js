@@ -3,7 +3,7 @@
 
 import { describe, it, expect, vi } from "vite-plus/test";
 
-import { palette } from "@/palette.js";
+import { palette } from "@/utils/palette.js";
 import { createSnaNetwork } from "@/analysis/sna/snaBase.js";
 import {
   buildMorenoEgoPlot,

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { describe, it, expect, vi } from "vite-plus/test";
-import { palette } from "@/palette.js";
+import { palette } from "@/utils/palette.js";
 
 // Capture the ForceAtlas2 options so the forwarded settings can be asserted.
 const { forceAtlas2Assign } = vi.hoisted(() => ({ forceAtlas2Assign: vi.fn() }));

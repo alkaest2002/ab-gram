@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import forceAtlas2 from "graphology-layout-forceatlas2";
-import { palette } from "@/palette.js";
+import { palette } from "@/utils/palette.js";
 
 //////////////////////////////////////////////////////////////////////////////////////////
 // CONFIGURATION

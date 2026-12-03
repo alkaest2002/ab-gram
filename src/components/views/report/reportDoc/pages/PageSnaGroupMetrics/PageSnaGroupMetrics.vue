@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { palette } from "@/palette.js";
+import { palette } from "@/utils/palette.js";
 import BasePage from "../BasePage.vue";
 import SnaPlot from "./SnaPlot.vue";
 import SnaMetrics from "./SnaMetrics.vue";

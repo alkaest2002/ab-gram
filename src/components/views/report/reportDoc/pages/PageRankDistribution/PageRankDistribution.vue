@@ -10,7 +10,7 @@ import { readMetricIndex, readRankScore } from "@/analysis/common/statsHelpers";
 import BasePage from "../BasePage.vue";
 import RankCircle from "./RankCircle.vue";
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
-import { palette } from "@/palette.js";
+import { palette } from "@/utils/palette.js";
 import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
 
 // --- Props --------------

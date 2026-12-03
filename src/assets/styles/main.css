@@ -20,7 +20,7 @@
   --text-report-title: 16pt;
   --text-report-display: 28pt;
 
-  /* Keep in step with `src/palette.js`. SVG plots cannot read these tokens. */
+  /* Keep in step with `src/utils/palette.js`. SVG plots cannot read these tokens. */
   --color-canvas: #ffffff;
   --color-ink: #333333;
   --color-muted: #5b5a63;

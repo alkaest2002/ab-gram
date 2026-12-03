@@ -13,7 +13,7 @@ import {
 } from "./sna/metrics/snaMetrics.js";
 import { getSnaStructures } from "./sna/structures/snaStructures.js";
 import { getSnaPlot } from "./sna/plots/snaPlots.js";
-import { palette } from "@/palette.js";
+import { palette } from "@/utils/palette.js";
 import { createSnaNetwork } from "./sna/snaBase.js";
 import { getMorenoEgoPlots } from "./moreno/plots/morenoPlots.js";
 

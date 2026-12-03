@@ -11,7 +11,7 @@ vi.mock("graphology-layout-forceatlas2", () => ({
   default: { assign: () => {} },
 }));
 
-import { palette } from "@/palette.js";
+import { palette } from "@/utils/palette.js";
 import { createSnaNetwork } from "@/analysis/sna/snaBase.js";
 import { getSnaPlot } from "@/analysis/sna/plots/snaPlots.js";
 

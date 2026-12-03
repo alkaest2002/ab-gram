@@ -4,7 +4,7 @@
 import { afterEach, describe, it, expect, vi } from "vite-plus/test";
 import { createRenderer, defineComponent } from "vue";
 
-import { palette } from "@/palette.js";
+import { palette } from "@/utils/palette.js";
 import { useSnaPlotWorker } from "@/composables/report/useSnaPlotWorker";
 
 const { createSnaPlotWorker } = vi.hoisted(() => ({

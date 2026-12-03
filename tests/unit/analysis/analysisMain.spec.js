@@ -16,7 +16,7 @@ vi.mock("@/analysis/sna/plots/snaPlots.js", () => ({
 }));
 
 import { getGroupAnalysis } from "@/analysis/analysisMain.js";
-import { palette } from "@/palette.js";
+import { palette } from "@/utils/palette.js";
 import { getHogwartsMembers } from "../../fixtures/hogwarts.js";
 
 const makeMember = (id, likes = [], dislikes = []) => ({
