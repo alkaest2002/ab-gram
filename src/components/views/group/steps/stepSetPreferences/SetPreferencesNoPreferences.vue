@@ -49,9 +49,9 @@ const checked = computed({
 // --- Lifecycle ----------
 
 // --- Methods ------------
-// The whole card is the cycle target, so Tab can accent its border rather
-// than the checkbox. Enter (and Space, when the card itself is focused)
-// toggles the checkbox inside.
+// The whole card is a cell of the arrow matrix, so the arrows accent its
+// border rather than the checkbox. Enter (and Space, when the card itself is
+// focused) toggles the checkbox inside.
 function focus() {
   cardEl.value?.focus();
 }

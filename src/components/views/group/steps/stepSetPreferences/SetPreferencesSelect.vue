@@ -14,12 +14,11 @@ import { useGroupPreferencesSelection } from "@/composables/groups/useGroupSelec
 
 // --- Props --------------
 const props = defineProps({
-  /** Human-readable heading shown above the search box. */
+  /** Heading used in the search field's accessibility label. */
   label: { type: String, required: true },
   /**
    * Which preference this control edits. Drives the checkbox tone ("likes"
-   * reads blue, "dislikes" reads red), the empty-state label, and the
-   * accessibility labels.
+   * reads blue, "dislikes" reads red) and the accessibility labels.
    */
   preferenceType: {
     type: String,
@@ -33,14 +32,6 @@ const props = defineProps({
   modelValue: { type: Array, default: () => [] },
   /** Members the user can pick from. The subject (`selfId`) is excluded. */
   members: { type: Array, default: () => [] },
-  /**
-   * Whether the subject declared they expressed no preference of this type.
-   * When true, the count label reads as "none" instead of the selection count.
-   */
-  noPreferences: {
-    type: Boolean,
-    required: true,
-  },
   /**
    * Id of the member these preferences belong to. That member is hidden from
    * the list, since a member cannot like or dislike themselves.
@@ -65,6 +56,7 @@ const emit = defineEmits(["update:modelValue"]);
 
 // Ref to input field
 const inputEl = useTemplateRef("input");
+const memberCheckEls = useTemplateRef("memberCheck");
 const searchName = useId();
 const memberListId = useId();
 
@@ -95,21 +87,6 @@ const opposing = computed(() => new Set(props.opposingIds));
 
 const hasMembers = computed(() => props.members.length > 0);
 const hasSelectableMembers = computed(() => selectableMembers.value.length > 0);
-
-const selectedCountLabel = computed(() => {
-  const count = selectedIds.value.length;
-  return props.preferenceType === "likes"
-    ? props.noPreferences
-      ? "Nessena scelta"
-      : count === 1
-        ? "1 selezionato"
-        : `${count} selezionati`
-    : props.noPreferences
-      ? "Nessun rifiuto"
-      : count === 1
-        ? "1 selezionato"
-        : `${count} selezionati`;
-});
 
 // --- Watchers -----------
 
@@ -152,16 +129,21 @@ function isFocused() {
   return document.activeElement === inputEl.value;
 }
 
-defineExpose({ focus, isFocused });
+// One cell per visible member, in list order, so the parent can place them on
+// the arrow-key matrix under this search field.
+function memberCells() {
+  return (memberCheckEls.value ?? []).map((element) => ({
+    focus: () => element?.focus(),
+    isFocused: () => document.activeElement === element,
+    available: !!element,
+  }));
+}
+
+defineExpose({ focus, isFocused, memberCells });
 </script>
 
 <template>
   <div class="space-y-3">
-    <div class="flex items-baseline justify-between gap-3">
-      <p class="eyebrow">{{ label }}</p>
-      <p class="font-mono text-xs text-muted">{{ selectedCountLabel }}</p>
-    </div>
-
     <input
       ref="input"
       v-model="query"
@@ -187,9 +169,10 @@ defineExpose({ focus, isFocused });
     >
       <li v-for="member in filteredMembers" :key="member.id">
         <label
-          class="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm transition-colors hover:bg-ink/5"
+          class="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm transition-colors hover:bg-ink/5 focus-within:bg-ink/5"
         >
           <input
+            ref="memberCheck"
             type="checkbox"
             :name="`${preferenceType}-${member.id}`"
             class="size-4 shrink-0"
@@ -197,6 +180,7 @@ defineExpose({ focus, isFocused });
             :checked="isChecked(member)"
             :aria-label="`${preferenceType === 'likes' ? 'Mi piace' : 'Non mi piace'} ${member.name}`"
             @change="toggle(member)"
+            @keydown.enter.prevent="toggle(member)"
           />
           <span class="truncate text-ink">{{ member.name }}</span>
           <span

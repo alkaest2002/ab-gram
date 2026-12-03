@@ -23,9 +23,8 @@ import { useGroupStore } from "@/stores/group";
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
 import StepsNavigation from "@/components/views/group/common/stepsNavigation.vue";
 import SetPreferencesCarousel from "@/components/views/group/steps/stepSetPreferences/SetPreferencesCarousel.vue";
-import SetPreferencesSelect from "@/components/views/group/steps/stepSetPreferences/SetPreferencesSelect.vue";
+import SetPreferencesColumn from "@/components/views/group/steps/stepSetPreferences/SetPreferencesColumn.vue";
 import SetPreferencesProgress from "@/components/views/group/steps/stepSetPreferences/SetPreferencesProgress.vue";
-import SetPreferencesNoPreferences from "@/components/views/group/steps/stepSetPreferences/SetPreferencesNoPreferences.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
@@ -48,10 +47,8 @@ const { members, membersCount, membersStatus } = storeToRefs(groupStore);
 const { updateMember } = groupStore;
 
 // --- State --------------
-const noLikesRef = useTemplateRef("noLikes");
-const noDislikesRef = useTemplateRef("noDislikes");
-const likesRef = useTemplateRef("likes");
-const dislikesRef = useTemplateRef("dislikes");
+const likesColumnRef = useTemplateRef("likes");
+const dislikesColumnRef = useTemplateRef("dislikes");
 
 // The member whose preferences are being collected. Preferences live directly
 // on each member in the store, so there is nothing to save or reload on move.
@@ -63,20 +60,10 @@ const { goToStep, restart } = useGroupNavigation(emit);
 // --- Computed -----------
 const currentMember = computed(() => members.value[currentIndex.value] ?? null);
 
-// Likes/dislikes and their "not expressed" flags are mutually exclusive: picking
-// at least one member clears the flag, ticking the flag clears the list.
-const currentLikes = writableMemberField("likes", [], (value) => {
-  if (value.length > 0) currentNoLikes.value = false;
-});
-const currentDislikes = writableMemberField("dislikes", [], (value) => {
-  if (value.length > 0) currentNoDislikes.value = false;
-});
-const currentNoLikes = writableMemberField("noLikes", false, (value) => {
-  if (value) currentLikes.value = [];
-});
-const currentNoDislikes = writableMemberField("noDislikes", false, (value) => {
-  if (value) currentDislikes.value = [];
-});
+const currentLikes = writableMemberField("likes", []);
+const currentDislikes = writableMemberField("dislikes", []);
+const currentNoLikes = writableMemberField("noLikes", false);
+const currentNoDislikes = writableMemberField("noDislikes", false);
 
 const isComplete = computed(() => isMemberComplete(currentMember.value));
 
@@ -104,19 +91,18 @@ watch(
 // Keyboard shortcuts live on `window` and must only be active while this step
 // is shown. The component is kept alive, so bind on activation and unbind on
 // deactivation/unmount to avoid leaking the listener onto other steps.
-onMounted(() => focusPreferenceAt(INITIAL_FOCUS_INDEX));
+onMounted(() => focusLikesSearch());
 onActivated(() => {
   window.addEventListener("keydown", handleWindowKeydown);
-  focusPreferenceAt(INITIAL_FOCUS_INDEX);
+  focusLikesSearch();
 });
 onDeactivated(() => window.removeEventListener("keydown", handleWindowKeydown));
 onBeforeUnmount(() => window.removeEventListener("keydown", handleWindowKeydown));
 
 // --- Methods ------------
 // Two-way binding to a field on the current member, falling back to an empty
-// value while there is no member to edit. `onSet`, if given, runs after the
-// store has been updated.
-function writableMemberField(field, fallback, onSet) {
+// value while there is no member to edit.
+function writableMemberField(field, fallback) {
   return computed({
     get: () => currentMember.value?.[field] ?? fallback,
     set: (value) => {
@@ -126,7 +112,6 @@ function writableMemberField(field, fallback, onSet) {
         key: field,
         value,
       });
-      onSet?.(value);
     },
   });
 }
@@ -134,51 +119,84 @@ function writableMemberField(field, fallback, onSet) {
 function carouselGoPreviousMember() {
   if (carouselCanGoPreviousMember.value) {
     currentIndex.value--;
-    focusPreferenceAt(INITIAL_FOCUS_INDEX);
+    focusLikesSearch();
   }
 }
 
 function carouselGoNextMember() {
   if (carouselCanGoNextMember.value) {
     currentIndex.value++;
-    focusPreferenceAt(INITIAL_FOCUS_INDEX);
+    focusLikesSearch();
   }
 }
 
-// Tab order is fixed by index, not by layout:
-//   0 no-likes card, 1 likes search, 2 dislikes search, 3 no-dislikes card.
-// Focus starts at 1. Tab steps forward, Shift+Tab steps backward, wrapping
-// around. Cards are skipped for a one-member group, where they are hidden.
-// Enter on a card toggles its checkbox. Left/right arrows move the carousel.
-const INITIAL_FOCUS_INDEX = 1;
+// Arrow keys move through a matrix, not a flat cycle. Columns are likes and
+// dislikes; rows are the "not expressed" card, the search field, then one row
+// per member in that list. Up/down stay in the column, left/right cross to the
+// same row of the other column (or the nearest row that exists there). Focus
+// starts on the likes search. A missing card is a hole and is skipped. Enter on
+// a card toggles its checkbox. Tab moves the carousel to the next member,
+// Shift+Tab to the previous one.
+const INITIAL_ROW = 1;
+const INITIAL_COLUMN = 0;
 
-function preferenceFields() {
-  return [noLikesRef.value, likesRef.value, dislikesRef.value, noDislikesRef.value];
+function preferenceMatrix() {
+  const likes = likesColumnRef.value?.cells() ?? [];
+  const dislikes = dislikesColumnRef.value?.cells() ?? [];
+  const rowCount = Math.max(likes.length, dislikes.length);
+  return Array.from({ length: rowCount }, (_, row) => [likes[row] ?? null, dislikes[row] ?? null]);
 }
 
-function isPreferenceFocusable(index) {
-  const field = preferenceFields()[index];
-  if (!field) return false;
-  if ((index === 0 || index === 3) && membersCount.value <= 1) return false;
-  return true;
+function focusedMatrixPosition(matrix) {
+  for (let row = 0; row < matrix.length; row++) {
+    for (let column = 0; column < matrix[row].length; column++) {
+      if (matrix[row][column]?.isFocused?.()) return { row, column };
+    }
+  }
+  return null;
 }
 
-function focusPreferenceAt(index) {
-  if (!isPreferenceFocusable(index)) return;
-  preferenceFields()[index]?.focus();
+function isAvailable(cell) {
+  return !!cell?.available;
 }
 
-function cyclePreferenceFocus(step) {
-  const fields = preferenceFields();
-  const focusedIndex = fields.findIndex((field) => field?.isFocused?.());
-  const start = focusedIndex === -1 ? INITIAL_FOCUS_INDEX : focusedIndex;
+function focusLikesSearch() {
+  likesColumnRef.value?.input.focus();
+}
 
-  for (let offset = 1; offset <= fields.length; offset++) {
-    const nextIndex = (((start + step * offset) % fields.length) + fields.length) % fields.length;
-    if (isPreferenceFocusable(nextIndex)) {
-      fields[nextIndex].focus();
+function movePreferenceFocus(direction) {
+  const matrix = preferenceMatrix();
+  if (matrix.length === 0) return;
+
+  const current = focusedMatrixPosition(matrix) ?? { row: INITIAL_ROW, column: INITIAL_COLUMN };
+  const delta = {
+    ArrowUp: [-1, 0],
+    ArrowDown: [1, 0],
+    ArrowLeft: [0, -1],
+    ArrowRight: [0, 1],
+  }[direction];
+  if (!delta) return;
+
+  const [dRow, dColumn] = delta;
+  let row = current.row + dRow;
+  const column = current.column + dColumn;
+
+  // Crossing columns: land on that row, or the nearest row above it that the
+  // other column actually has (its list may be shorter).
+  if (dColumn !== 0) {
+    if (column < 0 || column > 1) return;
+    if (row >= matrix.length) row = matrix.length - 1;
+    while (row >= 0 && !isAvailable(matrix[row][column])) row--;
+    matrix[row]?.[column]?.focus();
+    return;
+  }
+
+  while (row >= 0 && row < matrix.length) {
+    if (isAvailable(matrix[row][column])) {
+      matrix[row][column].focus();
       return;
     }
+    row += dRow;
   }
 }
 
@@ -186,17 +204,19 @@ function handleWindowKeydown(event) {
   switch (event.key) {
     case "Tab": {
       event.preventDefault();
-      cyclePreferenceFocus(event.shiftKey ? -1 : 1);
+      if (event.shiftKey) carouselGoPreviousMember();
+      else carouselGoNextMember();
       break;
     }
+    case "ArrowUp":
+    case "ArrowDown":
     case "ArrowLeft":
+    case "ArrowRight": {
+      if (event.altKey || event.ctrlKey || event.metaKey) break;
       event.preventDefault();
-      carouselGoPreviousMember();
+      movePreferenceFocus(event.key);
       break;
-    case "ArrowRight":
-      event.preventDefault();
-      carouselGoNextMember();
-      break;
+    }
   }
 }
 </script>
@@ -232,47 +252,28 @@ function handleWindowKeydown(event) {
           @carousel-next="carouselGoNextMember"
         />
 
-        <!-- Declared "not answered" states: unlock the carousel when the
-                     member has no likes/dislikes to record. -->
-        <div class="grid gap-6 md:grid-cols-2" v-show="membersCount > 1">
-          <SetPreferencesNoPreferences ref="noLikes" v-model="currentNoLikes" tone="likes">
-            <template #description> Spunta questa casella di controllo se:</template>
-            <template #checkboxLabel>
-              <span class="font-semibold text-muted">{{ currentMember?.name }}</span> non ha
-              espresso scelte.
-            </template>
-          </SetPreferencesNoPreferences>
-          <SetPreferencesNoPreferences ref="noDislikes" v-model="currentNoDislikes" tone="dislikes">
-            <template #description> Spunta questa casella di controllo: </template>
-            <template #checkboxLabel
-              ><span class="font-semibold text-muted">{{ currentMember?.name }}</span> non ha
-              espresso rifiuti.
-            </template>
-          </SetPreferencesNoPreferences>
-        </div>
-
-        <!-- The subject's likes and dislikes. -->
+        <!-- Each column pairs the count, the "not expressed" card, and the
+             search. The card is hidden for a one-member group. -->
         <div class="grid gap-6 md:grid-cols-2">
-          <!-- Likes -->
-          <SetPreferencesSelect
+          <SetPreferencesColumn
             ref="likes"
-            label="Scelte"
             preference-type="likes"
             v-model="currentLikes"
+            v-model:no-preferences="currentNoLikes"
             :members="members"
-            :no-preferences="currentNoLikes"
+            :member-name="currentMember?.name"
+            :show-no-preferences="membersCount > 1"
             :self-id="currentMember?.id"
             :opposing-ids="currentDislikes"
           />
-
-          <!-- Dislikes-->
-          <SetPreferencesSelect
+          <SetPreferencesColumn
             ref="dislikes"
-            label="Rifiuti"
             preference-type="dislikes"
             v-model="currentDislikes"
+            v-model:no-preferences="currentNoDislikes"
             :members="members"
-            :no-preferences="currentNoDislikes"
+            :member-name="currentMember?.name"
+            :show-no-preferences="membersCount > 1"
             :self-id="currentMember?.id"
             :opposing-ids="currentLikes"
           />

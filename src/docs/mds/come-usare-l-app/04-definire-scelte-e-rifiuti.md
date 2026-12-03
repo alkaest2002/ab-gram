@@ -14,14 +14,14 @@ combinare liberamente.
 ## 1 Scegliere il membro
 
 Un **carosello** ti presenta un membro alla volta, mostrandone il numero e il
-nome. Per spostarti usa le frecce:
+nome. Per spostarti usa i pulsanti del carosello, oppure la tastiera:
 
-- **‹** passa al membro precedente;
-- **›** passa al membro successivo.
+- **‹** e **Maiusc + Tab** passano al membro precedente;
+- **›** e **Tab** passano al membro successivo.
 
-La freccia _successiva_ si attiva solo quando il membro corrente è completo:
-devi aver indicato sia le scelte sia i rifiuti, oppure aver dichiarato che il
-membro non ne ha espressi.
+Il passaggio al membro _successivo_ si attiva solo quando il membro corrente è
+completo: devi aver indicato sia le scelte sia i rifiuti, oppure aver dichiarato
+che il membro non ne ha espressi.
 
 ## 2 Indicare scelte e rifiuti
 
@@ -41,21 +41,32 @@ gruppi piccoli.
 
 ### 2.2 Con la tastiera (consigliato)
 
-Senza staccare le mani dalla tastiera puoi svolgere l'intera compilazione:
+Senza staccare le mani dalla tastiera puoi svolgere l'intera compilazione.
+Il focus parte dal campo di ricerca delle scelte.
 
 1. **Cerca** il nome digitandone alcune lettere nel campo _Cerca un nome…_
    (puoi omettere lettere o cambiarne l’ordine, ma non aggiungerne di estranee).
 2. **Seleziona o deseleziona** il primo risultato premendo **Invio**
    (vedi [Selezionare con il tasto Invio](#55-selezionare-con-il-tasto-invio)).
-3. **Passa** dall’elenco delle scelte a quello dei rifiuti, e viceversa, con
-   **Tab**. Il focus resta sul campo di ricerca dell’elenco attivo.
-4. Se il membro non ha espresso scelte o rifiuti, premi **Ctrl + Invio** con il
-   campo di quell’elenco attivo: spunta o toglie la casella _Non ha espresso…_
-   corrispondente (vedi [Se un membro non ha espresso scelte o rifiuti](#23-se-un-membro-non-ha-espresso-scelte-o-rifiuti)).
-5. Quando il membro corrente è completo, usa le frecce **sinistra** e **destra**
-   per **passare al membro precedente o successivo**. Se il campo di ricerca
-   contiene ancora del testo, premi prima **Esc**: finché c’è del testo, le frecce
-   spostano il cursore nel campo invece del carosello.
+3. **Spostati** con le frecce, come su una griglia. Le colonne sono **scelte** e
+   **rifiuti**. In ciascuna, dall’alto, ci sono la casella
+   _Non ha espresso…_, il campo di ricerca e poi ogni nome dell’elenco.
+   - **Su** e **giù** restano nella stessa colonna. Una casella assente (un
+     gruppo di una sola persona non le mostra) viene saltata.
+   - **Sinistra** e **destra** passano all’altra colonna, sulla stessa riga. Se
+     quella riga non c’è, perché l’elenco è più corto, il focus va sulla riga
+     più vicina sopra.
+     Il bordo del campo attivo diventa accentato; il nome attivo si evidenzia.
+4. Se il membro non ha espresso scelte o rifiuti, porta il focus sulla casella
+   con la freccia **su** e premi **Invio** (o la **barra spaziatrice**): la
+   casella si spunta o si toglie
+   (vedi [Se un membro non ha espresso scelte o rifiuti](#23-se-un-membro-non-ha-espresso-scelte-o-rifiuti)).
+   Con un nome dell’elenco attivo, **Invio** o la **barra spaziatrice** lo
+   selezionano o deselezionano.
+5. Quando il membro corrente è completo, **Tab** passa al membro successivo e
+   **Maiusc + Tab** a quello precedente. Se il campo di ricerca contiene ancora
+   del testo, **sinistra** e **destra** spostano il cursore: premi prima
+   **Esc** per svuotarlo. **Su** e **giù** spostano comunque il focus.
 
 > **Consiglio:** dedica qualche minuto a provare la tastiera sul primo membro.
 > Dal secondo in poi il vantaggio in termini di velocità diventa evidente.
@@ -67,12 +78,11 @@ Spunta la casella corrispondente:
 - **Non ha espresso scelte**;
 - **Non ha espresso rifiuti**.
 
-Dalla tastiera, con il campo _Cerca un nome…_ di un elenco attivo, **Ctrl +
-Invio** spunta o toglie la casella di quell’elenco: il campo delle scelte agisce
-su _Non ha espresso scelte_, quello dei rifiuti su _Non ha espresso rifiuti_.
-Premi di nuovo la stessa combinazione per togliere la spunta. Vale solo il
-tasto **Ctrl** (su Mac è Control, non ⌘): **Invio** da solo continua a
-selezionare il primo nome dell’elenco.
+Dalla tastiera, dal campo di ricerca di quell’elenco premi la freccia **su** e
+poi **Invio** (o la **barra spaziatrice**) per spuntare o togliere la casella.
+**Sinistra** e **destra** passano all’altra casella. **Invio** nel campo
+_Cerca un nome…_ continua a selezionare il primo nome dell’elenco, e non agisce
+sulla casella.
 
 Ogni casella è alternativa al proprio elenco, non all’altra casella: selezionare una persona
 azzera automaticamente la casella "non ha espresso…", e spuntare la casella
@@ -82,8 +92,8 @@ svuota l'elenco.
 
 Puoi compilare la rilevazione limitandoti alle sole **scelte**, senza rifiuti:
 per ogni membro spunta **Non ha espresso rifiuti** e lascia vuoto l'elenco dei
-rifiuti. Dalla tastiera, passa al campo dei rifiuti con **Tab** e premi
-**Ctrl + Invio**.
+rifiuti. Dalla tastiera, dal campo dei rifiuti premi la freccia **su** per
+arrivare alla casella _Non ha espresso rifiuti_ e premi **Invio**.
 
 Il **report sarà meno informativo** sui legami sociometrici negativi: una rete dei
 rifiuti vuota non dimostra che nel gruppo non esistano potenziali tensioni.
@@ -198,9 +208,9 @@ Se la persona che vuoi indicare **non è il primo elemento** dell'elenco, contin
 ad aggiungere caratteri finché non lo diventa: più precisa è la ricerca, più sei
 certo di selezionare la persona giusta.
 
-**Ctrl + Invio** non seleziona un nome. Con il campo di ricerca attivo spunta o
-toglie la casella _Non ha espresso…_ di quell’elenco, e non sostituisce
-**Invio**.
+**Invio** nel campo di ricerca seleziona un nome e non agisce sulla casella
+_Non ha espresso…_. Per spuntarla, spostati sulla casella con le frecce e premi
+**Invio** lì.
 
 ### 5.6 Esempi rapidi
 
