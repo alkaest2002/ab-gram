@@ -110,6 +110,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
       v-if="plotModal.isOpen.value"
       class="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 print:hidden"
       @click.self="plotModal.close"
+      role="dialog"
     >
       <div
         class="relative flex h-90 w-full max-w-lg flex-col overflow-hidden rounded-xl border border-line bg-canvas p-6 shadow-xl"
@@ -177,6 +178,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
           v-show="activeTab === 'emphasize'"
           :sna-plot-emphasis-config="snaPlotConfig.emphasis"
           :sna-plot-is-regenerating="snaPlotIsRegenerating"
+          :sna-plot-regeneration-error="snaPlotRegenerationError"
           :sna-plot-node-info="snaPlotNodeInfo"
           @sna-plot-regenerate-emphasis="regenerateEmphasis"
           @sna-plot-close-modal="plotModal.close"

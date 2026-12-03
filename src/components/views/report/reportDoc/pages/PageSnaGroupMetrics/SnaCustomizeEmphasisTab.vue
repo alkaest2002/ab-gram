@@ -16,6 +16,7 @@ import BaseToggle from "@/components/ui/BaseToggle.vue";
 const props = defineProps({
   // Whether a regeneration is running: disables the emphasis controls.
   snaPlotIsRegenerating: { type: Boolean, default: false },
+  snaPlotRegenerationError: { type: String, default: "" },
   // Per-node metadata for the clickable node circles.
   snaPlotNodeInfo: { type: Array, default: () => [] },
   // Current emphasis filter, owned by the parent.
@@ -102,14 +103,20 @@ function toggleNode(id) {
 function submit() {
   emit("sna-plot-regenerate-emphasis", cloneEmphasisFilter(draftEmphasis));
 }
+
+function handleClose() {
+  emit("sna-plot-close-modal");
+}
 </script>
 
 <template>
-  <div
+  <form
     id="sna-tab-panel-emphasize"
     role="tabpanel"
     aria-labelledby="sna-tab-button-emphasize"
     class="mt-5 flex min-h-0 flex-1 flex-col"
+    autocomplete="off"
+    @submit.prevent="submit"
   >
     <div class="min-h-0 flex-1 overflow-y-auto">
       <fieldset class="space-y-4" :disabled="snaPlotIsRegenerating">
@@ -146,7 +153,7 @@ function submit() {
           />
         </div>
 
-        <!-- (c) Clickable node circles ───────────────────────────── -->
+        <!-- (c) Clickable node circles ─────────────────────── -->
         <div class="flex flex-wrap gap-2">
           <button
             v-for="node in snaPlotNodeInfo"
@@ -166,19 +173,20 @@ function submit() {
           </button>
         </div>
       </fieldset>
+      <p v-if="snaPlotRegenerationError" class="mt-2 text-xs text-reject">
+        {{ snaPlotRegenerationError }}
+      </p>
     </div>
 
     <div class="flex shrink-0 gap-3 pt-5">
       <BaseClickButton
         class="flex-1 px-3 py-1 text-xs"
-        button-variant="outline"
-        @click="emit('sna-plot-close-modal')"
       >
         Annulla
       </BaseClickButton>
-      <BaseClickButton class="flex-1 px-3 py-1 text-xs" button-variant="solid" @click="submit">
+      <BaseClickButton class="flex-1 px-3 py-1 text-xs" type="submit" buttonVariant="solid">
         Mostra grafico
       </BaseClickButton>
     </div>
-  </div>
+  </form>
 </template>
