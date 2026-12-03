@@ -30,10 +30,9 @@ import BaseNotify from "@/components/views/notify/BaseNotify.vue";
 
 <template>
   <BaseNotify to="/group" replace>
+    <template #errorNumber>499</template>
     <template #title> Generazione interrotta </template>
-    <template #text>
-      I dati inseriti non sono andati persi. Puoi tornare all'app e riprovare quando vuoi.
-    </template>
+    <template #text> I dati inseriti non sono andati persi. Riprova quando vuoi. </template>
     <template #buttonLabel> Torna all'app </template>
   </BaseNotify>
 </template>

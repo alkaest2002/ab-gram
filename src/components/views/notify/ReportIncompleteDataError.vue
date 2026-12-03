@@ -30,10 +30,9 @@ import BaseNotify from "@/components/views/notify/BaseNotify.vue";
 
 <template>
   <BaseNotify to="/group" replace>
-    <template #title> Dati incompleti </template>
-    <template #text>
-      Completa l'inserimento dei dati del gruppo prima di generare il report.
-    </template>
+    <template #errorNumber>422</template>
+    <template #title> Dati incompleti. </template>
+    <template #text> Completa i dati del gruppo prima di generare il report. </template>
     <template #buttonLabel> Torna all'app </template>
   </BaseNotify>
 </template>

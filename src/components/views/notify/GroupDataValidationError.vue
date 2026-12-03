@@ -36,6 +36,7 @@ function downloadErrors(errors) {
 
 <template>
   <BaseNotify to="/docs">
+    <template #errorNumber>422</template>
     <template #title> Errore di validazione </template>
     <template #text="{ notifyData }">
       Controlla che i dati rispettino i requisiti e i vincoli richiesti, poi riprova.

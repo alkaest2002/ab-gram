@@ -30,8 +30,9 @@ import BaseNotify from "@/components/views/notify/BaseNotify.vue";
 
 <template>
   <BaseNotify to="/">
+    <template #errorNumber>404</template>
     <template #title> Pagina non trovata </template>
-    <template #text> L'indirizzo richiesto non esiste o è stato spostato. </template>
+    <template #text> La pagina richiesta non esiste o è stato spostata. </template>
     <template #buttonLabel> Torna alla home </template>
   </BaseNotify>
 </template>

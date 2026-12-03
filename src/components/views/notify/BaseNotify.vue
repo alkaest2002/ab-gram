@@ -50,7 +50,9 @@ onBeforeUnmount(() => {
     </slot>
 
     <div class="mt-3 space-y-3">
-      <p class="eyebrow">Errore</p>
+      <p class="eyebrow">
+        Errore <span class="font-extrabold"><slot name="errorNumber">400</slot></span>
+      </p>
       <h1>
         <slot name="title"> Ops! Qualcosa è andato storto </slot>
       </h1>
