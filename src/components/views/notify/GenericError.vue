@@ -31,7 +31,7 @@ import BaseNotify from "@/components/views/notify/BaseNotify.vue";
 <template>
   <BaseNotify to="/">
     <template #errorNumber>400</template>
-    <template #title> Si è verificato un imprevisto. </template>
+    <template #title> Si è verificato un imprevisto </template>
     <template #buttonLabel> Torna alla home </template>
   </BaseNotify>
 </template>

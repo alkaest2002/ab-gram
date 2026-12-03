@@ -31,7 +31,7 @@ import BaseNotify from "@/components/views/notify/BaseNotify.vue";
 <template>
   <BaseNotify to="/group" replace>
     <template #errorNumber>409</template>
-    <template #title> Impossibile generare il report. </template>
+    <template #title> Impossibile generare il report </template>
     <template #buttonLabel> Torna all'app </template>
   </BaseNotify>
 </template>
