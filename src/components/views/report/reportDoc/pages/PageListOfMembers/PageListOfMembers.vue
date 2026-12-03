@@ -48,14 +48,14 @@ const columns = useColumns(members);
             <li
               v-for="member in column"
               :key="member.id"
-              class="flex items-center gap-x-2.5 py-[1pt]"
+              class="flex items-center gap-x-2.5 py-[1mm]"
             >
               <span
                 class="inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded-md border border-ink px-1.5 font-mono text-report-label font-semibold text-ink"
               >
                 {{ member.id }}
               </span>
-              <span class="min-w-0 truncate text-ink">{{ member.name }}</span>
+              <span class="min-w-0 truncate text-ink text-report-label">{{ member.name }}</span>
             </li>
           </ul>
         </div>
