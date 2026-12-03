@@ -140,7 +140,7 @@
   }
 
   .eyebrow {
-    @apply font-mono text-xs font-medium tracking-widest text-muted uppercase;
+    @apply font-mono text-xs font-medium tracking-wide text-muted uppercase;
   }
 }
 
