@@ -123,9 +123,8 @@ function onSearchArrow(event) {
 }
 
 function onSearchEnter(event) {
-  // Let the IME confirm the text without selecting a member. Ctrl+Enter is the
-  // parent's shortcut for the matching "not expressed" checkbox.
-  if (event.isComposing || event.ctrlKey) return;
+  // Let the IME confirm the text without selecting a member.
+  if (event.isComposing) return;
 
   event.preventDefault();
   toggleFiltered();

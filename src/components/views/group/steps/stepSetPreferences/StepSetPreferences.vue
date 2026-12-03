@@ -48,6 +48,8 @@ const { members, membersCount, membersStatus } = storeToRefs(groupStore);
 const { updateMember } = groupStore;
 
 // --- State --------------
+const noLikesRef = useTemplateRef("noLikes");
+const noDislikesRef = useTemplateRef("noDislikes");
 const likesRef = useTemplateRef("likes");
 const dislikesRef = useTemplateRef("dislikes");
 
@@ -102,10 +104,10 @@ watch(
 // Keyboard shortcuts live on `window` and must only be active while this step
 // is shown. The component is kept alive, so bind on activation and unbind on
 // deactivation/unmount to avoid leaking the listener onto other steps.
-onMounted(() => likesRef.value?.focus());
+onMounted(() => focusPreferenceAt(INITIAL_FOCUS_INDEX));
 onActivated(() => {
   window.addEventListener("keydown", handleWindowKeydown);
-  likesRef.value?.focus();
+  focusPreferenceAt(INITIAL_FOCUS_INDEX);
 });
 onDeactivated(() => window.removeEventListener("keydown", handleWindowKeydown));
 onBeforeUnmount(() => window.removeEventListener("keydown", handleWindowKeydown));
@@ -132,44 +134,59 @@ function writableMemberField(field, fallback, onSet) {
 function carouselGoPreviousMember() {
   if (carouselCanGoPreviousMember.value) {
     currentIndex.value--;
-    likesRef.value?.focus();
+    focusPreferenceAt(INITIAL_FOCUS_INDEX);
   }
 }
 
 function carouselGoNextMember() {
   if (carouselCanGoNextMember.value) {
     currentIndex.value++;
-    likesRef.value?.focus();
+    focusPreferenceAt(INITIAL_FOCUS_INDEX);
   }
 }
 
-// Global keyboard shortcuts: Tab cycles focus between the two preference
-// search fields, Ctrl+Enter toggles the matching "not expressed" flag, and the
-// left/right arrows move the carousel between members. Plain Enter/Escape stay
-// with the focused search field.
+// Tab order is fixed by index, not by layout:
+//   0 no-likes card, 1 likes search, 2 dislikes search, 3 no-dislikes card.
+// Focus starts at 1. Tab steps forward, Shift+Tab steps backward, wrapping
+// around. Cards are skipped for a one-member group, where they are hidden.
+// Enter on a card toggles its checkbox. Left/right arrows move the carousel.
+const INITIAL_FOCUS_INDEX = 1;
+
+function preferenceFields() {
+  return [noLikesRef.value, likesRef.value, dislikesRef.value, noDislikesRef.value];
+}
+
+function isPreferenceFocusable(index) {
+  const field = preferenceFields()[index];
+  if (!field) return false;
+  if ((index === 0 || index === 3) && membersCount.value <= 1) return false;
+  return true;
+}
+
+function focusPreferenceAt(index) {
+  if (!isPreferenceFocusable(index)) return;
+  preferenceFields()[index]?.focus();
+}
+
+function cyclePreferenceFocus(step) {
+  const fields = preferenceFields();
+  const focusedIndex = fields.findIndex((field) => field?.isFocused?.());
+  const start = focusedIndex === -1 ? INITIAL_FOCUS_INDEX : focusedIndex;
+
+  for (let offset = 1; offset <= fields.length; offset++) {
+    const nextIndex = (((start + step * offset) % fields.length) + fields.length) % fields.length;
+    if (isPreferenceFocusable(nextIndex)) {
+      fields[nextIndex].focus();
+      return;
+    }
+  }
+}
+
 function handleWindowKeydown(event) {
   switch (event.key) {
     case "Tab": {
       event.preventDefault();
-      const nextSelect = likesRef.value?.isFocused() ? dislikesRef.value : likesRef.value;
-      nextSelect?.focus();
-      break;
-    }
-    case "Enter": {
-      // Only the modifier combo, and only while a preference search field is
-      // focused. The matching checkbox is hidden for a one-member group.
-      if (!event.ctrlKey || event.altKey || event.shiftKey || event.metaKey || event.isComposing) {
-        break;
-      }
-      if (membersCount.value <= 1) break;
-
-      const likesFocused = likesRef.value?.isFocused();
-      const dislikesFocused = dislikesRef.value?.isFocused();
-      if (!likesFocused && !dislikesFocused) break;
-
-      event.preventDefault();
-      if (likesFocused) currentNoLikes.value = !currentNoLikes.value;
-      else currentNoDislikes.value = !currentNoDislikes.value;
+      cyclePreferenceFocus(event.shiftKey ? -1 : 1);
       break;
     }
     case "ArrowLeft":
@@ -218,21 +235,19 @@ function handleWindowKeydown(event) {
         <!-- Declared "not answered" states: unlock the carousel when the
                      member has no likes/dislikes to record. -->
         <div class="grid gap-6 md:grid-cols-2" v-show="membersCount > 1">
-          <SetPreferencesNoPreferences v-model="currentNoLikes" tone="likes">
-            <template #description>
-              Se
-              <strong>{{ currentMember?.name }}</strong>
-              non ha espresso scelte, spunta questa casella di controllo.
+          <SetPreferencesNoPreferences ref="noLikes" v-model="currentNoLikes" tone="likes">
+            <template #description> Spunta questa casella di controllo se:</template>
+            <template #checkboxLabel>
+              <span class="font-semibold text-muted">{{ currentMember?.name }}</span> non ha
+              espresso scelte.
             </template>
-            <template #checkboxLabel> Non ha espresso scelte. </template>
           </SetPreferencesNoPreferences>
-          <SetPreferencesNoPreferences v-model="currentNoDislikes" tone="dislikes">
-            <template #description>
-              Se
-              <strong>{{ currentMember?.name }}</strong>
-              non ha espresso rifiuti, spunta questa casella di controllo.
+          <SetPreferencesNoPreferences ref="noDislikes" v-model="currentNoDislikes" tone="dislikes">
+            <template #description> Spunta questa casella di controllo: </template>
+            <template #checkboxLabel
+              ><span class="font-semibold text-muted">{{ currentMember?.name }}</span> non ha
+              espresso rifiuti.
             </template>
-            <template #checkboxLabel> Non ha espresso rifiuti. </template>
           </SetPreferencesNoPreferences>
         </div>
 
