@@ -75,6 +75,21 @@ const carouselCanGoNextMember = computed(
   () => isComplete.value && currentIndex.value < members.value.length - 1,
 );
 
+// Arrow keys move through a fixed 2×2 grid, not the member lists:
+//   [no-likes card,    no-dislikes card]
+//   [likes search,     dislikes search]
+// Up/down stay in the column, left/right cross to the same row. A hidden card
+// is a hole and is skipped. Enter on a card toggles its checkbox. Tab moves the
+// carousel to the next member, Shift+Tab to the previous one.
+const preferenceGrid = computed(() => {
+  const likes = likesColumnRef.value;
+  const dislikes = dislikesColumnRef.value;
+  return [
+    [likes?.none, dislikes?.none],
+    [likes?.input, dislikes?.input],
+  ];
+});
+
 // --- Watchers -----------
 // When arriving from the report summary, `targetMemberId` identifies the member
 // to edit. Point the carousel at it; ids that match no member are ignored.
@@ -130,74 +145,33 @@ function carouselGoNextMember() {
   }
 }
 
-// Arrow keys move through a matrix, not a flat cycle. Columns are likes and
-// dislikes; rows are the "not expressed" card, the search field, then one row
-// per member in that list. Up/down stay in the column, left/right cross to the
-// same row of the other column (or the nearest row that exists there). Focus
-// starts on the likes search. A missing card is a hole and is skipped. Enter on
-// a card toggles its checkbox. Tab moves the carousel to the next member,
-// Shift+Tab to the previous one.
-const INITIAL_ROW = 1;
-const INITIAL_COLUMN = 0;
-
-function preferenceMatrix() {
-  const likes = likesColumnRef.value?.cells() ?? [];
-  const dislikes = dislikesColumnRef.value?.cells() ?? [];
-  const rowCount = Math.max(likes.length, dislikes.length);
-  return Array.from({ length: rowCount }, (_, row) => [likes[row] ?? null, dislikes[row] ?? null]);
-}
-
-function focusedMatrixPosition(matrix) {
-  for (let row = 0; row < matrix.length; row++) {
-    for (let column = 0; column < matrix[row].length; column++) {
-      if (matrix[row][column]?.isFocused?.()) return { row, column };
-    }
-  }
-  return null;
-}
-
-function isAvailable(cell) {
-  return !!cell?.available;
-}
-
 function focusLikesSearch() {
   likesColumnRef.value?.input.focus();
 }
 
 function movePreferenceFocus(direction) {
-  const matrix = preferenceMatrix();
-  if (matrix.length === 0) return;
-
-  const current = focusedMatrixPosition(matrix) ?? { row: INITIAL_ROW, column: INITIAL_COLUMN };
-  const delta = {
-    ArrowUp: [-1, 0],
-    ArrowDown: [1, 0],
-    ArrowLeft: [0, -1],
-    ArrowRight: [0, 1],
-  }[direction];
-  if (!delta) return;
-
-  const [dRow, dColumn] = delta;
-  let row = current.row + dRow;
-  const column = current.column + dColumn;
-
-  // Crossing columns: land on that row, or the nearest row above it that the
-  // other column actually has (its list may be shorter).
-  if (dColumn !== 0) {
-    if (column < 0 || column > 1) return;
-    if (row >= matrix.length) row = matrix.length - 1;
-    while (row >= 0 && !isAvailable(matrix[row][column])) row--;
-    matrix[row]?.[column]?.focus();
-    return;
-  }
-
-  while (row >= 0 && row < matrix.length) {
-    if (isAvailable(matrix[row][column])) {
-      matrix[row][column].focus();
-      return;
+  const grid = preferenceGrid.value;
+  // Nothing focused yet: start from the likes search, row 1 column 0.
+  let row = 1;
+  let column = 0;
+  grid.forEach((cells, rowIndex) => {
+    const columnIndex = cells.findIndex((cell) => cell?.isFocused?.());
+    if (columnIndex !== -1) {
+      row = rowIndex;
+      column = columnIndex;
     }
-    row += dRow;
-  }
+  });
+
+  // One step: up/down change the row, left/right the column.
+  const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+  const [dRow, dColumn] = step[direction];
+  row += dRow;
+  column += dColumn;
+
+  // A hidden "not expressed" card is skipped, so up/down lands on the search.
+  // Off the grid (past a corner) `grid[row]` is missing and focus stays put.
+  if (grid[row]?.[column] && !grid[row][column].available) row += dRow;
+  grid[row]?.[column]?.focus();
 }
 
 function handleWindowKeydown(event) {

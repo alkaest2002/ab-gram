@@ -56,7 +56,6 @@ const emit = defineEmits(["update:modelValue"]);
 
 // Ref to input field
 const inputEl = useTemplateRef("input");
-const memberCheckEls = useTemplateRef("memberCheck");
 const searchName = useId();
 const memberListId = useId();
 
@@ -129,17 +128,7 @@ function isFocused() {
   return document.activeElement === inputEl.value;
 }
 
-// One cell per visible member, in list order, so the parent can place them on
-// the arrow-key matrix under this search field.
-function memberCells() {
-  return (memberCheckEls.value ?? []).map((element) => ({
-    focus: () => element?.focus(),
-    isFocused: () => document.activeElement === element,
-    available: !!element,
-  }));
-}
-
-defineExpose({ focus, isFocused, memberCells });
+defineExpose({ focus, isFocused });
 </script>
 
 <template>
@@ -169,10 +158,9 @@ defineExpose({ focus, isFocused, memberCells });
     >
       <li v-for="member in filteredMembers" :key="member.id">
         <label
-          class="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm transition-colors hover:bg-ink/5 focus-within:bg-ink/5"
+          class="flex cursor-pointer items-center gap-3 px-3 py-2 text-sm transition-colors hover:bg-ink/5"
         >
           <input
-            ref="memberCheck"
             type="checkbox"
             :name="`${preferenceType}-${member.id}`"
             class="size-4 shrink-0"
@@ -180,7 +168,6 @@ defineExpose({ focus, isFocused, memberCells });
             :checked="isChecked(member)"
             :aria-label="`${preferenceType === 'likes' ? 'Mi piace' : 'Non mi piace'} ${member.name}`"
             @change="toggle(member)"
-            @keydown.enter.prevent="toggle(member)"
           />
           <span class="truncate text-ink">{{ member.name }}</span>
           <span

@@ -109,18 +109,7 @@ const input = {
 // --- Lifecycle ----------
 
 // --- Methods ------------
-// Column of the arrow matrix: the "not expressed" card, the search field,
-// then one row per member shown in the list. A hidden card is a hole, so the
-// other rows stay aligned with the opposite column.
-function cells() {
-  return [
-    none.available ? none : null,
-    input.available ? input : null,
-    ...(inputRef.value?.memberCells() ?? []),
-  ];
-}
-
-defineExpose({ none, input, cells });
+defineExpose({ none, input });
 </script>
 
 <template>

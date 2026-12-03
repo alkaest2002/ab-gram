@@ -48,21 +48,21 @@ Il focus parte dal campo di ricerca delle scelte.
    (puoi omettere lettere o cambiarne l’ordine, ma non aggiungerne di estranee).
 2. **Seleziona o deseleziona** il primo risultato premendo **Invio**
    (vedi [Selezionare con il tasto Invio](#55-selezionare-con-il-tasto-invio)).
-3. **Spostati** con le frecce, come su una griglia. Le colonne sono **scelte** e
-   **rifiuti**. In ciascuna, dall’alto, ci sono la casella
-   _Non ha espresso…_, il campo di ricerca e poi ogni nome dell’elenco.
-   - **Su** e **giù** restano nella stessa colonna. Una casella assente (un
-     gruppo di una sola persona non le mostra) viene saltata.
-   - **Sinistra** e **destra** passano all’altra colonna, sulla stessa riga. Se
-     quella riga non c’è, perché l’elenco è più corto, il focus va sulla riga
-     più vicina sopra.
-     Il bordo del campo attivo diventa accentato; il nome attivo si evidenzia.
+3. **Spostati** con le frecce tra quattro campi, come su una griglia di due
+   colonne. Le colonne sono **scelte** e **rifiuti**. In ciascuna, dall’alto, ci
+   sono la casella _Non ha espresso…_ e il campo di ricerca. Gli elenchi dei
+   nomi non fanno parte della griglia: un nome si indica con la ricerca e
+   **Invio**, oppure con il mouse.
+   - **Su** e **giù** restano nella stessa colonna, tra la casella e il campo.
+     Una casella assente (un gruppo di una sola persona non le mostra) viene
+     saltata.
+   - **Sinistra** e **destra** passano all’altra colonna, sulla stessa riga:
+     da una casella all’altra, o da un campo di ricerca all’altro.
+     Il bordo del campo attivo diventa accentato.
 4. Se il membro non ha espresso scelte o rifiuti, porta il focus sulla casella
    con la freccia **su** e premi **Invio** (o la **barra spaziatrice**): la
    casella si spunta o si toglie
    (vedi [Se un membro non ha espresso scelte o rifiuti](#23-se-un-membro-non-ha-espresso-scelte-o-rifiuti)).
-   Con un nome dell’elenco attivo, **Invio** o la **barra spaziatrice** lo
-   selezionano o deselezionano.
 5. Quando il membro corrente è completo, **Tab** passa al membro successivo e
    **Maiusc + Tab** a quello precedente. Se il campo di ricerca contiene ancora
    del testo, **sinistra** e **destra** spostano il cursore: premi prima
