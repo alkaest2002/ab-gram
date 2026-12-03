@@ -42,11 +42,14 @@ import PrivacySidebar from "@/components/views/privacy/PrivacySidebar.vue";
         aggiornamento: <time datetime="2026-11-20">20 novembre 2026</time>.
       </p>
       <p>
-        <span class="font-semibold">In breve</span>: i dati dei tuoi progetti vengono elaborati nel
-        browser e non sono inviati al gestore. La visita al sito comporta comunque il trattamento di
-        alcuni dati tecnici da parte di Cloudflare e, nella documentazione, di jsDelivr. Se scrivi
-        un'email, accedi alla community o fai una donazione, vengono utilizzati anche i dati
-        necessari a queste attività, come spiegato di seguito.
+        <span class="font-semibold">In breve</span>: i dati dei tuoi sociogrammi — nomi o codici dei
+        partecipanti, scelte, rifiuti e risultati dell'analisi — sono elaborati solo nel browser.
+        Non vengono inviati, registrati o tracciati dal gestore né da servizi esterni, compresi
+        Cloudflare e jsDelivr. Questi due servizi trattano solo dati tecnici di navigazione:
+        Cloudflare per distribuire e proteggere il sito, jsDelivr per caricare le formule nella
+        documentazione.<br />Se scrivi un'email, accedi alla community o fai una donazione, vengono
+        utilizzati anche i dati necessari a queste attività, ma al di fuori del dominio ab-gram.com,
+        come spiegato di seguito.
       </p>
 
       <section class="space-y-3">
