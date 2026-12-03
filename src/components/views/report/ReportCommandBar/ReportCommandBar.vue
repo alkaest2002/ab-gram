@@ -128,7 +128,7 @@ function downloadReport() {
       title="Genera PDF"
       @click="printReport"
     >
-      <span class="text-xs leading-none font-semibold tracking-[0.02em] text-white">PDF</span>
+      <span class="text-xs leading-none font-semibold tracking-wide text-white">PDF</span>
     </button>
     <button
       type="button"
@@ -137,7 +137,7 @@ function downloadReport() {
       title="Scarica JSON"
       @click="downloadReport"
     >
-      <span class="text-xs leading-none font-semibold tracking-[0.02em] text-white">JSON</span>
+      <span class="text-xs leading-none font-semibold tracking-wide text-white">JSON</span>
     </button>
   </nav>
 </template>

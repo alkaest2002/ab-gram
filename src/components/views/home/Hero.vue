@@ -29,12 +29,12 @@
 
 <template>
   <div>
-    <p class="font-mono text-xs font-medium tracking-[0.18em] text-muted uppercase">
+    <p class="font-mono text-xs font-medium tracking-widest text-muted uppercase">
       Sociometria nel browser
     </p>
 
     <h1
-      class="mx-auto mt-6 max-w-[18ch] font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.04em] text-balance text-ink"
+      class="mx-auto mt-6 max-w-[18ch] font-display text-[clamp(2.5rem,7vw,4.5rem)] leading-[1.04] font-bold tracking-tighter text-balance text-ink"
     >
       Analizza le
       <em class="block">

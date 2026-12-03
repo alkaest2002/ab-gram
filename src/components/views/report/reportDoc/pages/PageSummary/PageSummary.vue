@@ -153,7 +153,7 @@ function buildCard({ id: memberId, name: memberName }) {
           <div
             class="pb-[2.5mm] flex shrink-0 flex-wrap items-center gap-[2mm] border-b border-line justify-end"
           >
-            <span class="text-[8pt] font-medium uppercase tracking-[0.06em] text-muted">
+            <span class="text-[8pt] font-medium uppercase tracking-wider text-muted">
               Ordina:
             </span>
             <button

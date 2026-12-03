@@ -63,7 +63,7 @@ defineEmits(["group-edit-member"]);
         <path d="M5 20a7 7 0 0 1 14 0" />
       </svg>
       <p
-        class="min-w-0 wrap-anywhere font-display text-lg truncated font-bold leading-snug tracking-[-0.01em] text-ink"
+        class="min-w-0 wrap-anywhere font-display text-lg truncated font-bold leading-snug tracking-normal text-ink"
       >
         {{ member.name }}
       </p>

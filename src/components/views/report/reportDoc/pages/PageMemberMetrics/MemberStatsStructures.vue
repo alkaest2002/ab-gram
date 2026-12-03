@@ -66,7 +66,7 @@ const structureShares = (() => {
 <template>
   <section class="min-w-0">
     <header class="mb-[2mm] border-b border-line pb-[0.5mm]">
-      <h3 class="font-mono text-[9pt] font-bold uppercase tracking-[0.08em]">Strutture interne</h3>
+      <h3 class="font-mono text-[9pt] font-bold uppercase tracking-widest">Strutture interne</h3>
     </header>
     <div class="grid grid-cols-6 gap-[1mm]">
       <span

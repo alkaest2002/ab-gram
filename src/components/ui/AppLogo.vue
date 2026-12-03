@@ -38,7 +38,7 @@ import { RouterLink } from "vue-router";
     -->
   <RouterLink
     to="/"
-    class="inline-flex origin-left items-center text-[1.375rem] font-bold leading-none tracking-[-0.035em] transition-transform duration-200 hover:scale-[1.03] focus-visible:scale-[1.03]"
+    class="inline-flex origin-left items-center text-[1.375rem] font-bold leading-none tracking-tight transition-transform duration-200 hover:scale-[1.03] focus-visible:scale-[1.03]"
     aria-label="AB-Gram, torna alla home"
   >
     <span class="inline-flex overflow-hidden rounded-[0.14em]">

@@ -79,7 +79,7 @@ const entries = [...GLOSSARY].sort((a, b) =>
           class="flex items-center gap-[2mm] py-[.5mm] border-b border-line last:border-b-0"
         >
           <dt
-            class="w-[8mm] shrink-0 whitespace-nowrap font-mono text-[9pt] font-semibold tracking-[0.06em] text-ink"
+            class="w-[8mm] shrink-0 whitespace-nowrap font-mono text-[9pt] font-semibold tracking-wider text-ink"
           >
             {{ entry.label }}
           </dt>

@@ -107,7 +107,7 @@ const categories = computed(() => {
       <div class="flex h-full flex-col gap-[6mm] overflow-hidden">
         <section v-for="category in categories" :key="category.key" class="shrink-0">
           <header class="flex items-baseline justify-between border-b border-line">
-            <h3 class="font-mono text-[9pt] font-medium tracking-[0.08em] text-muted uppercase">
+            <h3 class="font-mono text-[9pt] font-medium tracking-widest text-muted uppercase">
               {{ category.title }}
             </h3>
             <span class="font-mono text-[9pt] font-semibold text-ink">

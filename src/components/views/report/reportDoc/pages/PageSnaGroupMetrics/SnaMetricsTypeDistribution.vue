@@ -70,7 +70,7 @@ const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };
   font-family: var(--font-mono);
   font-size: 6.5pt;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-widest);
   text-transform: uppercase;
   color: var(--color-muted);
   text-align: center;

@@ -31,7 +31,7 @@ defineProps({ label: { type: String, required: true } });
 <template>
   <tr class="align-baseline">
     <td
-      class="py-[1.3mm] pr-[4mm] font-mono text-[8pt] font-medium tracking-[0.08em] text-muted uppercase"
+      class="py-[1.3mm] pr-[4mm] font-mono text-[8pt] font-medium tracking-widest text-muted uppercase"
     >
       {{ label }}
     </td>

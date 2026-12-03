@@ -74,7 +74,7 @@ const receivedDislikesScore = computed(() =>
 <template>
   <section v-if="sociometricStatus" class="min-w-0">
     <header class="mb-[2mm] border-b border-line pb-[0.5mm]">
-      <h3 class="font-mono text-[9pt] font-bold uppercase tracking-[0.08em]">
+      <h3 class="font-mono text-[9pt] font-bold uppercase tracking-widest">
         {{ statusMetric.extendedLabel }}
       </h3>
     </header>

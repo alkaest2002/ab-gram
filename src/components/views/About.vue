@@ -105,18 +105,16 @@ const dependencies = [...names]
             <thead>
               <tr class="border-b border-line">
                 <th
-                  class="py-2 pr-4 font-mono text-xs font-medium tracking-[0.14em] text-muted uppercase"
+                  class="py-2 pr-4 font-mono text-xs font-medium tracking-widest text-muted uppercase"
                 >
                   Libreria
                 </th>
                 <th
-                  class="py-2 pr-4 font-mono text-xs font-medium tracking-[0.14em] text-muted uppercase"
+                  class="py-2 pr-4 font-mono text-xs font-medium tracking-widest text-muted uppercase"
                 >
                   Versione
                 </th>
-                <th
-                  class="py-2 font-mono text-xs font-medium tracking-[0.14em] text-muted uppercase"
-                >
+                <th class="py-2 font-mono text-xs font-medium tracking-widest text-muted uppercase">
                   Repository
                 </th>
               </tr>

@@ -35,7 +35,7 @@ import BasePage from "../BasePage.vue";
         <!-- Title block -->
         <div class="mt-12">
           <h1
-            class="mt-6 font-display text-[28pt] leading-[1.05] font-bold tracking-[-0.02em] text-ink"
+            class="mt-6 font-display text-[28pt] leading-[1.05] font-bold tracking-tight text-ink"
           >
             <span
               class="relative whitespace-nowrap after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-linear-to-r after:from-accent after:to-reject after:content-['']"

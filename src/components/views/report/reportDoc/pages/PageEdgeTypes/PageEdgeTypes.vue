@@ -103,7 +103,7 @@ function toDisplayEdges(edges) {
         <section v-for="category in categories" :key="category.id" class="shrink-0 pl-[1mm]">
           <header class="flex items-baseline justify-between border-b border-line">
             <h3
-              class="inline-flex items-center gap-[1.5mm] font-mono text-[9pt] font-semibold tracking-[0.08em] uppercase"
+              class="inline-flex items-center gap-[1.5mm] font-mono text-[9pt] font-semibold tracking-widest uppercase"
               :class="category.labelColor"
             >
               <span

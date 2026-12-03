@@ -56,7 +56,7 @@ onMounted(() => {
       <tbody>
         <tr class="page-row page-row--header">
           <td class="page-cell page-cell--header">
-            <p class="font-mono text-[7.5pt] font-medium tracking-relaxed uppercase text-muted">
+            <p class="font-mono text-[7.5pt] font-medium tracking-widest uppercase text-muted">
               AB-Gram Report
             </p>
           </td>

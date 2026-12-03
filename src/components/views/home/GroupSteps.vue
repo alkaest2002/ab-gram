@@ -58,7 +58,7 @@ const steps = [
     <header class="mx-auto space-y-6">
       <p class="eyebrow">4 passaggi</p>
       <h2
-        class="mx-auto max-w-[22ch] font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.08] font-bold tracking-[-0.035em] text-balance text-ink"
+        class="mx-auto max-w-[22ch] font-display text-[clamp(2rem,5vw,3.5rem)] leading-[1.08] font-bold tracking-tight text-balance text-ink"
       >
         Dal gruppo
         <span class="block">
