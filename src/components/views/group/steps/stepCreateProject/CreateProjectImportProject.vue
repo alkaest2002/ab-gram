@@ -54,7 +54,7 @@ function loadDemo() {
 <template>
   <div class="space-y-1">
     <p class="eyebrow">Progetto archiviato</p>
-    <h3>Importa i dati archiviati</h3>
+    <p class="font-bold text-lg">Importa i dati archiviati</p>
     <p class="text-sm">
       Riprendi un progetto salvato in precedenza, esattamente da dove lo avevi lasciato.
     </p>

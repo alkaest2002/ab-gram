@@ -32,7 +32,7 @@ const emit = defineEmits(["group-start-load-members"]);
 <template>
   <div class="space-y-1">
     <p class="eyebrow">Nuovo progetto</p>
-    <h3>Carica una nuova lista di nomi</h3>
+    <p class="font-bold text-lg">Carica una nuova lista di nomi</p>
     <p class="text-sm">Crea un nuovo progetto a partire da una lista di nomi.</p>
   </div>
   <BaseClickButton button-variant="solid" @click="emit('group-start-load-members')">

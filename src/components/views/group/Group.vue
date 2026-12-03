@@ -92,6 +92,7 @@ function editMember(memberId) {
 
 <template>
   <div class="page">
+    <h1 class="sr-only">AB-Gram app</h1>
     <keep-alive>
       <AppTransitionKeepAlive :key="currentComponentName">
         <component

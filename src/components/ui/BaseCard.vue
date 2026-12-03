@@ -44,9 +44,9 @@ defineProps({
         <p v-if="$slots.eyebrow" class="eyebrow">
           <slot name="eyebrow" />
         </p>
-        <h2 v-if="$slots.title" class="text-2xl">
+        <p class="text-2xl font-bold tracking-tight" v-if="$slots.title">
           <slot name="title" />
-        </h2>
+        </p>
       </header>
 
       <p v-if="$slots.default" class="mt-4 max-w-[52ch]">

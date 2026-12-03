@@ -64,7 +64,7 @@ const members = computed(() => props.reportData?.membersData?.members ?? []);
 </script>
 
 <template>
-  <div class="space-y-8 print:space-y-0">
+  <article class="space-y-8 print:space-y-0">
     <!--
           The document is composed declaratively: each child below is one page.
           Add pages here — repeating a component renders the page again, and
@@ -118,5 +118,5 @@ const members = computed(() => props.reportData?.membersData?.members ?? []);
       :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
     />
     <PageGlossary />
-  </div>
+  </article>
 </template>
