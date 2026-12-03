@@ -48,19 +48,13 @@ const emit = defineEmits(["update:modelValue", "update:noPreferences"]);
 
 // --- State --------------
 // Named so they don't collide with the `none` / `input` objects exposed below.
-const noneRef = useTemplateRef("noneCard");
-const inputRef = useTemplateRef("searchInput");
+const noPreferencesRef = useTemplateRef("noPreferencesCard");
+const searchInputRef = useTemplateRef("searchInput");
 
 // --- Composables --------
 
 // --- Computed -----------
 const label = computed(() => (props.preferenceType === "likes" ? "Scelte" : "Rifiuti"));
-
-const noneDescription = computed(() =>
-  props.preferenceType === "likes"
-    ? "Spunta questa casella di controllo se:"
-    : "Spunta questa casella di controllo: ",
-);
 
 const noneCheckboxLabel = computed(() =>
   props.preferenceType === "likes" ? "non ha espresso scelte." : "non ha espresso rifiuti.",
@@ -87,13 +81,13 @@ const declaredNone = computed({
 
 // Arrow-matrix targets.
 const none = {
-  focus: () => noneRef.value?.focus(),
-  isFocused: () => !!noneRef.value?.isFocused(),
+  focus: () => noPreferencesRef.value?.focus(),
+  isFocused: () => !!noPreferencesRef.value?.isFocused(),
 };
 
 const input = {
-  focus: () => inputRef.value?.focus(),
-  isFocused: () => !!inputRef.value?.isFocused(),
+  focus: () => searchInputRef.value?.focus(),
+  isFocused: () => !!searchInputRef.value?.isFocused(),
 };
 
 // --- Watchers -----------
@@ -113,8 +107,12 @@ defineExpose({ none, input });
       :none="noPreferences"
     />
 
-    <SetPreferencesNoPreferences ref="noneCard" v-model="declaredNone" :tone="preferenceType">
-      <template #description>{{ noneDescription }}</template>
+    <SetPreferencesNoPreferences
+      ref="noPreferencesCard"
+      v-model="declaredNone"
+      :tone="preferenceType"
+    >
+      <template #description>Spunta questa casella di controllo se:</template>
       <template #checkboxLabel>
         <span class="font-semibold text-muted">{{ memberName }}</span>
         {{ noneCheckboxLabel }}
