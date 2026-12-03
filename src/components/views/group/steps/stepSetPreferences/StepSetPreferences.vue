@@ -150,10 +150,14 @@ function focusLikesSearch() {
 }
 
 function movePreferenceFocus(direction) {
+  // Get the grid and find the currently focused cell, if any.
   const grid = preferenceGrid.value;
+
   // Nothing focused yet: start from the likes search, row 1 column 0.
   let row = 1;
   let column = 0;
+
+  // Find the currently focused cell, if any, to start from.
   grid.forEach((cells, rowIndex) => {
     const columnIndex = cells.findIndex((cell) => cell?.isFocused?.());
     if (columnIndex !== -1) {
@@ -168,9 +172,7 @@ function movePreferenceFocus(direction) {
   row += dRow;
   column += dColumn;
 
-  // A hidden "not expressed" card is skipped, so up/down lands on the search.
-  // Off the grid (past a corner) `grid[row]` is missing and focus stays put.
-  if (grid[row]?.[column] && !grid[row][column].available) row += dRow;
+  // Non legit rows or columns: stay put.
   grid[row]?.[column]?.focus();
 }
 
@@ -226,8 +228,7 @@ function handleWindowKeydown(event) {
           @carousel-next="carouselGoNextMember"
         />
 
-        <!-- Each column pairs the count, the "not expressed" card, and the
-             search. The card is hidden for a one-member group. -->
+        <!-- Each column pairs the count, the "not expressed" card, and the search. -->
         <div class="grid gap-6 md:grid-cols-2">
           <SetPreferencesColumn
             ref="likes"
@@ -236,7 +237,6 @@ function handleWindowKeydown(event) {
             v-model:no-preferences="currentNoLikes"
             :members="members"
             :member-name="currentMember?.name"
-            :show-no-preferences="membersCount > 1"
             :self-id="currentMember?.id"
             :opposing-ids="currentDislikes"
           />
@@ -247,7 +247,6 @@ function handleWindowKeydown(event) {
             v-model:no-preferences="currentNoDislikes"
             :members="members"
             :member-name="currentMember?.name"
-            :show-no-preferences="membersCount > 1"
             :self-id="currentMember?.id"
             :opposing-ids="currentLikes"
           />

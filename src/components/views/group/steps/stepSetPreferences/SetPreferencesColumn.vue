@@ -33,8 +33,6 @@ const props = defineProps({
   members: { type: Array, default: () => [] },
   /** Display name of the subject, used in the "not expressed" checkbox. */
   memberName: { type: String, default: "" },
-  /** Hide the "not expressed" card for a one-member group. */
-  showNoPreferences: { type: Boolean, default: false },
   /** Id of the member these preferences belong to. */
   selfId: { type: String, required: true },
   /** Member ids selected in the opposite preference type. */
@@ -87,21 +85,15 @@ const declaredNone = computed({
   },
 });
 
-// Arrow-matrix targets. `none` is unavailable while the card is hidden.
+// Arrow-matrix targets.
 const none = {
   focus: () => noneRef.value?.focus(),
   isFocused: () => !!noneRef.value?.isFocused(),
-  get available() {
-    return props.showNoPreferences && !!noneRef.value;
-  },
 };
 
 const input = {
   focus: () => inputRef.value?.focus(),
   isFocused: () => !!inputRef.value?.isFocused(),
-  get available() {
-    return !!inputRef.value;
-  },
 };
 
 // --- Watchers -----------
@@ -121,12 +113,7 @@ defineExpose({ none, input });
       :none="noPreferences"
     />
 
-    <SetPreferencesNoPreferences
-      v-if="showNoPreferences"
-      ref="noneCard"
-      v-model="declaredNone"
-      :tone="preferenceType"
-    >
+    <SetPreferencesNoPreferences ref="noneCard" v-model="declaredNone" :tone="preferenceType">
       <template #description>{{ noneDescription }}</template>
       <template #checkboxLabel>
         <span class="font-semibold text-muted">{{ memberName }}</span>
