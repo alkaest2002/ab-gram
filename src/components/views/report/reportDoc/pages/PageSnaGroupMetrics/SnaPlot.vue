@@ -149,6 +149,7 @@ function regenerateLayout(changes) {
       <div class="h-full w-full" v-html="svg"></div>
       <button
         type="button"
+        tabindex="-1"
         class="absolute bottom-2 right-2 z-10 print:hidden flex h-5 w-5 items-center justify-center rounded-full border border-line bg-canvas/90 text-sm leading-none text-muted shadow-sm transition-colors hover:text-ink"
         aria-label="Personalizza il grafico"
         title="Personalizza il grafico"
