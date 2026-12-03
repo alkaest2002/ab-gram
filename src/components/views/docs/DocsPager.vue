@@ -9,10 +9,12 @@ import { RouterLink } from "vue-router";
 
 // --- Props --------------
 defineProps({
+  // Previous doc page (`{ path, title }`), or `null` on the first page.
   prev: {
     type: Object,
     default: null,
   },
+  // Next doc page (`{ path, title }`), or `null` on the last page.
   next: {
     type: Object,
     default: null,

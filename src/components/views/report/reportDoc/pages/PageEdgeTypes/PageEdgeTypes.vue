@@ -11,6 +11,7 @@ import BasePage from "../BasePage.vue";
 
 // --- Props --------------
 const props = defineProps({
+  // `getEdgeTypes` result listing each relationship type.
   edgeTypes: { type: Object, default: () => ({}) },
 });
 

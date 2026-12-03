@@ -11,6 +11,7 @@ import BaseLinkButton from "@/components/ui/BaseLinkButton.vue";
 
 // --- Props --------------
 defineProps({
+  // Visual style of the card action (`solid`, `outline`, or `red`).
   buttonVariant: {
     type: String,
     default: "outline",

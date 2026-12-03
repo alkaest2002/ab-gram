@@ -11,11 +11,13 @@ import BasePage from "../BasePage.vue";
 
 // --- Props --------------
 const props = defineProps({
+  // Preference network these structures belong to (`"likes"` or `"dislikes"`).
   typeOfSna: {
     type: String,
     required: true,
     validator: (value) => ["likes", "dislikes"].includes(value),
   },
+  // `getSnaStructures` result for this preference network.
   structures: { type: Object, default: () => ({}) },
 });
 

@@ -8,7 +8,9 @@
 
 // --- Props --------------
 const props = defineProps({
+  // One rank bucket: title, shared member count, and display value.
   rank: { type: Object, required: true },
+  // Fill styles indexed by how many members share the rank.
   rankShades: { type: Array, required: true },
 });
 

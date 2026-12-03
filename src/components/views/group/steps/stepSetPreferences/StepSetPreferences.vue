@@ -33,6 +33,7 @@ import { isMemberComplete } from "@/utils/group/memberHelpers";
 
 // --- Props --------------
 const props = defineProps({
+  // Member to open when arriving from the report. Unknown ids are ignored.
   targetMemberId: { type: String, default: null },
 });
 

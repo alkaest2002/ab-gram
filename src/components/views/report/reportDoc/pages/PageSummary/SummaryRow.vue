@@ -11,6 +11,7 @@ import { formatValue } from "@/analysis/common/statsHelpers";
 
 // --- Props --------------
 const props = defineProps({
+  // One member summary card: name, status, and centrality dots.
   card: { type: Object, required: true },
 });
 

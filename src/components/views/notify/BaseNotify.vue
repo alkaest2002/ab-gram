@@ -14,7 +14,9 @@ import { useAppStore } from "@/stores/app";
 
 // --- Props --------------
 defineProps({
+  // Route the action button navigates to.
   to: { type: [String, Object], default: null },
+  // Replace the current history entry instead of pushing a new one.
   replace: { type: Boolean, default: false },
 });
 

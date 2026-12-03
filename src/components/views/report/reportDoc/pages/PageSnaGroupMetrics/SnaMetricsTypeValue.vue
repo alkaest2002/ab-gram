@@ -9,7 +9,12 @@ import { computed } from "vue";
 import SnaMetricsRow from "./SnaMetricsRow.vue";
 
 // --- Props --------------
-const props = defineProps({ metrics: { type: Object, required: true }, typeOfSna: String });
+const props = defineProps({
+  // Group-level metrics shown as single values.
+  metrics: { type: Object, required: true },
+  // Preference type. Selects the per-type labels.
+  typeOfSna: String,
+});
 
 // --- Emits --------------
 

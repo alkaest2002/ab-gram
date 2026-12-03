@@ -11,6 +11,7 @@ import { useColumns } from "@/composables/report/useColumns";
 
 // --- Props --------------
 const props = defineProps({
+  // Members payload for the name list.
   membersData: { type: Object, required: true },
 });
 

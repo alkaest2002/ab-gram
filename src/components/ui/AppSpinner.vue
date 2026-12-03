@@ -8,6 +8,7 @@
 
 // --- Props --------------
 defineProps({
+  // Spinner size (`sm`, `md`, `lg`, or `xl`).
   size: {
     type: String,
     default: "md",

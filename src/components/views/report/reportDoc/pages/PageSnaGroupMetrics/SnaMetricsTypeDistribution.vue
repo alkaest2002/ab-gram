@@ -8,7 +8,10 @@
 import SnaMetricsRow from "./SnaMetricsRow.vue";
 
 // --- Props --------------
-defineProps({ metrics: { type: Object, required: true } });
+defineProps({
+  // Group-level metrics used for the degree distribution.
+  metrics: { type: Object, required: true },
+});
 
 // --- Emits --------------
 

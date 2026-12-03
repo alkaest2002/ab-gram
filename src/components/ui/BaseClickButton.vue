@@ -9,7 +9,9 @@ import { computed } from "vue";
 
 // --- Props --------------
 const props = defineProps({
+  // Native button `type` attribute.
   type: { type: String, default: "button" },
+  // Visual style (`solid`, `outline`, or `red`).
   buttonVariant: {
     type: String,
     default: "solid",

@@ -11,6 +11,7 @@ import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
 // --- Props --------------
 defineProps({
+  // Visual style of the card action.
   buttonVariant: {
     type: String,
     default: "outline",

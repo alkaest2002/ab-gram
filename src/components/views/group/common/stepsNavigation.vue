@@ -14,13 +14,21 @@ import { useExport } from "@/composables/useExport";
 
 // --- Props --------------
 defineProps({
+  // Whether to render the previous-step button.
   showPrevious: { type: Boolean, default: true },
+  // Whether to render the next-step button.
   showNext: { type: Boolean, default: true },
+  // Whether to render the restart button.
   showRestart: { type: Boolean, default: true },
+  // Whether to render the archive button.
   showArchive: { type: Boolean, default: true },
+  // Whether the previous-step button is interactive.
   enablePrevious: { type: Boolean, default: false },
+  // Whether the next-step button is interactive.
   enableNext: { type: Boolean, default: false },
+  // Whether the restart button is interactive.
   enableRestart: { type: Boolean, default: false },
+  // Whether the archive button is interactive.
   enableArchive: { type: Boolean, default: false },
 });
 

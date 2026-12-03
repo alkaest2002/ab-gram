@@ -11,6 +11,7 @@ import FileIcon from "@/components/ui/icons/FileIcon.vue";
 
 // --- Props --------------
 defineProps({
+  // Visual style of the card action (`solid`, `outline`, or `red`).
   buttonVariant: {
     type: String,
     default: "outline",

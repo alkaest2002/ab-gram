@@ -7,7 +7,10 @@
 // --- Imports ------------
 
 // --- Props --------------
-defineProps({ label: { type: String, required: true } });
+defineProps({
+  // Row label shown beside the slotted value.
+  label: { type: String, required: true },
+});
 
 // --- Emits --------------
 

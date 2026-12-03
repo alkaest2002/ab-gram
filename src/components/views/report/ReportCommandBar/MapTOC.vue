@@ -10,6 +10,7 @@ import { RouterLink } from "vue-router";
 
 // --- Props --------------
 const props = defineProps({
+  // Report members payload used to build the table of contents.
   membersData: { type: Object, required: true },
 });
 

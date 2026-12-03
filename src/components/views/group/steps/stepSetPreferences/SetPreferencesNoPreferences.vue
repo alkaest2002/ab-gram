@@ -14,7 +14,6 @@ const props = defineProps({
    * read here, written back through `update:modelValue`.
    */
   modelValue: { type: Boolean, default: false },
-
   /** Which preference this card relates to. Drives the checkbox tone. */
   tone: {
     type: String,

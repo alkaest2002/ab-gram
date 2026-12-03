@@ -19,6 +19,7 @@ const props = defineProps({
   tabHidden: { type: Boolean, default: false },
   // Whether a regeneration is running: disables the emphasis controls.
   snaPlotIsRegenerating: { type: Boolean, default: false },
+  // Message shown when the last plot regeneration failed.
   snaPlotRegenerationError: { type: String, default: "" },
   // Per-node metadata for the clickable node circles.
   snaPlotNodeInfo: { type: Array, default: () => [] },

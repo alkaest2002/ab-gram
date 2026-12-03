@@ -15,7 +15,9 @@ import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.j
 
 // --- Props --------------
 const props = defineProps({
+  // Individual-level Moreno metrics used to build the rank rows.
   morenoMetrics: { type: Object, required: true },
+  // Individual-level SNA metrics used to build the rank rows.
   snaMetrics: { type: Object, required: true },
 });
 

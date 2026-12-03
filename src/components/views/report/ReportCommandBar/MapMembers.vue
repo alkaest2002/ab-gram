@@ -8,7 +8,10 @@
 import { RouterLink } from "vue-router";
 
 // --- Props --------------
-defineProps({ members: { type: Array, required: true } });
+defineProps({
+  // Members listed as jump targets in the command bar.
+  members: { type: Array, required: true },
+});
 
 // --- Emits --------------
 const emit = defineEmits(["select", "back"]);

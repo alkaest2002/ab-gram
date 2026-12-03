@@ -17,6 +17,7 @@ const props = defineProps({
   // Whether a regeneration is running: disables the form while the plot is
   // being rebuilt off the main thread.
   snaPlotIsRegenerating: { type: Boolean, default: false },
+  // Message shown when the last plot regeneration failed.
   snaPlotRegenerationError: { type: String, default: "" },
   // Per-node metadata for the emphasis controls.
   snaPlotNodeInfo: { type: Array, default: () => [] },

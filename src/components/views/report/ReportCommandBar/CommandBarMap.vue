@@ -11,6 +11,7 @@ import MapMembers from "./MapMembers.vue";
 
 // --- Props --------------
 defineProps({
+  // Report members payload used to build the jump lists.
   membersData: { type: Object, required: true },
 });
 

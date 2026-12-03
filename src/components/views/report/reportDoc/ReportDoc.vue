@@ -21,6 +21,7 @@ import { REPORT_PAGES_KEY } from "@/components/views/report/reportDoc/pages/repo
 
 // --- Props --------------
 const props = defineProps({
+  // Generated report handed to the printed document.
   reportData: { type: Object, required: true },
 });
 

@@ -11,6 +11,7 @@ import { useColumns } from "@/composables/report/useColumns";
 
 // --- Props --------------
 const props = defineProps({
+  // Members payload, including each member's likes and dislikes.
   membersData: { type: Object, required: true },
 });
 

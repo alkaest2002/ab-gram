@@ -9,9 +9,13 @@ import { useId } from "vue";
 
 // --- Props --------------
 defineProps({
+  // Tailwind size class applied to the SVG.
   size: { type: String, default: "size-5" },
+  // Tailwind fill class applied to the SVG.
   fillClass: { type: String, default: "fill-none" },
+  // Tailwind stroke class applied to the SVG.
   strokeClass: { type: String, default: "stroke-current" },
+  // SVG stroke width.
   strokeWidth: { type: Number, default: 1.5 },
 });
 

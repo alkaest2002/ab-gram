@@ -12,9 +12,13 @@ import SnaMetricsRow from "./SnaMetricsRow.vue";
 
 // --- Props --------------
 const props = defineProps({
+  // Group-level SNA metrics drawn as progress bars.
   metrics: { type: Object, required: true },
+  // Complementary Moreno metrics drawn alongside the SNA bars.
   morenoMetrics: Object,
+  // Preference type. Selects the per-type labels.
   typeOfSna: String,
+  // Accent color for the progress bars.
   accentColor: String,
 });
 

@@ -12,15 +12,21 @@ import SnaMetrics from "./SnaMetrics.vue";
 
 // --- Props --------------
 const props = defineProps({
+  // Preference network this page describes (`"likes"` or `"dislikes"`).
   typeOfSna: {
     type: String,
     required: true,
     validator: (value) => ["likes", "dislikes"].includes(value),
   },
+  // Members used to rebuild the graph during plot regeneration.
   members: { type: Array, default: () => [] },
+  // Network plot payload for this preference type.
   snaPlot: { type: Object, default: null },
+  // Group-level SNA metrics for this preference network.
   snaMetrics: { type: Object, default: () => ({}) },
+  // Complementary Moreno metrics for this preference network.
   morenoMetrics: { type: Object, default: () => ({}) },
+  // Per-node metadata for the plot emphasis controls.
   nodeInfo: { type: Array, default: () => [] },
 });
 

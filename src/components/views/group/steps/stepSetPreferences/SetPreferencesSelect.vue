@@ -16,7 +16,6 @@ import { useGroupPreferencesSelection } from "@/composables/groups/useGroupSelec
 const props = defineProps({
   /** Human-readable heading shown above the search box. */
   label: { type: String, required: true },
-
   /**
    * Which preference this control edits. Drives the checkbox tone ("likes"
    * reads blue, "dislikes" reads red), the empty-state label, and the
@@ -27,16 +26,13 @@ const props = defineProps({
     required: true,
     validator: (value) => ["likes", "dislikes"].includes(value),
   },
-
   /**
    * Member ids currently selected for this preference type. Bound with
    * `v-model`: read here, written back through `update:modelValue`.
    */
   modelValue: { type: Array, default: () => [] },
-
   /** Members the user can pick from. The subject (`selfId`) is excluded. */
   members: { type: Array, default: () => [] },
-
   /**
    * Whether the subject declared they expressed no preference of this type.
    * When true, the count label reads as "none" instead of the selection count.
@@ -45,13 +41,11 @@ const props = defineProps({
     type: Boolean,
     required: true,
   },
-
   /**
    * Id of the member these preferences belong to. That member is hidden from
    * the list, since a member cannot like or dislike themselves.
    */
   selfId: { type: String, required: true },
-
   /**
    * Member ids selected in the opposite preference type. They stay selectable:
    * a member may be both liked and disliked. One that appears in both lists is

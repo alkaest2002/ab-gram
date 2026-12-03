@@ -22,6 +22,7 @@ import { STATUS_UI } from "@/utils/report/sociometricStatusUI";
 
 // --- Props --------------
 const props = defineProps({
+  // Members payload for the summary cards.
   membersData: { type: Object, required: true },
   // Individual-level Moreno metrics (likes + dislikes combined), used only to
   // read the sociometric status code.

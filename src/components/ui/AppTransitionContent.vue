@@ -8,6 +8,7 @@
 
 // --- Props --------------
 defineProps({
+  // Whether the enter transition also runs on the initial render.
   appear: {
     type: Boolean,
     default: false,

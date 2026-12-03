@@ -13,6 +13,7 @@ import { useCopyLink } from "@/composables/useCopyLink";
 
 // --- Props --------------
 defineProps({
+  // Visual style of the copy button (`solid`, `outline`, or `red`).
   buttonVariant: {
     type: String,
     default: "outline",

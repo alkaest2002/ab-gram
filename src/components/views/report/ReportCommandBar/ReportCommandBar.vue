@@ -20,6 +20,7 @@ import { useExport } from "@/composables/useExport";
 
 // --- Props --------------
 defineProps({
+  // Generated report, including the members section the command bar jumps through.
   reportData: {
     type: Object,
     required: true,

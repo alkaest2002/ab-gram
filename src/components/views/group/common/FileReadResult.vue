@@ -11,7 +11,9 @@ import { computed } from "vue";
 // `count` and `error` are the state values that drive visibility; the
 // displayed content is provided via slots so callers control the wording.
 const props = defineProps({
+  // How many items were read. `null` hides the success row.
   count: { type: Number, default: null },
+  // Read-failure message. `null` hides the error row.
   error: { type: String, default: null },
 });
 

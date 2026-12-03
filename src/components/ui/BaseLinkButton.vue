@@ -15,9 +15,13 @@ const props = defineProps({
   to: { type: [String, Object], default: null },
   /** External or file URL. Renders an `<a>`. */
   href: { type: String, default: null },
+  // Replace the current history entry instead of pushing a new one.
   replace: { type: Boolean, default: false },
+  // Anchor `target`, used only when `href` is set.
   target: { type: String, default: null },
+  // Anchor `rel`, used only when `href` is set.
   rel: { type: String, default: null },
+  // Visual style (`solid`, `outline`, or `red`).
   buttonVariant: {
     type: String,
     default: "solid",
