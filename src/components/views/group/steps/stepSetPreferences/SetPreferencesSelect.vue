@@ -14,24 +14,37 @@ import { useGroupPreferencesSelection } from "@/composables/groups/useGroupSelec
 
 // --- Props --------------
 const props = defineProps({
-  /**
-   * The member ids currently selected in this preference. Bound with
-   * `v-model`: read here, written back through `update:modelValue`.
-   */
-  modelValue: { type: Array, default: () => [] },
+  /** Human-readable heading shown above the search box. */
+  label: { type: String, required: true },
 
   /**
    * Which preference this control edits. Drives the checkbox tone ("likes"
-   * reads blue, "dislikes" reads red) and the accessibility labels.
+   * reads blue, "dislikes" reads red), the empty-state label, and the
+   * accessibility labels.
    */
-  preference: {
+  preferenceType: {
     type: String,
     required: true,
     validator: (value) => ["likes", "dislikes"].includes(value),
   },
 
-  /** Human-readable heading shown above the search box. */
-  label: { type: String, required: true },
+  /**
+   * Member ids currently selected for this preference type. Bound with
+   * `v-model`: read here, written back through `update:modelValue`.
+   */
+  modelValue: { type: Array, default: () => [] },
+
+  /** Members the user can pick from. The subject (`selfId`) is excluded. */
+  members: { type: Array, default: () => [] },
+
+  /**
+   * Whether the subject declared they expressed no preference of this type.
+   * When true, the count label reads as "none" instead of the selection count.
+   */
+  noPreferences: {
+    type: Boolean,
+    required: true,
+  },
 
   /**
    * Id of the member these preferences belong to. That member is hidden from
@@ -39,13 +52,10 @@ const props = defineProps({
    */
   selfId: { type: String, required: true },
 
-  /** Full list of members the user can pick from. */
-  members: { type: Array, default: () => [] },
-
   /**
-   * Member ids selected in the opposite preference. They are not disabled:
-   * a member may be both liked and disliked. One that appears in both this
-   * list and the opposite one is highlighted as a conflict.
+   * Member ids selected in the opposite preference type. They stay selectable:
+   * a member may be both liked and disliked. One that appears in both lists is
+   * highlighted as a conflict.
    */
   opposingIds: { type: Array, default: () => [] },
 });
@@ -94,7 +104,17 @@ const hasSelectableMembers = computed(() => selectableMembers.value.length > 0);
 
 const selectedCountLabel = computed(() => {
   const count = selectedIds.value.length;
-  return count === 1 ? "1 selezionato" : `${count} selezionati`;
+  return props.preferenceType === "likes"
+    ? props.noPreferences
+      ? "Nessena scelta"
+      : count === 1
+        ? "1 selezionato"
+        : `${count} selezionati`
+    : props.noPreferences
+      ? "Nessun rifiuto"
+      : count === 1
+        ? "1 selezionato"
+        : `${count} selezionati`;
 });
 
 // --- Watchers -----------
@@ -109,8 +129,9 @@ function onSearchArrow(event) {
 }
 
 function onSearchEnter(event) {
-  // Let the IME confirm the text without selecting a member.
-  if (event.isComposing) return;
+  // Let the IME confirm the text without selecting a member. Ctrl+Enter is the
+  // parent's shortcut for the matching "not expressed" checkbox.
+  if (event.isComposing || event.ctrlKey) return;
 
   event.preventDefault();
   toggleFiltered();
@@ -177,11 +198,11 @@ defineExpose({ focus, isFocused });
         >
           <input
             type="checkbox"
-            :name="`${preference}-${member.id}`"
+            :name="`${preferenceType}-${member.id}`"
             class="size-4 shrink-0"
-            :class="preference === 'likes' ? 'accent-accent' : 'accent-reject'"
+            :class="preferenceType === 'likes' ? 'accent-accent' : 'accent-reject'"
             :checked="isChecked(member)"
-            :aria-label="`${preference === 'likes' ? 'Mi piace' : 'Non mi piace'} ${member.name}`"
+            :aria-label="`${preferenceType === 'likes' ? 'Mi piace' : 'Non mi piace'} ${member.name}`"
             @change="toggle(member)"
           />
           <span class="truncate text-ink">{{ member.name }}</span>

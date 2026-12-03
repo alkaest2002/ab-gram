@@ -143,14 +143,32 @@ function carouselGoNextMember() {
 }
 
 // Global keyboard shortcuts: Tab cycles focus between the two preference
-// search fields, and the left/right arrows move the carousel between members.
-// Every other key (including Enter/Escape in the search fields) is ignored.
+// search fields, Ctrl+Enter toggles the matching "not expressed" flag, and the
+// left/right arrows move the carousel between members. Plain Enter/Escape stay
+// with the focused search field.
 function handleWindowKeydown(event) {
   switch (event.key) {
     case "Tab": {
       event.preventDefault();
       const nextSelect = likesRef.value?.isFocused() ? dislikesRef.value : likesRef.value;
       nextSelect?.focus();
+      break;
+    }
+    case "Enter": {
+      // Only the modifier combo, and only while a preference search field is
+      // focused. The matching checkbox is hidden for a one-member group.
+      if (!event.ctrlKey || event.altKey || event.shiftKey || event.metaKey || event.isComposing) {
+        break;
+      }
+      if (membersCount.value <= 1) break;
+
+      const likesFocused = likesRef.value?.isFocused();
+      const dislikesFocused = dislikesRef.value?.isFocused();
+      if (!likesFocused && !dislikesFocused) break;
+
+      event.preventDefault();
+      if (likesFocused) currentNoLikes.value = !currentNoLikes.value;
+      else currentNoDislikes.value = !currentNoDislikes.value;
       break;
     }
     case "ArrowLeft":
@@ -201,10 +219,11 @@ function handleWindowKeydown(event) {
           <!-- Likes -->
           <SetPreferencesSelect
             ref="likes"
-            v-model="currentLikes"
-            preference="likes"
             label="Scelte"
+            preference-type="likes"
+            v-model="currentLikes"
             :members="members"
+            :no-preferences="currentNoLikes"
             :opposing-ids="currentDislikes"
             :self-id="currentMember?.id"
           />
@@ -212,10 +231,11 @@ function handleWindowKeydown(event) {
           <!-- Dislikes-->
           <SetPreferencesSelect
             ref="dislikes"
-            v-model="currentDislikes"
-            preference="dislikes"
             label="Rifiuti"
+            preference-type="dislikes"
+            v-model="currentDislikes"
             :members="members"
+            :no-preferences="currentNoDislikes"
             :opposing-ids="currentLikes"
             :self-id="currentMember?.id"
           />
