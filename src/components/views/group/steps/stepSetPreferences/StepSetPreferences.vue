@@ -215,6 +215,27 @@ function handleWindowKeydown(event) {
           @carousel-next="carouselGoNextMember"
         />
 
+        <!-- Declared "not answered" states: unlock the carousel when the
+                     member has no likes/dislikes to record. -->
+        <div class="grid gap-6 md:grid-cols-2" v-show="membersCount > 1">
+          <SetPreferencesNoPreferences v-model="currentNoLikes" tone="likes">
+            <template #description>
+              Se
+              <strong>{{ currentMember?.name }}</strong>
+              non ha espresso scelte, spunta questa casella di controllo.
+            </template>
+            <template #checkboxLabel> Non ha espresso scelte. </template>
+          </SetPreferencesNoPreferences>
+          <SetPreferencesNoPreferences v-model="currentNoDislikes" tone="dislikes">
+            <template #description>
+              Se
+              <strong>{{ currentMember?.name }}</strong>
+              non ha espresso rifiuti, spunta questa casella di controllo.
+            </template>
+            <template #checkboxLabel> Non ha espresso rifiuti. </template>
+          </SetPreferencesNoPreferences>
+        </div>
+
         <!-- The subject's likes and dislikes. -->
         <div class="grid gap-6 md:grid-cols-2">
           <!-- Likes -->
@@ -240,27 +261,6 @@ function handleWindowKeydown(event) {
             :self-id="currentMember?.id"
             :opposing-ids="currentLikes"
           />
-        </div>
-
-        <!-- Declared "not answered" states: unlock the carousel when the
-                     member has no likes/dislikes to record. -->
-        <div class="grid gap-6 md:grid-cols-2" v-show="membersCount > 1">
-          <SetPreferencesNoPreferences v-model="currentNoLikes" tone="likes">
-            <template #description>
-              Se
-              <strong>{{ currentMember?.name }}</strong>
-              non ha espresso scelte, spunta questa casella di controllo.
-            </template>
-            <template #checkboxLabel> Non ha espresso scelte. </template>
-          </SetPreferencesNoPreferences>
-          <SetPreferencesNoPreferences v-model="currentNoDislikes" tone="dislikes">
-            <template #description>
-              Se
-              <strong>{{ currentMember?.name }}</strong>
-              non ha espresso rifiuti, spunta questa casella di controllo.
-            </template>
-            <template #checkboxLabel> Non ha espresso rifiuti. </template>
-          </SetPreferencesNoPreferences>
         </div>
 
         <SetPreferencesCarousel
