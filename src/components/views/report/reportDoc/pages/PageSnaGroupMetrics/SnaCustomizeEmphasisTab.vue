@@ -187,7 +187,7 @@ function handleClose() {
       <BaseClickButton class="flex-1 px-3 py-1 text-xs" @click="handleClose">
         Annulla
       </BaseClickButton>
-      <BaseClickButton class="flex-1 px-3 py-1 text-xs" type="submit" buttonVariant="solid">
+      <BaseClickButton class="flex-1 px-3 py-1 text-xs" type="submit" button-variant="solid">
         Mostra grafico
       </BaseClickButton>
     </div>

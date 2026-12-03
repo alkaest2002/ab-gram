@@ -115,12 +115,12 @@ function handleClose() {
     <div class="flex shrink-0 gap-3 pt-5">
       <BaseClickButton
         class="flex-1 px-3 py-1 text-xs"
-        buttonVariant="outline"
+        button-variant="outline"
         @click="handleClose"
       >
         Annulla
       </BaseClickButton>
-      <BaseClickButton class="flex-1 px-3 py-1 text-xs" type="submit" buttonVariant="solid">
+      <BaseClickButton class="flex-1 px-3 py-1 text-xs" type="submit" button-variant="solid">
         Rigenera grafico
       </BaseClickButton>
     </div>
