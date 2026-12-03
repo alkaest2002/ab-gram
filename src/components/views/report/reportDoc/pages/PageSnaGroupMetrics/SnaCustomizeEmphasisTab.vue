@@ -181,6 +181,7 @@ function handleClose() {
     <div class="flex shrink-0 gap-3 pt-5">
       <BaseClickButton
         class="flex-1 px-3 py-1 text-xs"
+        @click="handleClose"
       >
         Annulla
       </BaseClickButton>
