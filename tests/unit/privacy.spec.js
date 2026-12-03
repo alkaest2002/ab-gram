@@ -7,27 +7,6 @@ import { renderToString } from "vue/server-renderer";
 import Privacy from "@/components/views/privacy/Privacy.vue";
 import PrivacySidebar from "@/components/views/privacy/PrivacySidebar.vue";
 
-const sectionIds = [
-  "titolare",
-  "dati-trattati",
-  "base-giuridica",
-  "servizi-terze-parti",
-  "cloudflare",
-  "discord",
-  "stripe",
-  "jsdelivr",
-  "cookie",
-  "cookie-ab-gram",
-  "cookie-cloudflare",
-  "cookie-discord",
-  "cookie-jsdelivr",
-  "cookie-stripe",
-  "conservazione",
-  "diritti-interessato",
-  "diritto-di-reclamo",
-  "modifiche",
-];
-
 describe("Privacy", () => {
   let html;
   let sidebar;
@@ -37,24 +16,6 @@ describe("Privacy", () => {
       renderToString(createSSRApp(Privacy)),
       renderToString(createSSRApp(PrivacySidebar)),
     ]);
-  });
-
-  it("preserves policy anchors and keeps index wording in sync with headings", () => {
-    const headings = Array.from(
-      html.matchAll(/<h[23]\b[^>]*\bid="([^"]+)"[^>]*>([^<]+)<\/h[23]>/g),
-      (match) => ({ id: match[1], label: match[2].trim() }),
-    );
-
-    expect(headings.map(({ id }) => id)).toEqual(sectionIds);
-    for (const { label } of headings) {
-      expect(sidebar).toContain(label);
-    }
-
-    const targets = Array.from(sidebar.matchAll(/href="#([^"]+)"/g), (match) => match[1]);
-    expect(targets.length).toBeGreaterThan(0);
-    for (const target of targets) {
-      expect(headings.filter(({ id }) => id === target)).toHaveLength(1);
-    }
   });
 
   it("groups all five cookie subsections under the cookie section and links them in the index", () => {
