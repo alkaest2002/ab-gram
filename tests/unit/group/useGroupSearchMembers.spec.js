@@ -71,20 +71,40 @@ describe("useGroupSearchMembers", () => {
     ["E\u0301lodie", "ÉLODIE"],
     ["Élodie", "e\u0301lodie"],
     ["E\u1ab0lodie", "e\u1ab0lodie"],
-    ["Νίκος", "νικος"],
+    ["Νίκος", "νίκος"],
+    ["Νίκος", "ΝΊΚΟΣ"],
   ])("matches member %s with query %s", (name, term) => {
     const { query, filteredMembers } = setup([{ id: "match", name }, ...DEFAULT_MEMBERS]);
     query.value = term;
     expect(ids(filteredMembers)).toEqual(["match"]);
   });
 
-  it("does not penalize an accented initial when ranking matches", () => {
+  it("does not penalize an accented letter when ranking matches that share it", () => {
     const { query, filteredMembers } = setup([
       { id: "long", name: "Eliana" },
       { id: "short", name: "Élia" },
     ]);
-    query.value = "eli";
+    // "lia" sits in both names. The accent on Élia must not lengthen it, or
+    // the shorter name would lose the tie.
+    query.value = "lia";
     expect(ids(filteredMembers)).toEqual(["short", "long"]);
+  });
+
+  it("treats a and à as different letters", () => {
+    const { query, filteredMembers } = setup([
+      { id: "plain", name: "A" },
+      { id: "grave", name: "À" },
+      { id: "acute", name: "Á" },
+    ]);
+
+    query.value = "a";
+    expect(ids(filteredMembers)).toEqual(["plain"]);
+
+    query.value = "à";
+    expect(ids(filteredMembers)).toEqual(["grave"]);
+
+    query.value = "á";
+    expect(ids(filteredMembers)).toEqual(["acute"]);
   });
 
   it("returns no results for à until a name contains that specific accent", () => {
@@ -104,7 +124,7 @@ describe("useGroupSearchMembers", () => {
     expect(ids(filteredMembers)).toEqual(["alice", "pierpaolo"]);
   });
 
-  it("accepts a plain spelling for an accented member name", () => {
+  it("does not accept a plain spelling for an accented member name", () => {
     const { query, filteredMembers } = setup([
       { id: "andre", name: "André" },
       { id: "jose", name: "José" },
@@ -112,16 +132,27 @@ describe("useGroupSearchMembers", () => {
 
     query.value = "andre";
 
-    expect(ids(filteredMembers)).toEqual(["andre"]);
+    expect(ids(filteredMembers)).toEqual([]);
   });
 
-  it("matches an accented member name against an unaccented query", () => {
+  it("does not match an accented member name against an unaccented query", () => {
     const { query, filteredMembers } = setup([
       { id: "jose", name: "José" },
       { id: "andre", name: "André" },
     ]);
 
     query.value = "jose";
+
+    expect(ids(filteredMembers)).toEqual([]);
+  });
+
+  it("matches an accented member name when the query uses the same accent", () => {
+    const { query, filteredMembers } = setup([
+      { id: "jose", name: "José" },
+      { id: "andre", name: "André" },
+    ]);
+
+    query.value = "josé";
 
     expect(ids(filteredMembers)).toEqual(["jose"]);
   });

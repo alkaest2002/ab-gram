@@ -5,7 +5,16 @@
 
 <script setup>
 // --- Imports ------------
-import { computed, ref, toRef, useId, useTemplateRef, watch } from "vue";
+import {
+  computed,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  toRef,
+  useId,
+  useTemplateRef,
+  watch,
+} from "vue";
 
 import FilterIcon from "@/components/ui/icons/FilterIcon.vue";
 import WarningIcon from "@/components/ui/icons/WarningIcon.vue";
@@ -112,6 +121,10 @@ watch(
 );
 
 // --- Lifecycle ----------
+// Registered after Vue's own listener, so this runs once v-model has already
+// read the field.
+onMounted(() => inputEl.value?.addEventListener("compositionend", onCompositionEnd));
+onBeforeUnmount(() => inputEl.value?.removeEventListener("compositionend", onCompositionEnd));
 
 // --- Methods ------------
 function onSearchArrow(event) {
@@ -121,11 +134,28 @@ function onSearchArrow(event) {
 }
 
 function onSearchEnter(event) {
-  // Let the IME confirm the text without selecting a member.
-  if (event.isComposing) return;
+  // Let the IME confirm the text without selecting a member. `229` is the
+  // key code browsers report while a composition (the Mac accent menu included)
+  // is still being confirmed.
+  if (event.isComposing || event.keyCode === 229) return;
 
   event.preventDefault();
   toggleFiltered();
+}
+
+// macOS commits an accented letter after `compositionend` listeners return.
+// Vue's v-model reads the field during that event, so it keeps the letter from
+// before the accent (`e`, not `è`) and then writes it back. Hold Vue's
+// `composing` flag until the committed value can be read.
+function onCompositionEnd(event) {
+  const input = event.target;
+  if (!(input instanceof HTMLInputElement)) return;
+
+  input.composing = true;
+  setTimeout(() => {
+    input.composing = false;
+    query.value = input.value;
+  });
 }
 
 function isChecked(member) {

@@ -4,39 +4,24 @@
 import { computed, ref } from "vue";
 
 /**
- * Lower-case a value, strip diacritics, and collapse runs of non-alphanumeric
- * characters to single spaces, so "Pierpaolo Calanna" and "pierpaolo  calanna"
- * compare equally.
+ * Lower-case a value and collapse runs of non-alphanumeric characters to
+ * single spaces, so "Pierpaolo Calanna" and "pierpaolo  calanna" compare
+ * equally.
+ *
+ * Accents stay on the letter. `a` and `à` are different characters, and so are
+ * `à` and `á`. NFC runs after lower-casing because case folding can split a
+ * letter into a base plus a mark (`A\u0300` becomes `a` + grave); composing
+ * again makes that form equal to `à`. Combining marks that do not compose are
+ * kept, so they still distinguish the letter they sit on.
  * @param {string} value
  * @returns {string}
  */
 function normalizeForSearch(value) {
   return String(value ?? "")
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim();
-}
-
-/**
- * Accented letters in a string, each as its NFD base-plus-mark sequence.
- *
- * `à` must not satisfy a query for `á`, or for an unaccented `a`. Callers count
- * these sequences and require the name to contain each one at least as often
- * as the query does. Unaccented query letters are not listed here, so they
- * still match accented names through the stripped form from `normalizeForSearch`.
- *
- * @param {string} value
- * @returns {string[]}
- */
-function accentedLetters(value) {
-  return (
-    value
-      .toLowerCase()
-      .normalize("NFD")
-      .match(/\p{L}\p{M}+/gu) ?? []
-  );
 }
 
 /**
@@ -148,8 +133,9 @@ function scoreNormalizedName(normalizedName, normalizedTerm, nameCharCounts) {
  * has one too few of a repeated character, is excluded. A substitution is not
  * a match.
  *
- * Unaccented query letters match accented names, but explicitly accented
- * letters must occur with the same accent and multiplicity in the name.
+ * Accented and unaccented letters are different characters, so `a` does not
+ * match `à`, and `à` does not match `á`. A composed letter and the same letter
+ * written as a base plus its mark still compare equal.
  *
  * Results are ordered by score, then by normalized name length (shorter
  * first), then by `localeCompare` on the normalized name. Members that still
@@ -171,7 +157,6 @@ export function useGroupSearchMembers(members) {
       return {
         member,
         normalized,
-        accents: charCounts(accentedLetters(member.name)),
         charCounts: charCounts(normalized),
       };
     });
@@ -182,7 +167,6 @@ export function useGroupSearchMembers(members) {
     if (!term) return members.value;
 
     const normalizedTerm = normalizeForSearch(term);
-    const requiredAccents = charCounts(accentedLetters(term));
 
     // Single-pass scoring and filtering, then a multi-key sort
     const scored = normalizedCache.value
@@ -191,11 +175,6 @@ export function useGroupSearchMembers(members) {
          * @param {Array<{ member: { id: string, name: string }, score: number, length: number, normalized: string }>} results
          */
         (results, entry) => {
-          // Exclude names that lack a required accented letter before scoring.
-          for (const [letter, count] of requiredAccents) {
-            if ((entry.accents.get(letter) ?? 0) < count) return results;
-          }
-
           const score = scoreNormalizedName(entry.normalized, normalizedTerm, entry.charCounts);
 
           // No match at all
