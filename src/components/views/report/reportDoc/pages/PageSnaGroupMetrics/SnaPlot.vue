@@ -77,7 +77,7 @@ const config = reactive({ emphasis, layout, color });
 // Drives `.is-dimmed` class toggling on the injected SVG elements. The `svg`
 // content is passed as a tracked dependency so the effect re-runs when
 // `v-html` replaces the DOM after a worker regeneration.
-useSvgHighlight(svgContainer, dimmedNodes, svg, coloredNodes);
+useSvgHighlight(svgContainer, svg, coloredNodes, dimmedNodes);
 
 // View-only rotation. Arrow keys turn whichever plot is on screen, and each
 // instance keeps its own angle, so likes and dislikes stay independent.

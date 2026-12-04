@@ -22,8 +22,6 @@ import { watchEffect } from "vue";
  *
  * @param {import("vue").Ref<HTMLElement|null>} containerRef
  *   Template ref wrapping the `v-html` div that holds the injected SVG.
- * @param {import("vue").ComputedRef<Set<string>>} dimmedNodes
- *   The set of node ids that should currently appear dimmed.
  * @param {import("vue").Ref<string>|import("vue").ComputedRef<string>} svgContent
  *   Reactive SVG markup string. Accessed inside the effect solely to register
  *   it as a dependency, so the effect re-runs whenever `v-html` replaces the
@@ -33,9 +31,11 @@ import { watchEffect } from "vue";
  *   Node ids to recolor warn. Like emphasis, only an edge leaving a colored
  *   node is colored; incoming edges stay as generated. Color wins over dim: a
  *   colored element is never also marked dimmed.
+ * @param {import("vue").ComputedRef<Set<string>>} dimmedNodes
+ *   The set of node ids that should currently appear dimmed.
  * @returns {void}
  */
-export function useSvgHighlight(containerRef, dimmedNodes, svgContent, coloredNodes) {
+export function useSvgHighlight(containerRef, svgContent, coloredNodes, dimmedNodes) {
   watchEffect(
     () => {
       // The element whose v-html holds the plot SVG.
@@ -47,8 +47,10 @@ export function useSvgHighlight(containerRef, dimmedNodes, svgContent, coloredNo
       // eslint-disable-next-line no-unused-expressions
       svgContent.value;
 
+      // Snapshot the two sets. Reading them registers both as effect dependencies.
       const dimmed = dimmedNodes.value;
       const colored = coloredNodes.value;
+      // The plot root. Missing until the first v-html patch has landed.
       const svg = container.querySelector("svg");
       if (!svg) return;
 
@@ -68,6 +70,7 @@ export function useSvgHighlight(containerRef, dimmedNodes, svgContent, coloredNo
       // Same priority on edges, and the same direction as emphasis: only an edge
       // leaving a colored node is colored. Incoming edges are unchanged.
       container.querySelectorAll("[data-source]").forEach((el) => {
+        // Color wins: a colored source is not dimmed, so the two classes stay exclusive.
         const isColored = colored.has(el.dataset.source);
         const isDimmed = !isColored && dimmed.has(el.dataset.source);
         el.classList.toggle("is-colored", isColored);
@@ -75,6 +78,7 @@ export function useSvgHighlight(containerRef, dimmedNodes, svgContent, coloredNo
 
         // Swap the marker-end reference so the arrowhead color matches.
         if (el.hasAttribute("marker-end")) {
+          // Same priority for the arrowhead: warn, then transparent, otherwise accent.
           const markerId = isColored ? warnMarker : isDimmed ? dimmedMarker : accentMarker;
           el.setAttribute("marker-end", `url(#${markerId})`);
         }
@@ -90,27 +94,35 @@ export function useSvgHighlight(containerRef, dimmedNodes, svgContent, coloredNo
       // edges, colored edges, dimmed connected nodes, other connected nodes.
       // Dimmed circles cover the edges under them. Other circles paint last.
       if (dimmed.size > 0 || colored.size > 0) {
+        // Snapshot before moving nodes, so later appends do not change the lists.
         const edges = [...svg.querySelectorAll("[data-source]")];
+        // Connected nodes only. Isolated circles live in the translated group
+        // below the graph and must stay there.
         const nodes = [...svg.querySelectorAll("circle[data-node]")].filter(
           (circle) => circle.parentNode === svg,
         );
 
+        // Emphasized edges: neither colored nor dimmed. Above the dimmed edges
+        // that were left in place.
         for (const edge of edges) {
           if (!edge.classList.contains("is-dimmed") && !edge.classList.contains("is-colored")) {
             svg.appendChild(edge);
           }
         }
+        // Colored edges last, so a mutual pair does not cover the ochre stroke.
         for (const edge of edges) {
           if (edge.classList.contains("is-colored")) svg.appendChild(edge);
         }
+        // Dimmed circles next, covering the edges under them. The following text
+        // is that circle's label; moving it keeps the pair together.
         for (const circle of nodes) {
-          // Each node is a circle + text pair; move both together.
           const text = circle.nextElementSibling;
           if (circle.classList.contains("is-dimmed")) {
             svg.appendChild(circle);
             if (text) svg.appendChild(text);
           }
         }
+        // Emphasized and colored circles paint last, above every edge.
         for (const circle of nodes) {
           const text = circle.nextElementSibling;
           if (!circle.classList.contains("is-dimmed")) {
