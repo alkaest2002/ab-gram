@@ -111,16 +111,34 @@ function stopListeningIfIdle() {
  * @param {import("vue").Ref<HTMLElement|null>} containerRef
  *   The clipped plot viewport, used to decide whether this plot is the one on
  *   screen.
+ * @param {import("vue").Ref<string>} [svgContent]
+ *   The injected markup. Watched so a regeneration gets the same counter-rotation.
  * @returns {{
  *   plotRotationStyle: import("vue").ComputedRef<Record<string, string>>,
  * }}
  */
-export function usePlotRotation(containerRef) {
+export function usePlotRotation(containerRef, svgContent) {
   // Cumulative degrees. Keyboard steps only ever add or subtract, so the
   // transition keeps the direction of the key.
   const rotationDeg = ref(0);
 
   let unregister;
+
+  // Safari resolves a CSS transform-origin on `<text>` against the viewport, so
+  // a counter-rotation throws the glyphs out of their circles. An SVG
+  // `rotate(angle cx cy)` is centered on the circle, which is the text's x/y.
+  function keepLabelsUpright() {
+    const container = containerRef.value;
+    if (typeof container?.querySelectorAll !== "function") return;
+
+    const angle = -rotationDeg.value;
+    for (const text of container.querySelectorAll("text[data-node]")) {
+      const x = text.getAttribute("x");
+      const y = text.getAttribute("y");
+      if (x == null || y == null) continue;
+      text.setAttribute("transform", `rotate(${angle} ${x} ${y})`);
+    }
+  }
 
   function syncRegistration() {
     unregister?.();
@@ -147,6 +165,9 @@ export function usePlotRotation(containerRef) {
 
   // The ref can be filled after setup if the plot mounts late.
   watch(containerRef, syncRegistration);
+
+  watch(rotationDeg, keepLabelsUpright);
+  if (svgContent) watch(svgContent, keepLabelsUpright, { flush: "post" });
 
   onBeforeUnmount(() => {
     unregister?.();

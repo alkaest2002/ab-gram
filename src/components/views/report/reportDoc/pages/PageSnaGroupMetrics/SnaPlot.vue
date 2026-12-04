@@ -78,7 +78,7 @@ useSvgEmphasis(svgContainer, dimmedNodes, svg);
 
 // View-only rotation. Arrow keys turn whichever plot is on screen, and each
 // instance keeps its own angle, so likes and dislikes stay independent.
-const { plotRotationStyle } = usePlotRotation(svgContainer);
+const { plotRotationStyle } = usePlotRotation(svgContainer, svg);
 
 const { isPlotRegenerating, regeneratePlot } = useSnaPlotWorker({
   onSuccess: (regeneratedSvg) => {
@@ -255,15 +255,9 @@ function regenerateLayout(changes) {
   transform-origin: center;
 }
 
-/* Labels ride with their node but stay upright. `fill-box` puts the counter
-   rotation on the glyph box, whose center is the circle center (the text is
-   anchored middle / central). The shared angle variable keeps it in step with
-   the graph's transition. */
-.plot-svg :deep(text) {
-  transform: rotate(calc(-1 * var(--sna-plot-rotation)));
-  transform-box: fill-box;
-  transform-origin: center;
-}
+/* Labels are kept upright by an SVG `transform` attribute (see
+   `usePlotRotation`). A CSS counter-rotation is not used: Safari resolves its
+   origin against the viewport and the glyphs leave their circles. */
 
 @media (prefers-reduced-motion: reduce) {
   .plot-svg {

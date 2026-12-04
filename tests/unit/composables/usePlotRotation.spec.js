@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { afterEach, describe, it, expect, vi } from "vite-plus/test";
-import { createRenderer, defineComponent, ref } from "vue";
+import { createRenderer, defineComponent, nextTick, ref } from "vue";
 
 import { usePlotRotation } from "@/composables/report/usePlotRotation";
 
@@ -162,6 +162,51 @@ describe("usePlotRotation", () => {
 
     expect(onScreen.api.plotRotationStyle.value["--sna-plot-rotation"]).toBe("1deg");
     expect(offScreen.api.plotRotationStyle.value["--sna-plot-rotation"]).toBe("0deg");
+  });
+
+  it("counter-rotates each label around its own circle center", async () => {
+    const labels = [
+      { x: "40", y: "60", setAttribute: vi.fn() },
+      { x: "80", y: "90", setAttribute: vi.fn() },
+    ];
+    const container = {
+      getBoundingClientRect: () => ({
+        width: 200,
+        height: 400,
+        top: 50,
+        left: 40,
+        right: 240,
+        bottom: 450,
+      }),
+      querySelectorAll: () =>
+        labels.map((label) => ({
+          getAttribute: (name) => label[name],
+          setAttribute: label.setAttribute,
+        })),
+    };
+
+    vi.stubGlobal("window", windowStub);
+    vi.stubGlobal("document", { querySelector: () => null });
+
+    const containerRef = ref(container);
+    let api;
+    const app = renderer.createApp(
+      defineComponent({
+        setup() {
+          api = usePlotRotation(containerRef);
+          return () => null;
+        },
+      }),
+    );
+    app.mount({ children: [] });
+    mountedApps.push(app);
+
+    press("ArrowRight");
+    await nextTick();
+
+    expect(api.plotRotationStyle.value["--sna-plot-rotation"]).toBe("1deg");
+    expect(labels[0].setAttribute).toHaveBeenCalledWith("transform", "rotate(-1 40 60)");
+    expect(labels[1].setAttribute).toHaveBeenCalledWith("transform", "rotate(-1 80 90)");
   });
 
   it("releases the key listener on unmount", () => {
