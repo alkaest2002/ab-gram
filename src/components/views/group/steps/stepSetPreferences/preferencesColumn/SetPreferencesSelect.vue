@@ -107,7 +107,6 @@ const selected = computed(() => new Set(selectedIds.value));
 const opposing = computed(() => new Set(props.opposingIds));
 
 const hasMembers = computed(() => props.members.length > 0);
-const hasSelectableMembers = computed(() => selectableMembers.value.length > 0);
 
 // --- Watchers -----------
 // The two columns stay mounted while the carousel changes subject. Drop the
@@ -256,10 +255,6 @@ defineExpose({ focus, isFocused });
         </label>
       </li>
     </ul>
-
-    <p v-else-if="!hasSelectableMembers" class="text-sm text-muted">
-      Nessun membro del gruppo da selezionare.
-    </p>
 
     <p v-else-if="showSelectedOnly && filterablePool.length === 0" class="text-sm text-muted">
       Nessun membro selezionato.
