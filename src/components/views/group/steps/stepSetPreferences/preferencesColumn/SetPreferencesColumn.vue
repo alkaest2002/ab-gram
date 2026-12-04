@@ -7,9 +7,9 @@
 // --- Imports ------------
 import { computed, useTemplateRef } from "vue";
 
-import SetPreferencesCount from "@/components/views/group/steps/stepSetPreferences/SetPreferencesCount.vue";
-import SetPreferencesNoPreferences from "@/components/views/group/steps/stepSetPreferences/SetPreferencesNoPreferences.vue";
-import SetPreferencesSelect from "@/components/views/group/steps/stepSetPreferences/SetPreferencesSelect.vue";
+import SetPreferencesCount from "@/components/views/group/steps/stepSetPreferences/preferencesColumn/SetPreferencesCount.vue";
+import SetPreferencesNoPreferences from "@/components/views/group/steps/stepSetPreferences/preferencesColumn/SetPreferencesNoPreferences.vue";
+import SetPreferencesSelect from "@/components/views/group/steps/stepSetPreferences/preferencesColumn/SetPreferencesSelect.vue";
 
 // --- Props --------------
 const props = defineProps({
