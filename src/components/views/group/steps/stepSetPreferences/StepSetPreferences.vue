@@ -85,10 +85,11 @@ const carouselCanGoNextMember = computed(
 // Arrow keys move through a fixed 2×2 grid, not the member lists:
 //   [no-likes card,    no-dislikes card]
 //   [likes search,     dislikes search]
-// Up/down stay in the column, left/right cross to the same row. A hidden card
-// is a hole and is skipped. Enter on a card toggles its checkbox. Tab moves the
-// carousel to the next member once this one is complete. Shift+Tab moves to the
-// previous completed member even while this one is still incomplete.
+// Up/down stay in the column, left/right cross to the same row. A missing cell
+// is not skipped. Enter and Space on a card are handled by the card itself.
+// Tab moves the carousel to the next member once this one is complete.
+// Shift+Tab moves to the previous completed member even while this one is still
+// incomplete.
 const preferenceGrid = computed(() => {
   const likes = likesColumnRef.value;
   const dislikes = dislikesColumnRef.value;
@@ -217,64 +218,61 @@ function handleWindowKeydown(event) {
     <div class="h-px w-full bg-line" aria-hidden="true"></div>
 
     <div class="space-y-3">
-      <p v-if="membersCount === 0" class="text-sm text-muted">Nessun membro caricato.</p>
+      <!-- Carousel: select the subject, one member at a time. -->
+      <div class="mt-6">
+        <p class="eyebrow">CAROSELLO</p>
+      </div>
 
-      <template v-else>
-        <!-- Carousel: select the subject, one member at a time. -->
-        <div class="mt-6">
-          <p class="eyebrow">CAROSELLO</p>
-        </div>
+      <SetPreferencesCarousel
+        :current-member="currentMember"
+        :current-index="currentIndex"
+        :members-count="members.length"
+        :can-go-previous="carouselCanGoPreviousMember"
+        :can-go-next="carouselCanGoNextMember"
+        class="mb-9"
+        @carousel-previous="carouselGoPreviousMember"
+        @carousel-next="carouselGoNextMember"
+      />
 
-        <SetPreferencesCarousel
-          :current-member="currentMember"
-          :current-index="currentIndex"
-          :members-count="members.length"
-          :can-go-previous="carouselCanGoPreviousMember"
-          :can-go-next="carouselCanGoNextMember"
-          class="mb-9"
-          @carousel-previous="carouselGoPreviousMember"
-          @carousel-next="carouselGoNextMember"
+      <!-- Each column pairs the count, the "not expressed" card, and the search. -->
+      <div class="grid gap-6 md:grid-cols-2">
+        <SetPreferencesColumn
+          ref="likes"
+          preference-type="likes"
+          v-model:selected-ids="currentLikes"
+          v-model:no-preferences="currentNoLikes"
+          :members="members"
+          :member-name="currentMember?.name"
+          :self-id="currentMember?.id"
+          :opposing-ids="currentDislikes"
         />
-
-        <!-- Each column pairs the count, the "not expressed" card, and the search. -->
-        <div class="grid gap-6 md:grid-cols-2">
-          <SetPreferencesColumn
-            ref="likes"
-            preference-type="likes"
-            v-model:selected-ids="currentLikes"
-            v-model:no-preferences="currentNoLikes"
-            :members="members"
-            :member-name="currentMember?.name"
-            :self-id="currentMember?.id"
-            :opposing-ids="currentDislikes"
-          />
-          <SetPreferencesColumn
-            ref="dislikes"
-            preference-type="dislikes"
-            v-model:selected-ids="currentDislikes"
-            v-model:no-preferences="currentNoDislikes"
-            :members="members"
-            :member-name="currentMember?.name"
-            :self-id="currentMember?.id"
-            :opposing-ids="currentLikes"
-          />
-        </div>
-
-        <SetPreferencesCarousel
-          v-show="membersCount > 8"
-          :current-member="currentMember"
-          :current-index="currentIndex"
-          :members-count="members.length"
-          :can-go-previous="carouselCanGoPreviousMember"
-          :can-go-next="carouselCanGoNextMember"
-          class="mt-9"
-          @carousel-previous="carouselGoPreviousMember"
-          @carousel-next="carouselGoNextMember"
+        <SetPreferencesColumn
+          ref="dislikes"
+          preference-type="dislikes"
+          v-model:selected-ids="currentDislikes"
+          v-model:no-preferences="currentNoDislikes"
+          :members="members"
+          :member-name="currentMember?.name"
+          :self-id="currentMember?.id"
+          :opposing-ids="currentLikes"
         />
+      </div>
 
-        <!-- Progress: one dot per member. Ink is complete, gray is empty, the ring is current. -->
-        <SetPreferencesProgress :members="members" :current-index="currentIndex" class="mt-6" />
-      </template>
+      <!-- Hidden only at the minimum group size; larger rosters repeat the controls. -->
+      <SetPreferencesCarousel
+        v-show="membersCount > 10"
+        :current-member="currentMember"
+        :current-index="currentIndex"
+        :members-count="members.length"
+        :can-go-previous="carouselCanGoPreviousMember"
+        :can-go-next="carouselCanGoNextMember"
+        class="mt-9"
+        @carousel-previous="carouselGoPreviousMember"
+        @carousel-next="carouselGoNextMember"
+      />
+
+      <!-- Progress: one dot per member. Ink is complete, gray is empty, the ring is current. -->
+      <SetPreferencesProgress :members="members" :current-index="currentIndex" class="mt-6" />
     </div>
   </section>
 

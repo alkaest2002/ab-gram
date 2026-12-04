@@ -38,10 +38,8 @@ export function useGroupPreferencesSelection({ query, filteredMembers, modelValu
   }
 
   function toggleFiltered() {
-    // If the query is empty, clear the filtered members and exit.
+    // An empty query, or a query with no matches, selects nobody.
     if (query.value.trim() === "") return;
-
-    // If there are no filtered members, exit.
     if (filteredMembers.value.length === 0) return;
 
     // One match at a time (the Enter handler calls this). Toggling only the

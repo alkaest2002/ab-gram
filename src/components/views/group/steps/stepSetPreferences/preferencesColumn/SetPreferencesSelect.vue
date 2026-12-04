@@ -106,8 +106,6 @@ const { selectedIds, toggle, toggleFiltered } = useGroupPreferencesSelection({
 const selected = computed(() => new Set(selectedIds.value));
 const opposing = computed(() => new Set(props.opposingIds));
 
-const hasMembers = computed(() => props.members.length > 0);
-
 // --- Watchers -----------
 // The two columns stay mounted while the carousel changes subject. Drop the
 // selected-only view so the next member does not open on an empty pool.
@@ -224,10 +222,8 @@ defineExpose({ focus, isFocused });
       </button>
     </div>
 
-    <p v-if="!hasMembers" class="text-sm text-muted">Nessuna persona caricata.</p>
-
     <ul
-      v-else-if="filteredMembers.length > 0"
+      v-if="filteredMembers.length > 0"
       :id="memberListId"
       class="list-none divide-y divide-line rounded-lg border border-line"
     >

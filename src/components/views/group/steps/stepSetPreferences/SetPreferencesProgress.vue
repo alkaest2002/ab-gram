@@ -11,7 +11,7 @@ import { isMemberComplete } from "@/utils/group/memberHelpers";
 
 // --- Props --------------
 const props = defineProps({
-  /** Members whose preferences are being collected. One dot each, up to 35. */
+  /** Members whose preferences are being collected. One dot each. */
   members: { type: Array, required: true },
   /** Zero-based index of the member currently being edited. */
   currentIndex: { type: Number, required: true },

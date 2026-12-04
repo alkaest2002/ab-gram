@@ -35,7 +35,7 @@ const props = defineProps({
 
 // --- Computed -----------
 const selectedCountLabel = computed(() => {
-  if (props.none) return props.preferenceType === "likes" ? "Nessena scelta" : "Nessun rifiuto";
+  if (props.none) return props.preferenceType === "likes" ? "Nessuna scelta" : "Nessun rifiuto";
   if (props.count === 1) return "1 selezionato";
   return `${props.count} selezionati`;
 });
