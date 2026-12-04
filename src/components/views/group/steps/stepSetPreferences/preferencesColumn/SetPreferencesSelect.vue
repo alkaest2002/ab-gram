@@ -5,8 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import { computed, toRef, useId, useTemplateRef } from "vue";
+import { computed, ref, toRef, useId, useTemplateRef, watch } from "vue";
 
+import FilterIcon from "@/components/ui/icons/FilterIcon.vue";
 import WarningIcon from "@/components/ui/icons/WarningIcon.vue";
 
 import { useGroupSearchMembers } from "@/composables/groups/useGroupSearchMembers";
@@ -59,16 +60,29 @@ const inputEl = useTemplateRef("input");
 const searchName = useId();
 const memberListId = useId();
 
+// When on, the list (and anything typed into the search) is limited to ids
+// that are already checked.
+const showSelectedOnly = ref(false);
+
 // --- Computed -----------
 // Members that can actually be chosen: everyone except the subject themselves.
-// Declared before the search composable, which reads the list during setup.
 const selectableMembers = computed(() =>
   props.members.filter((member) => member.id !== props.selfId),
 );
 
+// Roster that search and Enter narrow. The whole selectable list, until the
+// filter icon shrinks it to the ids already checked. Order stays the roster
+// order, not the order the boxes were ticked.
+const filterablePool = computed(() => {
+  if (!showSelectedOnly.value) return selectableMembers.value;
+
+  const checked = new Set(props.modelValue);
+  return selectableMembers.value.filter((member) => checked.has(member.id));
+});
+
 // --- Composables --------
 // Search state and the ranked result list, shared via the search composable.
-const { query, filteredMembers } = useGroupSearchMembers(selectableMembers);
+const { query, filteredMembers } = useGroupSearchMembers(filterablePool);
 
 // Selection state: v-model reads `modelValue` and writes back through
 // `update:modelValue`, so the parent stays the single source of truth.
@@ -88,6 +102,14 @@ const hasMembers = computed(() => props.members.length > 0);
 const hasSelectableMembers = computed(() => selectableMembers.value.length > 0);
 
 // --- Watchers -----------
+// The two columns stay mounted while the carousel changes subject. Drop the
+// selected-only view so the next member does not open on an empty pool.
+watch(
+  () => props.selfId,
+  () => {
+    showSelectedOnly.value = false;
+  },
+);
 
 // --- Lifecycle ----------
 
@@ -120,6 +142,11 @@ function clearQuery() {
   query.value = "";
 }
 
+function toggleSelectedOnly() {
+  showSelectedOnly.value = !showSelectedOnly.value;
+  focus();
+}
+
 function focus() {
   inputEl.value?.focus();
 }
@@ -133,21 +160,38 @@ defineExpose({ focus, isFocused });
 
 <template>
   <div class="space-y-3">
-    <input
-      ref="input"
-      v-model="query"
-      type="text"
-      :name="searchName"
-      autocomplete="off"
-      class="w-full rounded-lg border border-line bg-canvas px-3 py-2 text-sm text-ink transition-colors outline-none focus:border-accent"
-      placeholder="Cerca un nome…"
-      :aria-label="`Cerca tra i membri per ${label}`"
-      :aria-controls="memberListId"
-      @keydown.left="onSearchArrow"
-      @keydown.right="onSearchArrow"
-      @keydown.enter="onSearchEnter"
-      @keydown.esc="clearQuery"
-    />
+    <div class="relative">
+      <input
+        ref="input"
+        v-model="query"
+        type="text"
+        :name="searchName"
+        autocomplete="off"
+        class="w-full rounded-lg border border-line bg-canvas px-3 py-2 pr-10 text-sm text-ink transition-colors outline-none focus:border-accent"
+        placeholder="Cerca un nome…"
+        :aria-label="`Cerca tra i membri per ${label}`"
+        :aria-controls="memberListId"
+        @keydown.left="onSearchArrow"
+        @keydown.right="onSearchArrow"
+        @keydown.enter="onSearchEnter"
+        @keydown.esc="clearQuery"
+      />
+      <button
+        type="button"
+        tabindex="-1"
+        class="absolute top-1/2 right-1 flex size-7 -translate-y-1/2 items-center justify-center rounded-md transition-colors"
+        :class="
+          showSelectedOnly ? 'bg-accent/10 text-accent' : 'text-muted hover:bg-ink/5 hover:text-ink'
+        "
+        :aria-pressed="showSelectedOnly"
+        :aria-label="showSelectedOnly ? 'Mostra tutti i membri' : 'Mostra solo i selezionati'"
+        :title="showSelectedOnly ? 'Mostra tutti i membri' : 'Mostra solo i selezionati'"
+        @mousedown.prevent
+        @click="toggleSelectedOnly"
+      >
+        <FilterIcon size="size-4" :stroke-width="1.5" />
+      </button>
+    </div>
 
     <p v-if="!hasMembers" class="text-sm text-muted">Nessuna persona caricata.</p>
 
@@ -183,6 +227,10 @@ defineExpose({ focus, isFocused });
 
     <p v-else-if="!hasSelectableMembers" class="text-sm text-muted">
       Nessun membro del gruppo da selezionare.
+    </p>
+
+    <p v-else-if="showSelectedOnly && filterablePool.length === 0" class="text-sm text-muted">
+      Nessun membro selezionato.
     </p>
 
     <p v-else class="text-sm text-muted">Nessun membro del gruppo corrisponde alla ricerca.</p>
