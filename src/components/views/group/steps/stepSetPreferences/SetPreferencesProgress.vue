@@ -71,7 +71,7 @@ const progressLabel = computed(() => {
     </div>
 
     <p class="shrink-0 font-mono text-xs text-muted tabular-nums" aria-hidden="true">
-      membri da completare {{ remainingMembersCount }}
+      {{ remainingMembersCount }} da completare
     </p>
   </div>
 </template>
