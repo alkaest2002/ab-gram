@@ -21,9 +21,9 @@ import { useGroupStore } from "@/stores/group";
 
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
 import StepsNavigation from "@/components/views/group/common/stepsNavigation.vue";
-import SetPreferencesCarousel from "@/components/views/group/steps/stepSetPreferences/SetPreferencesCarousel.vue";
-import SetPreferencesColumn from "@/components/views/group/steps/stepSetPreferences/preferencesColumn/SetPreferencesColumn.vue";
-import SetPreferencesProgress from "@/components/views/group/steps/stepSetPreferences/SetPreferencesProgress.vue";
+import SetPreferencesCarousel from "./SetPreferencesCarousel.vue";
+import SetPreferencesColumn from "./preferencesColumn/SetPreferencesColumn.vue";
+import SetPreferencesProgress from "./SetPreferencesProgress.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
