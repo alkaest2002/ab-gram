@@ -20,7 +20,7 @@ export const GROUP_STEPS = Object.freeze({
  *   The Vue emit function.
  * @returns {{
  *   goToStep: (componentName: GroupStep) => void,
- *   restart: () => void,
+ *   restartApp: () => void,
  * }}
  */
 export function useGroupNavigation(emit) {
@@ -39,13 +39,13 @@ export function useGroupNavigation(emit) {
     }
   }
 
-  function restart() {
+  function restartApp() {
     emit("group-restart-app");
     goToStep(GROUP_STEPS.CREATE_PROJECT);
   }
 
   return {
     goToStep,
-    restart,
+    restartApp,
   };
 }

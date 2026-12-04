@@ -38,7 +38,7 @@ const appStore = useAppStore();
 
 // --- Composables --------
 const { validate } = useGroupValidateData(true);
-const { goToStep, restart } = useGroupNavigation(emit);
+const { goToStep, restartApp } = useGroupNavigation(emit);
 
 // --- Computed -----------
 // Resolve the member ids stored on likes/dislikes to display names.
@@ -108,7 +108,7 @@ function goNext() {
     :enable-restart="true"
     :enable-archive="true"
     @group-navigation-previous="goToStep('setPreferences')"
-    @group-navigation-restart="restart"
     @group-navigation-next="goNext"
+    @group-navigation-restart="restartApp"
   />
 </template>

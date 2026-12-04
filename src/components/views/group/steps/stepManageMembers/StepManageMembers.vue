@@ -34,7 +34,7 @@ const { members, membersCount } = storeToRefs(groupStore);
 // --- State --------------
 
 // --- Composables --------
-const { goToStep, restart } = useGroupNavigation(emit);
+const { goToStep, restartApp } = useGroupNavigation(emit);
 
 // --- Computed -----------
 // The group list can only advance when the minimum member count is met, none of
@@ -80,6 +80,6 @@ const canGoNext = computed(
     :enable-archive="canGoNext"
     @group-navigation-previous="goToStep('createProject')"
     @group-navigation-next="goToStep('setPreferences')"
-    @group-navigation-restart="restart"
+    @group-navigation-restart="restartApp"
   />
 </template>

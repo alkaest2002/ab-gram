@@ -43,7 +43,7 @@ const loadedCount = ref(null);
 const orderMode = ref("as-is");
 
 // --- Composables --------
-const { goToStep, restart } = useGroupNavigation(emit);
+const { goToStep, restartApp } = useGroupNavigation(emit);
 
 // --- Computed -----------
 // The load step only needs at least one member to advance. Blank or duplicated
@@ -120,6 +120,6 @@ function onFileReadError({ message }) {
     :enable-archive="hasLoaded"
     @group-navigation-previous="goToStep('createProject')"
     @group-navigation-next="goToStep('manageMembers')"
-    @group-navigation-restart="restart"
+    @group-navigation-restart="restartApp"
   />
 </template>

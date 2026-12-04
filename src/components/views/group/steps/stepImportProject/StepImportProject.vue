@@ -34,7 +34,7 @@ const importedCount = ref(null);
 
 // --- Composables --------
 const { validate } = useGroupValidateData();
-const { goToStep, restart } = useGroupNavigation(emit);
+const { goToStep, restartApp } = useGroupNavigation(emit);
 
 // --- Computed -----------
 const hasImported = computed(() => importedCount.value !== null);
@@ -127,6 +127,6 @@ function onFileReadError({ message }) {
     :enable-archive="hasImported"
     @group-navigation-previous="goToStep('createProject')"
     @group-navigation-next="goToStep('manageMembers')"
-    @group-navigation-restart="restart"
+    @group-navigation-restart="restartApp"
   />
 </template>

@@ -55,7 +55,7 @@ const dislikesColumnRef = useTemplateRef("dislikes");
 const currentIndex = ref(0);
 
 // --- Composables --------
-const { goToStep, restart } = useGroupNavigation(emit);
+const { goToStep, restartApp } = useGroupNavigation(emit);
 
 // --- Computed -----------
 const currentMember = computed(() => members.value[currentIndex.value] ?? null);
@@ -283,6 +283,6 @@ function handleWindowKeydown(event) {
     :enable-archive="true"
     @group-navigation-previous="goToStep('manageMembers')"
     @group-navigation-next="goToStep('summarizeData')"
-    @group-navigation-restart="restart"
+    @group-navigation-restart="restartApp"
   />
 </template>

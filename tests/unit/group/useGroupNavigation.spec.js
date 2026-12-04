@@ -9,12 +9,12 @@ import { GROUP_STEPS, useGroupNavigation } from "@/composables/groups/useGroupNa
  * Instantiate the composable with a spy `emit` so callers can assert exactly
  * which events were emitted and with what payload.
  *
- * @returns {{ emit: import("vitest").Mock, goToStep: Function, restart: Function }}
+ * @returns {{ emit: import("vitest").Mock, goToStep: Function, restartApp: Function }}
  */
 function setup() {
   const emit = vi.fn();
-  const { goToStep, restart } = useGroupNavigation(emit);
-  return { emit, goToStep, restart };
+  const { goToStep, restartApp } = useGroupNavigation(emit);
+  return { emit, goToStep, restartApp };
 }
 
 describe("GROUP_STEPS", () => {
@@ -37,11 +37,11 @@ describe("GROUP_STEPS", () => {
 });
 
 describe("useGroupNavigation", () => {
-  it("exposes goToStep and restart functions", () => {
-    const { goToStep, restart } = setup();
+  it("exposes goToStep and restartApp functions", () => {
+    const { goToStep, restartApp } = setup();
 
     expect(typeof goToStep).toBe("function");
-    expect(typeof restart).toBe("function");
+    expect(typeof restartApp).toBe("function");
   });
 
   it("goToStep emits group-go-to-step for every valid step", () => {
@@ -81,10 +81,10 @@ describe("useGroupNavigation", () => {
     expect(emit).not.toHaveBeenCalled();
   });
 
-  it("restart emits group-restart-app and navigates to create project", () => {
-    const { emit, restart } = setup();
+  it("restartApp emits group-restart-app and navigates to create project", () => {
+    const { emit, restartApp } = setup();
 
-    restart();
+    restartApp();
 
     expect(emit).toHaveBeenNthCalledWith(1, "group-restart-app");
     expect(emit).toHaveBeenNthCalledWith(2, "group-go-to-step", "createProject");
