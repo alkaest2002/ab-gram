@@ -8,7 +8,6 @@
 import {
   computed,
   ref,
-  watch,
   onActivated,
   onDeactivated,
   onMounted,
@@ -27,8 +26,6 @@ import SetPreferencesColumn from "@/components/views/group/steps/stepSetPreferen
 import SetPreferencesProgress from "@/components/views/group/steps/stepSetPreferences/SetPreferencesProgress.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
-
-import { isMemberComplete } from "@/utils/group/memberHelpers";
 
 // --- Props --------------
 const props = defineProps({
@@ -49,6 +46,7 @@ const { updateMember } = groupStore;
 // --- State --------------
 const likesColumnRef = useTemplateRef("likes");
 const dislikesColumnRef = useTemplateRef("dislikes");
+const carouselRef = useTemplateRef("carousel");
 
 // The member whose preferences are being collected. Preferences live directly
 // on each member in the store, so there is nothing to save or reload on move.
@@ -65,34 +63,7 @@ const currentDislikes = writableMemberField("dislikes", []);
 const currentNoLikes = writableMemberField("noLikes", false);
 const currentNoDislikes = writableMemberField("noDislikes", false);
 
-const isComplete = computed(() => isMemberComplete(currentMember.value));
-
 const canGoNext = computed(() => membersStatus.value === "completed");
-
-// Back is allowed to any earlier member who is already complete, even while the
-// current subject is still incomplete. Forward stays locked until this member
-// is complete, so the carousel cannot skip ahead into unfilled members.
-const carouselCanGoPreviousMember = computed(() => {
-  if (currentIndex.value <= 0) return false;
-  const previousMember = members.value[currentIndex.value - 1];
-  return isMemberComplete(previousMember);
-});
-
-const carouselCanGoNextMember = computed(
-  () => isComplete.value && currentIndex.value < members.value.length - 1,
-);
-
-// --- Watchers -----------
-// When arriving from the report summary, `targetMemberId` identifies the member
-// to edit. Point the carousel at it; ids that match no member are ignored.
-watch(
-  () => props.targetMemberId,
-  (memberId) => {
-    const index = members.value.findIndex((member) => member.id === memberId);
-    if (index !== -1) currentIndex.value = index;
-  },
-  { immediate: true },
-);
 
 // --- Lifecycle ----------
 // Keyboard shortcuts live on `window` and must only be active while this step
@@ -123,20 +94,6 @@ function writableMemberField(field, fallback) {
   });
 }
 
-function carouselGoPreviousMember() {
-  if (carouselCanGoPreviousMember.value) {
-    currentIndex.value--;
-    focusLikesSearch();
-  }
-}
-
-function carouselGoNextMember() {
-  if (carouselCanGoNextMember.value) {
-    currentIndex.value++;
-    focusLikesSearch();
-  }
-}
-
 function focusLikesSearch() {
   likesColumnRef.value?.focus();
 }
@@ -145,8 +102,8 @@ function handleWindowKeydown(event) {
   if (event.key !== "Tab") return;
 
   event.preventDefault();
-  if (event.shiftKey) carouselGoPreviousMember();
-  else carouselGoNextMember();
+  const button = event.shiftKey ? carouselRef.value?.previousButton : carouselRef.value?.nextButton;
+  button?.click();
 }
 </script>
 
@@ -168,14 +125,12 @@ function handleWindowKeydown(event) {
       </div>
 
       <SetPreferencesCarousel
-        :current-member="currentMember"
-        :current-index="currentIndex"
-        :members-count="members.length"
-        :can-go-previous="carouselCanGoPreviousMember"
-        :can-go-next="carouselCanGoNextMember"
+        ref="carousel"
+        v-model:current-index="currentIndex"
+        :members="members"
+        :target-member-id="props.targetMemberId"
         class="mb-9"
-        @carousel-previous="carouselGoPreviousMember"
-        @carousel-next="carouselGoNextMember"
+        @member-navigated="focusLikesSearch"
       />
 
       <!-- Each column pairs the count, the "not expressed" card, and the search. -->
@@ -207,14 +162,10 @@ function handleWindowKeydown(event) {
       <!-- Hidden only at the minimum group size; larger rosters repeat the controls. -->
       <SetPreferencesCarousel
         v-show="membersCount > 10"
-        :current-member="currentMember"
-        :current-index="currentIndex"
-        :members-count="members.length"
-        :can-go-previous="carouselCanGoPreviousMember"
-        :can-go-next="carouselCanGoNextMember"
+        v-model:current-index="currentIndex"
+        :members="members"
         class="mt-9"
-        @carousel-previous="carouselGoPreviousMember"
-        @carousel-next="carouselGoNextMember"
+        @member-navigated="focusLikesSearch"
       />
 
       <!-- Progress: one dot per member. Ink is complete, gray is empty, the ring is current. -->
