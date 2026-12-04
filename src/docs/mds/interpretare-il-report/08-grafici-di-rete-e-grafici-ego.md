@@ -56,24 +56,37 @@ alla conoscenza del contesto.
 ### 1.5 Personalizzare il grafico
 
 Un pulsante **+** in basso a destra del grafico (visibile a schermo, non in
-stampa) apre il pannello di personalizzazione, diviso in due sezioni.
+stampa) apre il pannello di personalizzazione, diviso in tre schede:
+**Evidenzia**, **Colora** e **Rigenera**. Le prime due condividono i pulsanti
+**Annulla** e **Mostra grafico**: **Mostra grafico** applica insieme le due
+bozze, **Annulla** le scarta entrambe. La scheda **Rigenera** ha i propri
+pulsanti, perché ricalcola il disegno.
+
+Su nodi e linee vale lo stesso ordine: il colore prevale
+sull'evidenziazione, e l'evidenziazione prevale sull'attenuazione. Un nodo o una
+linea colorati non vengono attenuati, anche se il filtro di evidenziazione li
+escluderebbe.
 
 #### Evidenziare parti della rete
 
-Nelle reti affollate è utile attenuare i nodi non coinvolti nell'analisi per mettere in
-risalto quelli su cui ci si vuole concentrare. I nodi attenuati diventano
-bianchi con contorno e identificativo grigi; anche le loro linee in uscita si
-attenuano.
+Nelle reti affollate è utile attenuare i nodi non coinvolti nell'analisi per
+mettere in risalto quelli su cui ci si vuole concentrare. Un nodo attenuato
+diventa grigio chiaro, con l'identificativo scuro. Una linea si attenua, e
+scompare dal disegno, solo se parte da un nodo attenuato e nessuno dei due
+estremi è colorato.
 
-I comandi disponibili sono:
+L'interruttore **Tutti** accende o spegne l'evidenziazione di ogni nodo. Da
+acceso nessun nodo è attenuato; da spento lo sono tutti. Il clic sul cerchietto
+di un nodo attenua o ripristina solo quel nodo.
 
-- **Tutti visibili** — ripristina tutti i nodi al colore originale.
-- **Tutti nascosti** — attenua tutti i nodi.
-- **Legami entranti ≥ N** — mette in evidenza solo i nodi che ricevono almeno
-  N scelte (o rifiuti).
+#### Colorare nodi e linee
 
-È inoltre possibile fare clic sui cerchietti dei singoli nodi per attivarne o
-disattivarne l'evidenziazione in modo indipendente.
+La scheda **Colora** aggiunge un colore ocra ai nodi scelti, senza cambiare gli
+altri. Si colorano anche le linee che toccano un nodo colorato, in entrata o in
+uscita: una linea resta ocra se almeno uno dei due estremi è colorato.
+
+L'interruttore **Tutti** colora o scolorisce ogni nodo. Il clic sul cerchietto
+di un nodo colora o scolorisce solo quel nodo.
 
 #### Rigenerare la disposizione
 
@@ -93,6 +106,17 @@ stessi parametri può produrre un layout diverso: prova più volte finché non
 ottieni una disposizione leggibile. La rigenerazione cambia il disegno, non
 le risposte o le metriche: non scegliere una disposizione perché sembra
 confermare un'ipotesi sul gruppo.
+
+### 1.6 Ruotare il grafico
+
+Quando il grafico è a schermo, i tasti freccia lo ruotano: sinistra in senso
+antiorario, destra in senso orario, di un grado alla volta. Con Maiusc il passo
+è di dieci gradi. Gli identificativi restano in piedi. La cornice non si
+ingrandisce: la parte che esce dal riquadro viene tagliata.
+
+La rotazione serve a leggere il disegno, non cambia i legami. Rigenerare la
+disposizione la azzera, perché i nodi si ridistribuiscono. La rotazione scelta
+compare anche in stampa.
 
 ## 2 Il grafico ego
 
