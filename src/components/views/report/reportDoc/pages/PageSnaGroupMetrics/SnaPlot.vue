@@ -8,6 +8,7 @@
 import { computed, reactive, ref } from "vue";
 
 import { useNodeEmphasis } from "@/composables/report/useNodeEmphasis";
+import { usePlotRotation } from "@/composables/report/usePlotRotation";
 import { useSnaPlotWorker } from "@/composables/report/useSnaPlotWorker";
 import { useSvgEmphasis } from "@/composables/report/useSvgEmphasis";
 
@@ -74,6 +75,10 @@ const config = reactive({ emphasis, layout });
 // content is passed as a tracked dependency so the effect re-runs when
 // `v-html` replaces the DOM after a worker regeneration.
 useSvgEmphasis(svgContainer, dimmedNodes, svg);
+
+// View-only rotation. Arrow keys turn whichever plot is on screen, and each
+// instance keeps its own angle, so likes and dislikes stay independent.
+const { plotRotationStyle } = usePlotRotation(svgContainer);
 
 const { isPlotRegenerating, regeneratePlot } = useSnaPlotWorker({
   onSuccess: (regeneratedSvg) => {
@@ -145,12 +150,19 @@ function regenerateLayout(changes) {
 
 <template>
   <div class="sna-plot border-b border-line pb-1">
-    <div ref="svgContainer" class="plot-svg relative">
+    <div
+      ref="svgContainer"
+      class="plot-svg relative"
+      role="group"
+      aria-label="Grafico della rete"
+      aria-keyshortcuts="ArrowLeft ArrowRight"
+      :style="plotRotationStyle"
+    >
       <div class="h-full w-full" v-html="svg"></div>
       <button
         type="button"
         tabindex="-1"
-        class="absolute bottom-2 right-2 z-10 print:hidden flex h-5 w-5 items-center justify-center rounded-full border border-line bg-canvas/90 text-sm leading-none text-muted shadow-sm transition-colors hover:text-ink"
+        class="absolute bottom-2 right-2 z-10 flex h-5 w-5 items-center justify-center rounded-full border border-line bg-canvas/90 text-sm leading-none text-muted shadow-sm transition-colors hover:text-ink print:hidden"
         aria-label="Personalizza il grafico"
         title="Personalizza il grafico"
         @click="openModal"
@@ -222,6 +234,9 @@ function regenerateLayout(changes) {
   flex: 1 1 0;
   min-height: 0;
   overflow: hidden;
+  --sna-plot-rotation: 0deg;
+  /* Short enough that a held arrow tracks the key repeat instead of lagging. */
+  transition: --sna-plot-rotation 80ms linear;
 }
 .plot-legend {
   flex: 0 0 6mm;
@@ -230,12 +245,30 @@ function regenerateLayout(changes) {
 }
 
 /* The SVG is injected via v-html, so it has no scoped attribute; :deep reaches
-   it from the .plot-svg wrapper. It fills the wrapper and the default
-   `preserveAspectRatio="xMidYMid meet"` keeps the graph's aspect ratio. */
+   it from the .plot-svg wrapper. It keeps its size while it turns. Anything
+   that swings outside the band is clipped by `overflow: hidden` above. */
 .plot-svg :deep(svg) {
   display: block;
   width: 100%;
   height: 100%;
+  transform: rotate(var(--sna-plot-rotation));
+  transform-origin: center;
+}
+
+/* Labels ride with their node but stay upright. `fill-box` puts the counter
+   rotation on the glyph box, whose center is the circle center (the text is
+   anchored middle / central). The shared angle variable keeps it in step with
+   the graph's transition. */
+.plot-svg :deep(text) {
+  transform: rotate(calc(-1 * var(--sna-plot-rotation)));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plot-svg {
+    transition: none;
+  }
 }
 
 /* De-emphasized (dimmed) nodes and edges: the `.is-dimmed` class is toggled by
@@ -252,5 +285,15 @@ function regenerateLayout(changes) {
 }
 .plot-svg :deep(text.is-dimmed) {
   fill: var(--color-ink);
+}
+</style>
+
+<style>
+/* Registered so each degree step interpolates as an angle. Scoped CSS cannot
+   own @property. */
+@property --sna-plot-rotation {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
 }
 </style>
