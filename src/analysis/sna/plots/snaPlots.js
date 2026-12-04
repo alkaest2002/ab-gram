@@ -13,7 +13,7 @@ const CANVAS_WIDTH = 600;
 const CANVAS_HEIGHT = 600;
 
 // Breathing room kept between the drawn graph and the canvas edges.
-const PADDING = 48;
+const PADDING = 25;
 
 // Node circles are "small": a fixed radius, with a label sized to fit inside.
 const NODE_RADIUS = 12;
