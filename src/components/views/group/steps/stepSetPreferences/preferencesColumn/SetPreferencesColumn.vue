@@ -7,9 +7,9 @@
 // --- Imports ------------
 import { computed, useTemplateRef } from "vue";
 
-import SetPreferencesCount from "@/components/views/group/steps/stepSetPreferences/preferencesColumn/SetPreferencesCount.vue";
-import SetPreferencesNoPreferences from "@/components/views/group/steps/stepSetPreferences/preferencesColumn/SetPreferencesNoPreferences.vue";
-import SetPreferencesSelect from "@/components/views/group/steps/stepSetPreferences/preferencesColumn/SetPreferencesSelect.vue";
+import SetPreferencesCount from "./SetPreferencesCount.vue";
+import SetPreferencesNoPreferences from "./SetPreferencesNoPreferences.vue";
+import SetPreferencesSelect from "./SetPreferencesSelect.vue";
 
 // --- Props --------------
 const props = defineProps({
@@ -40,14 +40,14 @@ const props = defineProps({
 });
 
 // --- Emits --------------
-const emit = defineEmits(["update:selectedIds", "update:noPreferences"]);
+const emit = defineEmits(["update:selectedIds", "update:noPreferences", "focus-other-column"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
 
 // --- State --------------
-// Named so they don't collide with the `none` / `input` objects exposed below.
+
 const noPreferencesRef = useTemplateRef("noPreferencesCard");
 const searchInputRef = useTemplateRef("searchInput");
 
@@ -79,27 +79,57 @@ const declaredNone = computed({
   },
 });
 
-// Arrow-matrix targets.
-const none = {
-  focus: () => noPreferencesRef.value?.focus(),
-  isFocused: () => !!noPreferencesRef.value?.isFocused(),
-};
-
-const input = {
-  focus: () => searchInputRef.value?.focus(),
-  isFocused: () => !!searchInputRef.value?.isFocused(),
-};
-
-// --- Watchers -----------
-
-// --- Lifecycle ----------
-
 // --- Methods ------------
-defineExpose({ none, input });
+function focus(row = "input") {
+  const target = row === "none" ? noPreferencesRef : searchInputRef;
+  target.value?.focus();
+}
+
+function focusedRow(event) {
+  if (
+    event.isComposing ||
+    event.keyCode === 229 ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey
+  )
+    return;
+  if (noPreferencesRef.value?.isFocused()) return "none";
+  if (searchInputRef.value?.isFocused()) return "input";
+}
+
+function handleVerticalArrow(event) {
+  const row = focusedRow(event);
+  if (!row) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+  if (event.key === "ArrowUp" && row === "input") focus("none");
+  if (event.key === "ArrowDown" && row === "none") focus("input");
+}
+
+function handleHorizontalArrow(event) {
+  const towardOtherColumn = props.preferenceType === "likes" ? "ArrowRight" : "ArrowLeft";
+  if (event.key !== towardOtherColumn) return;
+  const row = focusedRow(event);
+  if (!row) return;
+
+  event.preventDefault();
+  emit("focus-other-column", row);
+}
+
+defineExpose({ focus });
 </script>
 
 <template>
-  <div class="flex flex-col gap-3">
+  <div
+    class="flex flex-col gap-3"
+    @keydown.up.capture="handleVerticalArrow"
+    @keydown.down.capture="handleVerticalArrow"
+    @keydown.left="handleHorizontalArrow"
+    @keydown.right="handleHorizontalArrow"
+  >
     <SetPreferencesCount
       :label="label"
       :preference-type="preferenceType"

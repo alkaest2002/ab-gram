@@ -82,23 +82,6 @@ const carouselCanGoNextMember = computed(
   () => isComplete.value && currentIndex.value < members.value.length - 1,
 );
 
-// Arrow keys move through a fixed 2×2 grid, not the member lists:
-//   [no-likes card,    no-dislikes card]
-//   [likes search,     dislikes search]
-// Up/down stay in the column, left/right cross to the same row. A missing cell
-// is not skipped. Enter and Space on a card are handled by the card itself.
-// Tab moves the carousel to the next member once this one is complete.
-// Shift+Tab moves to the previous completed member even while this one is still
-// incomplete.
-const preferenceGrid = computed(() => {
-  const likes = likesColumnRef.value;
-  const dislikes = dislikesColumnRef.value;
-  return [
-    [likes?.none, dislikes?.none],
-    [likes?.input, dislikes?.input],
-  ];
-});
-
 // --- Watchers -----------
 // When arriving from the report summary, `targetMemberId` identifies the member
 // to edit. Point the carousel at it; ids that match no member are ignored.
@@ -155,54 +138,15 @@ function carouselGoNextMember() {
 }
 
 function focusLikesSearch() {
-  likesColumnRef.value?.input.focus();
-}
-
-function movePreferenceFocus(direction) {
-  // Get the grid and find the currently focused cell, if any.
-  const grid = preferenceGrid.value;
-
-  // Nothing focused yet: start from the likes search, row 1 column 0.
-  let row = 1;
-  let column = 0;
-
-  // Find the currently focused cell, if any, to start from.
-  grid.forEach((cells, rowIndex) => {
-    const columnIndex = cells.findIndex((cell) => cell?.isFocused?.());
-    if (columnIndex !== -1) {
-      row = rowIndex;
-      column = columnIndex;
-    }
-  });
-
-  // One step: up/down change the row, left/right the column.
-  const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
-  const [dRow, dColumn] = step[direction];
-  row += dRow;
-  column += dColumn;
-
-  // Non legit rows or columns: stay put.
-  grid[row]?.[column]?.focus();
+  likesColumnRef.value?.focus();
 }
 
 function handleWindowKeydown(event) {
-  switch (event.key) {
-    case "Tab": {
-      event.preventDefault();
-      if (event.shiftKey) carouselGoPreviousMember();
-      else carouselGoNextMember();
-      break;
-    }
-    case "ArrowUp":
-    case "ArrowDown":
-    case "ArrowLeft":
-    case "ArrowRight": {
-      if (event.altKey || event.ctrlKey || event.metaKey) break;
-      event.preventDefault();
-      movePreferenceFocus(event.key);
-      break;
-    }
-  }
+  if (event.key !== "Tab") return;
+
+  event.preventDefault();
+  if (event.shiftKey) carouselGoPreviousMember();
+  else carouselGoNextMember();
 }
 </script>
 
@@ -245,6 +189,7 @@ function handleWindowKeydown(event) {
           :member-name="currentMember?.name"
           :self-id="currentMember?.id"
           :opposing-ids="currentDislikes"
+          @focus-other-column="dislikesColumnRef?.focus($event)"
         />
         <SetPreferencesColumn
           ref="dislikes"
@@ -255,6 +200,7 @@ function handleWindowKeydown(event) {
           :member-name="currentMember?.name"
           :self-id="currentMember?.id"
           :opposing-ids="currentLikes"
+          @focus-other-column="likesColumnRef?.focus($event)"
         />
       </div>
 
