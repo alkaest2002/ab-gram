@@ -11,8 +11,10 @@ import { isMemberComplete } from "@/utils/group/memberHelpers";
 
 // --- Props --------------
 const props = defineProps({
-  /** Members whose preferences are being collected. */
+  /** Members whose preferences are being collected. One dot each, up to 35. */
   members: { type: Array, required: true },
+  /** Zero-based index of the member currently being edited. */
+  currentIndex: { type: Number, required: true },
 });
 
 // --- Emits --------------
@@ -30,11 +32,13 @@ const totalCount = computed(() => props.members.length);
 
 const completedMembersCount = computed(() => props.members.filter(isMemberComplete).length);
 
-const completedPercentage = computed(() =>
-  totalCount.value ? Math.round((completedMembersCount.value / totalCount.value) * 100) : 0,
-);
-
 const remainingMembersCount = computed(() => totalCount.value - completedMembersCount.value);
+
+const progressLabel = computed(() => {
+  const current = props.members[props.currentIndex];
+  const editing = current?.name ? `, in modifica ${current.name}` : "";
+  return `Completati ${completedMembersCount.value} di ${totalCount.value}, ${remainingMembersCount.value} da compilare${editing}`;
+});
 
 // --- Watchers -----------
 
@@ -44,30 +48,30 @@ const remainingMembersCount = computed(() => totalCount.value - completedMembers
 </script>
 
 <template>
-  <!-- One-line meter: mono fraction, hairline bar, remaining count. -->
-  <div
-    class="flex items-center justify-between gap-4"
-    role="progressbar"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    :aria-valuenow="completedPercentage"
-    :aria-label="`Completato ${completedPercentage}%, ${remainingMembersCount} da compilare`"
-  >
-    <!-- Left: compact progress (fraction + short bar). -->
-    <div class="flex items-center gap-2" aria-hidden="true">
-      <p class="font-mono text-xs text-ink tabular-nums">
-        {{ completedMembersCount }}<span class="text-muted">/{{ totalCount }}</span>
-      </p>
-
-      <div class="h-1 w-20 overflow-hidden rounded-full bg-line">
-        <div
-          class="h-full rounded-full bg-ink transition-[width] duration-300"
-          :style="{ width: `${completedPercentage}%` }"
-        ></div>
-      </div>
+  <!-- Dots on the start side, remaining count opposite. -->
+  <div class="flex items-center justify-between gap-4">
+    <div
+      class="flex min-w-0 flex-1 flex-wrap items-center gap-1 py-1"
+      role="progressbar"
+      aria-valuemin="0"
+      :aria-valuemax="totalCount"
+      :aria-valuenow="completedMembersCount"
+      :aria-label="progressLabel"
+    >
+      <span
+        v-for="(member, index) in members"
+        :key="member.id"
+        class="size-1.5 shrink-0 rounded-full"
+        :class="[
+          isMemberComplete(member) ? 'bg-ink' : 'bg-gray-400',
+          index === currentIndex && 'ring-1 ring-gray-400 ring-offset-1 ring-offset-canvas',
+        ]"
+        aria-hidden="true"
+      ></span>
     </div>
 
-    <!-- Right: remaining count. -->
-    <p class="text-xs text-muted" aria-hidden="true">{{ remainingMembersCount }} da compilare</p>
+    <p class="shrink-0 font-mono text-xs text-muted tabular-nums" aria-hidden="true">
+      membri da completare {{ remainingMembersCount }}
+    </p>
   </div>
 </template>

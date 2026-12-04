@@ -15,9 +15,12 @@ defineProps({
   currentIndex: { type: Number, required: true },
   /** Total number of members in the carousel. */
   membersCount: { type: Number, required: true },
-  /** Whether the carousel may move to the previous member. */
+  /**
+   * Whether the carousel may move to the previous completed member.
+   * Independent of the current member being complete.
+   */
   canGoPrevious: { type: Boolean, default: false },
-  /** Whether the carousel may move to the next member. */
+  /** Whether the carousel may move to the next member. Requires the current member to be complete. */
   canGoNext: { type: Boolean, default: false },
 });
 

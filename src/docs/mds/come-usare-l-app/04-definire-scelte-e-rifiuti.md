@@ -21,7 +21,9 @@ nome. Per spostarti usa i pulsanti del carosello, oppure la tastiera:
 
 Il passaggio al membro _successivo_ si attiva solo quando il membro corrente è
 completo: devi aver indicato sia le scelte sia i rifiuti, oppure aver dichiarato
-che il membro non ne ha espressi.
+che il membro non ne ha espressi. Il passaggio al membro _precedente_ resta
+invece disponibile anche mentre quello corrente è ancora incompleto, purché il
+precedente sia già stato completato.
 
 ## 2 Indicare scelte e rifiuti
 

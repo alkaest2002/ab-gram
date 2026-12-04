@@ -69,7 +69,14 @@ const isComplete = computed(() => isMemberComplete(currentMember.value));
 
 const canGoNext = computed(() => membersStatus.value === "completed");
 
-const carouselCanGoPreviousMember = computed(() => isComplete.value && currentIndex.value > 0);
+// Back is allowed to any earlier member who is already complete, even while the
+// current subject is still incomplete. Forward stays locked until this member
+// is complete, so the carousel cannot skip ahead into unfilled members.
+const carouselCanGoPreviousMember = computed(() => {
+  if (currentIndex.value <= 0) return false;
+  const previousMember = members.value[currentIndex.value - 1];
+  return isMemberComplete(previousMember);
+});
 
 const carouselCanGoNextMember = computed(
   () => isComplete.value && currentIndex.value < members.value.length - 1,
@@ -80,7 +87,8 @@ const carouselCanGoNextMember = computed(
 //   [likes search,     dislikes search]
 // Up/down stay in the column, left/right cross to the same row. A hidden card
 // is a hole and is skipped. Enter on a card toggles its checkbox. Tab moves the
-// carousel to the next member, Shift+Tab to the previous one.
+// carousel to the next member once this one is complete. Shift+Tab moves to the
+// previous completed member even while this one is still incomplete.
 const preferenceGrid = computed(() => {
   const likes = likesColumnRef.value;
   const dislikes = dislikesColumnRef.value;
@@ -264,7 +272,7 @@ function handleWindowKeydown(event) {
           @carousel-next="carouselGoNextMember"
         />
 
-        <!-- Progress: percentage of members whose data has been collected. -->
+        <!-- Progress: one dot per member. Ink is complete, gray is empty, the ring is current. -->
         <SetPreferencesProgress :members="members" :current-index="currentIndex" class="mt-6" />
       </template>
     </div>
