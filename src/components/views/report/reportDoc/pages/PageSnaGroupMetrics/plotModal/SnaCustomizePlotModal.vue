@@ -9,6 +9,8 @@ import { ref, watch } from "vue";
 
 import { useDisclosure } from "@/composables/useDisclosure";
 
+import BaseClickButton from "@/components/ui/BaseClickButton.vue";
+
 import SnaCustomizeColorTab from "./SnaCustomizeColorTab.vue";
 import SnaCustomizeEmphasisTab from "./SnaCustomizeEmphasisTab.vue";
 import SnaCustomizeLayoutTab from "./SnaCustomizeLayoutTab.vue";
@@ -56,6 +58,9 @@ const tabs = [
 
 const activeTab = ref("emphasize");
 
+const emphasisTab = ref(null);
+const colorTab = ref(null);
+
 // --- Composables --------
 // Own the open/closed state locally. `canClose` blocks a normal close while a
 // regeneration is running; `snaPlotModalForceClose` bypasses that guard.
@@ -89,17 +94,11 @@ watch(plotModal.isOpen, (isOpen, wasOpen) => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
-// Commit the emphasis filter and close the dialog. Emphasis is applied
-// synchronously by the parent (no worker), so there's no success callback to
-// wait for before closing.
-const applyEmphasis = (filter) => {
-  emit("sna-plot-apply-emphasis", filter);
-  plotModal.close();
-};
-
-// Commit the colored nodes and close. Applied synchronously, like emphasis.
-const applyColor = (nodeIds) => {
-  emit("sna-plot-apply-color", nodeIds);
+// Commit both drafts and close. Annulla and the close button close without
+// this, so they discard the drafts. The parent applies color over emphasis.
+const showPlot = () => {
+  emit("sna-plot-apply-emphasis", emphasisTab.value?.getDraft());
+  emit("sna-plot-apply-color", colorTab.value?.getDraft() ?? []);
   plotModal.close();
 };
 
@@ -186,25 +185,23 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
 
         <!-- ── Emphasis tab ───────────────────────────────────────── -->
         <SnaCustomizeEmphasisTab
+          ref="emphasisTab"
           v-show="activeTab === 'emphasize'"
           :tab-hidden="activeTab !== 'emphasize'"
           :sna-plot-is-regenerating="snaPlotIsRegenerating"
           :sna-plot-regeneration-error="snaPlotRegenerationError"
           :sna-plot-node-info="snaPlotNodeInfo"
           :sna-plot-emphasis-config="snaPlotConfig.emphasis"
-          @sna-plot-apply-emphasis="applyEmphasis"
-          @sna-plot-close-modal="plotModal.close"
         />
 
         <!-- ── Color tab ─────────────────────────────────────────── -->
         <SnaCustomizeColorTab
+          ref="colorTab"
           v-show="activeTab === 'color'"
           :tab-hidden="activeTab !== 'color'"
           :sna-plot-is-regenerating="snaPlotIsRegenerating"
           :sna-plot-node-info="snaPlotNodeInfo"
           :sna-plot-color-config="snaPlotConfig.color"
-          @sna-plot-apply-color="applyColor"
-          @sna-plot-close-modal="plotModal.close"
         />
 
         <!-- ── Layout tab ─────────────────────────────────────────── -->
@@ -217,6 +214,25 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
           @sna-plot-regenerate-layout="regenerateLayout"
           @sna-plot-close-modal="plotModal.close"
         />
+
+        <!-- Shared by the emphasis and color tabs. Layout keeps its own submit,
+             since regenerating the layout is a different action. -->
+        <div v-if="activeTab !== 'layout'" class="flex shrink-0 gap-3 pt-5">
+          <BaseClickButton
+            class="h-6 flex-1 px-2 py-0 text-xs leading-none"
+            button-variant="outline"
+            @click="plotModal.close"
+          >
+            Annulla
+          </BaseClickButton>
+          <BaseClickButton
+            class="h-6 flex-1 px-2 py-0 text-xs leading-none"
+            button-variant="solid"
+            @click="showPlot"
+          >
+            Mostra grafico
+          </BaseClickButton>
+        </div>
       </div>
     </div>
   </Teleport>

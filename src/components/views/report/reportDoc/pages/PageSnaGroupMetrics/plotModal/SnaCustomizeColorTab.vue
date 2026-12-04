@@ -9,7 +9,6 @@ import { computed, ref } from "vue";
 
 import { palette } from "@/utils/palette.js";
 
-import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 import BaseToggle from "@/components/ui/BaseToggle.vue";
 
 // --- Props --------------
@@ -29,7 +28,6 @@ const props = defineProps({
 });
 
 // --- Emits --------------
-const emit = defineEmits(["sna-plot-apply-color", "sna-plot-close-modal"]);
 
 // --- Routers ------------
 
@@ -45,12 +43,12 @@ const coloredIds = ref([...(props.snaPlotColorConfig.nodeIds ?? [])]);
 // --- Computed -----------
 const colored = computed(() => new Set(coloredIds.value));
 
-// v-model: on while nothing is colored. Turning it on clears the selection;
-// turning it off does nothing, since there is no "select every node" preset.
-const noneSelected = computed({
-  get: () => coloredIds.value.length === 0,
+// v-model: on when every node is colored. Toggling selects or clears them all.
+const allColored = computed({
+  get: () =>
+    props.snaPlotNodeInfo.length > 0 && coloredIds.value.length === props.snaPlotNodeInfo.length,
   set: (value) => {
-    if (value) coloredIds.value = [];
+    coloredIds.value = value ? props.snaPlotNodeInfo.map((node) => node.id) : [];
   },
 });
 
@@ -69,13 +67,16 @@ function toggleNode(id) {
   coloredIds.value = [...next];
 }
 
-function submit() {
-  emit("sna-plot-apply-color", [...coloredIds.value]);
+/**
+ * Current draft, for the dialog's shared apply button.
+ *
+ * @returns {string[]} The node ids to color.
+ */
+function getDraft() {
+  return [...coloredIds.value];
 }
 
-function handleClose() {
-  emit("sna-plot-close-modal");
-}
+defineExpose({ getDraft });
 </script>
 
 <template>
@@ -86,7 +87,6 @@ function handleClose() {
     :aria-hidden="tabHidden || undefined"
     class="mt-3 flex min-h-0 flex-1 flex-col"
     autocomplete="off"
-    @submit.prevent="submit"
   >
     <div class="min-h-0 flex-1 overflow-y-auto">
       <fieldset class="space-y-4" :disabled="snaPlotIsRegenerating">
@@ -94,12 +94,12 @@ function handleClose() {
 
         <div class="mb-3">
           <BaseToggle
-            v-model="noneSelected"
+            v-model="allColored"
             label-position="right"
             :disabled="snaPlotIsRegenerating"
             size="sm"
           >
-            <span class="text-xs">Nessuno</span>
+            <span class="text-xs">Tutti</span>
           </BaseToggle>
         </div>
 
@@ -125,15 +125,6 @@ function handleClose() {
           </button>
         </div>
       </fieldset>
-    </div>
-
-    <div class="flex shrink-0 gap-3 pt-5">
-      <BaseClickButton class="flex-1 px-3 py-1 text-xs" @click="handleClose">
-        Annulla
-      </BaseClickButton>
-      <BaseClickButton class="flex-1 px-3 py-1 text-xs" type="submit" button-variant="solid">
-        Mostra grafico
-      </BaseClickButton>
     </div>
   </form>
 </template>

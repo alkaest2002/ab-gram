@@ -284,6 +284,7 @@ function regenerateLayout(changes) {
 }
 .plot-svg :deep(line.is-colored) {
   stroke: var(--color-warn);
+  opacity: 1;
 }
 .plot-svg :deep(text.is-colored) {
   fill: var(--color-canvas);
