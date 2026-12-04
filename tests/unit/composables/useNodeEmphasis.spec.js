@@ -48,12 +48,6 @@ describe("resolveDimmedNodes", () => {
     );
   });
 
-  it("minInDegree dims nodes below the threshold", () => {
-    expect(resolveDimmedNodes(NODES, { typeOfFilter: "minInDegree", filterValue: 1 })).toEqual(
-      new Set(["c"]),
-    );
-  });
-
   it("custom dims the explicitly listed nodes", () => {
     expect(resolveDimmedNodes(NODES, { typeOfFilter: "custom", filterValue: ["a", "d"] })).toEqual(
       new Set(["a", "d"]),
@@ -71,9 +65,9 @@ describe("cloneEmphasisFilter", () => {
   });
 
   it("copies non-array filter values as-is", () => {
-    expect(cloneEmphasisFilter({ typeOfFilter: "minInDegree", filterValue: 3 })).toEqual({
-      typeOfFilter: "minInDegree",
-      filterValue: 3,
+    expect(cloneEmphasisFilter({ typeOfFilter: "all-off", filterValue: null })).toEqual({
+      typeOfFilter: "all-off",
+      filterValue: null,
     });
   });
 });

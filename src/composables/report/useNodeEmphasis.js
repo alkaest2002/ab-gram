@@ -4,9 +4,8 @@
 import { computed, reactive } from "vue";
 
 /**
- * @typedef {"all-on"|"all-off"|"minInDegree"|"custom"} EmphasisFilter
+ * @typedef {"all-on"|"all-off"|"custom"} EmphasisFilter
  * @typedef {{ typeOfFilter: "all-on" | "all-off", filterValue: null }
- *   | { typeOfFilter: "minInDegree", filterValue: number }
  *   | { typeOfFilter: "custom", filterValue: string[] }} EmphasisFilterState
  */
 
@@ -15,7 +14,6 @@ import { computed, reactive } from "vue";
  *
  * - `"all-on"`: dim nothing.
  * - `"all-off"`: dim every node.
- * - `"minInDegree"`: dim nodes whose in-degree is below the threshold.
  * - `"custom"`: dim the explicitly listed nodes.
  *
  * @param {Array<{id: string, inDegree: number}>} nodeInfo
@@ -26,8 +24,6 @@ export function resolveDimmedNodes(nodeInfo, filter) {
   switch (filter.typeOfFilter) {
     case "all-off":
       return new Set(nodeInfo.map((n) => n.id));
-    case "minInDegree":
-      return new Set(nodeInfo.filter((n) => n.inDegree < filter.filterValue).map((n) => n.id));
     case "custom":
       return new Set(filter.filterValue ?? []);
     case "all-on":

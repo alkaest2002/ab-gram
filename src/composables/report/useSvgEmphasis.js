@@ -29,9 +29,12 @@ import { watchEffect } from "vue";
  *   it as a dependency, so the effect re-runs whenever `v-html` replaces the
  *   DOM (e.g. after a worker regeneration) and classes need to be re-applied
  *   to the fresh elements.
+ * @param {import("vue").ComputedRef<Set<string>>} coloredNodes
+ *   Node ids to recolor warn. An edge is colored when either endpoint is in
+ *   the set. Dimmed still wins: a dimmed edge stays hidden.
  * @returns {void}
  */
-export function useSvgEmphasis(containerRef, dimmedNodes, svgContent) {
+export function useSvgEmphasis(containerRef, dimmedNodes, svgContent, coloredNodes) {
   watchEffect(
     () => {
       // The element whose v-html holds the plot SVG.
@@ -44,26 +47,32 @@ export function useSvgEmphasis(containerRef, dimmedNodes, svgContent) {
       svgContent.value;
 
       const dimmed = dimmedNodes.value;
+      const colored = coloredNodes.value;
       const svg = container.querySelector("svg");
       if (!svg) return;
 
-      // Get accent and dimmed marker IDs from the SVG dataset.
+      // Get marker IDs from the SVG dataset.
       const accentMarker = svg.dataset.accentMarker;
       const dimmedMarker = svg.dataset.dimmedMarker;
+      const warnMarker = svg.dataset.warnMarker;
 
       // Toggle classes on node circles and labels.
       container.querySelectorAll("[data-node]").forEach((el) => {
         el.classList.toggle("is-dimmed", dimmed.has(el.dataset.node));
+        el.classList.toggle("is-colored", colored.has(el.dataset.node));
       });
 
-      // Toggle classes on edges and swap arrowhead marker URLs.
+      // Toggle classes on edges and swap arrowhead marker URLs. An edge belongs
+      // to a colored node when either endpoint is colored. Dimmed hides it.
       container.querySelectorAll("[data-source]").forEach((el) => {
         const isDimmed = dimmed.has(el.dataset.source);
+        const isColored = colored.has(el.dataset.source) || colored.has(el.dataset.target);
         el.classList.toggle("is-dimmed", isDimmed);
+        el.classList.toggle("is-colored", isColored);
 
         // Swap the marker-end reference so the arrowhead color matches.
         if (el.hasAttribute("marker-end")) {
-          const markerId = isDimmed ? dimmedMarker : accentMarker;
+          const markerId = isDimmed ? dimmedMarker : isColored ? warnMarker : accentMarker;
           el.setAttribute("marker-end", `url(#${markerId})`);
         }
       });

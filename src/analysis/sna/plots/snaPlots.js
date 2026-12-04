@@ -334,19 +334,20 @@ const buildPlot = (graph, accentColor, config = {}) => {
   const markerId = `arrow-${markerNamespace}-${markerCounter++}`;
   const accentMarkerId = `${markerId}-accent`;
   const dimmedMarkerId = `${markerId}-dimmed`;
+  const warnMarkerId = `${markerId}-warn`;
 
   /** @type {string[]} */
   const parts = [];
 
   parts.push(
-    `<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' version='1.1' width='${CANVAS_WIDTH}' height='${totalHeight}' viewBox='0 0 ${CANVAS_WIDTH} ${totalHeight}' data-accent-marker='${accentMarkerId}' data-dimmed-marker='${dimmedMarkerId}'>`,
+    `<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' version='1.1' width='${CANVAS_WIDTH}' height='${totalHeight}' viewBox='0 0 ${CANVAS_WIDTH} ${totalHeight}' data-accent-marker='${accentMarkerId}' data-dimmed-marker='${dimmedMarkerId}' data-warn-marker='${warnMarkerId}'>`,
   );
 
   // Arrowhead markers for non-mutual edges: an accent-colored one for the
-  // default state and a dimmed one for CSS-driven de-emphasis. Both are open
-  // chevrons (no filled triangle), so they read light.
+  // default state, a warn one for colored nodes, and a dimmed one for
+  // CSS-driven de-emphasis. All are open chevrons (no filled triangle).
   parts.push(
-    `<defs>${arrowMarker(accentMarkerId, accentColor)}${arrowMarker(dimmedMarkerId, DIMMED_COLOR)}</defs>`,
+    `<defs>${arrowMarker(accentMarkerId, accentColor)}${arrowMarker(warnMarkerId, palette.warn)}${arrowMarker(dimmedMarkerId, DIMMED_COLOR)}</defs>`,
   );
 
   const toSvg = buildCoordinateMapper(graph, connected);
@@ -363,7 +364,7 @@ const buildPlot = (graph, accentColor, config = {}) => {
     const markerEnd = attributes.isMutual ? "" : ` marker-end='url(#${accentMarkerId})'`;
 
     parts.push(
-      `<line x1='${formatCoordinate(x1)}' y1='${formatCoordinate(y1)}' x2='${formatCoordinate(x2)}' y2='${formatCoordinate(y2)}' stroke='${accentColor}' stroke-width='${width}'${markerEnd} data-source='${escapeXml(source)}'></line>`,
+      `<line x1='${formatCoordinate(x1)}' y1='${formatCoordinate(y1)}' x2='${formatCoordinate(x2)}' y2='${formatCoordinate(y2)}' stroke='${accentColor}' stroke-width='${width}'${markerEnd} data-source='${escapeXml(source)}' data-target='${escapeXml(target)}'></line>`,
     );
   });
 
@@ -405,8 +406,8 @@ const buildPlot = (graph, accentColor, config = {}) => {
  * non-mutual edges thinner with a light chevron arrowhead pointing at their
  * target. Isolated members are drawn in black in a plot stacked vertically below
  * the connected graph. Every node carries a `data-node` attribute and every edge
- * a `data-source` attribute, so emphasis can be driven by CSS class toggling
- * without re-rendering the SVG.
+ * a `data-source` and a `data-target` attribute, so emphasis and coloring can be
+ * driven by CSS class toggling without re-rendering the SVG.
  *
  * The SVG is built as a plain string (no DOM access), so it can run both in the
  * browser main thread and inside a Web Worker, where `document` is unavailable.

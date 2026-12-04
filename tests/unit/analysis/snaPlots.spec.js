@@ -80,14 +80,17 @@ describe("getSnaPlot", () => {
     expect(svg.match(/data-node='b'/g).length).toBeGreaterThanOrEqual(2);
     expect(svg.match(/data-node='c'/g).length).toBeGreaterThanOrEqual(2);
 
-    // Every edge carries data-source matching its source node.
+    // Every edge carries both endpoints so coloring can match either side.
     expect(svg).toContain("data-source='a'");
     expect(svg).toContain("data-source='b'");
     expect(svg).toContain("data-source='c'");
+    expect(svg).toContain("data-target='b'");
+    expect(svg).toContain("data-target='a'");
 
     // The SVG root carries marker ids so Vue can swap them.
     expect(svg).toMatch(/data-accent-marker='[^']+'/);
     expect(svg).toMatch(/data-dimmed-marker='[^']+'/);
+    expect(svg).toMatch(/data-warn-marker='[^']+'/);
   });
 
   it("keeps marker references distinct across report and regeneration workers", async () => {
@@ -103,12 +106,14 @@ describe("getSnaPlot", () => {
       const [{ svg }] = buildWorkerPlot(createSnaNetwork(members, type), color);
       const [, accent] = svg.match(/data-accent-marker='([^']+)'/);
       const [, dimmed] = svg.match(/data-dimmed-marker='([^']+)'/);
+      const [, warn] = svg.match(/data-warn-marker='([^']+)'/);
       expect(svg).toContain(`marker-end='url(#${accent})'`);
       expect(svg).toMatch(new RegExp(`<marker id='${accent}'[^>]*><path[^>]*stroke='${color}'`));
       expect(svg).toContain(`<marker id='${dimmed}'`);
-      markerIds.push(accent, dimmed);
+      expect(svg).toContain(`<marker id='${warn}'`);
+      markerIds.push(accent, dimmed, warn);
     }
-    expect(new Set(markerIds).size).toBe(4);
+    expect(new Set(markerIds).size).toBe(6);
   });
 
   it("declares both accent and dimmed arrowhead markers", () => {
@@ -118,10 +123,11 @@ describe("getSnaPlot", () => {
     const plots = getSnaPlot(likesNetwork, palette.accent);
     const svg = plots[0].svg;
 
-    // Two markers: one accent-colored, one transparent (dimmed edges are
-    // hidden entirely, so the arrowhead must be invisible too).
-    expect(svg.match(/<marker /g)).toHaveLength(2);
+    // Three markers: accent, warn (colored nodes), and transparent (dimmed
+    // edges are hidden entirely, so the arrowhead must be invisible too).
+    expect(svg.match(/<marker /g)).toHaveLength(3);
     expect(svg).toContain(`stroke='${palette.accent}'`);
+    expect(svg).toContain(`stroke='${palette.warn}'`);
     expect(svg).toContain("stroke='transparent'");
   });
 });

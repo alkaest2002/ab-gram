@@ -9,6 +9,7 @@ import { ref, watch } from "vue";
 
 import { useDisclosure } from "@/composables/useDisclosure";
 
+import SnaCustomizeColorTab from "./SnaCustomizeColorTab.vue";
 import SnaCustomizeEmphasisTab from "./SnaCustomizeEmphasisTab.vue";
 import SnaCustomizeLayoutTab from "./SnaCustomizeLayoutTab.vue";
 
@@ -27,6 +28,7 @@ const props = defineProps({
     default: () => ({
       emphasis: { typeOfFilter: "all-on", filterValue: null },
       layout: { scalingRatio: 0.6, gravity: 1.1 },
+      color: { nodeIds: [] },
     }),
   },
 });
@@ -34,7 +36,8 @@ const props = defineProps({
 // --- Emits --------------
 const emit = defineEmits([
   "sna-plot-close-modal",
-  "sna-plot-regenerate-emphasis",
+  "sna-plot-apply-color",
+  "sna-plot-apply-emphasis",
   "sna-plot-regenerate-layout",
 ]);
 
@@ -43,11 +46,12 @@ const emit = defineEmits([
 // --- Stores -------------
 
 // --- State --------------
-// Tabs shown inside the customization dialog. Each tab maps to one of the two
-// sections that used to be stacked: emphasis and layout regeneration.
+// Tabs shown inside the customization dialog: emphasis, node coloring, and
+// layout regeneration.
 const tabs = [
   { id: "emphasize", label: "Evidenzia" },
-  { id: "layout", label: "Disposizione" },
+  { id: "color", label: "Colora" },
+  { id: "layout", label: "Rigenera" },
 ];
 
 const activeTab = ref("emphasize");
@@ -88,8 +92,14 @@ watch(plotModal.isOpen, (isOpen, wasOpen) => {
 // Commit the emphasis filter and close the dialog. Emphasis is applied
 // synchronously by the parent (no worker), so there's no success callback to
 // wait for before closing.
-const regenerateEmphasis = (filter) => {
-  emit("sna-plot-regenerate-emphasis", filter);
+const applyEmphasis = (filter) => {
+  emit("sna-plot-apply-emphasis", filter);
+  plotModal.close();
+};
+
+// Commit the colored nodes and close. Applied synchronously, like emphasis.
+const applyColor = (nodeIds) => {
+  emit("sna-plot-apply-color", nodeIds);
   plotModal.close();
 };
 
@@ -144,7 +154,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
             Personalizza il grafico
           </h3>
           <p class="mt-1.5 text-xs leading-snug text-muted">
-            Metti in evidenza una parte della rete o rigenera la disposizione dei nodi.
+            Metti in evidenza una parte della rete, colora dei nodi o rigenera la disposizione.
           </p>
         </div>
 
@@ -182,7 +192,18 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
           :sna-plot-regeneration-error="snaPlotRegenerationError"
           :sna-plot-node-info="snaPlotNodeInfo"
           :sna-plot-emphasis-config="snaPlotConfig.emphasis"
-          @sna-plot-regenerate-emphasis="regenerateEmphasis"
+          @sna-plot-apply-emphasis="applyEmphasis"
+          @sna-plot-close-modal="plotModal.close"
+        />
+
+        <!-- ── Color tab ─────────────────────────────────────────── -->
+        <SnaCustomizeColorTab
+          v-show="activeTab === 'color'"
+          :tab-hidden="activeTab !== 'color'"
+          :sna-plot-is-regenerating="snaPlotIsRegenerating"
+          :sna-plot-node-info="snaPlotNodeInfo"
+          :sna-plot-color-config="snaPlotConfig.color"
+          @sna-plot-apply-color="applyColor"
           @sna-plot-close-modal="plotModal.close"
         />
 

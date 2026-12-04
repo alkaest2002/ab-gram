@@ -75,7 +75,7 @@ function handleClose() {
     role="tabpanel"
     aria-labelledby="sna-tab-button-layout"
     :aria-hidden="tabHidden || undefined"
-    class="mt-5 flex min-h-0 flex-1 flex-col"
+    class="mt-3 flex min-h-0 flex-1 flex-col"
     autocomplete="off"
     @submit.prevent="submit"
   >

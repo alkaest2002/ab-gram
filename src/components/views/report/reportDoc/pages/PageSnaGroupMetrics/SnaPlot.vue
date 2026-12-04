@@ -12,7 +12,7 @@ import { usePlotRotation } from "@/composables/report/usePlotRotation";
 import { useSnaPlotWorker } from "@/composables/report/useSnaPlotWorker";
 import { useSvgEmphasis } from "@/composables/report/useSvgEmphasis";
 
-import SnaCustomizePlotModal from "./SnaCustomizePlotModal.vue";
+import SnaCustomizePlotModal from "./plotModal/SnaCustomizePlotModal.vue";
 
 // --- Props --------------
 const props = defineProps({
@@ -69,12 +69,15 @@ const nodeInfo = computed(() => props.nodeInfo);
 // `snaPlots.js` (SCALING_RATIO / GRAVITY).
 const { emphasis, dimmedNodes, setState: setEmphasis } = useNodeEmphasis(nodeInfo);
 const layout = reactive({ scalingRatio: 0.6, gravity: 1.1 });
-const config = reactive({ emphasis, layout });
+// Node ids recolored warn. Empty means the plot keeps its generated colors.
+const color = reactive({ nodeIds: [] });
+const coloredNodes = computed(() => new Set(color.nodeIds));
+const config = reactive({ emphasis, layout, color });
 
 // Drives `.is-dimmed` class toggling on the injected SVG elements. The `svg`
 // content is passed as a tracked dependency so the effect re-runs when
 // `v-html` replaces the DOM after a worker regeneration.
-useSvgEmphasis(svgContainer, dimmedNodes, svg);
+useSvgEmphasis(svgContainer, dimmedNodes, svg, coloredNodes);
 
 // View-only rotation. Arrow keys turn whichever plot is on screen, and each
 // instance keeps its own angle, so likes and dislikes stay independent.
@@ -118,8 +121,14 @@ function handleModalClose() {
 
 // Apply an emphasis snapshot from the modal. No worker is involved: emphasis
 // only flips the `.is-dimmed` classes via `useSvgEmphasis`.
-function regenerateEmphasis(changesToEmphasis) {
+function applyEmphasis(changesToEmphasis) {
   setEmphasis(changesToEmphasis);
+}
+
+// Apply the colored-node snapshot from the modal. Like emphasis, this only
+// flips classes on the injected SVG; the worker is not involved.
+function applyColor(nodeIds) {
+  color.nodeIds = [...nodeIds];
 }
 
 // Apply the layout snapshot from the modal and rebuild the plot off the main
@@ -215,7 +224,8 @@ function regenerateLayout(changes) {
     :sna-plot-node-info="nodeInfo"
     :sna-plot-config="config"
     @sna-plot-close-modal="handleModalClose"
-    @sna-plot-regenerate-emphasis="regenerateEmphasis"
+    @sna-plot-apply-emphasis="applyEmphasis"
+    @sna-plot-apply-color="applyColor"
     @sna-plot-regenerate-layout="regenerateLayout"
   />
 </template>
@@ -265,6 +275,20 @@ function regenerateLayout(changes) {
   }
 }
 
+/* Colored nodes and their edges. Dimmed rules come after these, so a node that
+   is both colored and dimmed stays dimmed. Arrowheads swap to the warn marker
+   in `useSvgEmphasis`, not here. */
+.plot-svg :deep(circle.is-colored) {
+  fill: var(--color-warn);
+  stroke: var(--color-warn);
+}
+.plot-svg :deep(line.is-colored) {
+  stroke: var(--color-warn);
+}
+.plot-svg :deep(text.is-colored) {
+  fill: var(--color-canvas);
+}
+
 /* De-emphasized (dimmed) nodes and edges: the `.is-dimmed` class is toggled by
    the `useSvgEmphasis` composable. Circles get a light gray and labels switch
    from white to ink. Edges are hidden here (`opacity: 0`); arrowheads are made
@@ -279,6 +303,16 @@ function regenerateLayout(changes) {
 }
 .plot-svg :deep(text.is-dimmed) {
   fill: var(--color-ink);
+}
+
+/* Coloring wins over dimming for the node itself: the circle keeps the warn
+   fill, and the label stays canvas so it remains readable on that fill. */
+.plot-svg :deep(circle.is-dimmed.is-colored) {
+  fill: var(--color-warn);
+  stroke: var(--color-warn);
+}
+.plot-svg :deep(text.is-dimmed.is-colored) {
+  fill: var(--color-canvas);
 }
 </style>
 

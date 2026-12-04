@@ -31,7 +31,7 @@ const props = defineProps({
 });
 
 // --- Emits --------------
-const emit = defineEmits(["sna-plot-regenerate-emphasis", "sna-plot-close-modal"]);
+const emit = defineEmits(["sna-plot-apply-emphasis", "sna-plot-close-modal"]);
 
 // --- Routers ------------
 
@@ -49,38 +49,10 @@ const draftEmphasis = reactive(cloneEmphasisFilter(props.snaPlotEmphasisConfig))
 // Nodes to dim, derived from the current draft and node metadata.
 const dimmedNodes = computed(() => resolveDimmedNodes(props.snaPlotNodeInfo, draftEmphasis));
 
-// Maximum in-degree across all nodes, used as the upper bound for the input.
-const maxInDegree = computed(() =>
-  props.snaPlotNodeInfo.reduce((max, n) => Math.max(max, n.inDegree), 0),
-);
-
-// The minimum in-degree threshold. Reading falls back to 0 when the current
-// draft has no numeric value; writing switches the draft to `"minInDegree"`.
-const minInDegree = computed({
-  get: () => (typeof draftEmphasis.filterValue === "number" ? draftEmphasis.filterValue : 0),
-  set: (value) => {
-    draftEmphasis.typeOfFilter = "minInDegree";
-    draftEmphasis.filterValue = Math.max(0, Math.floor(Number(value) || 0));
-  },
-});
-
-// v-model: whether the "min in-degree" threshold filter is active. Turning it
-// off falls back to showing every node.
-const minInDegreeActive = computed({
-  get: () => draftEmphasis.typeOfFilter === "minInDegree",
-  set: (value) => {
-    draftEmphasis.typeOfFilter = value ? "minInDegree" : "all-on";
-    draftEmphasis.filterValue = value ? minInDegree.value : null;
-  },
-});
-
 // v-model: true when every node is emphasized. Toggling applies the matching
 // all-on/all-off preset.
 const allVisible = computed({
-  get: () =>
-    props.snaPlotNodeInfo.length > 0 &&
-    dimmedNodes.value.size === 0 &&
-    draftEmphasis.typeOfFilter !== "minInDegree",
+  get: () => props.snaPlotNodeInfo.length > 0 && dimmedNodes.value.size === 0,
   set: (value) => {
     draftEmphasis.typeOfFilter = value ? "all-on" : "all-off";
     draftEmphasis.filterValue = null;
@@ -105,7 +77,7 @@ function toggleNode(id) {
 }
 
 function submit() {
-  emit("sna-plot-regenerate-emphasis", cloneEmphasisFilter(draftEmphasis));
+  emit("sna-plot-apply-emphasis", cloneEmphasisFilter(draftEmphasis));
 }
 
 function handleClose() {
@@ -119,7 +91,7 @@ function handleClose() {
     role="tabpanel"
     aria-labelledby="sna-tab-button-emphasize"
     :aria-hidden="tabHidden || undefined"
-    class="mt-5 flex min-h-0 flex-1 flex-col"
+    class="mt-3 flex min-h-0 flex-1 flex-col"
     autocomplete="off"
     @submit.prevent="submit"
   >
@@ -127,36 +99,15 @@ function handleClose() {
       <fieldset class="space-y-4" :disabled="snaPlotIsRegenerating">
         <legend class="sr-only">Evidenzia</legend>
 
-        <!-- All-visible and in-degree toggles — all on one row ──── -->
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="mb-3">
           <BaseToggle
             v-model="allVisible"
             label-position="right"
             :disabled="snaPlotIsRegenerating"
             size="sm"
           >
-            <span class="text-xs">Tutti visibili</span>
+            <span class="text-xs">Tutti</span>
           </BaseToggle>
-          <BaseToggle
-            v-model="minInDegreeActive"
-            label-position="right"
-            :disabled="snaPlotIsRegenerating"
-            size="sm"
-          >
-            <span class="text-xs">Legami entranti ≥</span>
-          </BaseToggle>
-          <input
-            v-model.number="minInDegree"
-            type="number"
-            name="min-in-degree"
-            autocomplete="off"
-            aria-label="Legami entranti minimi"
-            min="0"
-            :max="maxInDegree"
-            step="1"
-            :disabled="!minInDegreeActive"
-            class="w-14 rounded border border-line bg-canvas px-2 py-1 text-xs text-ink outline-none transition-colors focus:border-ink disabled:opacity-50"
-          />
         </div>
 
         <!-- (c) Clickable node circles ─────────────────────── -->
