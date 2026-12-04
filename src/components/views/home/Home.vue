@@ -7,10 +7,10 @@
 // --- Imports ------------
 import DiscordCard from "@/components/ui/AppDiscordCard.vue";
 import EduCard from "@/components/ui/AppCardEdu.vue";
-import Hero from "@/components/views/home/Hero.vue";
-import GroupPreview from "@/components/views/home/GroupPreview.vue";
-import GroupSteps from "@/components/views/home/GroupSteps.vue";
-import Featurettes from "@/components/views/home/Featurettes.vue";
+import Hero from "./Hero.vue";
+import GroupPreview from "./GroupPreview.vue";
+import GroupSteps from "./GroupSteps.vue";
+import Featurettes from "./Featurettes.vue";
 
 // --- Props --------------
 

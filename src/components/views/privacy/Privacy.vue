@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import PrivacySidebar from "@/components/views/privacy/PrivacySidebar.vue";
+import PrivacySidebar from "./PrivacySidebar.vue";
 
 // --- Props --------------
 

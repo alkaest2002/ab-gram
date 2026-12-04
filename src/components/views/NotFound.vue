@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import BaseNotify from "@/components/views/notify/BaseNotify.vue";
+import BaseNotify from "./notify/BaseNotify.vue";
 
 // --- Props --------------
 

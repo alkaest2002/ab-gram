@@ -5,9 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import BaseCard from "@/components/ui/BaseCard.vue";
-import BaseLinkButton from "@/components/ui/BaseLinkButton.vue";
-import FileIcon from "@/components/ui/icons/FileIcon.vue";
+import BaseCard from "./BaseCard.vue";
+import BaseLinkButton from "./BaseLinkButton.vue";
+import FileIcon from "./icons/FileIcon.vue";
 
 // --- Props --------------
 defineProps({

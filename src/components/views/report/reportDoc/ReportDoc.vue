@@ -7,16 +7,16 @@
 // --- Imports ------------
 import { computed, provide, ref } from "vue";
 
-import PageCover from "@/components/views/report/reportDoc/pages/PageCover/PageCover.vue";
-import PageListOfMembers from "@/components/views/report/reportDoc/pages/PageListOfMembers/PageListOfMembers.vue";
-import PageListOfPreferences from "@/components/views/report/reportDoc/pages/PageListOfPreferences/PageListOfPreferences.vue";
-import PageSnaGroupMetrics from "@/components/views/report/reportDoc/pages/PageSnaGroupMetrics/PageSnaGroupMetrics.vue";
-import PageSnaStructures from "@/components/views/report/reportDoc/pages/PageSnaStructures/PageSnaStructures.vue";
-import PageEdgeTypes from "@/components/views/report/reportDoc/pages/PageEdgeTypes/PageEdgeTypes.vue";
-import PageMemberMetrics from "@/components/views/report/reportDoc/pages/PageMemberMetrics/PageMemberMetrics.vue";
-import PageSummary from "@/components/views/report/reportDoc/pages/PageSummary/PageSummary.vue";
+import PageCover from "./pages/PageCover/PageCover.vue";
+import PageListOfMembers from "./pages/PageListOfMembers/PageListOfMembers.vue";
+import PageListOfPreferences from "./pages/PageListOfPreferences/PageListOfPreferences.vue";
+import PageSnaGroupMetrics from "./pages/PageSnaGroupMetrics/PageSnaGroupMetrics.vue";
+import PageSnaStructures from "./pages/PageSnaStructures/PageSnaStructures.vue";
+import PageEdgeTypes from "./pages/PageEdgeTypes/PageEdgeTypes.vue";
+import PageMemberMetrics from "./pages/PageMemberMetrics/PageMemberMetrics.vue";
+import PageSummary from "./pages/PageSummary/PageSummary.vue";
 import PageRankDistribution from "./pages/PageRankDistribution/PageRankDistribution.vue";
-import PageGlossary from "@/components/views/report/reportDoc/pages/PageGlossary/PageGlossary.vue";
+import PageGlossary from "./pages/PageGlossary/PageGlossary.vue";
 import { REPORT_PAGES_KEY } from "@/components/views/report/reportDoc/pages/reportPages.js";
 
 // --- Props --------------

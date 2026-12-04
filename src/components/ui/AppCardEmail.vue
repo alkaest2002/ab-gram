@@ -5,9 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import EmailIcon from "@/components/ui/icons/EmailIcon.vue";
-import BaseCard from "@/components/ui/BaseCard.vue";
-import BaseClickButton from "@/components/ui/BaseClickButton.vue";
+import EmailIcon from "./icons/EmailIcon.vue";
+import BaseCard from "./BaseCard.vue";
+import BaseClickButton from "./BaseClickButton.vue";
 
 // --- Props --------------
 defineProps({

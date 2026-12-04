@@ -8,8 +8,8 @@
 import { useGroupStore } from "@/stores/group";
 
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
-import CreateProjectLoadMembers from "@/components/views/group/steps/stepCreateProject/CreateProjectLoadMembers.vue";
-import CreateProjectImportProject from "@/components/views/group/steps/stepCreateProject/CreateProjectImportProject.vue";
+import CreateProjectLoadMembers from "./CreateProjectLoadMembers.vue";
+import CreateProjectImportProject from "./CreateProjectImportProject.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 

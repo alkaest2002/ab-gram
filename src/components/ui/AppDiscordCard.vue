@@ -5,9 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import DiscordIcon from "@/components/ui/icons/DiscordIcon.vue";
-import BaseCard from "@/components/ui/BaseCard.vue";
-import BaseLinkButton from "@/components/ui/BaseLinkButton.vue";
+import DiscordIcon from "./icons/DiscordIcon.vue";
+import BaseCard from "./BaseCard.vue";
+import BaseLinkButton from "./BaseLinkButton.vue";
 
 // --- Props --------------
 defineProps({

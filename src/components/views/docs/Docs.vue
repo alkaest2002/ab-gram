@@ -10,8 +10,8 @@ import { onBeforeUnmount, ref, watch } from "vue";
 import { onBeforeRouteUpdate, RouterView, useRoute } from "vue-router";
 
 import AppTransitionContent from "@/components/ui/AppTransitionContent.vue";
-import DocsSidebar from "@/components/views/docs/DocsSidebar.vue";
-import DocsPager from "@/components/views/docs/DocsPager.vue";
+import DocsSidebar from "./DocsSidebar.vue";
+import DocsPager from "./DocsPager.vue";
 
 import { usePrevNext } from "@/composables/docs/usePrevNext";
 import { useMathjax } from "@/composables/docs/useMathjax";

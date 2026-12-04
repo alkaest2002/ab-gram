@@ -9,11 +9,11 @@ import { watch } from "vue";
 
 import { RouterLink, useRoute } from "vue-router";
 
-import AppLogo from "@/components/ui/AppLogo.vue";
-import MenuIcon from "@/components/ui/icons/MenuIcon.vue";
-import NavAppIcon from "@/components/ui/icons/NavAppIcon.vue";
-import NavDocsIcon from "@/components/ui/icons/NavDocsIcon.vue";
-import NavAboutIcon from "@/components/ui/icons/NavAboutIcon.vue";
+import AppLogo from "./AppLogo.vue";
+import MenuIcon from "./icons/MenuIcon.vue";
+import NavAppIcon from "./icons/NavAppIcon.vue";
+import NavDocsIcon from "./icons/NavDocsIcon.vue";
+import NavAboutIcon from "./icons/NavAboutIcon.vue";
 
 import { useDisclosure } from "@/composables/useDisclosure";
 import { useNavItems } from "@/composables/useNavItems";

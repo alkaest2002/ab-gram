@@ -5,9 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import BaseClickButton from "@/components/ui/BaseClickButton.vue";
-import CheckIcon from "@/components/ui/icons/CheckIcon.vue";
-import CopyIcon from "@/components/ui/icons/CopyIcon.vue";
+import BaseClickButton from "./BaseClickButton.vue";
+import CheckIcon from "./icons/CheckIcon.vue";
+import CopyIcon from "./icons/CopyIcon.vue";
 
 import { useCopyLink } from "@/composables/useCopyLink";
 

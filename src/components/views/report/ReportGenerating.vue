@@ -12,7 +12,7 @@ import { useRouter } from "vue-router";
 import { useReportStore } from "@/stores/report";
 import { useGroupStore } from "@/stores/group";
 
-import ReportLoading from "@/components/views/report/ReportLoading.vue";
+import ReportLoading from "./ReportLoading.vue";
 
 import { createReportWorker } from "@/workers/workerHelpers";
 

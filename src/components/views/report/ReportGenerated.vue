@@ -13,8 +13,8 @@ import { useAppStore } from "@/stores/app";
 import { useReportStore } from "@/stores/report";
 import { useGroupStore } from "@/stores/group";
 
-import ReportCommandBar from "@/components/views/report/ReportCommandBar/ReportCommandBar.vue";
-import ReportDoc from "@/components/views/report/reportDoc/ReportDoc.vue";
+import ReportCommandBar from "./ReportCommandBar/ReportCommandBar.vue";
+import ReportDoc from "./reportDoc/ReportDoc.vue";
 import { APP_VERSION_KEY } from "@/components/views/report/reportDoc/pages/reportPages.js";
 
 // --- Props --------------
