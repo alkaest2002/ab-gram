@@ -16,8 +16,8 @@ combinare liberamente.
 Un **carosello** ti presenta un membro alla volta, mostrandone il numero e il
 nome. Per spostarti usa i pulsanti del carosello, oppure la tastiera:
 
-- **‹** e **Maiusc + Tab** passano al membro precedente;
-- **›** e **Tab** passano al membro successivo.
+- **Tab** passa al membro successivo.
+- **Maiusc + Tab** passa al membro precedente;
 
 Il passaggio al membro _successivo_ si attiva solo quando il membro corrente è
 completo: devi aver indicato sia le scelte sia i rifiuti, oppure aver dichiarato
@@ -50,58 +50,26 @@ Il focus parte dal campo di ricerca delle scelte.
    (puoi omettere lettere o cambiarne l’ordine, ma non aggiungerne di estranee).
 2. **Seleziona o deseleziona** il primo risultato premendo **Invio**
    (vedi [Selezionare con il tasto Invio](#55-selezionare-con-il-tasto-invio)).
-3. **Spostati** con le frecce tra quattro campi, come su una griglia di due
-   colonne. Le colonne sono **scelte** e **rifiuti**. In ciascuna, dall’alto, ci
-   sono la casella _Non ha espresso…_ e il campo di ricerca. Gli elenchi dei
-   nomi non fanno parte della griglia: un nome si indica con la ricerca e
-   **Invio**, oppure con il mouse.
-   - **Su** e **giù** restano nella stessa colonna, tra la casella e il campo.
-     Una casella assente (un gruppo di una sola persona non le mostra) viene
-     saltata.
-   - **Sinistra** e **destra** passano all’altra colonna, sulla stessa riga:
-     da una casella all’altra, o da un campo di ricerca all’altro.
-     Il bordo del campo attivo diventa accentato.
-4. Se il membro non ha espresso scelte o rifiuti, porta il focus sulla casella
-   con la freccia **su** e premi **Invio** (o la **barra spaziatrice**): la
-   casella si spunta o si toglie
-   (vedi [Se un membro non ha espresso scelte o rifiuti](#23-se-un-membro-non-ha-espresso-scelte-o-rifiuti)).
-5. Quando il membro corrente è completo, **Tab** passa al membro successivo e
-   **Maiusc + Tab** a quello precedente. Se il campo di ricerca contiene ancora
-   del testo, **sinistra** e **destra** spostano il cursore: premi prima
-   **Esc** per svuotarlo. **Su** e **giù** spostano comunque il focus.
+3. **Spostati** con le quattro frecce tra le caselle di controllo e i campi di ricerca. In particolare:
+   - **Su** e **giù** restano nella stessa colonna, tra la casella di controllo e il campo di ricerca.
+   - **Sinistra** e **destra** passano da una colonna all'altra, sulla stessa riga.
+4. Se il membro non ha espresso scelte o rifiuti, porta il focus sulla relativa casella di controllo
+   con la freccia **su** e premi **Invio** (o la **barra spaziatrice**).
+5. Oppure selecziona le scelte e i rifiuti del membro corrente. Quando il membro corrente è completo, **Tab** passa al membro successivo e
+   **Maiusc + Tab** a quello precedente.
 
 > **Consiglio:** dedica qualche minuto a provare la tastiera sul primo membro.
 > Dal secondo in poi il vantaggio in termini di velocità diventa evidente.
 
 ### 2.3 Se un membro non ha espresso scelte o rifiuti
 
-Spunta la casella corrispondente:
+Spunta la casella di controllo corrispondente:
 
 - **Non ha espresso scelte**;
 - **Non ha espresso rifiuti**.
 
 Dalla tastiera, dal campo di ricerca di quell’elenco premi la freccia **su** e
 poi **Invio** (o la **barra spaziatrice**) per spuntare o togliere la casella.
-**Sinistra** e **destra** passano all’altra casella. **Invio** nel campo
-_Cerca un nome…_ continua a selezionare il primo nome dell’elenco, e non agisce
-sulla casella.
-
-Ogni casella è alternativa al proprio elenco, non all’altra casella: selezionare una persona
-azzera automaticamente la casella "non ha espresso…", e spuntare la casella
-svuota l'elenco.
-
-### 2.4 Indicare solo le scelte
-
-Puoi compilare la rilevazione limitandoti alle sole **scelte**, senza rifiuti:
-per ogni membro spunta **Non ha espresso rifiuti** e lascia vuoto l'elenco dei
-rifiuti. Dalla tastiera, dal campo dei rifiuti premi la freccia **su** per
-arrivare alla casella _Non ha espresso rifiuti_ e premi **Invio**.
-
-Il **report sarà meno informativo** sui legami sociometrici negativi: una rete dei
-rifiuti vuota non dimostra che nel gruppo non esistano potenziali tensioni.
-
-Usa questa indicazione solo per una risposta effettivamente vuota o per una
-rilevazione che non prevede rifiuti, non per mascherare dati ancora da raccogliere.
 
 ## 3 Una persona scelta e rifiutata
 
@@ -111,9 +79,8 @@ senza impedirti di registrarla.
 
 ## 4 Avanzamento
 
-La barra **Avanzamento** mostra quanti membri hai già completato, con contatore
-e percentuale che si aggiornano mentre compili. Il pulsante **Avanti** resta
-disattivato finché non hai completato tutti i membri.
+La barra **Avanzamento** mostra quanti membri hai già completato.
+Il pulsante **Avanti** resta disattivato finché non hai completato tutti i membri.
 
 ## 5 Trovare un nome con la ricerca fuzzy
 
@@ -158,7 +125,6 @@ gruppo numeroso.
 La ricerca ignora:
 
 - **maiuscole e minuscole** (`rossi` trova _Rossi_);
-- **accenti** (una `e` digitata trova anche _è_ ed _é_);
 - **punteggiatura**: apostrofi e trattini valgono come spazi.
 
 ### 5.4 Consigli per restringere i risultati
