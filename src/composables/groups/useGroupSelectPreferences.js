@@ -23,6 +23,7 @@ import { computed } from "vue";
  * }}
  */
 export function useGroupPreferencesSelection({ query, filteredMembers, modelValue, emit }) {
+  // The selected member ids, read from and written to `modelValue`.
   const selectedIds = computed({
     get: () => modelValue.value ?? [],
     set: (value) => emit("update:modelValue", value),
@@ -37,14 +38,17 @@ export function useGroupPreferencesSelection({ query, filteredMembers, modelValu
   }
 
   function toggleFiltered() {
+    // If the query is empty, clear the filtered members and exit.
     if (query.value.trim() === "") return;
 
+    // If there are no filtered members, exit.
     if (filteredMembers.value.length === 0) return;
 
     // One match at a time (the Enter handler calls this). Toggling only the
     // first result keeps preference order under the user's control.
     toggle(filteredMembers.value[0]);
 
+    // Clear the query after toggling.
     query.value = "";
   }
 

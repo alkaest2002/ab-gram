@@ -84,7 +84,6 @@ const selectableMembers = computed(() =>
 // order, not the order the boxes were ticked.
 const filterablePool = computed(() => {
   if (!showSelectedOnly.value) return selectableMembers.value;
-
   const checked = new Set(props.modelValue);
   return selectableMembers.value.filter((member) => checked.has(member.id));
 });
@@ -127,12 +126,15 @@ onMounted(() => inputEl.value?.addEventListener("compositionend", onCompositionE
 onBeforeUnmount(() => inputEl.value?.removeEventListener("compositionend", onCompositionEnd));
 
 // --- Methods ------------
+
+// When in composition mode, the arrow keys should not abandon the composition.
 function onSearchArrow(event) {
   if (event.isComposing || event.currentTarget.value !== "") {
     event.stopPropagation();
   }
 }
 
+// Toggles the first filtered member when the user presses Enter.
 function onSearchEnter(event) {
   // Let the IME confirm the text without selecting a member. `229` is the
   // key code browsers report while a composition (the Mac accent menu included)
