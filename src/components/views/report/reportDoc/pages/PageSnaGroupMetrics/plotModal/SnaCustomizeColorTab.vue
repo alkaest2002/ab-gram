@@ -104,7 +104,7 @@ defineExpose({ getDraft });
         </div>
 
         <!-- Clickable node circles. Off is the resting state; a click colors
-             that node and every edge that touches it. -->
+             that node and its outgoing edges, as emphasis does. -->
         <div class="flex flex-wrap gap-2">
           <button
             v-for="node in snaPlotNodeInfo"

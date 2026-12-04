@@ -80,12 +80,10 @@ describe("getSnaPlot", () => {
     expect(svg.match(/data-node='b'/g).length).toBeGreaterThanOrEqual(2);
     expect(svg.match(/data-node='c'/g).length).toBeGreaterThanOrEqual(2);
 
-    // Every edge carries both endpoints so coloring can match either side.
+    // Every edge carries data-source matching its source node.
     expect(svg).toContain("data-source='a'");
     expect(svg).toContain("data-source='b'");
     expect(svg).toContain("data-source='c'");
-    expect(svg).toContain("data-target='b'");
-    expect(svg).toContain("data-target='a'");
 
     // The SVG root carries marker ids so Vue can swap them.
     expect(svg).toMatch(/data-accent-marker='[^']+'/);

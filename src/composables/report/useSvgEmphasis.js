@@ -30,9 +30,9 @@ import { watchEffect } from "vue";
  *   DOM (e.g. after a worker regeneration) and classes need to be re-applied
  *   to the fresh elements.
  * @param {import("vue").ComputedRef<Set<string>>} coloredNodes
- *   Node ids to recolor warn. An edge is colored when either endpoint is in
- *   the set. Color wins over dim, on nodes and edges alike: a colored element
- *   is never also marked dimmed.
+ *   Node ids to recolor warn. Like emphasis, only an edge leaving a colored
+ *   node is colored; incoming edges stay as generated. Color wins over dim: a
+ *   colored element is never also marked dimmed.
  * @returns {void}
  */
 export function useSvgEmphasis(containerRef, dimmedNodes, svgContent, coloredNodes) {
@@ -65,10 +65,10 @@ export function useSvgEmphasis(containerRef, dimmedNodes, svgContent, coloredNod
         el.classList.toggle("is-dimmed", !isColored && dimmed.has(el.dataset.node));
       });
 
-      // Same priority on edges: either colored endpoint colors the edge. Only an
-      // edge with no colored endpoint can be dimmed, and then only by its source.
+      // Same priority on edges, and the same direction as emphasis: only an edge
+      // leaving a colored node is colored. Incoming edges are unchanged.
       container.querySelectorAll("[data-source]").forEach((el) => {
-        const isColored = colored.has(el.dataset.source) || colored.has(el.dataset.target);
+        const isColored = colored.has(el.dataset.source);
         const isDimmed = !isColored && dimmed.has(el.dataset.source);
         el.classList.toggle("is-colored", isColored);
         el.classList.toggle("is-dimmed", isDimmed);
@@ -81,20 +81,27 @@ export function useSvgEmphasis(containerRef, dimmedNodes, svgContent, coloredNod
       });
 
       // SVG has no z-index, so paint order is document order. Dimmed edges are
-      // left in place. The isolated nodes stay inside their translated `<g>`:
-      // appending them to the root would drop that transform and shift them up
-      // into the graph. Three appends then produce this back-to-front order:
-      // dimmed edges, isolated-node group, emphasized edges, dimmed connected
-      // nodes, emphasized connected nodes. Dimmed circles cover the edges under
-      // them, emphasized ones included. Emphasized circles paint last.
-      if (dimmed.size > 0) {
+      // left in place. Emphasized edges are appended next, colored edges last:
+      // a mutual pair is two strokes on the same line, and the later stroke
+      // would otherwise hide the colored one. The isolated nodes stay inside
+      // their translated `<g>`: appending them to the root would drop that
+      // transform and shift them up into the graph. The appends produce this
+      // back-to-front order: dimmed edges, isolated-node group, emphasized
+      // edges, colored edges, dimmed connected nodes, other connected nodes.
+      // Dimmed circles cover the edges under them. Other circles paint last.
+      if (dimmed.size > 0 || colored.size > 0) {
         const edges = [...svg.querySelectorAll("[data-source]")];
         const nodes = [...svg.querySelectorAll("circle[data-node]")].filter(
           (circle) => circle.parentNode === svg,
         );
 
         for (const edge of edges) {
-          if (!edge.classList.contains("is-dimmed")) svg.appendChild(edge);
+          if (!edge.classList.contains("is-dimmed") && !edge.classList.contains("is-colored")) {
+            svg.appendChild(edge);
+          }
+        }
+        for (const edge of edges) {
+          if (edge.classList.contains("is-colored")) svg.appendChild(edge);
         }
         for (const circle of nodes) {
           // Each node is a circle + text pair; move both together.

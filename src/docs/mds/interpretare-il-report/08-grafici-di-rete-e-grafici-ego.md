@@ -72,8 +72,8 @@ escluderebbe.
 Nelle reti affollate è utile attenuare i nodi non coinvolti nell'analisi per
 mettere in risalto quelli su cui ci si vuole concentrare. Un nodo attenuato
 diventa grigio chiaro, con l'identificativo scuro. Una linea si attenua, e
-scompare dal disegno, solo se parte da un nodo attenuato e nessuno dei due
-estremi è colorato.
+scompare dal disegno, solo se parte da un nodo attenuato e quel nodo non è
+colorato. Le linee in entrata non cambiano.
 
 L'interruttore **Tutti** accende o spegne l'evidenziazione di ogni nodo. Da
 acceso nessun nodo è attenuato; da spento lo sono tutti. Il clic sul cerchietto
@@ -82,8 +82,8 @@ di un nodo attenua o ripristina solo quel nodo.
 #### Colorare nodi e linee
 
 La scheda **Colora** aggiunge un colore ocra ai nodi scelti, senza cambiare gli
-altri. Si colorano anche le linee che toccano un nodo colorato, in entrata o in
-uscita: una linea resta ocra se almeno uno dei due estremi è colorato.
+altri. Come per l'evidenziazione, cambia solo la linea in uscita: diventa ocra
+se parte da un nodo colorato. Le linee in entrata restano com'erano.
 
 L'interruttore **Tutti** colora o scolorisce ogni nodo. Il clic sul cerchietto
 di un nodo colora o scolorisce solo quel nodo.

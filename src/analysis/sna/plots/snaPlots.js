@@ -364,7 +364,7 @@ const buildPlot = (graph, accentColor, config = {}) => {
     const markerEnd = attributes.isMutual ? "" : ` marker-end='url(#${accentMarkerId})'`;
 
     parts.push(
-      `<line x1='${formatCoordinate(x1)}' y1='${formatCoordinate(y1)}' x2='${formatCoordinate(x2)}' y2='${formatCoordinate(y2)}' stroke='${accentColor}' stroke-width='${width}'${markerEnd} data-source='${escapeXml(source)}' data-target='${escapeXml(target)}'></line>`,
+      `<line x1='${formatCoordinate(x1)}' y1='${formatCoordinate(y1)}' x2='${formatCoordinate(x2)}' y2='${formatCoordinate(y2)}' stroke='${accentColor}' stroke-width='${width}'${markerEnd} data-source='${escapeXml(source)}'></line>`,
     );
   });
 
@@ -406,7 +406,7 @@ const buildPlot = (graph, accentColor, config = {}) => {
  * non-mutual edges thinner with a light chevron arrowhead pointing at their
  * target. Isolated members are drawn in black in a plot stacked vertically below
  * the connected graph. Every node carries a `data-node` attribute and every edge
- * a `data-source` and a `data-target` attribute, so emphasis and coloring can be
+ * a `data-source` attribute, so emphasis and coloring can be
  * driven by CSS class toggling without re-rendering the SVG.
  *
  * The SVG is built as a plain string (no DOM access), so it can run both in the
