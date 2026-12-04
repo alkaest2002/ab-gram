@@ -209,6 +209,42 @@ describe("usePlotRotation", () => {
     expect(labels[1].setAttribute).toHaveBeenCalledWith("transform", "rotate(-1 80 90)");
   });
 
+  it("resets the angle when the plot is regenerated", async () => {
+    vi.stubGlobal("window", windowStub);
+    vi.stubGlobal("document", { querySelector: () => null });
+
+    const svgContent = ref("<svg>old</svg>");
+    const container = ref({
+      getBoundingClientRect: () => ({
+        width: 200,
+        height: 400,
+        top: 50,
+        left: 40,
+        right: 240,
+        bottom: 450,
+      }),
+    });
+    let api;
+    const app = renderer.createApp(
+      defineComponent({
+        setup() {
+          api = usePlotRotation(container, svgContent);
+          return () => null;
+        },
+      }),
+    );
+    app.mount({ children: [] });
+    mountedApps.push(app);
+
+    press("ArrowRight", { shiftKey: true });
+    expect(api.plotRotationStyle.value["--sna-plot-rotation"]).toBe("10deg");
+
+    svgContent.value = "<svg>regenerated</svg>";
+    await nextTick();
+
+    expect(api.plotRotationStyle.value["--sna-plot-rotation"]).toBe("0deg");
+  });
+
   it("releases the key listener on unmount", () => {
     setup();
 

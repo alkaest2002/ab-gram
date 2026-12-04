@@ -63,6 +63,16 @@ function isTypingTarget(target) {
   );
 }
 
+/**
+ * Turn the on-screen plot when an arrow key is pressed.
+ *
+ * Left turns counter-clockwise, right clockwise. Shift uses the ten-degree
+ * step. Other modifiers, typing targets, and an open dialog are left alone, and
+ * the event is ignored when no plot is visible enough to claim the keys.
+ *
+ * @param {KeyboardEvent} event - The window `keydown` event.
+ * @returns {void}
+ */
 function onKeydown(event) {
   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
   if (event.altKey || event.metaKey || event.ctrlKey) return;
@@ -86,12 +96,22 @@ function onKeydown(event) {
   winner.rotate(direction * step);
 }
 
+/**
+ * Attach the shared window key listener, if it is not already attached.
+ *
+ * @returns {void}
+ */
 function ensureListening() {
   if (listening || typeof window === "undefined") return;
   window.addEventListener("keydown", onKeydown);
   listening = true;
 }
 
+/**
+ * Detach the shared window key listener once no plot remains registered.
+ *
+ * @returns {void}
+ */
 function stopListeningIfIdle() {
   if (plots.size > 0 || !listening || typeof window === "undefined") return;
   window.removeEventListener("keydown", onKeydown);
@@ -112,7 +132,8 @@ function stopListeningIfIdle() {
  *   The clipped plot viewport, used to decide whether this plot is the one on
  *   screen.
  * @param {import("vue").Ref<string>} [svgContent]
- *   The injected markup. Watched so a regeneration gets the same counter-rotation.
+ *   The injected markup. A new string is a regenerated layout, whose node
+ *   positions make the previous angle meaningless, so the angle is reset.
  * @returns {{
  *   plotRotationStyle: import("vue").ComputedRef<Record<string, string>>,
  * }}
@@ -124,9 +145,15 @@ export function usePlotRotation(containerRef, svgContent) {
 
   let unregister;
 
-  // Safari resolves a CSS transform-origin on `<text>` against the viewport, so
-  // a counter-rotation throws the glyphs out of their circles. An SVG
-  // `rotate(angle cx cy)` is centered on the circle, which is the text's x/y.
+  /**
+   * Counter-rotate each node label around its own circle center.
+   *
+   * Safari resolves a CSS `transform-origin` on `<text>` against the viewport,
+   * which throws the glyphs out of their circles. An SVG `rotate(angle cx cy)`
+   * is centered on the circle, and the text's `x`/`y` is that center.
+   *
+   * @returns {void}
+   */
   function keepLabelsUpright() {
     const container = containerRef.value;
     if (typeof container?.querySelectorAll !== "function") return;
@@ -140,6 +167,15 @@ export function usePlotRotation(containerRef, svgContent) {
     }
   }
 
+  /**
+   * Register this plot with the shared key handler, replacing any prior entry.
+   *
+   * Does nothing until the container ref is set. The registered `rotate` adds
+   * degrees to this instance's angle, so the two preference pages stay
+   * independent.
+   *
+   * @returns {void}
+   */
   function syncRegistration() {
     unregister?.();
     unregister = undefined;
@@ -149,29 +185,50 @@ export function usePlotRotation(containerRef, svgContent) {
 
     const entry = {
       element,
+      /**
+       * Add degrees to this plot's angle. Positive is clockwise.
+       *
+       * @param {number} degrees - Signed step, already including direction.
+       * @returns {void}
+       */
       rotate(degrees) {
         rotationDeg.value += degrees;
       },
     };
     plots.add(entry);
     ensureListening();
+    /**
+     * Drop this plot from the shared registry and release the key listener
+     * when it was the last one.
+     *
+     * @returns {void}
+     */
     unregister = () => {
       plots.delete(entry);
       stopListeningIfIdle();
     };
   }
 
+  // Register the plot on mount and keep it synchronized with the container ref.
   onMounted(syncRegistration);
 
   // The ref can be filled after setup if the plot mounts late.
   watch(containerRef, syncRegistration);
 
+  // Watch for changes to the rotation angle and keep labels upright.
   watch(rotationDeg, keepLabelsUpright);
-  if (svgContent) watch(svgContent, keepLabelsUpright, { flush: "post" });
 
-  onBeforeUnmount(() => {
-    unregister?.();
-  });
+  // A regenerated layout moves the nodes, so the previous viewing angle no
+  // longer applies. The replacement markup has no counter-rotation, and at 0°
+  // none is needed.
+  if (svgContent) {
+    watch(svgContent, () => {
+      rotationDeg.value = 0;
+    });
+  }
+
+  // Clean up the registration when the component is unmounted.
+  onBeforeUnmount(() => unregister?.());
 
   const plotRotationStyle = computed(() => ({
     "--sna-plot-rotation": `${rotationDeg.value}deg`,
