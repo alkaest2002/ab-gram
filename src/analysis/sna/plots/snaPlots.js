@@ -37,7 +37,7 @@ const NODE_LABEL_COLOR = palette.canvas;
 const ISOLATED_NODE_COLOR = palette.ink;
 
 // Dimmed (de-emphasized) arrowhead markers are transparent. The dimmed edge
-// line itself is hidden via `.is-dimmed { opacity: 0 }` (see `useSvgEmphasis`),
+// line itself is hidden via `.is-dimmed { opacity: 0 }` (see `useSvgHighlight`),
 // and a transparent marker ensures the arrowhead never shows either.
 const DIMMED_COLOR = "transparent";
 

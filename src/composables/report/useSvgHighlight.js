@@ -4,7 +4,7 @@
 import { watchEffect } from "vue";
 
 /**
- * Toggle `.is-dimmed` CSS classes on SVG elements injected via `v-html`.
+ * Apply emphasis and color to SVG elements injected via `v-html`.
  *
  * The SVG produced by `snaPlots.js` stamps every node element with
  * `data-node="<id>"` and every edge with `data-source="<id>"` (the edge's
@@ -35,7 +35,7 @@ import { watchEffect } from "vue";
  *   colored element is never also marked dimmed.
  * @returns {void}
  */
-export function useSvgEmphasis(containerRef, dimmedNodes, svgContent, coloredNodes) {
+export function useSvgHighlight(containerRef, dimmedNodes, svgContent, coloredNodes) {
   watchEffect(
     () => {
       // The element whose v-html holds the plot SVG.

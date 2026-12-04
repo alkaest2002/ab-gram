@@ -10,7 +10,7 @@ import { computed, reactive, ref } from "vue";
 import { useNodeEmphasis } from "@/composables/report/useNodeEmphasis";
 import { usePlotRotation } from "@/composables/report/usePlotRotation";
 import { useSnaPlotWorker } from "@/composables/report/useSnaPlotWorker";
-import { useSvgEmphasis } from "@/composables/report/useSvgEmphasis";
+import { useSvgHighlight } from "@/composables/report/useSvgHighlight";
 
 import SnaCustomizePlotModal from "./plotModal/SnaCustomizePlotModal.vue";
 
@@ -77,7 +77,7 @@ const config = reactive({ emphasis, layout, color });
 // Drives `.is-dimmed` class toggling on the injected SVG elements. The `svg`
 // content is passed as a tracked dependency so the effect re-runs when
 // `v-html` replaces the DOM after a worker regeneration.
-useSvgEmphasis(svgContainer, dimmedNodes, svg, coloredNodes);
+useSvgHighlight(svgContainer, dimmedNodes, svg, coloredNodes);
 
 // View-only rotation. Arrow keys turn whichever plot is on screen, and each
 // instance keeps its own angle, so likes and dislikes stay independent.
@@ -120,7 +120,7 @@ function handleModalClose() {
 }
 
 // Apply an emphasis snapshot from the modal. No worker is involved: emphasis
-// only flips the `.is-dimmed` classes via `useSvgEmphasis`.
+// only flips the `.is-dimmed` classes via `useSvgHighlight`.
 function applyEmphasis(changesToEmphasis) {
   setEmphasis(changesToEmphasis);
 }
@@ -277,7 +277,7 @@ function regenerateLayout(changes) {
 
 /* Colored nodes and their edges. Dimmed rules come after these, so a node that
    is both colored and dimmed stays dimmed. Arrowheads swap to the warn marker
-   in `useSvgEmphasis`, not here. */
+   in `useSvgHighlight`, not here. */
 .plot-svg :deep(circle.is-colored) {
   fill: var(--color-warn);
   stroke: var(--color-warn);
@@ -291,7 +291,7 @@ function regenerateLayout(changes) {
 }
 
 /* De-emphasized (dimmed) nodes and edges: the `.is-dimmed` class is toggled by
-   the `useSvgEmphasis` composable. Circles get a light gray and labels switch
+   the `useSvgHighlight` composable. Circles get a light gray and labels switch
    from white to ink. Edges are hidden here (`opacity: 0`); arrowheads are made
    transparent by swapping `marker-end` in that composable, not by this rule. */
 .plot-svg :deep(circle.is-dimmed) {
