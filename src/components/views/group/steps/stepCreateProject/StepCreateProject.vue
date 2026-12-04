@@ -7,7 +7,6 @@
 // --- Imports ------------
 import { useGroupStore } from "@/stores/group";
 
-import WarningIcon from "@/components/ui/icons/WarningIcon.vue";
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
 import CreateProjectLoadMembers from "@/components/views/group/steps/stepCreateProject/CreateProjectLoadMembers.vue";
 import CreateProjectImportProject from "@/components/views/group/steps/stepCreateProject/CreateProjectImportProject.vue";
