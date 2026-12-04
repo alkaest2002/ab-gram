@@ -13,5 +13,5 @@ export const palette = {
   line: "#dddddd",
   accent: "#2563eb",
   reject: "#dc2626",
-  warn: "#a46700",
+  warn: "#f59e0b",
 };

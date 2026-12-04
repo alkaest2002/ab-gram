@@ -27,7 +27,7 @@
   --color-line: #dddddd;
   --color-accent: #2563eb;
   --color-reject: #dc2626;
-  --color-warn: #a46700;
+  --color-warn: #f59e0b;
 
   --animate-fade-in: fade-in 0.2s ease-out both;
 }
