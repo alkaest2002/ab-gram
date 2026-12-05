@@ -21,12 +21,16 @@ import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
 import { buildMembers, normalizeNames, orderNames } from "@/utils/group/memberHelpers";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step", "group-restart-app"]);
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -45,6 +49,8 @@ const loadedCount = ref(null);
 // How imported names are ordered: "as-is" keeps the file order,
 // "alphabetical" sorts them lexicographically, "shuffle" randomizes them.
 const orderMode = ref("as-is");
+
+// --- Injections ---------
 
 // --- Composables --------
 const { goToStep, restartApp } = useGroupNavigation(emit);
@@ -82,6 +88,8 @@ function onFileRead({ lines }) {
 function onFileReadError({ message }) {
   loadError.value = message;
 }
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -11,12 +11,16 @@ import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
 import hogwartsDemo from "@/utils/group/hogwarts.json";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
 const emit = defineEmits(["group-start-import-project", "group-start-demo"]);
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -26,6 +30,8 @@ const groupStore = useGroupStore();
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -45,6 +51,8 @@ function loadDemo() {
   groupStore.initMembers(clonedDemoData);
   emit("group-start-demo");
 }
+
+// --- Expose -------------
 </script>
 
 <template>

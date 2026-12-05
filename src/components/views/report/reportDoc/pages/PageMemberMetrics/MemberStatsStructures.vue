@@ -7,6 +7,19 @@
 // --- Imports ------------
 import { formatShare } from "@/analysis/common/statsHelpers";
 
+// --- Constants ----------
+// SNA structure categories, each paired with the short label used on the page.
+const STRUCTURES_CONFIG = [
+  { id: "asymmetricDyads", label: "DYA" },
+  { id: "symmetricDyads", label: "DYS" },
+  { id: "cliques", label: "CLQ" },
+  { id: "weakComponents", label: "WCC" },
+  { id: "strongComponents", label: "SCC" },
+  { id: "strongComponentsWithReciprocalEdges", label: "SCM" },
+  { id: "louvainCommunities", label: "LVN" },
+  { id: "leidenCommunities", label: "LDN" },
+];
+
 // --- Props --------------
 const props = defineProps({
   // The id of the member these stats belong to, used to look up their row in
@@ -21,6 +34,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -28,18 +43,6 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-// SNA structure categories, each paired with the short label used on the page.
-const STRUCTURES_CONFIG = [
-  { id: "asymmetricDyads", label: "DYA" },
-  { id: "symmetricDyads", label: "DYS" },
-  { id: "cliques", label: "CLQ" },
-  { id: "weakComponents", label: "WCC" },
-  { id: "strongComponents", label: "SCC" },
-  { id: "strongComponentsWithReciprocalEdges", label: "SCM" },
-  { id: "louvainCommunities", label: "LVN" },
-  { id: "leidenCommunities", label: "LDN" },
-];
-
 // `memberInStructures` is keyed by member id and holds a `{ count, share }` per
 // category: how many of that category's structures list the member (`count`)
 // and that count's 0-1 share of the category (`share`).
@@ -56,6 +59,8 @@ const structureShares = (() => {
   });
 })();
 
+// --- Injections ---------
+
 // --- Composables --------
 
 // --- Computed -----------
@@ -65,6 +70,8 @@ const structureShares = (() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

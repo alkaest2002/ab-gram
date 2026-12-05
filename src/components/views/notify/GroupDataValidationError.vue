@@ -9,11 +9,15 @@ import BaseNotify from "./BaseNotify.vue";
 
 import { useDownload } from "@/composables/useDownload";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -22,6 +26,8 @@ import { useDownload } from "@/composables/useDownload";
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 const { download } = useDownload();
@@ -36,6 +42,8 @@ const { download } = useDownload();
 function downloadErrors(errors) {
   download(errors.join("\n"), "group-validation-errors", "text/plain");
 }
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -7,6 +7,8 @@
 // --- Imports ------------
 import { computed } from "vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   /** Heading shown beside the selection count. */
@@ -27,6 +29,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -34,6 +38,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -49,6 +55,8 @@ const selectedCountLabel = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

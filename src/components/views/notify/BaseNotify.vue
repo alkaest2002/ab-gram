@@ -12,6 +12,8 @@ import WarningIcon from "@/components/ui/icons/WarningIcon.vue";
 
 import { useAppStore } from "@/stores/app";
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   // Route the action button navigates to.
@@ -24,6 +26,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -32,6 +36,8 @@ const appStore = useAppStore();
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -45,6 +51,8 @@ onBeforeUnmount(() => {
 });
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -11,6 +11,8 @@ import { cloneEmphasisFilter, resolveDimmedNodes } from "@/composables/report/us
 
 import BaseToggle from "@/components/ui/BaseToggle.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // True while another tab is selected. `v-show` keeps this panel mounted, so
@@ -33,6 +35,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -44,6 +48,8 @@ const props = defineProps({
 // committed config on mount (the modal remounts this tab on each open) and only
 // committed to the parent on submit.
 const draftEmphasis = reactive(cloneEmphasisFilter(props.snaPlotEmphasisConfig));
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -87,6 +93,7 @@ function getDraft() {
   return cloneEmphasisFilter(draftEmphasis);
 }
 
+// --- Expose -------------
 defineExpose({ getDraft });
 </script>
 

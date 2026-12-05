@@ -7,6 +7,23 @@
 // --- Imports ------------
 import { useId } from "vue";
 
+// --- Constants ----------
+// Layout classes written out in full so Tailwind sees them.
+const layoutClasses = {
+  top: "flex-col-reverse",
+  bottom: "flex-col",
+  left: "flex-row-reverse",
+  right: "flex-row",
+};
+
+// Track/thumb sizes, written out in full so Tailwind sees them.
+// The thumb (`after:`) is taller than the track, so it pokes out above and
+// below the rail. `peer-checked:after:translate-x-full` slides it by its own width.
+const sizeClasses = {
+  sm: "h-2 w-9 after:size-4",
+  md: "h-4 w-11 after:size-8",
+};
+
 // --- Props --------------
 defineProps({
   /** Where the label sits relative to the switch. */
@@ -31,6 +48,8 @@ const checked = defineModel({ type: Boolean, default: false });
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -38,24 +57,10 @@ const checked = defineModel({ type: Boolean, default: false });
 // --- TemplateRefs -------
 
 // --- State --------------
-// Layout classes written out in full so Tailwind sees them.
-const layoutClasses = {
-  top: "flex-col-reverse",
-  bottom: "flex-col",
-  left: "flex-row-reverse",
-  right: "flex-row",
-};
-
 // Unique per instance, so the field is identifiable and instances never collide.
 const inputName = useId();
 
-// Track/thumb sizes, written out in full so Tailwind sees them.
-// The thumb (`after:`) is taller than the track, so it pokes out above and
-// below the rail. `peer-checked:after:translate-x-full` slides it by its own width.
-const sizeClasses = {
-  sm: "h-2 w-9 after:size-4",
-  md: "h-4 w-11 after:size-8",
-};
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -66,6 +71,8 @@ const sizeClasses = {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -7,6 +7,8 @@
 // --- Imports ------------
 import { RouterLink } from "vue-router";
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   // Previous doc page (`{ path, title }`), or `null` on the first page.
@@ -25,6 +27,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -32,6 +36,8 @@ defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -42,6 +48,8 @@ defineProps({
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -9,6 +9,8 @@ import { nextTick, ref, useTemplateRef } from "vue";
 import MapTOC from "./MapTOC.vue";
 import MapMembers from "./MapMembers.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   // Report members payload used to build the jump lists.
@@ -20,6 +22,8 @@ defineProps({
 // --- Emits --------------
 const emit = defineEmits(["select"]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -29,6 +33,8 @@ const panel = useTemplateRef("panel");
 
 // --- State --------------
 const showingMembers = ref(false);
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -44,6 +50,8 @@ async function switchView(toMembers) {
   await nextTick();
   panel.value?.querySelector("button")?.focus();
 }
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -9,6 +9,8 @@ import { computed } from "vue";
 
 import { isMemberComplete } from "@/utils/group/memberHelpers";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   /** Members whose preferences are being collected. One dot each. */
@@ -23,6 +25,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -30,6 +34,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -50,6 +56,8 @@ const progressLabel = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

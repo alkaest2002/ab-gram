@@ -9,6 +9,14 @@ import { computed } from "vue";
 
 import { RouterLink } from "vue-router";
 
+// --- Constants ----------
+// Classes written out in full: Tailwind doesn't see ones built by interpolation.
+const variantClasses = {
+  solid: "btn-solid",
+  outline: "btn-outline",
+  red: "btn-red",
+};
+
 // --- Props --------------
 const props = defineProps({
   /** Internal route. Renders a `RouterLink`. Ignored when `href` is set. */
@@ -33,6 +41,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -40,12 +50,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-// Classes written out in full: Tailwind doesn't see ones built by interpolation.
-const variantClasses = {
-  solid: "btn-solid",
-  outline: "btn-outline",
-  red: "btn-red",
-};
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -65,6 +71,8 @@ const tag = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

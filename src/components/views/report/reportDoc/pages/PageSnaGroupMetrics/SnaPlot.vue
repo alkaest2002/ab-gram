@@ -14,6 +14,19 @@ import { useSvgHighlight } from "@/composables/report/useSvgHighlight";
 
 import SnaCustomizePlotModal from "./plotModal/SnaCustomizePlotModal.vue";
 
+// --- Constants ----------
+// Per-type legend text for the directed and mutual edge glyphs.
+const SNA_PLOT_CONFIG = {
+  likes: {
+    directed: "Scelta non reciproca",
+    mutual: "Scelta reciproca",
+  },
+  dislikes: {
+    directed: "Rifiuto non reciproco",
+    mutual: "Rifiuto reciproco",
+  },
+};
+
 // --- Props --------------
 const props = defineProps({
   // Initial SVG markup for the network plot. SnaPlot owns a local copy so the
@@ -35,6 +48,8 @@ const props = defineProps({
 // --- Emits --------------
 const emit = defineEmits(["regenerate-sna-plot"]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -47,23 +62,13 @@ const svgContainer = useTemplateRef("svgContainer");
 const customizeModal = useTemplateRef("customizeModal");
 
 // --- State --------------
-// Per-type legend text for the directed and mutual edge glyphs.
-const SNA_PLOT_CONFIG = {
-  likes: {
-    directed: "Scelta non reciproca",
-    mutual: "Scelta reciproca",
-  },
-  dislikes: {
-    directed: "Rifiuto non reciproco",
-    mutual: "Rifiuto reciproco",
-  },
-};
-
 // The rendered SVG, owned locally so regeneration can swap it in place.
 const svg = ref(props.initialSvg);
 
 // Transient regeneration error.
 const error = ref("");
+
+// --- Injections ---------
 
 // --- Composables --------
 const nodeInfo = computed(() => props.nodeInfo);
@@ -160,6 +165,8 @@ function regenerateLayout(changes) {
     settings,
   });
 }
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -16,11 +16,15 @@ import DocsPager from "./DocsPager.vue";
 import { usePrevNext } from "@/composables/docs/usePrevNext";
 import { useMathjax } from "@/composables/docs/useMathjax";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 const route = useRoute();
@@ -31,6 +35,8 @@ const route = useRoute();
 const articleRef = useTemplateRef("articleRef");
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 const { prev, next } = usePrevNext();
@@ -51,6 +57,8 @@ onBeforeRouteUpdate(clear);
 onBeforeUnmount(clear);
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

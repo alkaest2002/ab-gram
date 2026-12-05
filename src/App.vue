@@ -14,11 +14,20 @@ import DefaultLayout from "@/components/layouts/DefaultLayout.vue";
 import EmptyLayout from "@/components/layouts/EmptyLayout.vue";
 import ReportLayout from "@/components/layouts/ReportLayout.vue";
 
+// --- Constants ----------
+const layouts = {
+  DefaultLayout,
+  EmptyLayout,
+  ReportLayout,
+};
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 const route = useRoute();
@@ -28,11 +37,8 @@ const route = useRoute();
 // --- TemplateRefs -------
 
 // --- State --------------
-const layouts = {
-  DefaultLayout,
-  EmptyLayout,
-  ReportLayout,
-};
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -44,6 +50,8 @@ const layout = computed(() => layouts[route.meta.layout] ?? DefaultLayout);
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

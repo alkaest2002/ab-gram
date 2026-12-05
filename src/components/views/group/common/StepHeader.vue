@@ -6,11 +6,15 @@
 <script setup>
 // --- Imports ------------
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -19,6 +23,8 @@
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -29,6 +35,8 @@
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

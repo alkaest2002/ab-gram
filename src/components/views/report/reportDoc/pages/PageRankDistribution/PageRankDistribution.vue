@@ -13,6 +13,8 @@ import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { palette } from "@/utils/palette.js";
 import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // Individual-level Moreno metrics used to build the rank rows.
@@ -25,6 +27,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -32,6 +36,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -90,6 +96,8 @@ function buildRankShades(metrics) {
     };
   });
 }
+
+// --- Expose -------------
 </script>
 
 <template>

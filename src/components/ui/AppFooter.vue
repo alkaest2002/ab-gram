@@ -10,11 +10,16 @@ import { RouterLink } from "vue-router";
 import ShieldIcon from "./icons/ShieldIcon.vue";
 import GithubIcon from "./icons/GithubIcon.vue";
 
+// --- Constants ----------
+const originYear = 2026;
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -23,8 +28,9 @@ import GithubIcon from "./icons/GithubIcon.vue";
 // --- TemplateRefs -------
 
 // --- State --------------
-const originYear = 2026;
 const currentYear = new Date().getFullYear();
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -35,6 +41,8 @@ const currentYear = new Date().getFullYear();
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

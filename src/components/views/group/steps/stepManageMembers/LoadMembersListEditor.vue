@@ -11,6 +11,8 @@ import { MEMBERS_INDICES } from "@/utils/group/validationHelpers";
 
 import LoadMembersListEditorStats from "./LoadMembersListEditorStats.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   /** The members. */
@@ -35,6 +37,8 @@ const props = defineProps({
 // --- Emits --------------
 const emit = defineEmits(["group-update-member", "group-add-member", "group-remove-member"]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -47,6 +51,8 @@ const emit = defineEmits(["group-update-member", "group-add-member", "group-remo
 const editingId = ref(null);
 const originalName = ref(null);
 const namesLabelId = useId();
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -133,6 +139,8 @@ function addMember() {
   originalName.value = "";
   emit("group-add-member");
 }
+
+// --- Expose -------------
 </script>
 
 <template>

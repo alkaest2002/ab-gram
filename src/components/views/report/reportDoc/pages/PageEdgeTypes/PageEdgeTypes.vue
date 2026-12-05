@@ -9,23 +9,7 @@ import { computed } from "vue";
 
 import BasePage from "../BasePage.vue";
 
-// --- Props --------------
-const props = defineProps({
-  // `getEdgeTypes` result listing each relationship type.
-  edgeTypes: { type: Object, default: () => ({}) },
-});
-
-// --- Model --------------
-
-// --- Emits --------------
-
-// --- Routers ------------
-
-// --- Stores -------------
-
-// --- TemplateRefs -------
-
-// --- State --------------
+// --- Constants ----------
 // The seven relationship types are shown in a fixed reading order, grouped by
 // the three severity tiers used in the analysis. Each edge is presented as the
 // directed `[A, B]` pair it is stored as. Mutual types are stored once, via the
@@ -65,6 +49,28 @@ const EDGE_TYPES_CONFIG = [
   },
 ];
 
+// --- Props --------------
+const props = defineProps({
+  // `getEdgeTypes` result listing each relationship type.
+  edgeTypes: { type: Object, default: () => ({}) },
+});
+
+// --- Model --------------
+
+// --- Emits --------------
+
+// --- Slots --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- TemplateRefs -------
+
+// --- State --------------
+
+// --- Injections ---------
+
 // --- Composables --------
 
 // --- Computed -----------
@@ -95,6 +101,8 @@ const categories = computed(() => {
 function toDisplayEdges(edges) {
   return edges.map(([a, b]) => ({ id: `${a}→${b}`, text: `${a} → ${b}` }));
 }
+
+// --- Expose -------------
 </script>
 
 <template>

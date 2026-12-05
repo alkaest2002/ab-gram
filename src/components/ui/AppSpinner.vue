@@ -6,6 +6,14 @@
 <script setup>
 // --- Imports ------------
 
+// --- Constants ----------
+const sizes = {
+  sm: "size-5",
+  md: "size-10",
+  lg: "size-12",
+  xl: "size-18",
+};
+
 // --- Props --------------
 defineProps({
   // Spinner size (`sm`, `md`, `lg`, or `xl`).
@@ -20,6 +28,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -27,12 +37,8 @@ defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-const sizes = {
-  sm: "size-5",
-  md: "size-10",
-  lg: "size-12",
-  xl: "size-18",
-};
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -43,6 +49,8 @@ const sizes = {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

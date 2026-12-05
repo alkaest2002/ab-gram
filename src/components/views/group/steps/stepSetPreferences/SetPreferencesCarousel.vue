@@ -9,6 +9,8 @@ import { computed, useTemplateRef, watch } from "vue";
 
 import { isMemberComplete } from "@/utils/group/memberHelpers";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   /** Group members in carousel order. */
@@ -25,6 +27,8 @@ const currentIndex = defineModel("currentIndex", { type: Number, required: true 
 // --- Emits --------------
 const emit = defineEmits(["member-navigated"]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -32,9 +36,10 @@ const emit = defineEmits(["member-navigated"]);
 // --- TemplateRefs -------
 const previousButton = useTemplateRef("previousButton");
 const nextButton = useTemplateRef("nextButton");
-defineExpose({ previousButton, nextButton });
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -65,6 +70,9 @@ function move(offset) {
   currentIndex.value += offset;
   emit("member-navigated");
 }
+
+// --- Expose -------------
+defineExpose({ previousButton, nextButton });
 </script>
 
 <template>

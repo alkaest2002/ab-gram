@@ -11,6 +11,8 @@ import CopyIcon from "./icons/CopyIcon.vue";
 
 import { useCopyLink } from "@/composables/useCopyLink";
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   // Visual style of the copy button (`solid`, `outline`, or `red`).
@@ -25,6 +27,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -32,6 +36,8 @@ defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 const { copied, copyLink } = useCopyLink();
@@ -43,6 +49,8 @@ const { copied, copyLink } = useCopyLink();
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

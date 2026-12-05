@@ -19,11 +19,23 @@ import StepSetPreferences from "./steps/stepSetPreferences/StepSetPreferences.vu
 import StepSummarizeData from "./steps/stepSummarizeData/StepSummarizeData.vue";
 import AppTransitionKeepAlive from "@/components/ui/AppTransitionKeepAlive.vue";
 
+// --- Constants ----------
+const stateComponents = {
+  createProject: StepCreateProject,
+  importProject: StepImportProject,
+  loadMembers: StepLoadMembers,
+  manageMembers: StepManageMembers,
+  setPreferences: StepSetPreferences,
+  summarizeData: StepSummarizeData,
+};
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -34,15 +46,6 @@ const { membersStatus } = storeToRefs(groupStore);
 // --- TemplateRefs -------
 
 // --- State --------------
-const stateComponents = {
-  createProject: StepCreateProject,
-  importProject: StepImportProject,
-  loadMembers: StepLoadMembers,
-  manageMembers: StepManageMembers,
-  setPreferences: StepSetPreferences,
-  summarizeData: StepSummarizeData,
-};
-
 const currentComponentName = ref(
   membersStatus.value === "empty" ? "createProject" : "manageMembers",
 );
@@ -51,6 +54,8 @@ const currentComponentName = ref(
 // Set only by the report summary's "edit this member" cards; cleared on any
 // other step navigation so a stale target can't re-apply later.
 const memberIdToEdit = ref(null);
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -85,6 +90,8 @@ function editMember(memberId) {
   memberIdToEdit.value = memberId;
   currentComponentName.value = "setPreferences";
 }
+
+// --- Expose -------------
 </script>
 
 <template>

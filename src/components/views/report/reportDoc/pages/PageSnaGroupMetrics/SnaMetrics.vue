@@ -11,6 +11,8 @@ import SnaMetricsTypeDistribution from "./SnaMetricsTypeDistribution.vue";
 import SnaMetricsTypeProgress from "./SnaMetricsTypeProgress.vue";
 import SnaMetricsTypeValue from "./SnaMetricsTypeValue.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // Raw group-level metrics, shaped like `getGroupLevelMetrics` (metrics and
@@ -28,6 +30,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -35,6 +39,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -51,6 +57,8 @@ const metrics = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

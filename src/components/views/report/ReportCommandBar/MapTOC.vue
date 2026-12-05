@@ -8,24 +8,7 @@
 import { computed } from "vue";
 import { RouterLink } from "vue-router";
 
-// --- Props --------------
-const props = defineProps({
-  // Report members payload used to build the table of contents.
-  membersData: { type: Object, required: true },
-});
-
-// --- Model --------------
-
-// --- Emits --------------
-const emit = defineEmits(["select", "show-members"]);
-
-// --- Routers ------------
-
-// --- Stores -------------
-
-// --- TemplateRefs -------
-
-// --- State --------------
+// --- Constants ----------
 const allSections = [
   { label: "Nominativi", hash: "#listOfMembers" },
   { label: "Scelte e rifiuti", hash: "#listOfPreferences" },
@@ -38,6 +21,29 @@ const allSections = [
   { label: "Distribuzione ranghi", hash: "#rankDistribution" },
   { label: "Glossario", hash: "#glossary" },
 ];
+
+// --- Props --------------
+const props = defineProps({
+  // Report members payload used to build the table of contents.
+  membersData: { type: Object, required: true },
+});
+
+// --- Model --------------
+
+// --- Emits --------------
+const emit = defineEmits(["select", "show-members"]);
+
+// --- Slots --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- TemplateRefs -------
+
+// --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -53,6 +59,8 @@ const visibleSections = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

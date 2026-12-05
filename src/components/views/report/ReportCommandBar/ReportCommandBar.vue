@@ -18,6 +18,10 @@ import { useDisclosure } from "@/composables/useDisclosure";
 import { useDownload } from "@/composables/useDownload";
 import { useExport } from "@/composables/useExport";
 
+// --- Constants ----------
+const commandButtonClass =
+  "inline-flex size-11 items-center justify-center rounded-full bg-(--command-surface) shadow-lg backdrop-blur-md";
+
 // --- Props --------------
 defineProps({
   // Generated report, including the members section the command bar jumps through.
@@ -31,6 +35,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 const router = useRouter();
 
@@ -42,8 +48,8 @@ const mapAnchor = useTemplateRef("mapAnchor");
 const mapButton = useTemplateRef("mapButton");
 
 // --- State --------------
-const commandButtonClass =
-  "inline-flex size-11 items-center justify-center rounded-full bg-(--command-surface) shadow-lg backdrop-blur-md";
+
+// --- Injections ---------
 
 // --- Composables --------
 const { downloadJson } = useDownload();
@@ -81,6 +87,8 @@ function downloadReport() {
   ]);
   downloadJson(reportData, "report-data", "application/json", true, false);
 }
+
+// --- Expose -------------
 </script>
 
 <template>

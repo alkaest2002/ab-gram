@@ -6,6 +6,8 @@
 <script setup>
 // --- Imports ------------
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // One rank bucket: title, shared member count, and display value.
@@ -18,6 +20,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -25,6 +29,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -35,6 +41,8 @@ const props = defineProps({
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

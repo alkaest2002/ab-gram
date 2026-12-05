@@ -10,19 +10,7 @@ import GroupGroupIcon from "../../ui/icons/GroupGroupIcon.vue";
 import GroupInterventionIcon from "../../ui/icons/GroupInterventionIcon.vue";
 import GroupReportIcon from "../../ui/icons/GroupReportIcon.vue";
 
-// --- Props --------------
-
-// --- Model --------------
-
-// --- Emits --------------
-
-// --- Routers ------------
-
-// --- Stores -------------
-
-// --- TemplateRefs -------
-
-// --- State --------------
+// --- Constants ----------
 const steps = [
   {
     title: "Gruppo",
@@ -46,6 +34,24 @@ const steps = [
   },
 ];
 
+// --- Props --------------
+
+// --- Model --------------
+
+// --- Emits --------------
+
+// --- Slots --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- TemplateRefs -------
+
+// --- State --------------
+
+// --- Injections ---------
+
 // --- Composables --------
 
 // --- Computed -----------
@@ -55,6 +61,8 @@ const steps = [
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

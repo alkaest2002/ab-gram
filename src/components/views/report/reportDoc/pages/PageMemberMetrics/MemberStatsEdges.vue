@@ -7,6 +7,18 @@
 // --- Imports ------------
 import { formatShare } from "@/analysis/common/statsHelpers";
 
+// --- Constants ----------
+// Relationship edge types T1..T6 (typeVII is intentionally omitted), each paired
+// with the short label used on the page.
+const EDGE_TYPES_CONFIG = [
+  { id: "typeI", label: "T1" },
+  { id: "typeII", label: "T2" },
+  { id: "typeIII", label: "T3" },
+  { id: "typeIV", label: "T4" },
+  { id: "typeV", label: "T5" },
+  { id: "typeVI", label: "T6" },
+];
+
 // --- Props --------------
 const props = defineProps({
   // The id of the member these stats belong to, used to look up their row in
@@ -20,6 +32,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -27,17 +41,6 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-// Relationship edge types T1..T6 (typeVII is intentionally omitted), each paired
-// with the short label used on the page.
-const EDGE_TYPES_CONFIG = [
-  { id: "typeI", label: "T1" },
-  { id: "typeII", label: "T2" },
-  { id: "typeIII", label: "T3" },
-  { id: "typeIV", label: "T4" },
-  { id: "typeV", label: "T5" },
-  { id: "typeVI", label: "T6" },
-];
-
 // `memberInEdges` is keyed by member id and holds a `{ count, share }` per edge
 // type: the count credited in that type (`count`) and its 0-1 share of the
 // member's counts across all types (`share`).
@@ -54,6 +57,8 @@ const edgeShares = (() => {
   });
 })();
 
+// --- Injections ---------
+
 // --- Composables --------
 
 // --- Computed -----------
@@ -63,6 +68,8 @@ const edgeShares = (() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

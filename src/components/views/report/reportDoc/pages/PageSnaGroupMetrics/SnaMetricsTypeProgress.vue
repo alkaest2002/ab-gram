@@ -10,6 +10,8 @@ import { readMetricIndex } from "@/analysis/common/statsHelpers";
 import { computed } from "vue";
 import SnaMetricsRow from "./SnaMetricsRow.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // Group-level SNA metrics drawn as progress bars.
@@ -26,6 +28,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -33,7 +37,6 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-
 const networkMetrics = getMetrics([
   "networkDensity",
   "networkFragmentation",
@@ -41,6 +44,8 @@ const networkMetrics = getMetrics([
   "networkTransitivity",
   "networkReciprocity",
 ]);
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -60,6 +65,8 @@ const rows = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 <template>
   <tbody>

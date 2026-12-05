@@ -9,19 +9,7 @@ import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 
 import BasePage from "../BasePage.vue";
 
-// --- Props --------------
-
-// --- Model --------------
-
-// --- Emits --------------
-
-// --- Routers ------------
-
-// --- Stores -------------
-
-// --- TemplateRefs -------
-
-// --- State --------------
+// --- Constants ----------
 // Static glossary of the compact labels shown across the report, each mapped to
 // its expanded name. Only entries that have a distinct short code are listed;
 // labels that are already spelled out in the report are omitted. Entries are
@@ -53,10 +41,27 @@ const GLOSSARY = [
   { label: "T7", extendedLabel: "Scelte e rifiuti insieme" },
 ];
 
+// --- Props --------------
+
+// --- Model --------------
+
+// --- Emits --------------
+
+// --- Slots --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- TemplateRefs -------
+
+// --- State --------------
 // Alphabetical order, case-insensitive.
 const entries = [...GLOSSARY].sort((a, b) =>
   a.label.localeCompare(b.label, "it", { sensitivity: "base" }),
 );
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -67,6 +72,8 @@ const entries = [...GLOSSARY].sort((a, b) =>
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

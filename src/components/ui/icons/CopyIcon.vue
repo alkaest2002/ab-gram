@@ -6,6 +6,8 @@
 <script setup>
 // --- Imports ------------
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   // Tailwind size class applied to the SVG.
@@ -22,6 +24,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -29,6 +33,8 @@ defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -39,6 +45,8 @@ defineProps({
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

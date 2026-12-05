@@ -9,6 +9,9 @@ import DiscordIcon from "./icons/DiscordIcon.vue";
 import BaseCard from "./BaseCard.vue";
 import BaseLinkButton from "./BaseLinkButton.vue";
 
+// --- Constants ----------
+const discordUrl = "https://discord.com/channels/1562511213198577874/1562511213961809953";
+
 // --- Props --------------
 defineProps({
   // Visual style of the card action (`solid`, `outline`, or `red`).
@@ -23,6 +26,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -30,7 +35,8 @@ defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-const discordUrl = "https://discord.com/channels/1562511213198577874/1562511213961809953";
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -41,6 +47,8 @@ const discordUrl = "https://discord.com/channels/1562511213198577874/15625112139
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

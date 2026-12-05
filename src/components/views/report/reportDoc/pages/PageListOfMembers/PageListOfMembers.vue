@@ -9,6 +9,8 @@ import BasePage from "../BasePage.vue";
 
 import { useColumns } from "@/composables/report/useColumns";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // Members payload for the name list.
@@ -19,6 +21,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -27,6 +31,8 @@ const props = defineProps({
 
 // --- State --------------
 const members = props.membersData?.members ?? [];
+
+// --- Injections ---------
 
 // --- Composables --------
 const columns = useColumns(members);
@@ -38,6 +44,8 @@ const columns = useColumns(members);
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

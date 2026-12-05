@@ -5,12 +5,13 @@
 
 <script setup>
 // --- Imports ------------
-
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 import BaseTooltip from "@/components/ui/BaseTooltip.vue";
 
 import { useDownload } from "@/composables/useDownload";
 import { useExport } from "@/composables/useExport";
+
+// --- Constants ----------
 
 // --- Props --------------
 defineProps({
@@ -42,6 +43,8 @@ defineEmits([
   "group-navigation-restart",
 ]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -49,6 +52,8 @@ defineEmits([
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 const { downloadJson } = useDownload();
@@ -65,6 +70,8 @@ const handleDownload = () => {
   const { group: jsonData } = exportStores([{ store: "group" }]);
   downloadJson(jsonData, "group-data", "text/encoded", true, true);
 };
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -8,12 +8,16 @@
 import AppSpinner from "@/components/ui/AppSpinner.vue";
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
 const emit = defineEmits(["stop-generating-report"]);
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -22,6 +26,8 @@ const emit = defineEmits(["stop-generating-report"]);
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -32,6 +38,8 @@ const emit = defineEmits(["stop-generating-report"]);
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -6,6 +6,8 @@
 <script setup>
 // --- Imports ------------
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   // Injected SVG markup for the member's ego network.
@@ -16,6 +18,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -23,6 +27,8 @@ defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -33,6 +39,8 @@ defineProps({
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

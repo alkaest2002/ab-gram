@@ -27,6 +27,8 @@ import SetPreferencesProgress from "./SetPreferencesProgress.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // Member to open when arriving from the report. Unknown ids are ignored.
@@ -37,6 +39,8 @@ const props = defineProps({
 
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step", "group-restart-app"]);
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -54,6 +58,8 @@ const carouselRef = useTemplateRef("carousel");
 // The member whose preferences are being collected. Preferences live directly
 // on each member in the store, so there is nothing to save or reload on move.
 const currentIndex = ref(0);
+
+// --- Injections ---------
 
 // --- Composables --------
 const { goToStep, restartApp } = useGroupNavigation(emit);
@@ -110,6 +116,8 @@ function handleWindowKeydown(event) {
   const button = event.shiftKey ? carouselRef.value?.previousButton : carouselRef.value?.nextButton;
   button?.click();
 }
+
+// --- Expose -------------
 </script>
 
 <template>

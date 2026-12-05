@@ -9,6 +9,8 @@ import EmailIcon from "./icons/EmailIcon.vue";
 import BaseCard from "./BaseCard.vue";
 import BaseClickButton from "./BaseClickButton.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   // Visual style of the card action.
@@ -22,6 +24,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -29,6 +33,8 @@ defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -42,6 +48,8 @@ defineProps({
 const openEmail = () => {
   window.location.href = "mailto:info@ab-gram.com";
 };
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -17,12 +17,16 @@ import FileReaderResult from "@/components/views/group/common/FileReaderResult.v
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 import { useGroupValidateData } from "@/composables/groups/useGroupValidateData";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step", "group-restart-app"]);
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -35,6 +39,8 @@ const groupStore = useGroupStore();
 const importFilename = ref(null);
 const importError = ref(null);
 const importedCount = ref(null);
+
+// --- Injections ---------
 
 // --- Composables --------
 const { validate } = useGroupValidateData();
@@ -96,6 +102,8 @@ function onFileRead({ lines }) {
 function onFileReadError({ message }) {
   importError.value = message;
 }
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -18,11 +18,21 @@ import NavAboutIcon from "./icons/NavAboutIcon.vue";
 import { useDisclosure } from "@/composables/useDisclosure";
 import { useNavItems } from "@/composables/useNavItems";
 
+// --- Constants ----------
+// Each menu entry maps to its icon (see src/components/ui/icons/).
+const navIcons = {
+  group: NavAppIcon,
+  docs: NavDocsIcon,
+  about: NavAboutIcon,
+};
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 const route = useRoute();
@@ -32,12 +42,8 @@ const route = useRoute();
 // --- TemplateRefs -------
 
 // --- State --------------
-// Each menu entry maps to its icon (see src/components/ui/icons/).
-const navIcons = {
-  group: NavAppIcon,
-  docs: NavDocsIcon,
-  about: NavAboutIcon,
-};
+
+// --- Injections ---------
 
 // --- Composables --------
 const navMenu = useDisclosure();
@@ -54,6 +60,8 @@ watch(() => route.fullPath, navMenu.close);
 // --- Methods ------------
 // A header item is active on its own route and on any child route.
 const isActive = (path) => route.path === path || route.path.startsWith(`${path}/`);
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -7,11 +7,15 @@
 // --- Imports ------------
 import { RouterLink } from "vue-router";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -20,6 +24,8 @@ import { RouterLink } from "vue-router";
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -30,6 +36,8 @@ import { RouterLink } from "vue-router";
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

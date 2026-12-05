@@ -6,6 +6,8 @@
 <script setup>
 // --- Imports ------------
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   // Whether the enter transition also runs on the initial render.
@@ -19,6 +21,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -26,6 +30,8 @@ defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -36,6 +42,8 @@ defineProps({
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

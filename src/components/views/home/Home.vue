@@ -12,11 +12,15 @@ import GroupPreview from "./GroupPreview.vue";
 import GroupSteps from "./GroupSteps.vue";
 import Featurettes from "./Featurettes.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -25,6 +29,8 @@ import Featurettes from "./Featurettes.vue";
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -35,6 +41,8 @@ import Featurettes from "./Featurettes.vue";
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

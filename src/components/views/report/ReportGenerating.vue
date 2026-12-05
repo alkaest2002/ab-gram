@@ -16,11 +16,15 @@ import ReportLoading from "./ReportLoading.vue";
 
 import { createReportWorker } from "@/workers/workerHelpers";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 const router = useRouter();
@@ -34,6 +38,8 @@ const groupStore = useGroupStore();
 // --- State --------------
 /** @type {Worker | null} Active report generation worker. */
 let worker = null;
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -121,6 +127,8 @@ function stopWorker() {
     worker = null;
   }
 }
+
+// --- Expose -------------
 </script>
 
 <template>

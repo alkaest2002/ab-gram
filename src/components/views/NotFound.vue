@@ -7,11 +7,15 @@
 // --- Imports ------------
 import BaseNotify from "./notify/BaseNotify.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -20,6 +24,8 @@ import BaseNotify from "./notify/BaseNotify.vue";
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -30,6 +36,8 @@ import BaseNotify from "./notify/BaseNotify.vue";
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

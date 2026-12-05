@@ -21,12 +21,16 @@ import SummarizeDataMemberCard from "./SummarizeDataMemberCard.vue";
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 import { useGroupValidateData } from "@/composables/groups/useGroupValidateData";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step", "group-restart-app", "group-edit-member"]);
+
+// --- Slots --------------
 
 // --- Routers ------------
 const router = useRouter();
@@ -39,6 +43,8 @@ const appStore = useAppStore();
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 const { validate } = useGroupValidateData(true);
@@ -76,6 +82,8 @@ function goNext() {
   }
   router.replace({ name: "reportGenerating" });
 }
+
+// --- Expose -------------
 </script>
 
 <template>

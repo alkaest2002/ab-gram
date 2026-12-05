@@ -7,6 +7,8 @@
 // --- Imports ------------
 import { computed } from "vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // How many textRows were read. `null` hides the success row.
@@ -19,6 +21,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -26,6 +30,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -37,6 +43,8 @@ const hasResult = computed(() => props.count !== null);
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

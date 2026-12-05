@@ -7,6 +7,8 @@
 // --- Imports ------------
 import { computed } from "vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   /** Total number of members. */
@@ -25,6 +27,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -32,6 +36,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -51,6 +57,8 @@ const emptyTone = computed(() => (emptyNamesCount.value > 0 ? "text-reject" : "t
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -14,26 +14,7 @@ import { useAppStore } from "@/stores/app";
 
 import packageJson from "../../../package.json";
 
-// --- Props --------------
-
-// --- Model --------------
-
-// --- Emits --------------
-
-// --- Routers ------------
-
-// --- Stores -------------
-const { version: appVersion } = storeToRefs(useAppStore());
-
-// --- TemplateRefs -------
-
-// --- State --------------
-// Runtime dependencies, read from package.json so this page never drifts from
-// the lockfile.
-const stripRange = (version) => version.replace(/^[\^~]/, "");
-
-// Public GitHub repositories for the runtime dependencies.
-
+// --- Constants ----------
 const repositories = {
   vueRelated: {
     vue: "https://github.com/vuejs/core",
@@ -59,6 +40,28 @@ const repositories = {
   },
 };
 
+// --- Props --------------
+
+// --- Model --------------
+
+// --- Emits --------------
+
+// --- Slots --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+const { version: appVersion } = storeToRefs(useAppStore());
+
+// --- TemplateRefs -------
+
+// --- State --------------
+// Runtime dependencies, read from package.json so this page never drifts from
+// the lockfile.
+const stripRange = (version) => version.replace(/^[\^~]/, "");
+
+// Public GitHub repositories for the runtime dependencies.
+
 const orderedRepositories = new Map(Object.values(repositories).flatMap(Object.entries));
 const names = new Set([
   ...orderedRepositories.keys(),
@@ -73,6 +76,8 @@ const dependencies = [...names]
     repository: orderedRepositories.get(name),
   }));
 
+// --- Injections ---------
+
 // --- Composables --------
 
 // --- Computed -----------
@@ -82,6 +87,8 @@ const dependencies = [...names]
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

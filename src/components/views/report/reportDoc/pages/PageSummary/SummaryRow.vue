@@ -9,6 +9,8 @@ import { computed } from "vue";
 
 import { formatValue } from "@/analysis/common/statsHelpers";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // One member summary card: name, status, and centrality dots.
@@ -19,6 +21,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -26,6 +30,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -55,6 +61,8 @@ const metricsLabel = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

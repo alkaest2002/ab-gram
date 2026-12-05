@@ -6,19 +6,7 @@
 <script setup>
 // --- Imports ------------
 
-// --- Props --------------
-
-// --- Model --------------
-
-// --- Emits --------------
-
-// --- Routers ------------
-
-// --- Stores -------------
-
-// --- TemplateRefs -------
-
-// --- State --------------
+// --- Constants ----------
 const sections = [
   { id: "titolare", label: "1 Chi gestisce il sito" },
   { id: "dati-trattati", label: "2 Quali dati vengono utilizzati" },
@@ -50,6 +38,24 @@ const sections = [
   { id: "modifiche", label: "9 Aggiornamenti dell'informativa" },
 ];
 
+// --- Props --------------
+
+// --- Model --------------
+
+// --- Emits --------------
+
+// --- Slots --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- TemplateRefs -------
+
+// --- State --------------
+
+// --- Injections ---------
+
 // --- Composables --------
 
 // --- Computed -----------
@@ -68,6 +74,8 @@ function scrollToHeading(id, event) {
   el.scrollIntoView({ behavior: "smooth", block: "start" });
   history.replaceState(null, "", `#${id}`);
 }
+
+// --- Expose -------------
 </script>
 
 <template>

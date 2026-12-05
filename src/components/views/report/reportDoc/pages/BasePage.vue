@@ -9,11 +9,15 @@ import { computed, inject, onMounted, ref } from "vue";
 
 import { APP_VERSION_KEY, REPORT_PAGES_KEY } from "./reportPages.js";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -22,13 +26,16 @@ import { APP_VERSION_KEY, REPORT_PAGES_KEY } from "./reportPages.js";
 // --- TemplateRefs -------
 
 // --- State --------------
+// Page number comes from the report's registry (see ReportDoc). When the page
+// is rendered outside a report, it falls back to no number.
+const pageNumber = ref(null);
+
+// --- Injections ---------
 // App version is provided by `ReportGenerated` and injected here to stamp the footer.
 const appVersion = inject(APP_VERSION_KEY, null);
 
-// Page number comes from the report's registry (see ReportDoc). When the page
-// is rendered outside a report, it falls back to no number.
+// Registry provided by ReportDoc. Null when rendered outside a report.
 const registry = inject(REPORT_PAGES_KEY, null);
-const pageNumber = ref(null);
 
 // --- Composables --------
 
@@ -43,6 +50,8 @@ onMounted(() => {
 });
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -6,6 +6,8 @@
 <script setup>
 // --- Imports ------------
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   /**
@@ -20,6 +22,8 @@ defineProps({
 // --- Emits --------------
 defineEmits(["group-edit-member"]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -27,6 +31,8 @@ defineEmits(["group-edit-member"]);
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -37,6 +43,8 @@ defineEmits(["group-edit-member"]);
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

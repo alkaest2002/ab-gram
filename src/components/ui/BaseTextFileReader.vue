@@ -11,6 +11,8 @@ import BaseClickButton from "./BaseClickButton.vue";
 
 import { useGroupTextReader, DEFAULT_MAX_FILE_SIZE } from "@/composables/groups/useGroupTextReader";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   /** Maximum bytes read from the file (see `useGroupTextReader`). */
@@ -26,6 +28,8 @@ const props = defineProps({
 // --- Emits --------------
 const emit = defineEmits(["file-selected", "file-read", "file-read-error"]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -36,6 +40,8 @@ const fileInput = useTemplateRef("fileInput");
 // --- State --------------
 const fileName = ref(null);
 const inputName = useId();
+
+// --- Injections ---------
 
 // --- Composables --------
 // Streams the file instead of loading it all at once, so a huge file is never
@@ -79,6 +85,8 @@ async function onFileChange(event) {
     if (fileInput.value) fileInput.value.value = "";
   }
 }
+
+// --- Expose -------------
 </script>
 
 <template>

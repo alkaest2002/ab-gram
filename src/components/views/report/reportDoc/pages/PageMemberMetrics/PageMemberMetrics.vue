@@ -9,6 +9,8 @@ import BasePage from "../BasePage.vue";
 import MemberEgoPlot from "./MemberEgoPlot.vue";
 import MemberStats from "./MemberStats.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // The member this page reports on (`{ id, name, ... }`).
@@ -33,6 +35,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -40,6 +44,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -50,6 +56,8 @@ const props = defineProps({
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

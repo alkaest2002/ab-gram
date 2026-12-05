@@ -7,12 +7,16 @@
 // --- Imports ------------
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
 const emit = defineEmits(["group-start-load-members"]);
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -21,6 +25,8 @@ const emit = defineEmits(["group-start-load-members"]);
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -31,6 +37,8 @@ const emit = defineEmits(["group-start-load-members"]);
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -11,6 +11,8 @@ import { palette } from "@/utils/palette.js";
 
 import BaseToggle from "@/components/ui/BaseToggle.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // True while another tab is selected. `v-show` keeps this panel mounted, so
@@ -31,6 +33,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -41,6 +45,8 @@ const props = defineProps({
 // Local draft staged while the dialog is open. Initialized from the committed
 // selection on mount (the modal remounts this tab on each open).
 const coloredIds = ref([...(props.snaPlotColorConfig.nodeIds ?? [])]);
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -80,6 +86,7 @@ function getDraft() {
   return [...coloredIds.value];
 }
 
+// --- Expose -------------
 defineExpose({ getDraft });
 </script>
 

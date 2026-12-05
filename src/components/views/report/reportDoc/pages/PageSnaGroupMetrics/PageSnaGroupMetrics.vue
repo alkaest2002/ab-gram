@@ -10,6 +10,20 @@ import BasePage from "../BasePage.vue";
 import SnaPlot from "./SnaPlot.vue";
 import SnaMetrics from "./SnaMetrics.vue";
 
+// --- Constants ----------
+// Per-type page details. The plot carries its own accent; the fallback
+// below only kicks in when it does not.
+const SNA_CONFIG = {
+  likes: {
+    accentColor: palette.accent,
+    pageTitle: "Rete delle scelte",
+  },
+  dislikes: {
+    accentColor: palette.reject,
+    pageTitle: "Rete dei rifiuti",
+  },
+};
+
 // --- Props --------------
 const props = defineProps({
   // Preference network this page describes (`"likes"` or `"dislikes"`).
@@ -35,6 +49,8 @@ const props = defineProps({
 // --- Emits --------------
 const emit = defineEmits(["regenerate-sna-plot"]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -42,24 +58,13 @@ const emit = defineEmits(["regenerate-sna-plot"]);
 // --- TemplateRefs -------
 
 // --- State --------------
-// Per-type page details. The plot carries its own accent; the fallback
-// below only kicks in when it does not.
-const SNA_CONFIG = {
-  likes: {
-    accentColor: palette.accent,
-    pageTitle: "Rete delle scelte",
-  },
-  dislikes: {
-    accentColor: palette.reject,
-    pageTitle: "Rete dei rifiuti",
-  },
-};
-
 const config = SNA_CONFIG[props.typeOfSna] ?? SNA_CONFIG.likes;
 
 // Reuse the plot's own accent so the metric bars and legend stay in the same
 // hue as the graph, falling back to the type-specific color otherwise.
 const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -70,6 +75,8 @@ const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -9,6 +9,9 @@ import BaseCard from "./BaseCard.vue";
 import BaseLinkButton from "./BaseLinkButton.vue";
 import FileIcon from "./icons/FileIcon.vue";
 
+// --- Constants ----------
+const brochureUrl = `${import.meta.env.BASE_URL}ab-gram%20depliant.pdf`;
+
 // --- Props --------------
 defineProps({
   // Visual style of the card action (`solid`, `outline`, or `red`).
@@ -23,6 +26,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -30,7 +35,8 @@ defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-const brochureUrl = `${import.meta.env.BASE_URL}ab-gram%20depliant.pdf`;
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -41,6 +47,8 @@ const brochureUrl = `${import.meta.env.BASE_URL}ab-gram%20depliant.pdf`;
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

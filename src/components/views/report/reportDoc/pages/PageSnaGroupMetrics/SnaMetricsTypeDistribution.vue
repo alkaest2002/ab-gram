@@ -7,6 +7,9 @@
 // --- Imports ------------
 import SnaMetricsRow from "./SnaMetricsRow.vue";
 
+// --- Constants ----------
+const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };
+
 // --- Props --------------
 defineProps({
   // Group-level metrics used for the degree distribution.
@@ -17,6 +20,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -24,7 +29,8 @@ defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -35,6 +41,8 @@ const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 <template>
   <tbody>

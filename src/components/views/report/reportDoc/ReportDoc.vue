@@ -19,6 +19,8 @@ import PageRankDistribution from "./pages/PageRankDistribution/PageRankDistribut
 import PageGlossary from "./pages/PageGlossary/PageGlossary.vue";
 import { REPORT_PAGES_KEY } from "@/components/views/report/reportDoc/pages/reportPages.js";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // Generated report handed to the printed document.
@@ -29,6 +31,8 @@ const props = defineProps({
 
 // --- Emits --------------
 const emit = defineEmits(["regenerate-sna-plot"]);
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -41,6 +45,7 @@ const emit = defineEmits(["regenerate-sna-plot"]);
 // footer can show "Pagina N di M" without manual numbering.
 const totalPages = ref(0);
 
+// --- Injections ---------
 provide(REPORT_PAGES_KEY, {
   register() {
     totalPages.value += 1;
@@ -66,6 +71,8 @@ const members = computed(() => props.reportData?.membersData?.members ?? []);
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

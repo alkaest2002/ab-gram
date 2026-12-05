@@ -7,6 +7,13 @@
 // --- Imports ------------
 import { useId } from "vue";
 
+// --- Constants ----------
+const options = [
+  { value: "as-is", label: "Mantieni l'ordine del file" },
+  { value: "alphabetical", label: "Ordina alfabeticamente" },
+  { value: "shuffle", label: "Mescola in modo casuale" },
+];
+
 // --- Props --------------
 
 // --- Model --------------
@@ -21,6 +28,8 @@ const selected = defineModel({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -32,11 +41,7 @@ const selected = defineModel({
 // radio group in the DOM.
 const groupName = useId();
 
-const options = [
-  { value: "as-is", label: "Mantieni l'ordine del file" },
-  { value: "alphabetical", label: "Ordina alfabeticamente" },
-  { value: "shuffle", label: "Mescola in modo casuale" },
-];
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -47,6 +52,8 @@ const options = [
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

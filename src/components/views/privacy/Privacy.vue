@@ -7,11 +7,15 @@
 // --- Imports ------------
 import PrivacySidebar from "./PrivacySidebar.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -20,6 +24,8 @@ import PrivacySidebar from "./PrivacySidebar.vue";
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -30,6 +36,8 @@ import PrivacySidebar from "./PrivacySidebar.vue";
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -9,6 +9,8 @@ import { computed, reactive } from "vue";
 
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // True while another tab is selected. `v-show` keeps this panel mounted, so
@@ -31,6 +33,8 @@ const props = defineProps({
 // --- Emits --------------
 const emit = defineEmits(["sna-plot-regenerate-layout", "sna-plot-close-modal"]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -42,6 +46,8 @@ const emit = defineEmits(["sna-plot-regenerate-layout", "sna-plot-close-modal"])
 // committed config on mount (the modal remounts this tab on each open) and only
 // committed to the parent on submit.
 const draft = reactive({ ...props.snaPlotLayoutConfig });
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -71,6 +77,8 @@ function submit() {
 function handleClose() {
   emit("sna-plot-close-modal");
 }
+
+// --- Expose -------------
 </script>
 
 <template>

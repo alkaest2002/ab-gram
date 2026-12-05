@@ -11,6 +11,8 @@ import SetPreferencesCount from "./SetPreferencesCount.vue";
 import SetPreferencesNoPreferences from "./SetPreferencesNoPreferences.vue";
 import SetPreferencesSelect from "./SetPreferencesSelect.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   /**
@@ -44,6 +46,8 @@ const noPreferences = defineModel("noPreferences", { type: Boolean, default: fal
 // --- Emits --------------
 const emit = defineEmits(["focus-other-column"]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -53,6 +57,8 @@ const noPreferencesRef = useTemplateRef("noPreferencesCard");
 const searchInputRef = useTemplateRef("searchInput");
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -126,6 +132,7 @@ function handleHorizontalArrow(event) {
   emit("focus-other-column", row);
 }
 
+// --- Expose -------------
 defineExpose({ focus });
 </script>
 

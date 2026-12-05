@@ -13,12 +13,22 @@ import CreateProjectImportProject from "./CreateProjectImportProject.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
+// --- Constants ----------
+const browsers = [
+  { name: "Chrome (min ver. 111)", url: "https://www.google.com/chrome/" },
+  { name: "Firefox (min ver. 114)", url: "https://www.mozilla.org/firefox/" },
+  { name: "Edge (min ver. 111)", url: "https://www.microsoft.com/edge" },
+  { name: "Safari (min ver. 16.2)", url: "https://www.apple.com/safari/" },
+];
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step"]);
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -28,12 +38,8 @@ const groupStore = useGroupStore();
 // --- TemplateRefs -------
 
 // --- State --------------
-const browsers = [
-  { name: "Chrome (min ver. 111)", url: "https://www.google.com/chrome/" },
-  { name: "Firefox (min ver. 114)", url: "https://www.mozilla.org/firefox/" },
-  { name: "Edge (min ver. 111)", url: "https://www.microsoft.com/edge" },
-  { name: "Safari (min ver. 16.2)", url: "https://www.apple.com/safari/" },
-];
+
+// --- Injections ---------
 
 // --- Composables --------
 const { goToStep } = useGroupNavigation(emit);
@@ -53,6 +59,8 @@ function startFromScratch(step) {
   groupStore.resetStore();
   goToStep(step);
 }
+
+// --- Expose -------------
 </script>
 
 <template>

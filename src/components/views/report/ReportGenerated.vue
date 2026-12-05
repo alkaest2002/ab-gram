@@ -17,11 +17,15 @@ import ReportCommandBar from "./ReportCommandBar/ReportCommandBar.vue";
 import ReportDoc from "./reportDoc/ReportDoc.vue";
 import { APP_VERSION_KEY } from "@/components/views/report/reportDoc/pages/reportPages.js";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -33,6 +37,8 @@ const { version: appVersion } = storeToRefs(useAppStore());
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 provide(APP_VERSION_KEY, appVersion);
 
 // --- Composables --------
@@ -56,6 +62,8 @@ onUnmounted(() => reportStore.resetStore());
 function handleRegenerateSnaPlot(plot) {
   reportStore.setSnaPlot(plot);
 }
+
+// --- Expose -------------
 </script>
 
 <template>

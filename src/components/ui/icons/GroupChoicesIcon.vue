@@ -7,6 +7,8 @@
 // --- Imports ------------
 import { useId } from "vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   // Tailwind size class applied to the SVG.
@@ -23,6 +25,8 @@ defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -31,6 +35,8 @@ defineProps({
 
 // --- State --------------
 const markerId = useId();
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -41,6 +47,8 @@ const markerId = useId();
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

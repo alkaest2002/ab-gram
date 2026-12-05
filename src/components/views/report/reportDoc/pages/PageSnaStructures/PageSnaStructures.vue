@@ -9,29 +9,7 @@ import { computed } from "vue";
 
 import BasePage from "../BasePage.vue";
 
-// --- Props --------------
-const props = defineProps({
-  // Preference network these structures belong to (`"likes"` or `"dislikes"`).
-  typeOfSna: {
-    type: String,
-    required: true,
-    validator: (value) => ["likes", "dislikes"].includes(value),
-  },
-  // `getSnaStructures` result for this preference network.
-  structures: { type: Object, default: () => ({}) },
-});
-
-// --- Model --------------
-
-// --- Emits --------------
-
-// --- Routers ------------
-
-// --- Stores -------------
-
-// --- TemplateRefs -------
-
-// --- State --------------
+// --- Constants ----------
 // Single source of truth for the page: per-type titles and the fixed reading
 // order of structure categories. The two preference types share the same
 // structure taxonomy, so only the page title changes.
@@ -71,6 +49,31 @@ const SNA_STRUCTURE_CONFIG = {
   ],
 };
 
+// --- Props --------------
+const props = defineProps({
+  // Preference network these structures belong to (`"likes"` or `"dislikes"`).
+  typeOfSna: {
+    type: String,
+    required: true,
+    validator: (value) => ["likes", "dislikes"].includes(value),
+  },
+  // `getSnaStructures` result for this preference network.
+  structures: { type: Object, default: () => ({}) },
+});
+
+// --- Model --------------
+
+// --- Emits --------------
+
+// --- Slots --------------
+
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- TemplateRefs -------
+
+// --- State --------------
 const pageTitle = SNA_STRUCTURE_CONFIG.titles[props.typeOfSna] ?? SNA_STRUCTURE_CONFIG.titles.likes;
 
 const formatQ = (value) => {
@@ -81,6 +84,8 @@ const formatQ = (value) => {
 // The two community-detection categories report their modularity next to the
 // label; every other category only shows the category name.
 const isCommunityCategory = (key) => key === "louvainCommunities" || key === "leidenCommunities";
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -101,6 +106,8 @@ const categories = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

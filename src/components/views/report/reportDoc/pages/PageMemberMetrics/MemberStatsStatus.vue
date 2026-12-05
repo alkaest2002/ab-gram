@@ -17,6 +17,8 @@ import {
 } from "@/analysis/common/statsHelpers";
 import { STATUS_UI } from "@/utils/report/sociometricStatusUI";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // The id of the member these stats belong to, used to look up their row in
@@ -30,6 +32,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -37,8 +41,9 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-
 const [statusMetric, bonusMetric, malusMetric] = getMetrics(["ss", "bns", "mls"]);
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -73,6 +78,8 @@ const receivedDislikesScore = computed(() =>
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

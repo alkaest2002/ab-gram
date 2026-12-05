@@ -20,6 +20,15 @@ import BasePage from "../BasePage.vue";
 
 import { STATUS_UI } from "@/utils/report/sociometricStatusUI";
 
+// --- Constants ----------
+// Define the sort fields for the summary table.
+// Each field has a key (used in the code) and a label (shown in the UI).
+const SORT_FIELDS = [
+  { key: "memberId", label: "Id" },
+  { key: "memberName", label: "Nome" },
+  { key: "memberStatus", label: "Status sociometrico" },
+];
+
 // --- Props --------------
 const props = defineProps({
   // Members payload for the summary cards.
@@ -36,6 +45,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -43,15 +54,6 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-
-// Define the sort fields for the summary table.
-// Each field has a key (used in the code) and a label (shown in the UI).
-const SORT_FIELDS = [
-  { key: "memberId", label: "Id" },
-  { key: "memberName", label: "Nome" },
-  { key: "memberStatus", label: "Status sociometrico" },
-];
-
 // The active ascending sort key (always one of the SORT_FIELDS keys).
 const sortKey = ref("memberId");
 
@@ -71,6 +73,8 @@ const centralityMetrics = getMetrics([
 
 // Get the Moreno metrics used to read the sociometric status code, bonus, and malus.
 const [statusMetric, bonusMetric, malusMetric] = getMetrics(["ss", "bns", "mls"]);
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -143,6 +147,8 @@ function buildCard({ id: memberId, name: memberName }) {
 
   return { memberId, memberName, statusLabel, statusClass, bonus, malus, metrics };
 }
+
+// --- Expose -------------
 </script>
 
 <template>

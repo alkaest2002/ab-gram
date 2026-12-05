@@ -7,6 +7,14 @@
 // --- Imports ------------
 import { computed } from "vue";
 
+// --- Constants ----------
+// Classes written out in full: Tailwind doesn't see ones built by interpolation.
+const variantClasses = {
+  solid: "btn-solid",
+  outline: "btn-outline",
+  red: "btn-red",
+};
+
 // --- Props --------------
 const props = defineProps({
   // Native button `type` attribute.
@@ -23,6 +31,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -30,12 +40,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-// Classes written out in full: Tailwind doesn't see ones built by interpolation.
-const variantClasses = {
-  solid: "btn-solid",
-  outline: "btn-outline",
-  red: "btn-red",
-};
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -47,6 +53,8 @@ const classes = computed(() => ["btn", variantClasses[props.buttonVariant]]);
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

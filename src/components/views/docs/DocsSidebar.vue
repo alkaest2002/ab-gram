@@ -9,11 +9,15 @@ import { RouterLink, useRoute } from "vue-router";
 
 import { navigation } from "@/docs/navigation";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 const route = useRoute();
@@ -24,6 +28,8 @@ const route = useRoute();
 
 // --- State --------------
 
+// --- Injections ---------
+
 // --- Composables --------
 
 // --- Computed -----------
@@ -33,6 +39,8 @@ const route = useRoute();
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -7,6 +7,8 @@
 // --- Imports ------------
 import { RouterLink } from "vue-router";
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   // Members listed as jump targets in the command bar.
@@ -18,6 +20,8 @@ defineProps({
 // --- Emits --------------
 const emit = defineEmits(["select", "back"]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -25,6 +29,8 @@ const emit = defineEmits(["select", "back"]);
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -35,6 +41,8 @@ const emit = defineEmits(["select", "back"]);
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

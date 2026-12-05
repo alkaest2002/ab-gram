@@ -8,6 +8,8 @@
 import { computed } from "vue";
 import SnaMetricsRow from "./SnaMetricsRow.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // Group-level metrics shown as single values.
@@ -20,6 +22,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -27,6 +31,8 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -42,6 +48,8 @@ const typeOfMutualPreference = computed(() =>
 
 // --- Methods ------------
 const round = (value) => Math.round(Number(value ?? 0));
+
+// --- Expose -------------
 </script>
 <template>
   <tbody class="font-display text-report-figure font-bold text-ink whitespace-nowrap">

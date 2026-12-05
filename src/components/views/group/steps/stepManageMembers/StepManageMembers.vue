@@ -20,12 +20,16 @@ import { getMembersNameIssues } from "@/utils/group/memberHelpers";
 
 import LoadMembersListEditor from "./LoadMembersListEditor.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step", "group-restart-app"]);
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -36,6 +40,8 @@ const { members, membersCount } = storeToRefs(groupStore);
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 const { goToStep, restartApp } = useGroupNavigation(emit);
@@ -56,6 +62,8 @@ const canGoNext = computed(
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

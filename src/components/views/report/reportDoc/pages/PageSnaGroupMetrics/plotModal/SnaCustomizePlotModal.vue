@@ -15,6 +15,8 @@ import SnaCustomizeColorTab from "./SnaCustomizeColorTab.vue";
 import SnaCustomizeEmphasisTab from "./SnaCustomizeEmphasisTab.vue";
 import SnaCustomizeLayoutTab from "./SnaCustomizeLayoutTab.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // Whether a regeneration is running: disables the form while the plot is
@@ -45,6 +47,8 @@ const emit = defineEmits([
   "sna-plot-regenerate-layout",
 ]);
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -63,6 +67,8 @@ const tabs = [
 ];
 
 const activeTab = ref("emphasize");
+
+// --- Injections ---------
 
 // --- Composables --------
 // Own the open/closed state locally. `canClose` blocks a normal close while a
@@ -111,6 +117,7 @@ const regenerateLayout = (layoutConfig) => {
   emit("sna-plot-regenerate-layout", layoutConfig);
 };
 
+// --- Expose -------------
 // Expose the open/close methods to the parent.
 defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
 </script>

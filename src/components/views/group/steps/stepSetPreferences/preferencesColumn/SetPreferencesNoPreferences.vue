@@ -7,6 +7,8 @@
 // --- Imports ------------
 import { useId, useTemplateRef } from "vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 defineProps({
   /** Which preference this card relates to. Drives the checkbox tone. */
@@ -23,6 +25,8 @@ const checked = defineModel({ type: Boolean, default: false });
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -33,6 +37,8 @@ const checkboxEl = useTemplateRef("checkbox");
 
 // --- State --------------
 const inputName = useId();
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -68,6 +74,7 @@ function onCardKeydown(event) {
   toggleChecked();
 }
 
+// --- Expose -------------
 defineExpose({ focus, isFocused });
 </script>
 

@@ -10,6 +10,8 @@ import MemberStatsEdges from "./MemberStatsEdges.vue";
 import MemberStatsStructures from "./MemberStatsStructures.vue";
 import MemberStatsStatus from "./MemberStatsStatus.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // The id of the member these stats belong to.
@@ -32,6 +34,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -40,14 +44,19 @@ const props = defineProps({
 
 // --- State --------------
 
+// --- Injections ---------
+
 // --- Composables --------
 
 // --- Computed -----------
+
 // --- Watchers -----------
 
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

@@ -16,6 +16,8 @@ import {
   formatValue,
 } from "@/analysis/common/statsHelpers";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   // The id of the member these stats belong to, used to look up their row in
@@ -31,6 +33,8 @@ const props = defineProps({
 
 // --- Emits --------------
 
+// --- Slots --------------
+
 // --- Routers ------------
 
 // --- Stores -------------
@@ -41,6 +45,8 @@ const props = defineProps({
 // Metric chips grouped by row (Moreno indices then SNA centralities). Each row
 // holds six chips so the page lays out exactly six metrics per line.
 const metricChips = chunk(getMetrics(MEMBER_REPORT_METRIC_IDS), 6).map((row) => row.map(buildChip));
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -71,6 +77,8 @@ function buildChip({ id, label, source }) {
     maxRank: readMaxRankScore(metrics, metricIndex),
   };
 }
+
+// --- Expose -------------
 </script>
 
 <template>

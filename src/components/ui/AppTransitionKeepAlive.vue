@@ -7,11 +7,15 @@
 // --- Imports ------------
 import { onActivated, onDeactivated, useTemplateRef } from "vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -21,6 +25,8 @@ import { onActivated, onDeactivated, useTemplateRef } from "vue";
 const rootEl = useTemplateRef("rootEl");
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -46,6 +52,8 @@ function fadeIn() {
   void el.offsetWidth;
   el.classList.add("animate-fade-in");
 }
+
+// --- Expose -------------
 </script>
 
 <template>

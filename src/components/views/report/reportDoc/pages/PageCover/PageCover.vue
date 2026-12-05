@@ -7,11 +7,15 @@
 // --- Imports ------------
 import BasePage from "../BasePage.vue";
 
+// --- Constants ----------
+
 // --- Props --------------
 
 // --- Model --------------
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -20,6 +24,8 @@ import BasePage from "../BasePage.vue";
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
 
 // --- Composables --------
 
@@ -30,6 +36,8 @@ import BasePage from "../BasePage.vue";
 // --- Lifecycle ----------
 
 // --- Methods ------------
+
+// --- Expose -------------
 </script>
 
 <template>

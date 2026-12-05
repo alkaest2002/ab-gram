@@ -13,6 +13,8 @@ import WarningIcon from "@/components/ui/icons/WarningIcon.vue";
 import { useGroupSearchMembers } from "@/composables/groups/useGroupSearchMembers";
 import { useGroupPreferencesSelection } from "@/composables/groups/useGroupSelectPreferences";
 
+// --- Constants ----------
+
 // --- Props --------------
 const props = defineProps({
   /** Heading used in the search field's accessibility label. */
@@ -48,6 +50,8 @@ const props = defineProps({
 const modelValue = defineModel({ type: Array, default: () => [] });
 
 // --- Emits --------------
+
+// --- Slots --------------
 
 // --- Routers ------------
 
@@ -96,6 +100,8 @@ const { selectedIds, toggle, toggleFiltered } = useGroupPreferencesSelection({
 const selected = computed(() => new Set(selectedIds.value));
 const opposing = computed(() => new Set(props.opposingIds));
 
+// --- Injections ---------
+
 // --- Watchers -----------
 // The two columns stay mounted while the carousel changes subject. Drop the
 // selected-only view so the next member does not open on an empty pool.
@@ -113,7 +119,6 @@ onMounted(() => inputEl.value?.addEventListener("compositionend", onCompositionE
 onBeforeUnmount(() => inputEl.value?.removeEventListener("compositionend", onCompositionEnd));
 
 // --- Methods ------------
-
 // When in composition mode, the arrow keys should not abandon the composition.
 function onSearchArrow(event) {
   if (event.isComposing || event.currentTarget.value !== "") {
@@ -174,6 +179,7 @@ function isFocused() {
   return document.activeElement === inputEl.value;
 }
 
+// --- Expose -------------
 defineExpose({ focus, isFocused });
 </script>
 
