@@ -7,7 +7,6 @@
 // --- Imports ------------
 import { computed, nextTick, ref, useId, watch } from "vue";
 
-import { getMembersNameIssues } from "@/utils/group/memberHelpers";
 import { MEMBERS_INDICES } from "@/utils/group/validationHelpers";
 
 import LoadMembersListEditorStats from "./LoadMembersListEditorStats.vue";
@@ -18,6 +17,11 @@ const props = defineProps({
   members: {
     type: Array,
     default: () => [],
+  },
+  /** Blank and duplicate name counts from the shared member helpers. */
+  nameIssues: {
+    type: Object,
+    default: () => ({ emptyNamesCount: 0, duplicateNamesCount: 0 }),
   },
 });
 
@@ -41,11 +45,6 @@ const namesLabelId = useId();
 /** Total number of members. */
 const membersCount = computed(() => props.members.length);
 
-/** Empty and duplicated names, derived from the shared member helpers. */
-const nameIssues = computed(() => getMembersNameIssues(props.members));
-const duplicatedNamesCount = computed(() => nameIssues.value.duplicateNamesCount);
-const emptyNamesCount = computed(() => nameIssues.value.emptyNamesCount);
-
 /** First id from the shared sequence not yet used by any member, or null once every index is used. */
 const nextMemberId = computed(() => {
   const usedIds = new Set(props.members.map((member) => member.id));
@@ -56,7 +55,9 @@ const nextMemberId = computed(() => {
 const hasAvailableIndices = computed(() => nextMemberId.value !== null);
 
 /** Adding requires a free index and no blank name to review first. */
-const canAddMember = computed(() => hasAvailableIndices.value && emptyNamesCount.value === 0);
+const canAddMember = computed(
+  () => hasAvailableIndices.value && props.nameIssues.emptyNamesCount === 0,
+);
 
 // --- Watchers -----------
 // Focus the newly added member's input when it renders.
@@ -141,11 +142,7 @@ function addMember() {
       </p>
     </div>
 
-    <LoadMembersListEditorStats
-      :members-count="membersCount"
-      :duplicated-names-count="duplicatedNamesCount"
-      :empty-names-count="emptyNamesCount"
-    />
+    <LoadMembersListEditorStats :members-count="membersCount" :name-issues="nameIssues" />
 
     <div class="rounded-lg border border-line">
       <ol class="list-none divide-y divide-line" :aria-labelledby="namesLabelId">

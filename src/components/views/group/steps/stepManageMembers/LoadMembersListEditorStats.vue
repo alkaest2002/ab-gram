@@ -14,15 +14,10 @@ const props = defineProps({
     type: Number,
     default: 0,
   },
-  /** Number of duplicated non-empty names. */
-  duplicatedNamesCount: {
-    type: Number,
-    default: 0,
-  },
-  /** Number of empty (blank) names. */
-  emptyNamesCount: {
-    type: Number,
-    default: 0,
+  /** Blank and duplicate name counts from the shared member helpers. */
+  nameIssues: {
+    type: Object,
+    default: () => ({ emptyNamesCount: 0, duplicateNamesCount: 0 }),
   },
 });
 
@@ -37,12 +32,15 @@ const props = defineProps({
 // --- Composables --------
 
 // --- Computed -----------
+const duplicatedNamesCount = computed(() => props.nameIssues.duplicateNamesCount ?? 0);
+const emptyNamesCount = computed(() => props.nameIssues.emptyNamesCount ?? 0);
+
 // Issue counts read red when they need attention, muted once they're resolved.
 // Members is the baseline and always reads ink.
 const duplicatedTone = computed(() =>
-  props.duplicatedNamesCount > 0 ? "text-reject" : "text-muted",
+  duplicatedNamesCount.value > 0 ? "text-reject" : "text-muted",
 );
-const emptyTone = computed(() => (props.emptyNamesCount > 0 ? "text-reject" : "text-muted"));
+const emptyTone = computed(() => (emptyNamesCount.value > 0 ? "text-reject" : "text-muted"));
 
 // --- Watchers -----------
 
