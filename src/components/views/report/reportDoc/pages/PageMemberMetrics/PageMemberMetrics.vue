@@ -29,11 +29,15 @@ const props = defineProps({
   dislikesStructures: { type: Object, default: () => ({}) },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

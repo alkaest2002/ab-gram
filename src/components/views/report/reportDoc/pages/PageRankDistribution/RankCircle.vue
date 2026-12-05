@@ -14,11 +14,15 @@ const props = defineProps({
   rankShades: { type: Array, required: true },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

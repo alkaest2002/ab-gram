@@ -9,11 +9,15 @@ import BasePage from "../BasePage.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

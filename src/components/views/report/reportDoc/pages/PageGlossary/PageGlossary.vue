@@ -11,11 +11,15 @@ import BasePage from "../BasePage.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Static glossary of the compact labels shown across the report, each mapped to

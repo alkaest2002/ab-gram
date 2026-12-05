@@ -19,11 +19,15 @@ const props = defineProps({
   currentMember: { type: Object, default: null },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

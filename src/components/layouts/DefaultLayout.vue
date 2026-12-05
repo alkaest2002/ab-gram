@@ -10,11 +10,15 @@ import AppFooter from "@/components/ui/AppFooter.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

@@ -17,11 +17,15 @@ const props = defineProps({
   likesStructures: { type: Object, default: () => ({}) },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // SNA structure categories, each paired with the short label used on the page.

@@ -9,11 +9,15 @@ import PrivacySidebar from "./PrivacySidebar.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

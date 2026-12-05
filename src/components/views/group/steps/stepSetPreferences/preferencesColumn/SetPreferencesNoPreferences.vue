@@ -7,10 +7,6 @@
 // --- Imports ------------
 import { useId, useTemplateRef } from "vue";
 
-// --- Model --------------
-/** Whether the member has declared no preference. Bound with `v-model`. */
-const checked = defineModel({ type: Boolean, default: false });
-
 // --- Props --------------
 defineProps({
   /** Which preference this card relates to. Drives the checkbox tone. */
@@ -21,16 +17,22 @@ defineProps({
   },
 });
 
+// --- Model --------------
+/** Whether the member has declared no preference. Bound with `v-model`. */
+const checked = defineModel({ type: Boolean, default: false });
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
 
-// --- State --------------
-const inputName = useId();
+// --- TemplateRefs -------
 const cardEl = useTemplateRef("card");
 const checkboxEl = useTemplateRef("checkbox");
+
+// --- State --------------
+const inputName = useId();
 
 // --- Composables --------
 

@@ -22,6 +22,8 @@ import LoadMembersListEditor from "./LoadMembersListEditor.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step", "group-restart-app"]);
 
@@ -30,6 +32,8 @@ const emit = defineEmits(["group-go-to-step", "group-restart-app"]);
 // --- Stores -------------
 const groupStore = useGroupStore();
 const { members, membersCount } = storeToRefs(groupStore);
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

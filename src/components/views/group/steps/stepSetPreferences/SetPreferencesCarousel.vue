@@ -25,10 +25,18 @@ const currentIndex = defineModel("currentIndex", { type: Number, required: true 
 // --- Emits --------------
 const emit = defineEmits(["member-navigated"]);
 
-// --- Exposed refs -------
+// --- Routers ------------
+
+// --- Stores -------------
+
+// --- TemplateRefs -------
 const previousButton = useTemplateRef("previousButton");
 const nextButton = useTemplateRef("nextButton");
 defineExpose({ previousButton, nextButton });
+
+// --- State --------------
+
+// --- Composables --------
 
 // --- Computed -----------
 // Back only requires the previous member to be complete; forward requires the current one.
@@ -49,6 +57,8 @@ watch(
   },
   { immediate: true },
 );
+
+// --- Lifecycle ----------
 
 // --- Methods ------------
 function move(offset) {

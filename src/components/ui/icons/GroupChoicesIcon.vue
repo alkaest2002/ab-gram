@@ -19,11 +19,15 @@ defineProps({
   strokeWidth: { type: Number, default: 1.5 },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const markerId = useId();

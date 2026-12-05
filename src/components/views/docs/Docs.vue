@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { onBeforeUnmount, ref, watch } from "vue";
+import { onBeforeUnmount, useTemplateRef, watch } from "vue";
 
 import { onBeforeRouteUpdate, RouterView, useRoute } from "vue-router";
 
@@ -18,6 +18,8 @@ import { useMathjax } from "@/composables/docs/useMathjax";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
@@ -25,8 +27,10 @@ const route = useRoute();
 
 // --- Stores -------------
 
+// --- TemplateRefs -------
+const articleRef = useTemplateRef("articleRef");
+
 // --- State --------------
-const articleRef = ref(null);
 
 // --- Composables --------
 const { prev, next } = usePrevNext();

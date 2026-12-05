@@ -19,11 +19,15 @@ defineProps({
   },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const brochureUrl = `${import.meta.env.BASE_URL}ab-gram%20depliant.pdf`;

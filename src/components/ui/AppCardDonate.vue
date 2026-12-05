@@ -19,11 +19,15 @@ defineProps({
   },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const donationUrl = "https://donate.stripe.com/4gM6oH21z5ov7Yq59pcV201";

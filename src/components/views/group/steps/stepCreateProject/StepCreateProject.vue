@@ -15,6 +15,8 @@ import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step"]);
 
@@ -22,6 +24,8 @@ const emit = defineEmits(["group-go-to-step"]);
 
 // --- Stores -------------
 const groupStore = useGroupStore();
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const browsers = [

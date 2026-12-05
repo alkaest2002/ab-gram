@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { ref, useId } from "vue";
+import { ref, useId, useTemplateRef } from "vue";
 
 import BaseClickButton from "./BaseClickButton.vue";
 
@@ -21,6 +21,8 @@ const props = defineProps({
   maxLineLength: { type: Number, default: null },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["file-selected", "file-read", "file-read-error"]);
 
@@ -28,8 +30,10 @@ const emit = defineEmits(["file-selected", "file-read", "file-read-error"]);
 
 // --- Stores -------------
 
+// --- TemplateRefs -------
+const fileInput = useTemplateRef("fileInput");
+
 // --- State --------------
-const fileInput = ref(null);
 const fileName = ref(null);
 const inputName = useId();
 

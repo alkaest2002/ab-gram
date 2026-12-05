@@ -13,12 +13,16 @@ defineProps({
   members: { type: Array, required: true },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["select", "back"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

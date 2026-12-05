@@ -26,12 +26,16 @@ const props = defineProps({
   },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["sna-plot-regenerate-layout", "sna-plot-close-modal"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Local draft staged while the dialog is open. It is initialized from the

@@ -27,11 +27,15 @@ const props = defineProps({
   snaMetrics: { type: Object, default: () => ({}) },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Metric chips grouped by row (Moreno indices then SNA centralities). Each row

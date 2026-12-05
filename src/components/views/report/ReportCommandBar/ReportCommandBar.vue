@@ -27,6 +27,8 @@ defineProps({
   },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
@@ -35,11 +37,13 @@ const router = useRouter();
 // --- Stores -------------
 const groupStore = useGroupStore();
 
+// --- TemplateRefs -------
+const mapAnchor = useTemplateRef("mapAnchor");
+const mapButton = useTemplateRef("mapButton");
+
 // --- State --------------
 const commandButtonClass =
   "inline-flex size-11 items-center justify-center rounded-full bg-(--command-surface) shadow-lg backdrop-blur-md";
-const mapAnchor = useTemplateRef("mapAnchor");
-const mapButton = useTemplateRef("mapButton");
 
 // --- Composables --------
 const { downloadJson } = useDownload();

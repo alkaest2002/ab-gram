@@ -21,11 +21,15 @@ const props = defineProps({
   snaMetrics: { type: Object, required: true },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

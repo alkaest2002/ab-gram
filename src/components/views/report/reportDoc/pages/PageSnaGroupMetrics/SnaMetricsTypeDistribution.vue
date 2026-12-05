@@ -13,11 +13,15 @@ defineProps({
   metrics: { type: Object, required: true },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };

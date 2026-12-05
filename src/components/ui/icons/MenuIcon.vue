@@ -20,11 +20,15 @@ defineProps({
   open: { type: Boolean, default: false },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

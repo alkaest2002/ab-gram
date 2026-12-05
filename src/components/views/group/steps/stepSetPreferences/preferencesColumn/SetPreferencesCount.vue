@@ -23,11 +23,15 @@ const props = defineProps({
   none: { type: Boolean, required: true },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

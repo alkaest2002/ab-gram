@@ -23,6 +23,8 @@ import { useGroupValidateData } from "@/composables/groups/useGroupValidateData"
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step", "group-restart-app", "group-edit-member"]);
 
@@ -33,6 +35,8 @@ const router = useRouter();
 const groupStore = useGroupStore();
 const { members } = storeToRefs(groupStore);
 const appStore = useAppStore();
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

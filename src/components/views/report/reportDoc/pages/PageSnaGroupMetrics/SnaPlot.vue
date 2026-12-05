@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { computed, reactive, ref } from "vue";
+import { computed, reactive, ref, useTemplateRef } from "vue";
 
 import { useNodeEmphasis } from "@/composables/report/useNodeEmphasis";
 import { usePlotRotation } from "@/composables/report/usePlotRotation";
@@ -30,12 +30,21 @@ const props = defineProps({
   nodeInfo: { type: Array, default: () => [] },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["regenerate-sna-plot"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
+// Template ref for the SVG container, used by the emphasis composable.
+const svgContainer = useTemplateRef("svgContainer");
+
+// Template ref for the customization modal.
+const customizeModal = useTemplateRef("customizeModal");
 
 // --- State --------------
 // Per-type legend text for the directed and mutual edge glyphs.
@@ -53,11 +62,7 @@ const SNA_PLOT_CONFIG = {
 // The rendered SVG, owned locally so regeneration can swap it in place.
 const svg = ref(props.initialSvg);
 
-// Template ref for the SVG container, used by the emphasis composable.
-const svgContainer = ref(null);
-
-// Modal ref and transient regeneration error.
-const customizeModal = ref(null);
+// Transient regeneration error.
 const error = ref("");
 
 // --- Composables --------

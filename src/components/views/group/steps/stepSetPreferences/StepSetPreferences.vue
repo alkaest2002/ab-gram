@@ -33,6 +33,8 @@ const props = defineProps({
   targetMemberId: { type: String, default: null },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step", "group-restart-app"]);
 
@@ -43,11 +45,12 @@ const groupStore = useGroupStore();
 const { members, membersCount, membersStatus } = storeToRefs(groupStore);
 const { updateMember } = groupStore;
 
-// --- State --------------
+// --- TemplateRefs -------
 const likesColumnRef = useTemplateRef("likes");
 const dislikesColumnRef = useTemplateRef("dislikes");
 const carouselRef = useTemplateRef("carousel");
 
+// --- State --------------
 // The member whose preferences are being collected. Preferences live directly
 // on each member in the store, so there is nothing to save or reload on move.
 const currentIndex = ref(0);
@@ -64,6 +67,8 @@ const currentNoLikes = writableMemberField("noLikes", false);
 const currentNoDislikes = writableMemberField("noDislikes", false);
 
 const canGoNext = computed(() => membersStatus.value === "completed");
+
+// --- Watchers -----------
 
 // --- Lifecycle ----------
 // Keyboard shortcuts live on `window` and must only be active while this step

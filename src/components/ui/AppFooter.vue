@@ -12,11 +12,15 @@ import GithubIcon from "./icons/GithubIcon.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const originYear = 2026;

@@ -16,11 +16,15 @@ const props = defineProps({
   edgeTypes: { type: Object, default: () => ({}) },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Relationship edge types T1..T6 (typeVII is intentionally omitted), each paired

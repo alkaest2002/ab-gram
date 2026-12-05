@@ -23,6 +23,8 @@ import { buildMembers, normalizeNames, orderNames } from "@/utils/group/memberHe
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["group-go-to-step", "group-restart-app"]);
 
@@ -32,6 +34,8 @@ const emit = defineEmits(["group-go-to-step", "group-restart-app"]);
 // Get the group store and its state.
 const groupStore = useGroupStore();
 const { maxMemberNameLength, maxMembersCount } = storeToRefs(groupStore);
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const loadFileName = ref("");

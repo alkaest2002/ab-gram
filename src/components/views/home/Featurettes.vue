@@ -11,11 +11,15 @@ import ShieldIcon from "@/components/ui/icons/ShieldIcon.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const features = [

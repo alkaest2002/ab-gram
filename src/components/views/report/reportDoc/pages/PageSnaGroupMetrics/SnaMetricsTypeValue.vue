@@ -16,11 +16,15 @@ const props = defineProps({
   typeOfSna: String,
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

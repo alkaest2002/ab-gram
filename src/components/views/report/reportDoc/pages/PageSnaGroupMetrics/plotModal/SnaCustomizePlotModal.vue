@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { ref, watch } from "vue";
+import { ref, useTemplateRef, watch } from "vue";
 
 import { useDisclosure } from "@/composables/useDisclosure";
 
@@ -35,6 +35,8 @@ const props = defineProps({
   },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits([
   "sna-plot-close-modal",
@@ -47,6 +49,10 @@ const emit = defineEmits([
 
 // --- Stores -------------
 
+// --- TemplateRefs -------
+const emphasisTab = useTemplateRef("emphasisTab");
+const colorTab = useTemplateRef("colorTab");
+
 // --- State --------------
 // Tabs shown inside the customization dialog: emphasis, node coloring, and
 // layout regeneration.
@@ -57,9 +63,6 @@ const tabs = [
 ];
 
 const activeTab = ref("emphasize");
-
-const emphasisTab = ref(null);
-const colorTab = ref(null);
 
 // --- Composables --------
 // Own the open/closed state locally. `canClose` blocks a normal close while a

@@ -5,9 +5,11 @@
 
 <script setup>
 // --- Imports ------------
-import { onActivated, onDeactivated, ref } from "vue";
+import { onActivated, onDeactivated, useTemplateRef } from "vue";
 
 // --- Props --------------
+
+// --- Model --------------
 
 // --- Emits --------------
 
@@ -15,8 +17,10 @@ import { onActivated, onDeactivated, ref } from "vue";
 
 // --- Stores -------------
 
+// --- TemplateRefs -------
+const rootEl = useTemplateRef("rootEl");
+
 // --- State --------------
-const rootEl = ref(null);
 
 // --- Composables --------
 

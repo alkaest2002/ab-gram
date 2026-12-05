@@ -26,11 +26,15 @@ const props = defineProps({
   morenoMetrics: { type: Object, default: () => ({}) },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

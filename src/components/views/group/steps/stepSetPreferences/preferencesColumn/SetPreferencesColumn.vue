@@ -11,15 +11,6 @@ import SetPreferencesCount from "./SetPreferencesCount.vue";
 import SetPreferencesNoPreferences from "./SetPreferencesNoPreferences.vue";
 import SetPreferencesSelect from "./SetPreferencesSelect.vue";
 
-// --- Model --------------
-/** Member ids currently selected. Bound with `v-model:selected-ids`. */
-const selectedIds = defineModel("selectedIds", { type: Array, default: () => [] });
-/**
- * Whether the subject declared no preference of this type. Bound with
- * `v-model:no-preferences`.
- */
-const noPreferences = defineModel("noPreferences", { type: Boolean, default: false });
-
 // --- Props --------------
 const props = defineProps({
   /**
@@ -41,6 +32,15 @@ const props = defineProps({
   opposingIds: { type: Array, default: () => [] },
 });
 
+// --- Model --------------
+/** Member ids currently selected. Bound with `v-model:selected-ids`. */
+const selectedIds = defineModel("selectedIds", { type: Array, default: () => [] });
+/**
+ * Whether the subject declared no preference of this type. Bound with
+ * `v-model:no-preferences`.
+ */
+const noPreferences = defineModel("noPreferences", { type: Boolean, default: false });
+
 // --- Emits --------------
 const emit = defineEmits(["focus-other-column"]);
 
@@ -48,10 +48,11 @@ const emit = defineEmits(["focus-other-column"]);
 
 // --- Stores -------------
 
-// --- State --------------
-
+// --- TemplateRefs -------
 const noPreferencesRef = useTemplateRef("noPreferencesCard");
 const searchInputRef = useTemplateRef("searchInput");
+
+// --- State --------------
 
 // --- Composables --------
 
@@ -80,6 +81,10 @@ const declaredNone = computed({
     if (value && selectedIds.value.length > 0) selectedIds.value = [];
   },
 });
+
+// --- Watchers -----------
+
+// --- Lifecycle ----------
 
 // --- Methods ------------
 function focus(row = "input") {

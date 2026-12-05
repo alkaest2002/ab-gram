@@ -15,12 +15,16 @@ defineProps({
   member: { type: Object, required: true },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 defineEmits(["group-edit-member"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

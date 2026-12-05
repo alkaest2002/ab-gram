@@ -15,6 +15,8 @@ defineProps({
   membersData: { type: Object, required: true },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["select"]);
 
@@ -22,9 +24,11 @@ const emit = defineEmits(["select"]);
 
 // --- Stores -------------
 
+// --- TemplateRefs -------
+const panel = useTemplateRef("panel");
+
 // --- State --------------
 const showingMembers = ref(false);
-const panel = useTemplateRef("panel");
 
 // --- Composables --------
 

@@ -7,6 +7,8 @@
 // --- Imports ------------
 import { useId } from "vue";
 
+// --- Props --------------
+
 // --- Model --------------
 /**
  * The selected ordering mode. Bound with `v-model`.
@@ -17,13 +19,13 @@ const selected = defineModel({
   validator: (value) => ["as-is", "alphabetical", "shuffle"].includes(value),
 });
 
-// --- Props --------------
-
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Unique name for the radio group, so multiple instances never share the same

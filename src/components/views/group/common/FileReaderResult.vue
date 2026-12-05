@@ -15,11 +15,15 @@ const props = defineProps({
   error: { type: String, default: null },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

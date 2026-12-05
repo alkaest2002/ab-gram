@@ -32,6 +32,8 @@ defineProps({
   enableArchive: { type: Boolean, default: false },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 defineEmits([
   "group-navigation-archive",
@@ -43,6 +45,8 @@ defineEmits([
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

@@ -11,12 +11,16 @@ import { navigation } from "@/docs/navigation";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 const route = useRoute();
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

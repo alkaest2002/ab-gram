@@ -25,12 +25,16 @@ const props = defineProps({
   reportData: { type: Object, required: true },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["regenerate-sna-plot"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Pages register themselves as they mount. The count is reactive, so every

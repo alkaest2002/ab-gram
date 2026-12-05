@@ -19,11 +19,15 @@ defineProps({
   },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const discordUrl = "https://discord.com/channels/1562511213198577874/1562511213961809953";

@@ -11,11 +11,15 @@ import { APP_VERSION_KEY, REPORT_PAGES_KEY } from "./reportPages.js";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // App version is provided by `ReportGenerated` and injected here to stamp the footer.

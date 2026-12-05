@@ -19,11 +19,15 @@ const props = defineProps({
   },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Classes written out in full: Tailwind doesn't see ones built by interpolation.

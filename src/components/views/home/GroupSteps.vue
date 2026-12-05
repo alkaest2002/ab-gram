@@ -12,11 +12,15 @@ import GroupReportIcon from "../../ui/icons/GroupReportIcon.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const steps = [

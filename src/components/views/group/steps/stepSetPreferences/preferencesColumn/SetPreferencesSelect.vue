@@ -53,10 +53,11 @@ const modelValue = defineModel({ type: Array, default: () => [] });
 
 // --- Stores -------------
 
-// --- State --------------
-
+// --- TemplateRefs -------
 // Ref to input field
 const inputEl = useTemplateRef("input");
+
+// --- State --------------
 const searchName = useId();
 const memberListId = useId();
 

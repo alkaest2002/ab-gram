@@ -7,10 +7,6 @@
 // --- Imports ------------
 import { useId } from "vue";
 
-// --- Model --------------
-/** Whether the toggle is on. Bound with `v-model`. */
-const checked = defineModel({ type: Boolean, default: false });
-
 // --- Props --------------
 defineProps({
   /** Where the label sits relative to the switch. */
@@ -29,11 +25,17 @@ defineProps({
   },
 });
 
+// --- Model --------------
+/** Whether the toggle is on. Bound with `v-model`. */
+const checked = defineModel({ type: Boolean, default: false });
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Layout classes written out in full so Tailwind sees them.

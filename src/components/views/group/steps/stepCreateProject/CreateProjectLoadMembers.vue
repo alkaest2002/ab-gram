@@ -9,12 +9,16 @@ import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["group-start-load-members"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

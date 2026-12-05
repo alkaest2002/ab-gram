@@ -18,6 +18,8 @@ import { createReportWorker } from "@/workers/workerHelpers";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
@@ -26,6 +28,8 @@ const router = useRouter();
 // --- Stores -------------
 const reportStore = useReportStore();
 const groupStore = useGroupStore();
+
+// --- TemplateRefs -------
 
 // --- State --------------
 /** @type {Worker | null} Active report generation worker. */

@@ -30,12 +30,16 @@ const props = defineProps({
   },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["group-update-member", "group-add-member", "group-remove-member"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Inline editing state. The list is a preview: clicking a name makes it

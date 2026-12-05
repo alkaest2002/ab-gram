@@ -16,12 +16,16 @@ import packageJson from "../../../package.json";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
 const { version: appVersion } = storeToRefs(useAppStore());
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Runtime dependencies, read from package.json so this page never drifts from

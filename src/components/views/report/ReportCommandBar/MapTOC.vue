@@ -14,12 +14,16 @@ const props = defineProps({
   membersData: { type: Object, required: true },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["select", "show-members"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const allSections = [

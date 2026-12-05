@@ -24,11 +24,15 @@ const props = defineProps({
   accentColor: { type: String, default: "" },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

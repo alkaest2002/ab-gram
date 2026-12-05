@@ -16,12 +16,16 @@ import ReportLayout from "@/components/layouts/ReportLayout.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 const route = useRoute();
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const layouts = {

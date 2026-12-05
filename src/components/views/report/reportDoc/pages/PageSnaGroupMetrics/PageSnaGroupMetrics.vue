@@ -30,12 +30,16 @@ const props = defineProps({
   nodeInfo: { type: Array, default: () => [] },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["regenerate-sna-plot"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Per-type page details. The plot carries its own accent; the fallback

@@ -12,11 +12,15 @@ defineProps({
   showAccent: { type: Boolean, default: false },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

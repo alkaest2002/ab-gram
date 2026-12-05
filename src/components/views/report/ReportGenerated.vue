@@ -19,6 +19,8 @@ import { APP_VERSION_KEY } from "@/components/views/report/reportDoc/pages/repor
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
@@ -27,6 +29,8 @@ import { APP_VERSION_KEY } from "@/components/views/report/reportDoc/pages/repor
 const reportStore = useReportStore();
 const groupStore = useGroupStore();
 const { version: appVersion } = storeToRefs(useAppStore());
+
+// --- TemplateRefs -------
 
 // --- State --------------
 provide(APP_VERSION_KEY, appVersion);

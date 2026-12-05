@@ -13,6 +13,8 @@ import hogwartsDemo from "@/utils/group/hogwarts.json";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["group-start-import-project", "group-start-demo"]);
 
@@ -20,6 +22,8 @@ const emit = defineEmits(["group-start-import-project", "group-start-demo"]);
 
 // --- Stores -------------
 const groupStore = useGroupStore();
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

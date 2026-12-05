@@ -15,11 +15,15 @@ const props = defineProps({
   edgeTypes: { type: Object, default: () => ({}) },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // The seven relationship types are shown in a fixed reading order, grouped by

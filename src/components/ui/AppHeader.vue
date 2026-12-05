@@ -20,12 +20,16 @@ import { useNavItems } from "@/composables/useNavItems";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 const route = useRoute();
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Each menu entry maps to its icon (see src/components/ui/icons/).

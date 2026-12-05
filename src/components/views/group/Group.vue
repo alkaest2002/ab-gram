@@ -21,6 +21,8 @@ import AppTransitionKeepAlive from "@/components/ui/AppTransitionKeepAlive.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
@@ -28,6 +30,8 @@ import AppTransitionKeepAlive from "@/components/ui/AppTransitionKeepAlive.vue";
 // --- Stores -------------
 const groupStore = useGroupStore();
 const { membersStatus } = storeToRefs(groupStore);
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const stateComponents = {

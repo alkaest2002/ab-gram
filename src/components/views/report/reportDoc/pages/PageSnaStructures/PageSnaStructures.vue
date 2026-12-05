@@ -21,11 +21,15 @@ const props = defineProps({
   structures: { type: Object, default: () => ({}) },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 // Single source of truth for the page: per-type titles and the fixed reading

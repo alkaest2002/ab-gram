@@ -20,12 +20,16 @@ defineProps({
   replace: { type: Boolean, default: false },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
 const appStore = useAppStore();
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

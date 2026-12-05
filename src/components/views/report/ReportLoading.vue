@@ -10,12 +10,16 @@ import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
 // --- Props --------------
 
+// --- Model --------------
+
 // --- Emits --------------
 const emit = defineEmits(["stop-generating-report"]);
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 

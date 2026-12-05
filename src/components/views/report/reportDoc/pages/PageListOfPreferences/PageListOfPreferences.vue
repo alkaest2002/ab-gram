@@ -15,11 +15,15 @@ const props = defineProps({
   membersData: { type: Object, required: true },
 });
 
+// --- Model --------------
+
 // --- Emits --------------
 
 // --- Routers ------------
 
 // --- Stores -------------
+
+// --- TemplateRefs -------
 
 // --- State --------------
 const members = props.membersData?.members ?? [];
