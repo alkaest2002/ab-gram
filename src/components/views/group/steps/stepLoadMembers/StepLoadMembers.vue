@@ -31,7 +31,7 @@ const emit = defineEmits(["group-go-to-step", "group-restart-app"]);
 // --- Stores -------------
 // Get the group store and its state.
 const groupStore = useGroupStore();
-const { maxMemberNameLength, maxMembersCount, membersCount } = storeToRefs(groupStore);
+const { maxMemberNameLength, maxMembersCount } = storeToRefs(groupStore);
 
 // --- State --------------
 const loadFileName = ref("");
@@ -48,7 +48,7 @@ const { goToStep, restartApp } = useGroupNavigation(emit);
 // --- Computed -----------
 // The load step only needs at least one member to advance. Blank or duplicated
 // names are reviewed and fixed in the following "manage members" step.
-const hasLoaded = computed(() => membersCount.value > 0);
+const hasLoaded = computed(() => loadedCount.value > 0);
 
 const loadedSummary = computed(() => {
   if (loadedCount.value === null) return "";
@@ -103,7 +103,7 @@ function onFileReadError({ message }) {
       @file-read="onFileRead"
       @file-read-error="onFileReadError"
     >
-      <template #label>{{ membersCount > 0 ? "Carica un altro file" : "Carica il file" }}</template>
+      <template #label>{{ loadedCount > 0 ? "Carica un altro file" : "Carica il file" }}</template>
       Elenco dei nominativi (es., Rossi Mario), uno per riga.
     </BaseTextFileReader>
 
