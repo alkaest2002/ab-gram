@@ -25,10 +25,10 @@ const groupStore = useGroupStore();
 
 // --- State --------------
 const browsers = [
-  { name: "Chrome", url: "https://www.google.com/chrome/" },
-  { name: "Firefox", url: "https://www.mozilla.org/firefox/" },
-  { name: "Edge", url: "https://www.microsoft.com/edge" },
-  { name: "Safari", url: "https://www.apple.com/safari/" },
+  { name: "Chrome (min ver. 111)", url: "https://www.google.com/chrome/" },
+  { name: "Firefox (min ver. 114)", url: "https://www.mozilla.org/firefox/" },
+  { name: "Edge (min ver. 111)", url: "https://www.microsoft.com/edge" },
+  { name: "Safari (min ver. 16.2)", url: "https://www.apple.com/safari/" },
 ];
 
 // --- Composables --------
@@ -86,7 +86,7 @@ function startFromScratch(step) {
         un secondo momento.
       </p>
       <p class="mt-3 text-sm leading-relaxed text-muted">
-        L’app è stata testata sui seguenti browser per desktop:
+        Tipo di browser e versioni minime:
 
         <a
           v-for="browser in browsers"
@@ -95,7 +95,7 @@ function startFromScratch(step) {
           target="_blank"
           rel="noopener noreferrer"
           :aria-label="`Apri il sito di ${browser.name}`"
-          class="mx-1 text-sm text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
+          class="mx-1 text-xs text-accent underline decoration-accent/40 underline-offset-4 hover:decoration-accent"
         >
           {{ browser.name }}
         </a>
