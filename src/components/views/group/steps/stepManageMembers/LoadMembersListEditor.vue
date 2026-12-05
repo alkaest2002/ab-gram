@@ -108,8 +108,8 @@ function cancelEditing() {
 
 function inputClass(member) {
   return isEditing(member)
-    ? `w-full border border-line bg-canvas px-3 py-2 text-sm text-ink transition-colors focus:border-accent outline-none`
-    : `w-full border border-transparent bg-transparent px-3 py-2 text-sm text-ink caret-transparent transition-colors outline-none`;
+    ? "border-line bg-canvas focus:border-transparent"
+    : "border-transparent bg-transparent caret-transparent";
 }
 
 function updateMember(memberId, key, value) {
@@ -145,22 +145,18 @@ function addMember() {
     <LoadMembersListEditorStats :members-count="membersCount" :name-issues="nameIssues" />
 
     <div class="rounded-lg border border-line">
-      <ol
-        v-if="membersCount > 0"
-        class="list-none divide-y divide-line"
-        :aria-labelledby="namesLabelId"
-      >
+      <ol v-if="membersCount > 0" class="list-none" :aria-labelledby="namesLabelId">
         <li
           v-for="(member, index) in members"
           :key="member.id"
-          class="flex items-center gap-3 px-3 transition-colors last:border-t-0"
+          class="flex items-center gap-3 border-b border-line px-3 last:border-b-0"
         >
           <span class="w-6 shrink-0 text-right font-mono text-xs text-muted" aria-hidden="true">
             {{ member.id }}
           </span>
 
           <input
-            class="truncate"
+            class="w-full truncate border px-3 py-2 text-sm text-ink outline-none"
             autocomplete="off"
             :name="`ab-member-${index}`"
             :data-member-id="member.id"
@@ -177,7 +173,7 @@ function addMember() {
 
           <button
             type="button"
-            class="shrink-0 rounded-md p-2 text-muted transition-colors hover:bg-reject/10 hover:text-reject"
+            class="shrink-0 rounded-md p-2 text-muted hover:bg-reject/10 hover:text-reject"
             :aria-label="`Elimina il membro ${member.name?.trim() || member.id}`"
             @click="removeMember(member.id)"
           >
