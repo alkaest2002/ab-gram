@@ -91,6 +91,7 @@ function commitEditing() {
 }
 
 function cancelEditing() {
+  // Restore original name
   if (editingId.value !== null) {
     emit("group-update-member", {
       memberId: editingId.value,
@@ -105,11 +106,11 @@ function cancelEditing() {
 function inputClass(member) {
   return isEditing(member)
     ? `w-full border border-line bg-canvas px-3 py-2 text-sm text-ink transition-colors focus:border-accent outline-none`
-    : `w-full border border-transparent bg-transparent px-3 py-2 text-sm text-ink transition-colors outline-none`;
+    : `w-full border border-transparent bg-transparent px-3 py-2 text-sm text-ink caret-transparent transition-colors outline-none`;
 }
 
 function updateMember(memberId, key, value) {
-  emit("group-update-member", { memberId, key, value });
+  emit("group-update-member", { memberId, key, value: value.trim() });
 }
 
 function removeMember(memberId) {
@@ -141,15 +142,12 @@ function addMember() {
     </div>
 
     <LoadMembersListEditorStats
-      v-if="members.length > 0"
       :members-count="membersCount"
       :duplicated-names-count="duplicatedNamesCount"
       :empty-names-count="emptyNamesCount"
     />
 
-    <p v-if="members.length === 0" class="text-sm text-muted">Nessun membro caricato.</p>
-
-    <div v-else class="rounded-lg border border-line">
+    <div class="rounded-lg border border-line">
       <ol class="list-none divide-y divide-line" :aria-labelledby="namesLabelId">
         <li
           v-for="(member, index) in members"
@@ -162,8 +160,8 @@ function addMember() {
 
           <input
             class="truncate"
-            :name="`ab-member-${index}`"
             autocomplete="off"
+            :name="`ab-member-${index}`"
             :data-member-id="member.id"
             :value="member.name"
             :readonly="!isEditing(member)"
