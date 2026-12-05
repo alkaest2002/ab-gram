@@ -1,6 +1,26 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useSnaPlotWorker — lifecycle wrapper for the SNA plot web worker.
+ *
+ * Scope: running one plot regeneration at a time off the main thread. Owns the
+ * worker's full lifecycle — creation per `regeneratePlot` call, message and
+ * error handling, and termination — so the owning component stays declarative:
+ * it passes a plain snapshot of members plus ForceAtlas2 settings and receives
+ * the regenerated SVG (or an Italian-language error message) through the
+ * `onSuccess`/`onError` callbacks. The payload is deep-cloned up front so Vue
+ * proxies never cross the worker boundary and a failed clone cannot leave the
+ * in-flight flag stuck. `isPlotRegenerating` drives the modal's busy state,
+ * `stopRegeneratingPlot` cancels mid-flight without firing either callback,
+ * and the worker is terminated automatically on unmount. Calls made while a
+ * regeneration is running are ignored.
+ *
+ * Out of scope: the layout computation itself (owned by the worker script via
+ * `@/workers/workerHelpers`), injecting the returned SVG into the DOM, and
+ * queueing multiple regenerations.
+ */
+
 import { onBeforeUnmount, ref } from "vue";
 
 import { createSnaPlotWorker } from "@/workers/workerHelpers";

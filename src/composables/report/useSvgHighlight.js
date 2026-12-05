@@ -1,6 +1,26 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useSvgHighlight — DOM-side emphasis and coloring of the injected plot.
+ *
+ * Scope: decorating the SNA plot SVG that a component injects with `v-html`,
+ * without ever rebuilding it. A post-flush `watchEffect` tracks the SVG markup
+ * (so it re-runs after every `v-html` replacement) and the reactive
+ * `coloredNodes`/`dimmedNodes` sets, then: toggles `.is-colored`/`.is-dimmed`
+ * on elements stamped with `data-node`/`data-source` (edges follow their
+ * *source* node; color always wins over dim), swaps each edge's `marker-end`
+ * between the accent, dimmed and warn arrowhead markers recorded on the SVG
+ * root, and restacks elements — SVG paints in document order — so the
+ * back-to-front result is: dimmed edges, isolated-node group, emphasized
+ * edges, colored edges, dimmed circles (covering edges beneath them), then the
+ * remaining circles and labels on top.
+ *
+ * Out of scope: generating the SVG (`snaPlots.js` in the worker), deciding
+ * which nodes are dimmed or colored (see `useNodeEmphasis` and the report
+ * store), and the CSS that defines what the toggled classes look like.
+ */
+
 import { watchEffect } from "vue";
 
 /**

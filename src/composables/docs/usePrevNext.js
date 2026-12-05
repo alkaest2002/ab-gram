@@ -1,6 +1,20 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file usePrevNext — previous/next docs-page links for the current route.
+ *
+ * Scope: locating the active route inside the flattened, ordered docs
+ * navigation (`flatOrdered` from `@/docs/navigation`) and exposing its two
+ * neighbors as computed refs. Neighbors cross section boundaries, so the last
+ * page of one section links to the first page of the next. Either ref is
+ * `null` at the ends of the list, and both are `null` when the current route
+ * is not a docs page.
+ *
+ * Out of scope: defining or ordering the navigation tree itself (owned by
+ * `@/docs/navigation`), rendering the pager links, and performing navigation.
+ */
+
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 

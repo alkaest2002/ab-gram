@@ -1,6 +1,25 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useGroupValidateData — structural validation of imported group archives.
+ *
+ * Scope: validating an already decoded and parsed group snapshot before it is
+ * imported into the group store. Runs the check suites from
+ * `@/utils/group/validationHelpers` in a strict order — snapshot-level checks
+ * (stopping at the first failure, since each check assumes the previous one
+ * passed), then per-member checks (each member stops at its first failure but
+ * all members are scanned), then cross-member checks only when everything else
+ * passed, because they dereference every member's `likes`/`dislikes`/`id`.
+ * With `dataIsComplete`, the stricter completeness suites are layered on top
+ * of the structural ones. Returns the untouched snapshot as `data` on success,
+ * or `null` plus de-duplicated error messages in discovery order.
+ *
+ * Out of scope: decoding and parsing the archive (base64/JSON happen before
+ * this), the check implementations themselves (owned by `validationHelpers`),
+ * repairing invalid data, and writing anything into the store.
+ */
+
 import {
   SNAPSHOT_CHECKS,
   MEMBER_CHECKS,

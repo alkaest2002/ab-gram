@@ -1,6 +1,21 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useColumns — reading-order column split for report layouts.
+ *
+ * Scope: dividing a flat list into columns for side-by-side, print-safe report
+ * sections, as a single computed that tracks both inputs (plain values, refs,
+ * or getters). Without explicit sizes, it balances two columns with the extra
+ * item on the left. With a `columnSizes` array, each entry takes that many
+ * items in order — sizes may produce empty columns, and any leftover items
+ * become one final extra column. Non-integer or negative sizes throw a
+ * `RangeError` rather than silently misplacing items.
+ *
+ * Out of scope: sorting or filtering the items, responsive column counts, and
+ * the CSS — callers render the returned `T[][]` however they like.
+ */
+
 import { computed, toValue } from "vue";
 
 /**

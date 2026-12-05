@@ -1,6 +1,28 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file usePlotRotation — keyboard-driven, view-only rotation of an SNA plot.
+ *
+ * Scope: letting the user turn a plot with the arrow keys without touching the
+ * generated SVG layout. Left rotates counter-clockwise, right clockwise, one
+ * degree per press (ten with Shift). All mounted plots share one window
+ * `keydown` listener and a registry; a key press rotates only the plot that is
+ * sufficiently visible on screen (largest visible area above the visibility
+ * threshold), so the two preference pages stay independent. The angle is
+ * published as a `--sna-plot-rotation` CSS custom property (unbounded, so the
+ * CSS transition never spins back through zero), node labels are
+ * counter-rotated in SVG space to stay upright (a Safari `transform-origin`
+ * workaround), and the angle resets when `svgContent` changes because a
+ * regenerated layout invalidates the previous viewing angle. Typing targets,
+ * modified keys, and open dialogs are left alone; the listener detaches when
+ * the last plot unregisters.
+ *
+ * Out of scope: applying the rotation (the container's CSS consumes the custom
+ * property and clips overflow), persisting the angle, touch/mouse rotation,
+ * and any change to the underlying SVG coordinates.
+ */
+
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 // ArrowLeft turns counter-clockwise, ArrowRight clockwise. Shift uses the

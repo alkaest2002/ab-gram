@@ -1,6 +1,23 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useNodeEmphasis — emphasis-filter state for the SNA plot.
+ *
+ * Scope: owning the committed emphasis *intent* for a plot — `"all-on"` (dim
+ * nothing), `"all-off"` (dim everything), or `"custom"` (dim the listed node
+ * ids) — and deriving `dimmedNodes`, the concrete `Set` of ids to dim, in one
+ * place from that intent plus the report store's node metadata. `setState`
+ * replaces the intent with a snapshot (assigned by reference; pass
+ * `cloneEmphasisFilter` output if the caller keeps mutating its copy). The
+ * pure helpers `resolveDimmedNodes` and `cloneEmphasisFilter` are exported
+ * separately for use without the reactive state.
+ *
+ * Out of scope: applying the dimming to the DOM (see `useSvgHighlight`), the
+ * filter-editing UI and its uncommitted draft state, and computing the node
+ * metadata itself.
+ */
+
 import { computed, reactive } from "vue";
 
 /**

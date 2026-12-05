@@ -1,6 +1,24 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useGroupSearchMembers — fuzzy search over the group's member list.
+ *
+ * Scope: a reactive `query` ref and a `filteredMembers` computed that ranks
+ * members against it. Matching runs on normalized text (lower-cased, NFC,
+ * punctuation collapsed to spaces; accents are significant, so `a` ≠ `à`) in
+ * three tiers, best first: exact substring, ordered subsequence ("sf" finds
+ * "Emma Sofia", penalized by gaps and mid-word starts), and order-free
+ * character containment with repetition counts. A missing or substituted
+ * character is never a match. Ties break by score, then shorter name, then
+ * locale order, then original position (stable sort). Normalized names and
+ * character counts are cached per member and recomputed only when the list
+ * changes; an empty query returns the list untouched.
+ *
+ * Out of scope: selection state (see `useGroupSelectPreferences`), mutating
+ * the member list, highlighting matched characters, and rendering results.
+ */
+
 import { computed, ref } from "vue";
 
 /**

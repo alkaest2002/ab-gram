@@ -1,6 +1,21 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useDisclosure — open/closed state for overlays and collapsible panels.
+ *
+ * Scope: a single boolean `isOpen` with `open`/`close`/`toggle` controls, plus
+ * the two behaviors every overlay in the app needs: a window-level
+ * Escape-to-close handler, and optional body scroll locking (toggling the
+ * `overflow-hidden` class on `<body>` while open, removed on unmount). A
+ * `canClose` guard lets callers veto closing — including via Escape — while,
+ * for example, a form is mid-submit.
+ *
+ * Out of scope: focus trapping, click-outside detection, ARIA wiring, and
+ * rendering — this composable manages state and global side effects only;
+ * the component owns the markup and accessibility attributes.
+ */
+
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 /**

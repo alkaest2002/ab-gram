@@ -1,6 +1,20 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useCopyLink — clipboard copy with transient "copied" feedback.
+ *
+ * Scope: copying a single, fixed string (by default the site origin) to the
+ * clipboard via the async Clipboard API, and exposing a `copied` ref that
+ * turns `true` for two seconds after a successful copy so a button can swap
+ * its label. The pending timer is cleared on unmount, and repeated clicks
+ * restart it instead of stacking.
+ *
+ * Out of scope: non-secure-context fallbacks (`document.execCommand`), copying
+ * reactive or changing text (the string is captured once per call site), and
+ * any UI — callers render their own feedback from `copied`.
+ */
+
 import { onBeforeUnmount, ref } from "vue";
 
 // Timeout for the "copied" state, in milliseconds.

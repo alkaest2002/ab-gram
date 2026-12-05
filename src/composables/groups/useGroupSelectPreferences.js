@@ -2,6 +2,24 @@
 // SPDX-License-Identifier: MIT
 
 /**
+ * @file useGroupSelectPreferences — toggle logic for one preference category.
+ *
+ * Scope: the selection rules for a single preference list (likes *or*
+ * dislikes) during the "set preferences" wizard step. `toggle` adds or removes
+ * one member id; `toggleFiltered` implements the Enter-key flow on the search
+ * box — it toggles only the first result of a non-empty query (keeping the
+ * user in control of preference order) and then clears the query. Selected
+ * ids are read from and written to the `modelValue` ref directly, so the
+ * parent component remains the single source of truth (v-model pass-through).
+ * Extracted as a composable chiefly so these rules are unit-testable without
+ * mounting a component.
+ *
+ * Out of scope: the search itself (see `useGroupSearchMembers`), cross-category
+ * constraints (e.g. liking and disliking the same member), persistence, and
+ * rendering of the checklist.
+ */
+
+/**
  * Selection state for a single preference category (likes or dislikes).
  *
  * The selected ids are read from and written to `modelValue` directly, so the

@@ -1,6 +1,26 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useGroupTextReader — bounded, streaming reader for member list files.
+ *
+ * Scope: reading a user-provided text file (the "load members" step) into a
+ * reactive array of lines without ever holding the whole file in memory. The
+ * file is streamed chunk by chunk with a lenient UTF-8 decoder; CRLF/CR/LF
+ * line endings are handled across chunk boundaries (a trailing CR is held back
+ * until its possible LF arrives). Enforced limits: total bytes read
+ * (`maxFileSize`, required), optional line count (`maxLines`, stops reading)
+ * and line length (`maxLineLength`, truncates character-safely without
+ * stopping), plus optional MIME-type validation — all checked against hard
+ * upper bounds so configuration mistakes fail fast. A new `readFile` call
+ * cancels any read still in flight. Validation and read failures land in
+ * `readError`; recoverable decoding problems accumulate in `decodingWarnings`.
+ *
+ * Out of scope: parsing or validating line *content* (names are interpreted by
+ * the wizard; archive snapshots by `useGroupValidateData`), file selection UI,
+ * and non-text formats.
+ */
+
 import { ref } from "vue";
 
 /** Default ceiling on how many bytes are read from a file. */

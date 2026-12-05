@@ -2,6 +2,22 @@
 // SPDX-License-Identifier: MIT
 
 /**
+ * @file useDownload — browser file-download plumbing.
+ *
+ * Scope: turning in-memory content into a user-facing download. Exposes
+ * `download` (string content) and `downloadJson` (pretty-printed JSON) that
+ * build a Blob, click a temporary `<a download>`, and revoke the object URL.
+ * Also owns the filename conventions — an optional filename-safe ISO timestamp
+ * suffix and a MIME-type-to-extension mapping (including the local
+ * `text/encoded` token for base64 group archives, which download as `.txt`) —
+ * and the UTF-8-safe `encodeBase64` helper used for encoded exports.
+ *
+ * Out of scope: deciding *what* to export (see `useExport` for store
+ * snapshots), file pickers / save dialogs beyond the browser default, and any
+ * reactive state — the composable is stateless and safe to call anywhere.
+ */
+
+/**
  * Base64-encode a string as UTF-8.
  *
  * `btoa` only accepts Latin-1, so the string is encoded to bytes first and

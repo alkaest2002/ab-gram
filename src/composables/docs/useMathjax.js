@@ -1,6 +1,23 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useMathjax — MathJax loading and typesetting for client-rendered docs.
+ *
+ * Scope: everything needed to render TeX math inside a docs article that Vue
+ * renders (and replaces) on the client. Loads the MathJax v4 loader from the
+ * CDN on first use — sharing one in-flight promise across all docs pages, with
+ * retry after a failed load — then re-typesets the given container on mount
+ * and on demand via `typeset()`. Also exposes `clear()`, which must run before
+ * the container's content is swapped so MathJax drops its internal `MathItem`s
+ * and resets TeX labels/equation numbering, preventing leaks across SPA
+ * navigation.
+ *
+ * Out of scope: MathJax configuration beyond the stock `tex-svg` bundle,
+ * server-side rendering, and typesetting anything outside the provided
+ * container ref.
+ */
+
 import { nextTick, onMounted } from "vue";
 
 // MathJax CDN URL for the loader script.

@@ -1,6 +1,24 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * @file useExport — selective, sanitized snapshots of the Pinia stores.
+ *
+ * Scope: producing plain, detached objects from the app, group and report
+ * stores for export (e.g. diagnostics bundles or downloads). Each selection
+ * names a store and optionally shapes its snapshot with a small jq-like path
+ * subset (`.members[].name`, `.members[0].name`, `.. | .name`):
+ * `includeProps` copies only the listed paths, `excludeProps` deletes paths
+ * (splicing array elements in a shift-safe order), and `redactProps` replaces
+ * values with `"<REDACTED>"` — applied in that order. The group snapshot keeps
+ * member names so redaction can blank them explicitly.
+ *
+ * Out of scope: serialization and delivery (see `useDownload`), mutating the
+ * live stores (snapshots come from each store's `exportStore` and are never
+ * written back), and general-purpose jq — only the two documented path forms
+ * are accepted; anything else throws.
+ */
+
 import { useAppStore } from "@/stores/app";
 import { useGroupStore } from "@/stores/group";
 import { useReportStore } from "@/stores/report";
