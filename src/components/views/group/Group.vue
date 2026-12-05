@@ -61,18 +61,11 @@ const stepProps = computed(() => {
 
 // Navigation listeners are bound on every step. `group-edit-member` is bound
 // only on the summary step, which is the only step that emits it.
-const stepListeners = computed(() => {
-  const listeners = {
-    "group-go-to-step": changeComponent,
-    "group-restart-app": groupStore.resetStore,
-  };
-
-  if (currentComponentName.value === "summarizeData") {
-    listeners["group-edit-member"] = editMember;
-  }
-
-  return listeners;
-});
+const stepListeners = computed(() => ({
+  "group-go-to-step": changeComponent,
+  "group-restart-app": groupStore.resetStore,
+  ...(currentComponentName.value === "summarizeData" ? { "group-edit-member": editMember } : {}),
+}));
 
 // --- Watchers -----------
 
