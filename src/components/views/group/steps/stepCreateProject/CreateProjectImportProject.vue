@@ -37,16 +37,8 @@ const groupStore = useGroupStore();
  * Members are cloned so later edits never mutate the imported module data.
  */
 function loadDemo() {
-  groupStore.initMembers(
-    hogwartsDemo.map((member) => ({
-      id: member.id,
-      name: member.name,
-      likes: [...(member.likes ?? [])],
-      dislikes: [...(member.dislikes ?? [])],
-      noLikes: member.noLikes,
-      noDislikes: member.noDislikes,
-    })),
-  );
+  const clonedData = structuredClone(hogwartsDemo);
+  groupStore.initMembers(clonedData);
   emit("group-start-demo");
 }
 </script>
