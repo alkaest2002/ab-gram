@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { ref } from "vue";
-import { describe, it, expect, vi } from "vite-plus/test";
+import { describe, it, expect } from "vite-plus/test";
 
 import { useGroupSearchMembers } from "@/composables/groups/useGroupSearchMembers.js";
 import { useGroupPreferencesSelection } from "@/composables/groups/useGroupSelectPreferences.js";
@@ -15,38 +15,33 @@ const DEFAULT_MEMBERS = [
 
 /**
  * Instantiate the selection composable over the real search composable, so
- * `filteredMembers` reacts to `query` exactly as it does in the component. A
- * mock `emit` round-trips `update:modelValue` back into `selectedRef`, mirroring
- * how the parent's v-model updates the prop.
+ * `filteredMembers` reacts to `query` exactly as it does in the component.
+ * `selectedRef` is the v-model source, written directly by the composable.
  */
 function setup(members = DEFAULT_MEMBERS, selected = []) {
   const membersRef = ref([...members]);
   const { query, filteredMembers } = useGroupSearchMembers(membersRef);
 
   const selectedRef = ref([...selected]);
-  const emit = vi.fn((event, value) => {
-    if (event === "update:modelValue") selectedRef.value = value;
-  });
 
   const { selectedIds, toggle, toggleFiltered } = useGroupPreferencesSelection({
     query,
     filteredMembers,
     modelValue: selectedRef,
-    emit,
   });
 
-  return { membersRef, query, selectedRef, emit, selectedIds, toggle, toggleFiltered };
+  return { membersRef, query, selectedRef, selectedIds, toggle, toggleFiltered };
 }
 
 describe("useGroupPreferencesSelection", () => {
   describe("toggle", () => {
     it("adds a member that is not yet selected", () => {
-      const { selectedIds, toggle, emit } = setup(DEFAULT_MEMBERS, []);
+      const { selectedIds, selectedRef, toggle } = setup(DEFAULT_MEMBERS, []);
 
       toggle({ id: "bob", name: "Bob" });
 
       expect(selectedIds.value).toEqual(["bob"]);
-      expect(emit).toHaveBeenCalledWith("update:modelValue", ["bob"]);
+      expect(selectedRef.value).toEqual(["bob"]);
     });
 
     it("removes a member that is already selected", () => {
@@ -69,32 +64,32 @@ describe("useGroupPreferencesSelection", () => {
 
   describe("toggleFiltered", () => {
     it("does nothing when the query is empty", () => {
-      const { selectedIds, emit, toggleFiltered } = setup(DEFAULT_MEMBERS, ["alice"]);
+      const { selectedIds, selectedRef, toggleFiltered } = setup(DEFAULT_MEMBERS, ["alice"]);
 
       toggleFiltered();
 
       expect(selectedIds.value).toEqual(["alice"]);
-      expect(emit).not.toHaveBeenCalled();
+      expect(selectedRef.value).toEqual(["alice"]);
     });
 
     it("treats a whitespace-only query as empty", () => {
-      const { query, selectedIds, emit, toggleFiltered } = setup(DEFAULT_MEMBERS, ["alice"]);
+      const { query, selectedIds, selectedRef, toggleFiltered } = setup(DEFAULT_MEMBERS, ["alice"]);
 
       query.value = "   ";
       toggleFiltered();
 
       expect(selectedIds.value).toEqual(["alice"]);
-      expect(emit).not.toHaveBeenCalled();
+      expect(selectedRef.value).toEqual(["alice"]);
     });
 
     it("does nothing when no member matches the query", () => {
-      const { query, selectedIds, emit, toggleFiltered } = setup(DEFAULT_MEMBERS, ["alice"]);
+      const { query, selectedIds, selectedRef, toggleFiltered } = setup(DEFAULT_MEMBERS, ["alice"]);
 
       query.value = "zzz";
       toggleFiltered();
 
       expect(selectedIds.value).toEqual(["alice"]);
-      expect(emit).not.toHaveBeenCalled();
+      expect(selectedRef.value).toEqual(["alice"]);
     });
 
     it("toggles only the first member that matches the query", () => {

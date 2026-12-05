@@ -5,12 +5,14 @@
 
 <script setup>
 // --- Imports ------------
-import { computed, useId } from "vue";
+import { useId } from "vue";
+
+// --- Model --------------
+/** Whether the toggle is on. Bound with `v-model`. */
+const checked = defineModel({ type: Boolean, default: false });
 
 // --- Props --------------
-const props = defineProps({
-  /** Whether the toggle is on. Bound with `v-model`. */
-  modelValue: { type: Boolean, default: false },
+defineProps({
   /** Where the label sits relative to the switch. */
   labelPosition: {
     type: String,
@@ -28,7 +30,6 @@ const props = defineProps({
 });
 
 // --- Emits --------------
-const emit = defineEmits(["update:modelValue"]);
 
 // --- Routers ------------
 
@@ -57,12 +58,6 @@ const sizeClasses = {
 // --- Composables --------
 
 // --- Computed -----------
-// v-model: read the state from `modelValue` and write it back by emitting
-// `update:modelValue`, so the parent stays the single source of truth.
-const checked = computed({
-  get: () => props.modelValue,
-  set: (value) => emit("update:modelValue", value),
-});
 
 // --- Watchers -----------
 

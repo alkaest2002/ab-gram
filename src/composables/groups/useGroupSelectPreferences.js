@@ -1,13 +1,10 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
-import { computed } from "vue";
-
 /**
  * Selection state for a single preference category (likes or dislikes).
  *
- * Both interactions share the same v-model contract: the selected ids are read
- * from `modelValue` and written back through `emit("update:modelValue")`, so the
+ * The selected ids are read from and written to `modelValue` directly, so the
  * parent stays the single source of truth. Kept as a composable so the toggle
  * and keyboard-toggle rules are unit-testable without mounting a component.
  *
@@ -15,19 +12,15 @@ import { computed } from "vue";
  * @param {import('vue').Ref<string>} options.query - The search query text.
  * @param {import('vue').Ref<Array<{ id: string }>>} options.filteredMembers - Members shown by the current filter.
  * @param {import('vue').Ref<string[]>} options.modelValue - The selected member ids (v-model source).
- * @param {(event: "update:modelValue", value: string[]) => void} options.emit - The component's emit function.
  * @returns {{
- *   selectedIds: import('vue').WritableComputedRef<string[]>,
+ *   selectedIds: import('vue').Ref<string[]>,
  *   toggle: (member: { id: string }) => void,
  *   toggleFiltered: () => void,
  * }}
  */
-export function useGroupPreferencesSelection({ query, filteredMembers, modelValue, emit }) {
+export function useGroupPreferencesSelection({ query, filteredMembers, modelValue }) {
   // The selected member ids, read from and written to `modelValue`.
-  const selectedIds = computed({
-    get: () => modelValue.value ?? [],
-    set: (value) => emit("update:modelValue", value),
-  });
+  const selectedIds = modelValue;
 
   /** @param {{ id: string }} member */
   function toggle(member) {

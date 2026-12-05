@@ -5,23 +5,21 @@
 
 <script setup>
 // --- Imports ------------
-import { computed, useId } from "vue";
+import { useId } from "vue";
 
-// --- Props --------------
-const props = defineProps({
-  /**
-   * The selected ordering mode. Bound with `v-model`: read here, written
-   * back through `update:modelValue`.
-   */
-  modelValue: {
-    type: String,
-    default: "as-is",
-    validator: (value) => ["as-is", "alphabetical", "shuffle"].includes(value),
-  },
+// --- Model --------------
+/**
+ * The selected ordering mode. Bound with `v-model`.
+ */
+const selected = defineModel({
+  type: String,
+  default: "as-is",
+  validator: (value) => ["as-is", "alphabetical", "shuffle"].includes(value),
 });
 
+// --- Props --------------
+
 // --- Emits --------------
-const emit = defineEmits(["update:modelValue"]);
 
 // --- Routers ------------
 
@@ -41,12 +39,6 @@ const options = [
 // --- Composables --------
 
 // --- Computed -----------
-// v-model: read the selected mode from `modelValue` and write it back by
-// emitting `update:modelValue`, so the parent stays the single source of truth.
-const selected = computed({
-  get: () => props.modelValue,
-  set: (value) => emit("update:modelValue", value),
-});
 
 // --- Watchers -----------
 

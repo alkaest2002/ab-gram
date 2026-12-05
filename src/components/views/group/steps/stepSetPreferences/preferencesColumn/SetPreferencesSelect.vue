@@ -5,16 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import {
-  computed,
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  toRef,
-  useId,
-  useTemplateRef,
-  watch,
-} from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch } from "vue";
 
 import FilterIcon from "@/components/ui/icons/FilterIcon.vue";
 import WarningIcon from "@/components/ui/icons/WarningIcon.vue";
@@ -35,11 +26,6 @@ const props = defineProps({
     required: true,
     validator: (value) => ["likes", "dislikes"].includes(value),
   },
-  /**
-   * Member ids currently selected for this preference type. Bound with
-   * `v-model`: read here, written back through `update:modelValue`.
-   */
-  modelValue: { type: Array, default: () => [] },
   /** Members the user can pick from. The subject (`selfId`) is excluded. */
   members: { type: Array, default: () => [] },
   /**
@@ -55,8 +41,13 @@ const props = defineProps({
   opposingIds: { type: Array, default: () => [] },
 });
 
+// --- Model --------------
+/**
+ * Member ids currently selected for this preference type. Bound with `v-model`.
+ */
+const modelValue = defineModel({ type: Array, default: () => [] });
+
 // --- Emits --------------
-const emit = defineEmits(["update:modelValue"]);
 
 // --- Routers ------------
 
@@ -84,7 +75,7 @@ const selectableMembers = computed(() =>
 // order, not the order the boxes were ticked.
 const filterablePool = computed(() => {
   if (!showSelectedOnly.value) return selectableMembers.value;
-  const checked = new Set(props.modelValue);
+  const checked = new Set(modelValue.value);
   return selectableMembers.value.filter((member) => checked.has(member.id));
 });
 
@@ -92,14 +83,12 @@ const filterablePool = computed(() => {
 // Search state and the ranked result list, shared via the search composable.
 const { query, filteredMembers } = useGroupSearchMembers(filterablePool);
 
-// Selection state: v-model reads `modelValue` and writes back through
-// `update:modelValue`, so the parent stays the single source of truth.
-const modelValue = toRef(props, "modelValue");
+// Selection state reads and writes `modelValue` directly, so the parent stays
+// the single source of truth.
 const { selectedIds, toggle, toggleFiltered } = useGroupPreferencesSelection({
   query,
   filteredMembers,
   modelValue,
-  emit,
 });
 
 // Optimize: use a Set for faster lookups.

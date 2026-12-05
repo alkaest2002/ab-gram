@@ -11,6 +11,15 @@ import SetPreferencesCount from "./SetPreferencesCount.vue";
 import SetPreferencesNoPreferences from "./SetPreferencesNoPreferences.vue";
 import SetPreferencesSelect from "./SetPreferencesSelect.vue";
 
+// --- Model --------------
+/** Member ids currently selected. Bound with `v-model:selected-ids`. */
+const selectedIds = defineModel("selectedIds", { type: Array, default: () => [] });
+/**
+ * Whether the subject declared no preference of this type. Bound with
+ * `v-model:no-preferences`.
+ */
+const noPreferences = defineModel("noPreferences", { type: Boolean, default: false });
+
 // --- Props --------------
 const props = defineProps({
   /**
@@ -22,13 +31,6 @@ const props = defineProps({
     required: true,
     validator: (value) => ["likes", "dislikes"].includes(value),
   },
-  /** Member ids currently selected. Bound with `v-model:selected-ids`. */
-  selectedIds: { type: Array, default: () => [] },
-  /**
-   * Whether the subject declared no preference of this type. Bound with
-   * `v-model:no-preferences`.
-   */
-  noPreferences: { type: Boolean, default: false },
   /** Members the user can pick from. The subject (`selfId`) is excluded. */
   members: { type: Array, default: () => [] },
   /** Display name of the subject, used in the "not expressed" checkbox. */
@@ -40,7 +42,7 @@ const props = defineProps({
 });
 
 // --- Emits --------------
-const emit = defineEmits(["update:selectedIds", "update:noPreferences", "focus-other-column"]);
+const emit = defineEmits(["focus-other-column"]);
 
 // --- Routers ------------
 
@@ -64,18 +66,18 @@ const noneCheckboxLabel = computed(() =>
 // the flag clears the list. The parent stays the store; this only pairs the
 // two writes.
 const selectedMemberIds = computed({
-  get: () => props.selectedIds,
+  get: () => selectedIds.value,
   set: (value) => {
-    emit("update:selectedIds", value);
-    if (value.length > 0 && props.noPreferences) emit("update:noPreferences", false);
+    selectedIds.value = value;
+    if (value.length > 0 && noPreferences.value) noPreferences.value = false;
   },
 });
 
 const declaredNone = computed({
-  get: () => props.noPreferences,
+  get: () => noPreferences.value,
   set: (value) => {
-    emit("update:noPreferences", value);
-    if (value && props.selectedIds.length > 0) emit("update:selectedIds", []);
+    noPreferences.value = value;
+    if (value && selectedIds.value.length > 0) selectedIds.value = [];
   },
 });
 
