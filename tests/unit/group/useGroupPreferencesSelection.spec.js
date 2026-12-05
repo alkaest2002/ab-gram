@@ -35,6 +35,22 @@ function setup(members = DEFAULT_MEMBERS, selected = []) {
 
 describe("useGroupPreferencesSelection", () => {
   describe("toggle", () => {
+    it("replaces the model array without mutating the parent-owned value", () => {
+      const { selectedRef, toggle } = setup(DEFAULT_MEMBERS, ["alice"]);
+      const original = selectedRef.value;
+
+      toggle({ id: "bob" });
+
+      const withBob = selectedRef.value;
+      expect(withBob).not.toBe(original);
+      expect(original).toEqual(["alice"]);
+
+      toggle({ id: "alice" });
+
+      expect(selectedRef.value).not.toBe(withBob);
+      expect(withBob).toEqual(["alice", "bob"]);
+      expect(selectedRef.value).toEqual(["bob"]);
+    });
     it("adds a member that is not yet selected", () => {
       const { selectedIds, selectedRef, toggle } = setup(DEFAULT_MEMBERS, []);
 
