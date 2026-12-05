@@ -15,6 +15,8 @@ const props = defineProps({
   members: { type: Array, required: true },
   /** Optional member ID to open from the report. Unknown IDs leave the selection unchanged. */
   targetMemberId: { type: String, default: null },
+  /** The member at `currentIndex`, resolved by the parent. */
+  currentMember: { type: Object, default: null },
 });
 
 // --- Model --------------
@@ -29,13 +31,12 @@ const nextButton = useTemplateRef("nextButton");
 defineExpose({ previousButton, nextButton });
 
 // --- Computed -----------
-const currentMember = computed(() => props.members[currentIndex.value]);
 // Back only requires the previous member to be complete; forward requires the current one.
 const canGoPrevious = computed(
   () => currentIndex.value > 0 && isMemberComplete(props.members[currentIndex.value - 1]),
 );
 const canGoNext = computed(
-  () => currentIndex.value < props.members.length - 1 && isMemberComplete(currentMember.value),
+  () => currentIndex.value < props.members.length - 1 && isMemberComplete(props.currentMember),
 );
 
 // --- Watchers -----------

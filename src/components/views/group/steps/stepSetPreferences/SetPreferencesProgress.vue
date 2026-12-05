@@ -15,6 +15,8 @@ const props = defineProps({
   members: { type: Array, required: true },
   /** Zero-based index of the member currently being edited. */
   currentIndex: { type: Number, required: true },
+  /** The member being edited, resolved by the parent. */
+  currentMember: { type: Object, default: null },
 });
 
 // --- Emits --------------
@@ -35,8 +37,7 @@ const completedMembersCount = computed(() => props.members.filter(isMemberComple
 const remainingMembersCount = computed(() => totalCount.value - completedMembersCount.value);
 
 const progressLabel = computed(() => {
-  const current = props.members[props.currentIndex];
-  const editing = current?.name ? `, in modifica ${current.name}` : "";
+  const editing = props.currentMember?.name ? `, in modifica ${props.currentMember.name}` : "";
   return `Completati ${completedMembersCount.value} di ${totalCount.value}, ${remainingMembersCount.value} da compilare${editing}`;
 });
 

@@ -129,6 +129,7 @@ function handleWindowKeydown(event) {
         v-model:current-index="currentIndex"
         :members="members"
         :target-member-id="props.targetMemberId"
+        :current-member="currentMember"
         class="mb-9"
         @member-navigated="focusLikesSearch"
       />
@@ -165,11 +166,17 @@ function handleWindowKeydown(event) {
         v-model:current-index="currentIndex"
         :members="members"
         class="mt-9"
+        :current-member="currentMember"
         @member-navigated="focusLikesSearch"
       />
 
       <!-- Progress: one dot per member. Ink is complete, gray is empty, the ring is current. -->
-      <SetPreferencesProgress :members="members" :current-index="currentIndex" class="mt-6" />
+      <SetPreferencesProgress
+        :members="members"
+        :current-index="currentIndex"
+        :current-member="currentMember"
+        class="mt-6"
+      />
     </div>
   </section>
 
