@@ -16,7 +16,12 @@ const props = defineProps({
   /** The members. */
   members: {
     type: Array,
-    default: () => [],
+    required: true,
+  },
+  /** Total number of members. */
+  membersCount: {
+    type: Number,
+    required: true,
   },
   /** Blank and duplicate name counts from the shared member helpers. */
   nameIssues: {
@@ -42,9 +47,6 @@ const namesLabelId = useId();
 // --- Composables --------
 
 // --- Computed -----------
-/** Total number of members. */
-const membersCount = computed(() => props.members.length);
-
 /** First id from the shared sequence not yet used by any member, or null once every index is used. */
 const nextMemberId = computed(() => {
   const usedIds = new Set(props.members.map((member) => member.id));
@@ -131,25 +133,27 @@ function addMember() {
 
 <template>
   <div class="space-y-6">
-    <div v-if="members.length > 0">
-      <p :id="namesLabelId" class="eyebrow">Elenco dei nomi</p>
-      <p class="mt-1 text-sm text-muted">
-        {{
-          editingId !== null
-            ? "Premi Invio per confermare, Esc per annullare."
-            : "Clicca su un nominativo per modificarlo."
-        }}
-      </p>
-    </div>
+    <p :id="namesLabelId" class="eyebrow">Elenco dei nomi</p>
+    <p class="mt-1 text-sm text-muted">
+      {{
+        editingId !== null
+          ? "Premi Invio per confermare, Esc per annullare."
+          : "Clicca su un nominativo per modificarlo."
+      }}
+    </p>
 
     <LoadMembersListEditorStats :members-count="membersCount" :name-issues="nameIssues" />
 
     <div class="rounded-lg border border-line">
-      <ol class="list-none divide-y divide-line" :aria-labelledby="namesLabelId">
+      <ol
+        v-if="membersCount > 0"
+        class="list-none divide-y divide-line"
+        :aria-labelledby="namesLabelId"
+      >
         <li
           v-for="(member, index) in members"
           :key="member.id"
-          class="flex items-center gap-3 px-3 transition-colors"
+          class="flex items-center gap-3 px-3 transition-colors last:border-t-0"
         >
           <span class="w-6 shrink-0 text-right font-mono text-xs text-muted" aria-hidden="true">
             {{ member.id }}
@@ -200,7 +204,8 @@ function addMember() {
       <button
         v-if="hasAvailableIndices"
         type="button"
-        class="flex w-full items-center justify-center rounded-b-lg border-t border-line px-3 py-2 text-muted transition-colors bg-ink/5 disabled:cursor-not-allowed disabled:opacity-40"
+        class="flex w-full items-center justify-center rounded-b-lg px-3 py-2 text-muted transition-colors bg-ink/5 disabled:cursor-not-allowed disabled:opacity-40"
+        :class="[membersCount > 0 ? 'rounded-b-lg border-t border-line' : 'rounded-lg']"
         :disabled="!canAddMember"
         aria-label="Aggiungi membro"
         @click="addMember"

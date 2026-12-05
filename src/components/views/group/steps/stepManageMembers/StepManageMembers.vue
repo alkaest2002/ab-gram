@@ -67,6 +67,7 @@ const canGoNext = computed(
 
     <LoadMembersListEditor
       :members="members"
+      :members-count="membersCount"
       :name-issues="nameIssues"
       @group-update-member="groupStore.updateMember"
       @group-add-member="groupStore.addMember"
