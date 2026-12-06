@@ -7,9 +7,9 @@
 // --- Imports ------------
 import { computed } from "vue";
 
-import TypeDistributionMetric from "./TypeDistributionMetric.vue";
-import TypeProgressMetric from "./TypeProgressMetric.vue";
-import TypeValueMetric from "./TypeValueMetric.vue";
+import GroupStatsTypeDistribution from "./GroupStatsTypeDistribution.vue";
+import GroupStatsTypeProgress from "./GroupStatsTypeProgress.vue";
+import GroupStatsTypeValue from "./GroupStatsTypeValue.vue";
 
 // --- Constants ----------
 
@@ -64,9 +64,9 @@ const metrics = computed(() => {
 <template>
   <div class="sna-stats pt-1">
     <table class="w-full text-left">
-      <TypeValueMetric :metrics="metrics" :type-of-sna="typeOfSna" />
-      <TypeDistributionMetric :metrics="metrics" />
-      <TypeProgressMetric
+      <GroupStatsTypeValue :metrics="metrics" :type-of-sna="typeOfSna" />
+      <GroupStatsTypeDistribution :metrics="metrics" />
+      <GroupStatsTypeProgress
         :metrics="metrics"
         :moreno-metrics="morenoMetrics"
         :type-of-sna="typeOfSna"

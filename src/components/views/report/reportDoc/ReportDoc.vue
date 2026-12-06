@@ -10,7 +10,7 @@ import { computed, provide, ref } from "vue";
 import PageCover from "./pages/PageCover/PageCover.vue";
 import PageListOfMembers from "./pages/PageListOfMembers/PageListOfMembers.vue";
 import PageListOfPreferences from "./pages/PageListOfPreferences/PageListOfPreferences.vue";
-import PageSnaGroupMetrics from "./pages/PageSnaGroupMetrics/PageSnaGroupMetrics.vue";
+import PageGroupMetrics from "./pages/PageGroupMetrics/PageGroupMetrics.vue";
 import PageSnaStructures from "./pages/PageSnaStructures/PageSnaStructures.vue";
 import PageEdgeTypes from "./pages/PageEdgeTypes/PageEdgeTypes.vue";
 import PageMemberMetrics from "./pages/PageMemberMetrics/PageMemberMetrics.vue";
@@ -85,7 +85,7 @@ const members = computed(() => props.reportData?.membersData?.members ?? []);
     <PageCover />
     <PageListOfMembers :members-data="reportData.membersData" />
     <PageListOfPreferences :members-data="reportData.membersData" />
-    <PageSnaGroupMetrics
+    <PageGroupMetrics
       type-of-sna="likes"
       :members="members"
       :sna-plot="reportData.analysisData?.snaLikesPlots?.[0] ?? null"
@@ -94,7 +94,7 @@ const members = computed(() => props.reportData?.membersData?.members ?? []);
       :node-info="reportData.analysisData?.snaLikesNodeInfo ?? []"
       @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
     />
-    <PageSnaGroupMetrics
+    <PageGroupMetrics
       v-if="!reportData.membersData.allMembersHaveNoDislikes"
       type-of-sna="dislikes"
       :members="members"

@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import SnaGroupTabularRow from "./SnaGroupTabularRow.vue";
+import GroupStatsRow from "./GroupStatsRow.vue";
 
 // --- Constants ----------
 const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };
@@ -46,7 +46,7 @@ defineProps({
 </script>
 <template>
   <tbody>
-    <SnaGroupTabularRow v-for="(label, degree) in directions" :key="degree" :label="label">
+    <GroupStatsRow v-for="(label, degree) in directions" :key="degree" :label="label">
       <table class="boxplot">
         <thead>
           <tr>
@@ -67,7 +67,7 @@ defineProps({
           </tr>
         </tbody>
       </table>
-    </SnaGroupTabularRow>
+    </GroupStatsRow>
   </tbody>
 </template>
 

@@ -6,7 +6,7 @@
 <script setup>
 // --- Imports ------------
 import BasePage from "../BasePage.vue";
-import MemberEgoPlot from "./MemberEgoPlot.vue";
+import MemberPlot from "./MemberPlot.vue";
 import MemberStats from "./MemberStats.vue";
 
 // --- Constants ----------
@@ -72,7 +72,7 @@ const props = defineProps({
     <template #default>
       <div v-if="egoPlot?.svg" class="member-layout">
         <!-- TOP: the ego graph. -->
-        <MemberEgoPlot :svg="egoPlot.svg" />
+        <MemberPlot :svg="egoPlot.svg" />
 
         <!-- BOTTOM: the member's metrics, shares and status. -->
         <MemberStats

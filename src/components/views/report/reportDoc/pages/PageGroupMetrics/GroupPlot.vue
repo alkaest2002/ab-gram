@@ -29,7 +29,7 @@ const SNA_PLOT_CONFIG = {
 
 // --- Props --------------
 const props = defineProps({
-  // Initial SVG markup for the network plot. SnaGroupPlot owns a local copy so the
+  // Initial SVG markup for the network plot. GroupPlot owns a local copy so the
   // worker can swap it in place after a regeneration without writing straight
   // back to the report store.
   initialSvg: { type: String, default: "" },
