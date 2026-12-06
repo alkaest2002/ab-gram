@@ -15,7 +15,7 @@ import StepHeader from "@/components/views/group/common/StepHeader.vue";
 import StepNavigation from "@/components/views/group/common/StepNavigation.vue";
 import BaseTextFileReader from "@/components/ui/BaseTextFileReader.vue";
 import FileReaderResult from "@/components/views/group/common/FileReaderResult.vue";
-import OrderNames from "./OrderNames.vue";
+import SortMembers from "./SortMembers.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
@@ -104,7 +104,7 @@ function onFileReadError({ message }) {
 
     <div class="h-px w-full bg-line" aria-hidden="true"></div>
 
-    <OrderNames v-model="orderMode" />
+    <SortMembers v-model="orderMode" />
 
     <div class="h-px w-full bg-line" aria-hidden="true"></div>
 

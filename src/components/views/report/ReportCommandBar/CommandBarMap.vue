@@ -6,7 +6,7 @@
 <script setup>
 // --- Imports ------------
 import { nextTick, ref, useTemplateRef } from "vue";
-import MapTOC from "./MapTOC.vue";
+import MapTableOfContents from "./MapTableOfContents.vue";
 import MapMembers from "./MapMembers.vue";
 
 // --- Constants ----------
@@ -68,7 +68,7 @@ async function switchView(toMembers) {
       @back="switchView(false)"
       @select="emit('select')"
     />
-    <MapTOC
+    <MapTableOfContents
       v-else
       :members-data="membersData"
       @show-members="switchView(true)"
