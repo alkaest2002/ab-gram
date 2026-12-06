@@ -10,7 +10,7 @@ import { computed, ref } from "vue";
 import { useGroupStore } from "@/stores/group";
 
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
-import StepsNavigation from "@/components/views/group/common/stepsNavigation.vue";
+import StepsNavigation from "@/components/views/group/common/StepsNavigation.vue";
 import BaseTextFileReader from "@/components/ui/BaseTextFileReader.vue";
 import FileReaderResult from "@/components/views/group/common/FileReaderResult.vue";
 

@@ -15,7 +15,7 @@ import { useGroupStore } from "@/stores/group";
 import { useAppStore } from "@/stores/app";
 
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
-import StepsNavigation from "@/components/views/group/common/stepsNavigation.vue";
+import StepsNavigation from "@/components/views/group/common/StepsNavigation.vue";
 import SummarizeDataMemberCard from "./SummarizeDataMemberCard.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";

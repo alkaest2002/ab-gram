@@ -20,7 +20,7 @@ import { storeToRefs } from "pinia";
 import { useGroupStore } from "@/stores/group";
 
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
-import StepsNavigation from "@/components/views/group/common/stepsNavigation.vue";
+import StepsNavigation from "@/components/views/group/common/StepsNavigation.vue";
 import SetPreferencesCarousel from "./SetPreferencesCarousel.vue";
 import SetPreferencesColumn from "./preferencesColumn/SetPreferencesColumn.vue";
 import SetPreferencesProgress from "./SetPreferencesProgress.vue";
