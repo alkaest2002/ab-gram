@@ -36,12 +36,12 @@ const props = defineProps({
 
 // --- Model --------------
 /** Member ids currently selected. Bound with `v-model:selected-ids`. */
-const selectedIds = defineModel("selectedIds", { type: Array, default: () => [] });
+const modelSelectedIds = defineModel("selectedIds", { type: Array, default: () => [] });
 /**
  * Whether the subject declared no preference of this type. Bound with
  * `v-model:no-preferences`.
  */
-const noPreferences = defineModel("noPreferences", { type: Boolean, default: false });
+const modelNoPreferences = defineModel("noPreferences", { type: Boolean, default: false });
 
 // --- Emits --------------
 const emit = defineEmits(["focus-other-column"]);
@@ -73,18 +73,18 @@ const noneCheckboxLabel = computed(() =>
 // the flag clears the list. The parent stays the store; this only pairs the
 // two writes.
 const selectedMemberIds = computed({
-  get: () => selectedIds.value,
+  get: () => modelSelectedIds.value,
   set: (value) => {
-    selectedIds.value = value;
-    if (value.length > 0 && noPreferences.value) noPreferences.value = false;
+    modelSelectedIds.value = value;
+    if (value.length > 0 && modelNoPreferences.value) modelNoPreferences.value = false;
   },
 });
 
 const declaredNone = computed({
-  get: () => noPreferences.value,
+  get: () => modelNoPreferences.value,
   set: (value) => {
-    noPreferences.value = value;
-    if (value && selectedIds.value.length > 0) selectedIds.value = [];
+    modelNoPreferences.value = value;
+    if (value && modelSelectedIds.value.length > 0) modelSelectedIds.value = [];
   },
 });
 
@@ -147,8 +147,8 @@ defineExpose({ focus });
     <SetPreferencesCount
       :label="label"
       :preference-type="preferenceType"
-      :count="selectedIds.length"
-      :none="noPreferences"
+      :count="modelSelectedIds.length"
+      :none="modelNoPreferences"
     />
 
     <SetPreferencesNoPreferences

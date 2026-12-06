@@ -22,7 +22,7 @@ const props = defineProps({
 });
 
 // --- Model --------------
-const currentIndex = defineModel("currentIndex", { type: Number, required: true });
+const modelCurrentIndex = defineModel("currentIndex", { type: Number, required: true });
 
 // --- Emits --------------
 const emit = defineEmits(["member-navigated"]);
@@ -46,10 +46,10 @@ const nextButton = useTemplateRef("nextButton");
 // --- Computed -----------
 // Back only requires the previous member to be complete; forward requires the current one.
 const canGoPrevious = computed(
-  () => currentIndex.value > 0 && isMemberComplete(props.members[currentIndex.value - 1]),
+  () => modelCurrentIndex.value > 0 && isMemberComplete(props.members[modelCurrentIndex.value - 1]),
 );
 const canGoNext = computed(
-  () => currentIndex.value < props.members.length - 1 && isMemberComplete(props.currentMember),
+  () => modelCurrentIndex.value < props.members.length - 1 && isMemberComplete(props.currentMember),
 );
 
 // --- Watchers -----------
@@ -58,7 +58,7 @@ watch(
   () => props.targetMemberId,
   (memberId) => {
     const index = props.members.findIndex((member) => member.id === memberId);
-    if (index !== -1) currentIndex.value = index;
+    if (index !== -1) modelCurrentIndex.value = index;
   },
   { immediate: true },
 );
@@ -67,7 +67,7 @@ watch(
 
 // --- Methods ------------
 function move(offset) {
-  currentIndex.value += offset;
+  modelCurrentIndex.value += offset;
   emit("member-navigated");
 }
 
@@ -90,7 +90,7 @@ defineExpose({ previousButton, nextButton });
 
     <div class="min-w-0 flex-1 text-center">
       <p class="eyebrow">
-        Membro {{ currentMember?.id }} ({{ currentIndex + 1 }} di {{ members.length }})
+        Membro {{ currentMember?.id }} ({{ modelCurrentIndex + 1 }} di {{ members.length }})
       </p>
       <p class="mt-1 truncate font-display text-lg font-bold text-ink">
         {{ currentMember?.name }}

@@ -44,7 +44,7 @@ defineProps({
 
 // --- Model --------------
 /** Whether the toggle is on. Bound with `v-model`. */
-const checked = defineModel({ type: Boolean, default: false });
+const modelChecked = defineModel({ type: Boolean, default: false });
 
 // --- Emits --------------
 
@@ -84,7 +84,7 @@ const inputName = useId();
     ]"
   >
     <input
-      v-model="checked"
+      v-model="modelChecked"
       type="checkbox"
       :name="inputName"
       class="peer sr-only"

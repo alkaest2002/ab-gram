@@ -21,7 +21,7 @@ defineProps({
 
 // --- Model --------------
 /** Whether the member has declared no preference. Bound with `v-model`. */
-const checked = defineModel({ type: Boolean, default: false });
+const modelChecked = defineModel({ type: Boolean, default: false });
 
 // --- Emits --------------
 
@@ -62,7 +62,7 @@ function isFocused() {
 }
 
 function toggleChecked() {
-  checked.value = !checked.value;
+  modelChecked.value = !modelChecked.value;
 }
 
 function onCardKeydown(event) {
@@ -95,7 +95,7 @@ defineExpose({ focus, isFocused });
         :name="inputName"
         class="mt-0.5 size-4 shrink-0 outline-none"
         :class="tone === 'likes' ? 'accent-accent' : 'accent-reject'"
-        v-model="checked"
+        v-model="modelChecked"
       />
       <span class="text-sm text-ink">
         <slot name="checkboxLabel" />

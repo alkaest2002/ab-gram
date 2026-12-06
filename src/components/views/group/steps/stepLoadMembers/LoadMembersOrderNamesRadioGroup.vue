@@ -20,7 +20,7 @@ const options = [
 /**
  * The selected ordering mode. Bound with `v-model`.
  */
-const selected = defineModel({
+const modelSelected = defineModel({
   type: String,
   default: "as-is",
   validator: (value) => ["as-is", "alphabetical", "shuffle"].includes(value),
@@ -66,7 +66,7 @@ const groupName = useId();
           :name="groupName"
           :value="option.value"
           class="mt-0.5 size-4 shrink-0 accent-accent"
-          v-model="selected"
+          v-model="modelSelected"
         />
         <span class="text-sm text-muted">{{ option.label }}</span>
       </label>
