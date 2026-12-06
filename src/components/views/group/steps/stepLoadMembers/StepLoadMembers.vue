@@ -12,10 +12,10 @@ import { storeToRefs } from "pinia";
 import { useGroupStore } from "@/stores/group";
 
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
-import StepsNavigation from "@/components/views/group/common/StepsNavigation.vue";
+import StepNavigation from "@/components/views/group/common/StepNavigation.vue";
 import BaseTextFileReader from "@/components/ui/BaseTextFileReader.vue";
 import FileReaderResult from "@/components/views/group/common/FileReaderResult.vue";
-import LoadMembersOrderNamesRadioGroup from "./LoadMembersOrderNamesRadioGroup.vue";
+import OrderNames from "./OrderNames.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
@@ -104,7 +104,7 @@ function onFileReadError({ message }) {
 
     <div class="h-px w-full bg-line" aria-hidden="true"></div>
 
-    <LoadMembersOrderNamesRadioGroup v-model="orderMode" />
+    <OrderNames v-model="orderMode" />
 
     <div class="h-px w-full bg-line" aria-hidden="true"></div>
 
@@ -125,7 +125,7 @@ function onFileReadError({ message }) {
     </FileReaderResult>
   </section>
 
-  <StepsNavigation
+  <StepNavigation
     :enable-previous="true"
     :enable-next="hasLoaded"
     :enable-restart="hasLoaded"

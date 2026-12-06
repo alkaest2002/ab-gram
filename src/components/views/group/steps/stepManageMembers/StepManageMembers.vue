@@ -12,13 +12,13 @@ import { storeToRefs } from "pinia";
 import { useGroupStore } from "@/stores/group";
 
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
-import StepsNavigation from "@/components/views/group/common/StepsNavigation.vue";
+import StepNavigation from "@/components/views/group/common/StepNavigation.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
 import { getMembersNameIssues } from "@/utils/group/memberHelpers";
 
-import LoadMembersListEditor from "./LoadMembersListEditor.vue";
+import ListEditor from "./ListEditor.vue";
 
 // --- Constants ----------
 
@@ -77,7 +77,7 @@ const canGoNext = computed(
 
     <div class="h-px w-full bg-line" aria-hidden="true"></div>
 
-    <LoadMembersListEditor
+    <ListEditor
       :members="members"
       :members-count="membersCount"
       :name-issues="nameIssues"
@@ -87,7 +87,7 @@ const canGoNext = computed(
     />
   </section>
 
-  <StepsNavigation
+  <StepNavigation
     :enable-previous="true"
     :enable-next="canGoNext"
     :enable-restart="canGoNext"

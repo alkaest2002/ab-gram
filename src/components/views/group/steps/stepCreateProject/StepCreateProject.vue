@@ -8,8 +8,8 @@
 import { useGroupStore } from "@/stores/group";
 
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
-import CreateProjectLoadMembers from "./CreateProjectLoadMembers.vue";
-import CreateProjectImportProject from "./CreateProjectImportProject.vue";
+import LoadMembers from "./LoadMembers.vue";
+import ImportProject from "./ImportProject.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
@@ -74,11 +74,11 @@ function startFromScratch(step) {
 
       <div class="h-px w-full bg-line" aria-hidden="true"></div>
 
-      <CreateProjectLoadMembers @group-start-load-members="startFromScratch('loadMembers')" />
+      <LoadMembers @group-start-load-members="startFromScratch('loadMembers')" />
 
       <div class="h-px w-full bg-line" aria-hidden="true"></div>
 
-      <CreateProjectImportProject
+      <ImportProject
         @group-start-import-project="startFromScratch('importProject')"
         @group-start-demo="goToStep('manageMembers')"
       />

@@ -9,7 +9,7 @@ import { computed, nextTick, ref, useId, watch } from "vue";
 
 import { MEMBERS_INDICES } from "@/utils/group/validationHelpers";
 
-import LoadMembersListEditorStats from "./LoadMembersListEditorStats.vue";
+import ListEditorStats from "./ListEditorStats.vue";
 
 // --- Constants ----------
 
@@ -154,7 +154,7 @@ function addMember() {
       }}
     </p>
 
-    <LoadMembersListEditorStats :members-count="membersCount" :name-issues="nameIssues" />
+    <ListEditorStats :members-count="membersCount" :name-issues="nameIssues" />
 
     <div class="rounded-lg border border-line">
       <ol v-if="membersCount > 0" class="list-none" :aria-labelledby="namesLabelId">

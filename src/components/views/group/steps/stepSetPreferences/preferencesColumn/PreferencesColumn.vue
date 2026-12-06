@@ -7,9 +7,9 @@
 // --- Imports ------------
 import { computed, useTemplateRef } from "vue";
 
-import SetPreferencesCount from "./SetPreferencesCount.vue";
-import SetPreferencesNoPreferences from "./SetPreferencesNoPreferences.vue";
-import SetPreferencesSelect from "./SetPreferencesSelect.vue";
+import PreferencesCount from "./PreferencesCount.vue";
+import SelectNoPreferences from "./SelectNoPreferences.vue";
+import SelectPreferences from "./SelectPreferences.vue";
 
 // --- Constants ----------
 
@@ -144,26 +144,22 @@ defineExpose({ focus });
     @keydown.left="handleHorizontalArrow"
     @keydown.right="handleHorizontalArrow"
   >
-    <SetPreferencesCount
+    <PreferencesCount
       :label="label"
       :preference-type="preferenceType"
       :count="modelSelectedIds.length"
       :none="modelNoPreferences"
     />
 
-    <SetPreferencesNoPreferences
-      ref="noPreferencesCard"
-      v-model="declaredNone"
-      :tone="preferenceType"
-    >
+    <SelectNoPreferences ref="noPreferencesCard" v-model="declaredNone" :tone="preferenceType">
       <template #description>Spunta questa casella di controllo se:</template>
       <template #checkboxLabel>
         <span class="font-semibold text-muted">{{ memberName }}</span>
         {{ noneCheckboxLabel }}
       </template>
-    </SetPreferencesNoPreferences>
+    </SelectNoPreferences>
 
-    <SetPreferencesSelect
+    <SelectPreferences
       ref="searchInput"
       :label="label"
       :preference-type="preferenceType"

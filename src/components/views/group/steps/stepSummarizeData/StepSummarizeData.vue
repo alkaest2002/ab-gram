@@ -15,8 +15,8 @@ import { useGroupStore } from "@/stores/group";
 import { useAppStore } from "@/stores/app";
 
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
-import StepsNavigation from "@/components/views/group/common/StepsNavigation.vue";
-import SummarizeDataMemberCard from "./SummarizeDataMemberCard.vue";
+import StepNavigation from "@/components/views/group/common/StepNavigation.vue";
+import MemberCard from "./MemberCard.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 import { useGroupValidateData } from "@/composables/groups/useGroupValidateData";
@@ -101,7 +101,7 @@ function goNext() {
         <p class="eyebrow">LISTA DEI MEMBRI</p>
       </div>
       <div class="grid gap-x-8 gap-y-5 md:grid-cols-2">
-        <SummarizeDataMemberCard
+        <MemberCard
           v-for="member in summary"
           :key="member.id"
           :member="member"
@@ -111,7 +111,7 @@ function goNext() {
     </section>
   </section>
 
-  <StepsNavigation
+  <StepNavigation
     :show-previous="true"
     :show-next="true"
     :show-restart="true"

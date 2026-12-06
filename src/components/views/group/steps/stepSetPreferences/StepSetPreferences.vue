@@ -20,10 +20,10 @@ import { storeToRefs } from "pinia";
 import { useGroupStore } from "@/stores/group";
 
 import StepHeader from "@/components/views/group/common/StepHeader.vue";
-import StepsNavigation from "@/components/views/group/common/StepsNavigation.vue";
-import SetPreferencesCarousel from "./SetPreferencesCarousel.vue";
-import SetPreferencesColumn from "./preferencesColumn/SetPreferencesColumn.vue";
-import SetPreferencesProgress from "./SetPreferencesProgress.vue";
+import StepNavigation from "@/components/views/group/common/StepNavigation.vue";
+import MembersCarousel from "./MembersCarousel.vue";
+import PreferencesColumn from "./preferencesColumn/PreferencesColumn.vue";
+import PreferencesProgress from "./PreferencesProgress.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
@@ -137,7 +137,7 @@ function handleWindowKeydown(event) {
         <p class="eyebrow">CAROSELLO</p>
       </div>
 
-      <SetPreferencesCarousel
+      <MembersCarousel
         ref="carousel"
         v-model:current-index="currentIndex"
         :members="members"
@@ -149,7 +149,7 @@ function handleWindowKeydown(event) {
 
       <!-- Each column pairs the count, the "not expressed" card, and the search. -->
       <div class="grid gap-6 md:grid-cols-2">
-        <SetPreferencesColumn
+        <PreferencesColumn
           ref="likes"
           preference-type="likes"
           v-model:selected-ids="currentLikes"
@@ -160,7 +160,7 @@ function handleWindowKeydown(event) {
           :opposing-ids="currentDislikes"
           @focus-other-column="dislikesColumnRef?.focus($event)"
         />
-        <SetPreferencesColumn
+        <PreferencesColumn
           ref="dislikes"
           preference-type="dislikes"
           v-model:selected-ids="currentDislikes"
@@ -174,7 +174,7 @@ function handleWindowKeydown(event) {
       </div>
 
       <!-- Hidden only at the minimum group size; larger rosters repeat the controls. -->
-      <SetPreferencesCarousel
+      <MembersCarousel
         v-show="membersCount > 10"
         v-model:current-index="currentIndex"
         :members="members"
@@ -184,7 +184,7 @@ function handleWindowKeydown(event) {
       />
 
       <!-- Progress: one dot per member. Ink is complete, gray is empty, the ring is current. -->
-      <SetPreferencesProgress
+      <PreferencesProgress
         :members="members"
         :current-index="currentIndex"
         :current-member="currentMember"
@@ -193,7 +193,7 @@ function handleWindowKeydown(event) {
     </div>
   </section>
 
-  <StepsNavigation
+  <StepNavigation
     :enable-previous="true"
     :enable-next="canGoNext"
     :enable-restart="true"
