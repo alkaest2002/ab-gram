@@ -6,8 +6,8 @@
 <script setup>
 // --- Imports ------------
 import { nextTick, ref, useTemplateRef } from "vue";
-import MapTableOfContents from "./MapTableOfContents.vue";
-import MapMembers from "./MapMembers.vue";
+import MapPanelSections from "./MapPanelSections.vue";
+import MapPanelMembers from "./MapPanelMembers.vue";
 
 // --- Constants ----------
 
@@ -62,13 +62,13 @@ async function switchView(toMembers) {
     :class="showingMembers ? 'w-48' : 'w-38'"
     class="absolute bottom-full left-1/2 mb-2 max-h-[calc(100dvh-5.25rem)] -translate-x-1/2 overflow-y-auto rounded-2xl bg-(--command-surface) p-1.5 font-medium shadow-lg print:hidden"
   >
-    <MapMembers
+    <MapPanelMembers
       v-if="showingMembers"
       :members="membersData.members"
       @back="switchView(false)"
       @select="emit('select')"
     />
-    <MapTableOfContents
+    <MapPanelSections
       v-else
       :members-data="membersData"
       @show-members="switchView(true)"
