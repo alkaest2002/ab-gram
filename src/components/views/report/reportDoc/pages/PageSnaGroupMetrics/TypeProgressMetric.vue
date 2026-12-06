@@ -8,7 +8,7 @@
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { readMetricIndex } from "@/analysis/common/statsHelpers";
 import { computed } from "vue";
-import SnaTabularRow from "./SnaTabularRow.vue";
+import SnaGroupTabularRow from "./SnaGroupTabularRow.vue";
 
 // --- Constants ----------
 
@@ -70,7 +70,7 @@ const rows = computed(() => {
 </script>
 <template>
   <tbody>
-    <SnaTabularRow v-for="{ label, percent } in rows" :key="label" :label="label">
+    <SnaGroupTabularRow v-for="{ label, percent } in rows" :key="label" :label="label">
       <div class="font-display text-report-figure font-bold text-ink whitespace-nowrap">
         {{ percent.toFixed(1).replace(".", ",") }}%
       </div>
@@ -83,6 +83,6 @@ const rows = computed(() => {
           }"
         ></div>
       </div>
-    </SnaTabularRow>
+    </SnaGroupTabularRow>
   </tbody>
 </template>

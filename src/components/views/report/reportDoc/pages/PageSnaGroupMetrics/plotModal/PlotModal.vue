@@ -26,7 +26,7 @@ const props = defineProps({
   snaPlotRegenerationError: { type: String, default: "" },
   // Per-node metadata for the emphasis controls.
   snaPlotNodeInfo: { type: Array, default: () => [] },
-  // Current SVG configuration snapshot, owned by SnaPlot.
+  // Current SVG configuration snapshot, owned by SnaGroupPlot.
   snaPlotConfig: {
     type: Object,
     default: () => ({

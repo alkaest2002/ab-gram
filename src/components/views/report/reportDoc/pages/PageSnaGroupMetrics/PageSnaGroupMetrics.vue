@@ -7,8 +7,8 @@
 // --- Imports ------------
 import { palette } from "@/utils/palette.js";
 import BasePage from "../BasePage.vue";
-import SnaPlot from "./SnaPlot.vue";
-import SnaTabular from "./SnaTabular.vue";
+import SnaGroupPlot from "./SnaGroupPlot.vue";
+import SnaGroupTabular from "./SnaGroupTabular.vue";
 
 // --- Constants ----------
 // Per-type page details. The plot carries its own accent; the fallback
@@ -87,7 +87,7 @@ const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
 
     <template #default>
       <div class="sna-layout">
-        <SnaPlot
+        <SnaGroupPlot
           :initial-svg="snaPlot.svg ?? ''"
           :accent-color="accentColor"
           :type-of-sna="typeOfSna"
@@ -95,7 +95,7 @@ const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
           :node-info="nodeInfo"
           @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
         />
-        <SnaTabular
+        <SnaGroupTabular
           :sna-metrics="snaMetrics"
           :moreno-metrics="morenoMetrics"
           :type-of-sna="typeOfSna"
