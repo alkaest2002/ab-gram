@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import SnaRowMetrics from "./SnaRowMetrics.vue";
+import SnaTabularRow from "./SnaTabularRow.vue";
 
 // --- Constants ----------
 const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };
@@ -46,7 +46,7 @@ defineProps({
 </script>
 <template>
   <tbody>
-    <SnaRowMetrics v-for="(label, degree) in directions" :key="degree" :label="label">
+    <SnaTabularRow v-for="(label, degree) in directions" :key="degree" :label="label">
       <table class="boxplot">
         <thead>
           <tr>
@@ -67,7 +67,7 @@ defineProps({
           </tr>
         </tbody>
       </table>
-    </SnaRowMetrics>
+    </SnaTabularRow>
   </tbody>
 </template>
 

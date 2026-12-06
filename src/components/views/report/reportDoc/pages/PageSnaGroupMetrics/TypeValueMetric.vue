@@ -6,7 +6,7 @@
 <script setup>
 // --- Imports ------------
 import { computed } from "vue";
-import SnaRowMetrics from "./SnaRowMetrics.vue";
+import SnaTabularRow from "./SnaTabularRow.vue";
 
 // --- Constants ----------
 
@@ -53,9 +53,9 @@ const round = (value) => Math.round(Number(value ?? 0));
 </script>
 <template>
   <tbody class="font-display text-report-figure font-bold text-ink whitespace-nowrap">
-    <SnaRowMetrics :label="`Membri · ${typeOfPreference} · ${typeOfMutualPreference}`"
+    <SnaTabularRow :label="`Membri · ${typeOfPreference} · ${typeOfMutualPreference}`"
       >{{ round(metrics.numberOfNodes) }} · {{ round(metrics.numberOfEdges) }} ·
-      {{ round(metrics.numberOfMutualPairs) }}</SnaRowMetrics
+      {{ round(metrics.numberOfMutualPairs) }}</SnaTabularRow
     >
   </tbody>
 </template>

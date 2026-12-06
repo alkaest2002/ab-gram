@@ -8,7 +8,7 @@
 import { palette } from "@/utils/palette.js";
 import BasePage from "../BasePage.vue";
 import SnaPlot from "./SnaPlot.vue";
-import SnaMetrics from "./SnaMetrics.vue";
+import SnaTabular from "./SnaTabular.vue";
 
 // --- Constants ----------
 // Per-type page details. The plot carries its own accent; the fallback
@@ -95,7 +95,7 @@ const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
           :node-info="nodeInfo"
           @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
         />
-        <SnaMetrics
+        <SnaTabular
           :sna-metrics="snaMetrics"
           :moreno-metrics="morenoMetrics"
           :type-of-sna="typeOfSna"
