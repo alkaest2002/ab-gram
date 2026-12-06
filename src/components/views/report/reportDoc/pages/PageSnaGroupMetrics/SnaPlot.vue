@@ -12,7 +12,7 @@ import { usePlotRotation } from "@/composables/report/usePlotRotation";
 import { useSnaPlotWorker } from "@/composables/report/useSnaPlotWorker";
 import { useSvgHighlight } from "@/composables/report/useSvgHighlight";
 
-import SnaCustomizePlotModal from "./plotModal/SnaCustomizePlotModal.vue";
+import PlotModal from "./plotModal/PlotModal.vue";
 
 // --- Constants ----------
 // Per-type legend text for the directed and mutual edge glyphs.
@@ -229,7 +229,7 @@ function regenerateLayout(changes) {
 
   <!-- Customization modal: teleported to <body> by the component so it escapes
        the fixed-height, overflow-hidden report page. -->
-  <SnaCustomizePlotModal
+  <PlotModal
     ref="customizeModal"
     :sna-plot-is-regenerating="isPlotRegenerating"
     :sna-plot-regeneration-error="error"

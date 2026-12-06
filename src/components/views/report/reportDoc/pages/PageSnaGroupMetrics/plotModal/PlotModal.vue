@@ -11,9 +11,9 @@ import { useDisclosure } from "@/composables/useDisclosure";
 
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
-import SnaCustomizeColorTab from "./SnaCustomizeColorTab.vue";
-import SnaCustomizeEmphasisTab from "./SnaCustomizeEmphasisTab.vue";
-import SnaCustomizeLayoutTab from "./SnaCustomizeLayoutTab.vue";
+import TabColor from "./TabColor.vue";
+import TabEmphasis from "./TabEmphasis.vue";
+import TabLayout from "./TabLayout.vue";
 
 // --- Constants ----------
 
@@ -194,7 +194,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
         </div>
 
         <!-- ── Emphasis tab ───────────────────────────────────────── -->
-        <SnaCustomizeEmphasisTab
+        <TabEmphasis
           ref="emphasisTab"
           v-show="activeTab === 'emphasize'"
           :tab-hidden="activeTab !== 'emphasize'"
@@ -205,7 +205,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
         />
 
         <!-- ── Color tab ─────────────────────────────────────────── -->
-        <SnaCustomizeColorTab
+        <TabColor
           ref="colorTab"
           v-show="activeTab === 'color'"
           :tab-hidden="activeTab !== 'color'"
@@ -215,7 +215,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
         />
 
         <!-- ── Layout tab ─────────────────────────────────────────── -->
-        <SnaCustomizeLayoutTab
+        <TabLayout
           v-show="activeTab === 'layout'"
           :tab-hidden="activeTab !== 'layout'"
           :sna-plot-is-regenerating="snaPlotIsRegenerating"
