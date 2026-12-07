@@ -57,7 +57,7 @@ From the collected data, AB-Gram produces:
 ## Prerequisites
 
 - [Node.js](https://nodejs.org/) `^22.18.0 || ^24.11.0 || >=26.0.0`
-- [pnpm](https://pnpm.io/) `12.21.0`
+- [pnpm](https://pnpm.io/) `12.23.0`
 
 ## Getting started
 
@@ -100,27 +100,45 @@ vp run generate:notices
 
 ```
 src/
-├── analysis/        # Sociometry and SNA computations
-│   ├── common/      # Adjacency matrices and ranked scores
+├── App.vue          # Root component
+├── main.js          # App bootstrap
+├── analysis/        # Sociometry and SNA computations (entry: analysisMain.js)
+│   ├── common/      # Adjacency matrices, ranked scores, metric registry, stats helpers
 │   ├── edges/       # Seven edge-type classification
-│   ├── moreno/      # Moreno metrics and ego plots
-│   └── sna/         # SNA metrics, structures, plots, and graph base
-├── assets/          # Global styles and fonts
+│   ├── moreno/      # Moreno metrics (group, individual, sociometric status) and ego plots
+│   └── sna/         # SNA metrics, structures, ForceAtlas2 plots, and graph base
+├── assets/styles/   # Global CSS and IBM Plex fonts
 ├── components/      # Layouts, views, and UI components
-├── composables/     # Reusable logic (docs, report, sociogram, downloads, …)
-├── docs/            # Markdown documentation and its navigation
-├── router/          # Route definitions (top-level and per-route files)
-├── stores/          # Pinia stores (app, sociogram, report)
-├── utils/           # Sociogram/report helpers, Vite plugins, and worker loader
-└── workers/         # Web Workers that run report analysis and plot layout off the main thread
+│   ├── layouts/     # Default, empty, and report layouts
+│   ├── ui/          # Shared controls, header/footer, cards, and icons
+│   └── views/       # Home, group workflow, report, docs, privacy, about, and notifications
+├── composables/     # Reusable logic, grouped by feature
+│   ├── docs/        # MathJax and prev/next documentation navigation
+│   ├── groups/      # Group navigation, search, preferences, text import, and validation
+│   ├── report/      # Report columns, plot rotation, SVG highlight, node emphasis, SNA plot worker
+│   └── *.js         # Copy link, disclosure, download, export, and nav items
+├── docs/            # Italian Markdown documentation (docs/mds/) and its navigation
+├── router/          # Route setup (index.js) and one file per route under routes/
+├── stores/          # Pinia stores: app, group, report
+├── utils/           # Helpers, color palette, and Vite plugins
+│   ├── group/       # Member helpers, validation, and the bundled example dataset
+│   ├── report/      # Report metric ids and sociometric-status UI helpers
+│   └── vite/        # Markdown heading anchors and router-link rewrite
+└── workers/         # Web Workers and their loader (workerHelpers.js)
+    ├── reportWorker.js    # Runs the full report analysis off the main thread
+    └── snaPlotWorker.js   # Regenerates ForceAtlas2 layout off the main thread
 
-tests/               # Vitest unit tests (analysis and sociogram helpers) plus fixtures
+tests/
+├── fixtures/        # Shared Hogwarts, sociometric, and SNA metric fixtures
+└── unit/            # Vitest specs: analysis, composables, group helpers, exports, privacy
+
 scripts/             # Node scripts for the sitemap and third-party notices
-public/              # Static assets (favicons, sitemap, printable PDF)
+public/              # Favicons, sitemap, metric catalog (analysis.json), brochure PDF, security.txt
 ```
 
 ## Notes
 
 - **Privacy-first:** entered data is processed in the browser and is not sent to a server or stored permanently.
 - The report analysis (`src/analysis/analysisMain.js`) is orchestrated in a Web Worker (`src/workers/reportWorker.js`) and returns a single combined result consumed by the report store. Worker construction and preloading are centralized in `src/workers/workerHelpers.js`.
+- Group members and their choices live in the Pinia `group` store (`src/stores/group.js`).
 - SNA plot layout regeneration (`src/workers/snaPlotWorker.js`) also runs off the main thread so adjusting ForceAtlas2 settings doesn't freeze the UI.
