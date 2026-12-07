@@ -15,7 +15,7 @@ import {
   readRankScore,
 } from "@/analysis/common/statsHelpers";
 
-import SummaryRow from "./SummaryRow.vue";
+import MemberSummary from "./MemberSummary.vue";
 import BasePage from "../BasePage.vue";
 
 import { STATUS_UI } from "@/utils/report/sociometricStatusUI";
@@ -195,7 +195,7 @@ function buildCard({ id: memberId, name: memberName }) {
             </div>
           </div>
 
-          <SummaryRow
+          <MemberSummary
             v-for="card in sortedCards"
             :key="card.memberId"
             :card="card"

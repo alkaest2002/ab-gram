@@ -8,7 +8,7 @@
 import { computed } from "vue";
 import { readMetricIndex, readRankScore } from "@/analysis/common/statsHelpers";
 import BasePage from "../BasePage.vue";
-import RankCircle from "./RankCircle.vue";
+import DotRank from "./DotRank.vue";
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { palette } from "@/utils/palette.js";
 import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
@@ -117,7 +117,7 @@ function buildRankShades(metrics) {
             metric.label
           }}</span>
           <span class="flex flex-1 flex-wrap items-center gap-[.4mm]">
-            <RankCircle
+            <DotRank
               v-for="(rank, index) in metric.ranks"
               :key="index"
               :rank="rank"
