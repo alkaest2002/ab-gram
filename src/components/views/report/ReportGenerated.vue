@@ -13,9 +13,9 @@ import { useAppStore } from "@/stores/app";
 import { useReportStore } from "@/stores/report";
 import { useGroupStore } from "@/stores/group";
 
-import ReportCommandBar from "./components/ReportCommandBar/ReportCommandBar.vue";
-import ReportDoc from "./components/reportDoc/ReportDoc.vue";
-import { APP_VERSION_KEY } from "@/components/views/report/components/reportDoc/pages/reportPages.js";
+import ReportCommandBar from "./partials/ReportCommandBar/ReportCommandBar.vue";
+import ReportDoc from "./partials/reportDoc/ReportDoc.vue";
+import { APP_VERSION_KEY } from "@/components/views/report/partials/reportDoc/pages/reportPages.js";
 
 // --- Constants ----------
 

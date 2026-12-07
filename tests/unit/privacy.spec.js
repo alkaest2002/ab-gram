@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from "vite-plus/test";
 import { createSSRApp } from "vue";
 import { renderToString } from "vue/server-renderer";
 import Privacy from "@/components/views/privacy/Privacy.vue";
-import PrivacySidebar from "@/components/views/privacy/components/PrivacySidebar.vue";
+import PrivacySidebar from "@/components/views/privacy/partials/PrivacySidebar.vue";
 
 describe("Privacy", () => {
   let html;

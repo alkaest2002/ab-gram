@@ -9,10 +9,10 @@ import { computed, ref } from "vue";
 
 import { useGroupStore } from "@/stores/group";
 
-import StepHeader from "@/components/views/group/components/common/StepHeader.vue";
-import StepNavigation from "@/components/views/group/components/common/StepNavigation.vue";
+import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
+import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
 import BaseTextFileReader from "@/components/ui/BaseTextFileReader.vue";
-import FileReaderResult from "@/components/views/group/components/common/FileReaderResult.vue";
+import FileReaderResult from "@/components/views/group/partials/common/FileReaderResult.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 import { useGroupValidateData } from "@/composables/groups/useGroupValidateData";

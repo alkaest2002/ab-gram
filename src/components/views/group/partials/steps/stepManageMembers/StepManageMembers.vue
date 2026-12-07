@@ -11,8 +11,8 @@ import { storeToRefs } from "pinia";
 
 import { useGroupStore } from "@/stores/group";
 
-import StepHeader from "@/components/views/group/components/common/StepHeader.vue";
-import StepNavigation from "@/components/views/group/components/common/StepNavigation.vue";
+import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
+import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 

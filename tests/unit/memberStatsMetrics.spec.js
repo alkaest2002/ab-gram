@@ -4,7 +4,7 @@
 import { h } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { expect, it } from "vite-plus/test";
-import MemberStatsMetrics from "@/components/views/report/components/reportDoc/pages/PageMemberMetrics/MemberStatsMetrics.vue";
+import MemberStatsMetrics from "@/components/views/report/partials/reportDoc/pages/PageMemberMetrics/MemberStatsMetrics.vue";
 
 it("displays the member's core number under CN", async () => {
   const html = await renderToString(
