@@ -5,10 +5,10 @@
 
 <script setup>
 // --- Imports ------------
-import ButtonBack from "./back/ButtonBack.vue";
-import ButtonMap from "./map/ButtonMap.vue";
-import ButtonPDF from "./pdf/ButtonPDF.vue";
-import ButtonJSON from "./json/ButtonJSON.vue";
+import ButtonBack from "./buttons/ButtonBack.vue";
+import ButtonMap from "./buttons/map/ButtonMap.vue";
+import ButtonPDF from "./buttons/ButtonPDF.vue";
+import ButtonJSON from "./buttons/ButtonJSON.vue";
 
 // --- Constants ----------
 
