@@ -12,7 +12,8 @@ import { useRouter } from "vue-router";
 import { useReportStore } from "@/stores/report";
 import { useGroupStore } from "@/stores/group";
 
-import ReportLoading from "./ReportLoading.vue";
+import AppSpinner from "@/components/ui/AppSpinner.vue";
+import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 
 import { createReportWorker } from "@/workers/workerHelpers";
 
@@ -132,5 +133,19 @@ function stopWorker() {
 </script>
 
 <template>
-  <ReportLoading @stop-generating-report="stopGeneration" />
+  <div class="flex w-full max-w-xl flex-col items-center gap-6 text-center">
+    <AppSpinner size="xl">
+      <div class="space-y-3">
+        <p class="font-mono text-xs font-medium tracking-widest uppercase text-muted">Report</p>
+        <h2 class="text-3xl">Generazione in corso</h2>
+        <p class="mx-auto max-w-[46ch] text-lg">
+          Il report è in fase di generazione. L'operazione può richiedere qualche istante.
+        </p>
+      </div>
+    </AppSpinner>
+
+    <BaseClickButton button-variant="outline" @click="stopGeneration">
+      Interrompi
+    </BaseClickButton>
+  </div>
 </template>
