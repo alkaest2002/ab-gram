@@ -11,12 +11,12 @@ import { storeToRefs } from "pinia";
 
 import { useGroupStore } from "@/stores/group";
 
-import StepCreateProject from "./steps/stepCreateProject/StepCreateProject.vue";
-import StepImportProject from "./steps/stepImportProject/StepImportProject.vue";
-import StepLoadMembers from "./steps/stepLoadMembers/StepLoadMembers.vue";
-import StepManageMembers from "./steps/stepManageMembers/StepManageMembers.vue";
-import StepSetPreferences from "./steps/stepSetPreferences/StepSetPreferences.vue";
-import StepSummarizeData from "./steps/stepSummarizeData/StepSummarizeData.vue";
+import StepCreateProject from "./components/steps/stepCreateProject/StepCreateProject.vue";
+import StepImportProject from "./components/steps/stepImportProject/StepImportProject.vue";
+import StepLoadMembers from "./components/steps/stepLoadMembers/StepLoadMembers.vue";
+import StepManageMembers from "./components/steps/stepManageMembers/StepManageMembers.vue";
+import StepSetPreferences from "./components/steps/stepSetPreferences/StepSetPreferences.vue";
+import StepSummarizeData from "./components/steps/stepSummarizeData/StepSummarizeData.vue";
 import AppTransitionKeepAlive from "@/components/ui/AppTransitionKeepAlive.vue";
 
 // --- Constants ----------

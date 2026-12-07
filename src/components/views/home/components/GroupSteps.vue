@@ -5,10 +5,10 @@
 
 <script setup>
 // --- Imports ------------
-import GroupChoicesIcon from "../../ui/icons/GroupChoicesIcon.vue";
-import GroupGroupIcon from "../../ui/icons/GroupGroupIcon.vue";
-import GroupInterventionIcon from "../../ui/icons/GroupInterventionIcon.vue";
-import GroupReportIcon from "../../ui/icons/GroupReportIcon.vue";
+import GroupChoicesIcon from "@/components/ui/icons/GroupChoicesIcon.vue";
+import GroupGroupIcon from "@/components/ui/icons/GroupGroupIcon.vue";
+import GroupInterventionIcon from "@/components/ui/icons/GroupInterventionIcon.vue";
+import GroupReportIcon from "@/components/ui/icons/GroupReportIcon.vue";
 
 // --- Constants ----------
 const steps = [

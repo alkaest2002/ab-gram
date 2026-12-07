@@ -7,7 +7,7 @@
 // --- Imports ------------
 import { useGroupStore } from "@/stores/group";
 
-import StepHeader from "@/components/views/group/common/StepHeader.vue";
+import StepHeader from "@/components/views/group/components/common/StepHeader.vue";
 import LoadMembers from "./LoadMembers.vue";
 import ImportProject from "./ImportProject.vue";
 

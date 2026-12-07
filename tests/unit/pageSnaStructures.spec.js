@@ -4,7 +4,7 @@
 import { h } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { expect, it } from "vite-plus/test";
-import PageSnaStructures from "@/components/views/report/reportDoc/pages/PageSnaStructures/PageSnaStructures.vue";
+import PageSnaStructures from "@/components/views/report/components/reportDoc/pages/PageSnaStructures/PageSnaStructures.vue";
 
 const render = async (structures) => {
   const html = await renderToString(h(PageSnaStructures, { typeOfSna: "likes", structures }));
