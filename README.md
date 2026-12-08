@@ -20,19 +20,19 @@ From the collected data, AB-Gram produces:
   - _Group:_ cohesion (types I and II), conflict (types I and II), and positive and negative reciprocity.
   - _Individual:_ received/given positive and negative nominations, mutual positive and negative connections, impact, balance, expressivity, orientation, affiliation, influence, sociometric status, and order-weighted bonus/malus scores.
 - **Social network measures**, computed separately for the likes and dislikes graphs:
-  - _Group:_ node, edge, and mutual-edge counts; in-/out-degree distribution summaries; density; centralization; reciprocity; and transitivity.
-  - _Individual:_ in-degree, out-degree, and degree centrality, closeness, betweenness, Valente–Fujimoto bridging centrality (**BC**, the raw mean loss of network cohesion when an incident directed link is removed), PageRank, HITS (authority and hub), and core number (based on total in-degree plus out-degree; reported as **L-CORE** for the likes network).
-  - _Structures:_ symmetric and asymmetric dyads, maximal cliques, strongly connected components (plain and reciprocal-edge), weakly connected components, and Louvain and Leiden communities. The final two sections list quasi-closed groups (exactly one outgoing tie to a nonmember), then closed groups (no outgoing ties to nonmembers). Two ties to the same nonmember count as two. Both sections allow any number of incoming ties, list each distinct member set once across categories, and require at least three members and at least one non-isolated node outside the group.
+  - _Group:_ node, edge, mutual-edge, and mutual-pair counts; in-/out-degree distribution summaries; density; centralization; reciprocity; transitivity; and fragmentation.
+  - _Individual:_ in-degree, out-degree, and degree centrality, incoming closeness, broadcast (outgoing) closeness, betweenness, Valente–Fujimoto bridging centrality (**BC**, the raw mean loss of network cohesion when an incident directed link is removed), PageRank, HITS (authority and hub), local clustering, core number (**CN**, the highest _k_ for which the member belongs to a subgraph of minimum total degree _k_), and proximity to central nodes (minimum directed distance to a top-centrality member).
+  - _Structures:_ symmetric and asymmetric dyads, maximal cliques, strongly connected components (plain and reciprocal-edge), weakly connected components, and Louvain and Leiden communities. The structures page then lists quasi-closed groups (exactly one outgoing tie to a nonmember), closed groups (no outgoing ties to nonmembers), and closed dyads (a mutual pair whose only outgoing ties are to each other). Two ties to the same nonmember count as two. Closed and quasi-closed groups allow any number of incoming ties, list each distinct member set once across categories, and require at least three members and at least one non-isolated node outside the group.
 - **Classified relationship edges** — seven edge types spanning healthy, potentially problematic, and problematic relationships (e.g. mutual like, one-sided dislike, mutual dislike).
 - **Ego plots** (Moreno) and **network plots** (ForceAtlas2) for visual inspection.
 
 ## The workflow
 
-1. Start a new project or import an archived one.
-2. Load the list of members (or load the bundled example dataset).
+1. Start a new project, import an archived one, or load the bundled demo group. The demo skips straight to managing members.
+2. Otherwise, load the list of members.
 3. Manage the member list.
 4. Define each member's choices and rejections.
-5. Generate the report. Analysis and plot layout run in Web Workers so the UI stays responsive.
+5. Review the collected data, then generate the report. Analysis and plot layout run in Web Workers so the UI stays responsive.
 6. Read, filter, print, and archive the results.
 
 ## Downloads and data protection
@@ -50,7 +50,7 @@ From the collected data, AB-Gram produces:
 - [Vue Router](https://router.vuejs.org/) for navigation
 - [Tailwind CSS](https://tailwindcss.com/) v4
 - [graphology](https://graphology.github.io/) for graph structures, metrics, and layout (ForceAtlas2, Louvain, Leiden, components, operators)
-- [numpy-ts](https://github.com/fnnxdev/numpy-ts) for vectorized matrix calculations
+- [numpy-ts](https://github.com/dupontcyborg/numpy-ts) for vectorized matrix calculations
 - [MathJax](https://www.mathjax.org/) v4 for rendering formulas in the docs
 - Markdown files rendered as documentation pages via `unplugin-vue-markdown`
 
@@ -84,7 +84,7 @@ vp test run
 vp check
 ```
 
-The project uses the Vite+ toolchain, so its commands are run through the `vp` CLI. The same commands are also available as `package.json` scripts (e.g. `pnpm dev` runs `vp dev`).
+The project uses the Vite+ toolchain, so its commands are run through the `vp` CLI. `dev`, `build`, `preview`, and `test` are also `package.json` scripts (`pnpm dev` runs `vp dev`). The one-shot test script is `pnpm test:run`. `vp check` is a Vite+ built-in, not a package script.
 
 Two additional scripts generate site artifacts:
 
@@ -111,7 +111,8 @@ src/
 ├── components/      # Layouts, views, and UI components
 │   ├── layouts/     # Default, empty, and report layouts
 │   ├── ui/          # Shared controls, header/footer, cards, and icons
-│   └── views/       # Home, group workflow, report, docs, privacy, about, and notifications
+│   └── views/       # One folder per view: home, group, report, docs, privacy, about, notify
+│       └── report/  # report-generating/ and report-generated/ (the generated view owns its partials)
 ├── composables/     # Reusable logic, grouped by feature
 │   ├── docs/        # MathJax and prev/next documentation navigation
 │   ├── groups/      # Group navigation, search, preferences, text import, and validation
@@ -130,10 +131,10 @@ src/
 
 tests/
 ├── fixtures/        # Shared Hogwarts, sociometric, and SNA metric fixtures
-└── unit/            # Vitest specs: analysis, composables, group helpers, exports, privacy
+└── unit/            # Vitest specs: analysis, composables, group helpers, exports, privacy, report pages, license headers
 
 scripts/             # Node scripts for the sitemap and third-party notices
-public/              # Favicons, sitemap, metric catalog (analysis.json), brochure PDF, security.txt
+public/              # Favicons, sitemap, metric catalog (analysis.json), brochure PDF, .well-known/security.txt
 ```
 
 ## Notes
