@@ -88,7 +88,7 @@ function closeOnNavigate(event) {
   <button
     ref="trigger"
     type="button"
-    class="sticky top-(--header-h) z-10 flex w-[calc(100%+3rem)] items-center gap-2 border-b border-line bg-canvas/95 px-6 py-2.5 text-sm font-semibold text-ink backdrop-blur-md lg:hidden pl-5"
+    class="sticky top-(--header-h) z-10 flex w-full items-center gap-2 border-b border-line bg-canvas/95 px-6 py-2.5 text-sm font-semibold text-ink backdrop-blur-md lg:hidden"
     :aria-expanded="docsNav.isOpen.value"
     aria-controls="docs-nav-dialog"
     aria-haspopup="dialog"
