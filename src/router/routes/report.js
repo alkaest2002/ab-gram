@@ -37,7 +37,7 @@ const reportRoute = {
     {
       path: "generating",
       name: "reportGenerating",
-      component: () => import("@/components/views/report/ReportGenerating.vue"),
+      component: () => import("@/components/views/report/report-generating/ReportGenerating.vue"),
       meta: {
         title: "Report",
         inMenu: false,
@@ -48,7 +48,7 @@ const reportRoute = {
     {
       path: "generated",
       name: "reportGenerated",
-      component: () => import("@/components/views/report/ReportGenerated.vue"),
+      component: () => import("@/components/views/report/report-generated/ReportGenerated.vue"),
       beforeEnter() {
         const reportStore = useReportStore();
 

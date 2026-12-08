@@ -5,7 +5,7 @@
 const aboutRoute = {
   path: "/about",
   name: "about",
-  component: () => import("@/components/views/About.vue"),
+  component: () => import("@/components/views/about/About.vue"),
   meta: {
     title: "About",
     inMenu: true,

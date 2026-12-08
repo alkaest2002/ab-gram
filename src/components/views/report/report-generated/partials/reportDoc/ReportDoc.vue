@@ -17,7 +17,7 @@ import PageMemberMetrics from "./pages/PageMemberMetrics/PageMemberMetrics.vue";
 import PageSummary from "./pages/PageSummary/PageSummary.vue";
 import PageRankDistribution from "./pages/PageRankDistribution/PageRankDistribution.vue";
 import PageGlossary from "./pages/PageGlossary/PageGlossary.vue";
-import { REPORT_PAGES_KEY } from "@/components/views/report/partials/reportDoc/pages/reportPages.js";
+import { REPORT_PAGES_KEY } from "@/components/views/report/report-generated/partials/reportDoc/pages/reportPages.js";
 
 // --- Constants ----------
 

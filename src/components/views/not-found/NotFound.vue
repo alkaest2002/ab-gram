@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import BaseNotify from "./notify/BaseNotify.vue";
+import BaseNotify from "../notify/BaseNotify.vue";
 
 // --- Constants ----------
 

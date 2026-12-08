@@ -12,7 +12,7 @@ import AppCardDonate from "@/components/ui/AppCardDonate.vue";
 
 import { useAppStore } from "@/stores/app";
 
-import packageJson from "../../../package.json";
+import packageJson from "../../../../package.json";
 
 // --- Constants ----------
 const repositories = {

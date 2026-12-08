@@ -50,7 +50,7 @@ const footerRoutes = [
     path: "/about",
     changefreq: "monthly",
     priority: "0.5",
-    source: "../src/components/views/About.vue",
+    source: "../src/components/views/about/About.vue",
   },
   {
     path: "/privacy",

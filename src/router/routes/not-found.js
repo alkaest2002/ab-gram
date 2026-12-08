@@ -5,7 +5,7 @@
 const notFoundRoute = {
   path: "/:pathMatch(.*)*",
   name: "not-found",
-  component: () => import("@/components/views/NotFound.vue"),
+  component: () => import("@/components/views/not-found/NotFound.vue"),
   meta: {
     title: "Errore 404",
     inMenu: false,
