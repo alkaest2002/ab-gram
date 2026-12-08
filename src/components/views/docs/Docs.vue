@@ -10,7 +10,8 @@ import { onBeforeUnmount, useTemplateRef, watch } from "vue";
 import { onBeforeRouteUpdate, RouterView, useRoute } from "vue-router";
 
 import AppTransitionContent from "@/components/ui/AppTransitionContent.vue";
-import DocsSidebar from "./partials/DocsSidebar.vue";
+import DocsNavigationSidebar from "./partials/DocsNavigationSidebar.vue";
+import DocsNavigationModal from "./partials/DocsNavigationModal.vue";
 import DocsPager from "./partials/DocsPager.vue";
 
 import { usePrevNext } from "@/composables/docs/usePrevNext";
@@ -62,14 +63,19 @@ onBeforeUnmount(clear);
 </script>
 
 <template>
-  <!-- Sidebar is hidden below `lg`; from `lg` it sits left of the page content. -->
+  <!-- Sidebar is hidden below `lg`; the modal covers that same range. -->
   <div class="flex w-full flex-col gap-10 px-6 py-10 lg:flex-row lg:gap-14">
     <aside class="hidden w-full shrink-0 lg:block lg:w-64">
-      <DocsSidebar />
+      <DocsNavigationSidebar />
     </aside>
 
     <div class="min-w-0 flex-1">
-      <article ref="articleRef" class="prose prose-neutral max-w-none prose-headings:scroll-mt-20">
+      <DocsNavigationModal />
+
+      <article
+        ref="articleRef"
+        class="prose prose-neutral max-w-none prose-headings:scroll-mt-32 lg:prose-headings:scroll-mt-20"
+      >
         <h1>{{ route.meta.title }}</h1>
         <RouterView v-slot="{ Component }">
           <AppTransitionContent>
