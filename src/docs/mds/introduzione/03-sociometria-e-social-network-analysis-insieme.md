@@ -189,7 +189,7 @@ densità della rete positiva è:
 $$
 \text{densità positiva} =
 \frac{\text{legami positivi rilevati}}{\text{legami diretti possibili}}
-= \frac{143}{272} \approx 52{,}6\%
+= \frac{143}{272} \approx 52{,}6\\%
 $$
 
 Il valore descrive la quota di legami positivi rispetto a quelli possibili;

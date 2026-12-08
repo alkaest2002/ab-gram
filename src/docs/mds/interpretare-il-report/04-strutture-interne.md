@@ -92,13 +92,13 @@ $$
    $A \rightarrow B \rightarrow C \rightarrow D \rightarrow A$ permette a ciascuno
    dei primi quattro membri di raggiungere gli altri e tornare al punto di partenza.
    E può entrare nel ciclo, ma dal ciclo non si può raggiungere E. Per questo E
-   non fa parte della componente forte $\{A,B,C,D\}$ mostrata nel report.
+   non fa parte della componente forte $\\{A,B,C,D\\}$ mostrata nel report.
 3. **Conserva solo le scelte reciproche.** Rimane la catena
    $A \leftrightarrow B \leftrightarrow C$: A e C sono collegati tramite B, anche
    se non si scelgono direttamente. Né D né E ha legami reciproci.
 
-Con la soglia di **almeno tre membri**, il report mostra $\{A,B,C,D,E\}$ come
-componente debole, $\{A,B,C,D\}$ come componente forte e $\{A,B,C\}$ come
+Con la soglia di **almeno tre membri**, il report mostra $\\{A,B,C,D,E\\}$ come
+componente debole, $\\{A,B,C,D\\}$ come componente forte e $\\{A,B,C\\}$ come
 componente forte con soli legami reciproci.
 
 ### 2.2 Come si confrontano i criteri

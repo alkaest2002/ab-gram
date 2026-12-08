@@ -271,8 +271,8 @@ $d_{\text{out}}(j)$ è il numero di persone scelte da $j$: l'importanza di $j$
 viene quindi **divisa** tra tutti coloro che $j$ sceglie.
 
 Il parametro $\alpha = 0.85$ si può immaginare così: una persona che passa da un
-membro all'altro seguendo le frecce lo fa nell'$85\%$ dei casi, mentre nel
-restante $15\%$ salta a un membro a caso (da qui il termine $\frac{1 - \alpha}{n}$).
+membro all'altro seguendo le frecce lo fa nell'$85\\%$ dei casi, mentre nel
+restante $15\\%$ salta a un membro a caso (da qui il termine $\frac{1 - \alpha}{n}$).
 
 Poiché l'importanza di ciascun membro dipende da quella degli altri, il calcolo
 procede per approssimazioni successive, fino a quando i valori si stabilizzano.
@@ -420,7 +420,7 @@ Qualche esempio di come si arriva ai numeri:
   $3/5$. È il valore più basso dell'esempio.
 - **CN.** Sommando scelte date e ricevute, i quattro membri hanno rispettivamente $4, 4, 3, 3$ legami: l’intero gruppo è quindi un nucleo di ordine $3$. Per ottenere un nucleo di ordine $4$ bisognerebbe escludere i membri $3$ e $4$. Resterebbero $1$ e $2$, con la sola scelta reciproca: due legami ciascuno, non quattro. La CN è dunque $3$ per tutti e quattro. A parità di punteggio condividono il rango $1$, che è anche il rango massimo.
 
-- **PC.** Per la centralità di grado entrante i primi tre sono $1, 2, 4$: hanno tutti $2/3$, e il $3$ resta fuori perché ha $1/3$. Sia per PageRank sia per autorità HITS i primi tre sono anch’essi $1, 2, 4$, in ordine diverso. Il $3$ non è quindi un nodo centrale. Raggiunge il $2$ e il $4$ in un passo, quindi ha PC $= 1$; gli altri tre hanno PC $= 0$. Nella classifica una distanza minore precede: i tre centri condividono il rango $1$ e il membro $3$ ha rango $4$.
+- **PC.** Per la centralità di grado entrante i primi tre sono $1, 2, 4$: hanno tutti $2/3$, e il $3$ resta fuori perché ha $1/3$. Sia per PageRank sia per autorità HITS i primi tre sono anch’essi $1, 2, 4$, in ordine diverso. Il $3$ non è quindi un nodo centrale. Raggiunge il $2$ e il $4$ in un passo, quindi ha PC $= 1$; gli altri tre hanno PC $= 0$. Nella classifica una distanza minore precede: i tre centri condividono il rango $1$ e il membro $3$ ha rango $2$, che è anche il rango massimo.
 
 ## 3 In sintesi: quale metrica scegliere?
 

@@ -28,7 +28,7 @@ mediazione o controlli la comunicazione.
 ## 2 Un esempio
 
 Consideriamo una rete teorica di 9 membri, senza rifiuti. Nei due sottogruppi
-$A = \{1, 2, 3, 4\}$ e $B = \{5, 6, 7, 8\}$ tutti si scelgono a vicenda.
+$A = \\{1, 2, 3, 4\\}$ e $B = \\{5, 6, 7, 8\\}$ tutti si scelgono a vicenda.
 Il membro $9$ collega i due sottogruppi:
 
 - dentro $A$ e dentro $B$, ogni coppia ha scelte reciproche;

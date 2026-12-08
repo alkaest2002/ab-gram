@@ -290,7 +290,7 @@ Meno di un terzo delle scelte viene ricambiato.
 **Transitività.** Per questa misura guardiamo il grafico come _non orientato_,
 cioè consideriamo solo se due membri sono collegati (in un senso o nell'altro).
 Qui tutti e sei i possibili collegamenti tra coppie esistono (le frecce coprono
-le coppie $\{1,2\}$, $\{1,3\}$, $\{1,4\}$, $\{2,3\}$, $\{2,4\}$, $\{3,4\}$),
+le coppie $\\{1,2\\}$, $\\{1,3\\}$, $\\{1,4\\}$, $\\{2,3\\}$, $\\{2,4\\}$, $\\{3,4\\}$),
 quindi il grafico è completo: ogni terna di membri forma un triangolo,
 $t_{\triangle} = \binom{4}{3} = 4$. Ogni nodo ha grado $d_v = 3$, quindi
 $\sum_v \binom{d_v}{2} = 4 \cdot \binom{3}{2} = 12$:
