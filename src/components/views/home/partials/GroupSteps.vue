@@ -24,7 +24,7 @@ const steps = [
   },
   {
     title: "Report",
-    text: "AB-Gram calcola, in automatico, indici grafici.",
+    text: "AB-Gram calcola, in automatico, indici numerici e grafici.",
     icon: GroupReportIcon,
   },
   {
