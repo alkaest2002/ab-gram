@@ -59,7 +59,7 @@ defineProps({
     aria-label="Pagine della documentazione"
   >
     <ul class="flex items-center justify-between gap-6">
-      <li class="min-w-0 leading-normal">
+      <li class="min-w-0 leading-normal pl-6">
         <RouterLink v-if="prev" :to="prev.path" class="group block text-left">
           <span class="block text-xs font-medium tracking-wider text-muted uppercase">
             indietro
@@ -72,7 +72,7 @@ defineProps({
         </RouterLink>
       </li>
 
-      <li class="min-w-0 text-right leading-normal">
+      <li class="min-w-0 text-right leading-normal pr-6">
         <RouterLink v-if="next" :to="next.path" class="group block text-right">
           <span class="block text-xs font-medium tracking-wider text-muted uppercase">
             avanti
