@@ -149,7 +149,7 @@ const handleDownload = () => {
     </div>
 
     <BaseClickButton
-      button-variant="outline"
+      button-variant="solid"
       :disabled="!enableNext"
       @click="$emit('group-navigation-next')"
     >

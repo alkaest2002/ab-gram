@@ -144,8 +144,6 @@ function stopWorker() {
       </div>
     </AppSpinner>
 
-    <BaseClickButton button-variant="outline" @click="stopGeneration">
-      Interrompi
-    </BaseClickButton>
+    <BaseClickButton button-variant="solid" @click="stopGeneration"> Interrompi </BaseClickButton>
   </div>
 </template>
