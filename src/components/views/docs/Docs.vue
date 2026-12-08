@@ -64,8 +64,8 @@ onBeforeUnmount(clear);
 
 <template>
   <!-- Sidebar is hidden below `lg`; the modal covers that same range. -->
-  <div class="flex w-full flex-col gap-10 lg:flex-row lg:gap-14">
-    <aside class="hidden w-full shrink-0 lg:block lg:w-64 pt-10">
+  <div class="flex w-full flex-col lg:flex-row gap-6">
+    <aside class="hidden w-full shrink-0 lg:block lg:w-64 pt-6">
       <DocsNavigationSidebar />
     </aside>
 
@@ -74,7 +74,7 @@ onBeforeUnmount(clear);
 
       <article
         ref="articleRef"
-        class="prose prose-neutral max-w-none prose-headings:scroll-mt-32 lg:prose-headings:scroll-mt-20 pt-10 px-6"
+        class="prose prose-neutral max-w-none prose-headings:scroll-mt-32 lg:prose-headings:scroll-mt-20 p-6 lg:px-0"
       >
         <h1>{{ route.meta.title }}</h1>
         <RouterView v-slot="{ Component }">
