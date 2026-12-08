@@ -58,27 +58,27 @@ defineProps({
     class="mt-14 border-t border-line pt-6"
     aria-label="Pagine della documentazione"
   >
-    <ul class="flex items-center justify-between gap-6">
-      <li class="min-w-0 leading-normal pl-6">
+    <ul class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+      <li class="min-w-0 pl-6 leading-normal">
         <RouterLink v-if="prev" :to="prev.path" class="group block text-left">
           <span class="block text-xs font-medium tracking-wider text-muted uppercase">
             indietro
           </span>
           <span
-            class="mt-1 block truncate font-medium text-ink transition-colors group-hover:text-accent"
+            class="mt-1 block font-medium text-ink transition-colors group-hover:text-accent sm:truncate"
           >
             {{ prev.title }}
           </span>
         </RouterLink>
       </li>
 
-      <li class="min-w-0 text-right leading-normal pr-6">
+      <li class="min-w-0 pr-6 text-right leading-normal">
         <RouterLink v-if="next" :to="next.path" class="group block text-right">
           <span class="block text-xs font-medium tracking-wider text-muted uppercase">
             avanti
           </span>
           <span
-            class="mt-1 block truncate font-medium text-ink transition-colors group-hover:text-accent"
+            class="mt-1 block font-medium text-ink transition-colors group-hover:text-accent sm:truncate"
           >
             {{ next.title }}
           </span>
