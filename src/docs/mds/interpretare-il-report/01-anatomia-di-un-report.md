@@ -3,6 +3,11 @@ title: Il report AB-Gram
 order: 1
 ---
 
+<script setup>
+    import { useAppStore } from "@/stores/app";
+    const store = useAppStore();
+</script>
+
 Il report prodotto da AB-Gram è organizzato in pagine da leggere in sequenza,
 dalla copertina al glossario. La copertina e l'elenco dei membri inquadrano il
 gruppo; scelte e rifiuti, le reti, i tipi di relazione e le strutture della
@@ -128,15 +133,20 @@ esteso.
 4. **Chiarisci i termini.** Ricorri al glossario ogni volta che incontri una
    sigla poco chiara.
 
-Per confrontare report nel tempo, controlla la versione a piè di pagina o il campo
-`appVersion` nel JSON. Nella versione 1.1, CL misura la vicinanza in entrata e BD
-quella in uscita. La sola etichetta 1.0 non identifica con certezza il calcolo di CL:
-per un confronto omogeneo, rigenera i report dai dati originali con la stessa versione.
-Nel JSON, l’ordine delle metriche SNA può cambiare: cerca il nome della metrica
-nell’elenco `metrics` della rispettiva sezione e usa il suo indice per leggere i valori.
-
 Ricorda che il report ha finalità descrittive: i risultati vanno letti come
 una fotografia delle risposte raccolte nel gruppo, non come una diagnosi.
 La domanda posta, i limiti alle nomine e il momento della rilevazione ne
 condizionano la lettura. Anche gli identificativi numerici possono rendere
 riconoscibili le persone: condividi il report soltanto con chi è autorizzato.
+
+### 2.1 Verifica la versione dell'app
+
+Prima di interpreate un report, controlla che il progetto sia stato creato con la
+versione corrente (attualmente {{ store.version }}). Trovi il numero di
+versione in due punti:
+
+- a piè di pagina del report;
+- nel campo `appVersion` del file JSON.
+
+Se la versione del progetto è diversa, carica di nuovo il progetto e rigenera
+il report.
