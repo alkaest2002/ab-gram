@@ -60,7 +60,7 @@ const computeMorenoGroupLevelMetrics = (adjLikes, adjDislikes) => {
   };
 
   // Ensure the returned row is in the same order as `GROUP_LEVEL_METRIC_KEYS`.
-  return np.array([GROUP_LEVEL_METRIC_KEYS.map((key) => values[key])]);
+  return np.array([GROUP_LEVEL_METRIC_KEYS.map((key) => values[key])], "float64");
 };
 
 /**
@@ -87,7 +87,7 @@ const computeIndividualLevelMetrics = (adjLikes, adjDislikes, members) => {
   const size = adjLikes.shape[0];
   if (size === 0) {
     return {
-      rawValues: np.empty([0, INDIVIDUAL_LEVEL_METRIC_KEYS.length]),
+      rawValues: np.empty([0, INDIVIDUAL_LEVEL_METRIC_KEYS.length], "float64"),
       impactThresholds: [],
     };
   }

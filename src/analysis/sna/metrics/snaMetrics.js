@@ -94,7 +94,7 @@ const computeGroupLevelMetrics = (graph) => {
   };
 
   // Ensure the returned row is in the same order as `GROUP_LEVEL_METRIC_KEYS`.
-  return np.array([GROUP_LEVEL_METRIC_KEYS.map((key) => values[key])]);
+  return np.array([GROUP_LEVEL_METRIC_KEYS.map((key) => values[key])], "float64");
 };
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -116,7 +116,7 @@ const computeIndividualLevelMetrics = (graph) => {
   const size = nodes.length;
 
   // We do not score individuals in groups with fewer than two nodes.
-  if (size < 2) return np.full([size, INDIVIDUAL_LEVEL_METRIC_KEYS.length], NaN);
+  if (size < 2) return np.full([size, INDIVIDUAL_LEVEL_METRIC_KEYS.length], NaN, "float64");
 
   // HITS is computed once and split into its two scores (authority and hub).
   const { authorities: hitsAuthority, hubs: hitsHub } = individualMetrics.computeHits(graph);
@@ -157,7 +157,10 @@ const computeIndividualLevelMetrics = (graph) => {
 
   // Stack every metric as a column, keeping the numpy array until export.
   const columns = INDIVIDUAL_LEVEL_METRIC_KEYS.map((key) => {
-    const arr = np.array(nodes.map((node) => metricsByNode[key][node]));
+    const arr = np.array(
+      nodes.map((node) => metricsByNode[key][node]),
+      "float64",
+    );
     return arr.round(DECIMAL_PLACES);
   });
 

@@ -202,4 +202,5 @@ export const computeReceivedPreferenceScore = (members, field, maxMembersCount) 
         return total + (maxMembersCount - index);
       }, 0),
     ),
+    "float64",
   );

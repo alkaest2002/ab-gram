@@ -80,7 +80,7 @@ const nodeDegrees = (graph, direction) =>
  * @returns {number} The smallest out-degree.
  */
 export const computeMinOutDegree = (graph) =>
-  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "out")).min();
+  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "out"), "float64").min();
 
 /**
  * Maximum out-degree across all nodes.
@@ -89,7 +89,7 @@ export const computeMinOutDegree = (graph) =>
  * @returns {number} The largest out-degree.
  */
 export const computeMaxOutDegree = (graph) =>
-  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "out")).max();
+  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "out"), "float64").max();
 
 /**
  * Median out-degree across all nodes.
@@ -98,7 +98,7 @@ export const computeMaxOutDegree = (graph) =>
  * @returns {number} The median out-degree.
  */
 export const computeMedianOutDegree = (graph) =>
-  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "out")).median();
+  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "out"), "float64").median();
 
 /**
  * First quartile (Q1, the 25th percentile) of the out-degree distribution.
@@ -107,7 +107,7 @@ export const computeMedianOutDegree = (graph) =>
  * @returns {number} The first quartile of out-degrees.
  */
 export const computeQ1OutDegree = (graph) =>
-  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "out")).percentile(25);
+  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "out"), "float64").percentile(25);
 
 /**
  * Third quartile (Q3, the 75th percentile) of the out-degree distribution.
@@ -116,7 +116,7 @@ export const computeQ1OutDegree = (graph) =>
  * @returns {number} The third quartile of out-degrees.
  */
 export const computeQ3OutDegree = (graph) =>
-  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "out")).percentile(75);
+  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "out"), "float64").percentile(75);
 
 /**
  * Interquartile range (Q3 − Q1) of the out-degree distribution.
@@ -126,7 +126,7 @@ export const computeQ3OutDegree = (graph) =>
  */
 export const computeIQROutDegree = (graph) => {
   if (graph.order === 0) return 0;
-  const degrees = np.array(nodeDegrees(graph, "out"));
+  const degrees = np.array(nodeDegrees(graph, "out"), "float64");
   return degrees.percentile(75) - degrees.percentile(25);
 };
 
@@ -137,7 +137,7 @@ export const computeIQROutDegree = (graph) => {
  * @returns {number} The smallest in-degree.
  */
 export const computeMinInDegree = (graph) =>
-  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "in")).min();
+  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "in"), "float64").min();
 
 /**
  * Maximum in-degree across all nodes.
@@ -146,7 +146,7 @@ export const computeMinInDegree = (graph) =>
  * @returns {number} The largest in-degree.
  */
 export const computeMaxInDegree = (graph) =>
-  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "in")).max();
+  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "in"), "float64").max();
 
 /**
  * Median in-degree across all nodes.
@@ -155,7 +155,7 @@ export const computeMaxInDegree = (graph) =>
  * @returns {number} The median in-degree.
  */
 export const computeMedianInDegree = (graph) =>
-  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "in")).median();
+  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "in"), "float64").median();
 
 /**
  * First quartile (Q1, the 25th percentile) of the in-degree distribution.
@@ -164,7 +164,7 @@ export const computeMedianInDegree = (graph) =>
  * @returns {number} The first quartile of in-degrees.
  */
 export const computeQ1InDegree = (graph) =>
-  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "in")).percentile(25);
+  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "in"), "float64").percentile(25);
 
 /**
  * Third quartile (Q3, the 75th percentile) of the in-degree distribution.
@@ -173,7 +173,7 @@ export const computeQ1InDegree = (graph) =>
  * @returns {number} The third quartile of in-degrees.
  */
 export const computeQ3InDegree = (graph) =>
-  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "in")).percentile(75);
+  graph.order === 0 ? 0 : np.array(nodeDegrees(graph, "in"), "float64").percentile(75);
 
 /**
  * Interquartile range (Q3 − Q1) of the in-degree distribution.
@@ -183,7 +183,7 @@ export const computeQ3InDegree = (graph) =>
  */
 export const computeIQRInDegree = (graph) => {
   if (graph.order === 0) return 0;
-  const degrees = np.array(nodeDegrees(graph, "in"));
+  const degrees = np.array(nodeDegrees(graph, "in"), "float64");
   return degrees.percentile(75) - degrees.percentile(25);
 };
 
@@ -219,6 +219,7 @@ export const computeNetworkCentralization = (graph) => {
   // Compute the in-degree of each node
   const centralities = np.array(
     Array.from({ length: n }, (_, i) => graph.inDegree(graph.nodes()[i])),
+    "float64",
   );
 
   // 1. Subtract the largest centrality (results in negative differences)

@@ -49,7 +49,7 @@ export const rankColumns = (values, metricRecords) => {
   return np.column_stack(
     metricRecords.map(({ rankDirection }, index) =>
       rankDirection === null
-        ? np.full([values.shape[0], 1], NaN)
+        ? np.full([values.shape[0], 1], NaN, "float64")
         : computeRankedScores(
             values.slice(":", String(index) + ":" + (index + 1)),
             rankDirection === "desc",
@@ -86,7 +86,7 @@ export const computeRankedScores = (scores, higherRawScoreIsBetter = true) => {
 
   // Nothing to rank: preserve the input's shape and return an empty array.
   if (scores.size === 0) {
-    return np.empty(scores.shape, "int32");
+    return np.empty(scores.shape, "float64");
   }
 
   // `apply_along_axis` ranks each column along axis 0. For a 1-D array that

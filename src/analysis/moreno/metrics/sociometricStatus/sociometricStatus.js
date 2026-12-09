@@ -27,31 +27,35 @@ const assignStatus = (visibilityClassification, impactClassification, balanceCla
   const { isLowImpact, isHighImpact, isAverageImpact } = impactClassification;
   const { isPositiveBalance, isNegativeBalance, isNeutralBalance } = balanceClassification;
 
-  return np.select(
-    [
-      isolated,
-      ignored,
-      isLowImpact,
-      isHighImpact.logical_and(isPositiveBalance),
-      isHighImpact.logical_and(isNegativeBalance),
-      isHighImpact.logical_and(isNeutralBalance),
-      isAverageImpact.logical_and(isPositiveBalance),
-      isAverageImpact.logical_and(isNegativeBalance),
-      isAverageImpact.logical_and(isNeutralBalance),
-    ],
-    [
-      S.ISOLATED,
-      S.IGNORED,
-      S.MARGINAL,
-      S.POPULAR,
-      S.REJECTED,
-      S.CONTROVERSIAL,
-      S.APPRECIATED,
-      S.DISLIKED,
-      S.AMBIVALENT,
-    ],
-    S.UNCLASSIFIED, // safety default (unreachable for valid inputs)
-  );
+  // `select` has no dtype argument; NaN in the default already forces a float
+  // result, and the cast makes that float64 explicit.
+  return np
+    .select(
+      [
+        isolated,
+        ignored,
+        isLowImpact,
+        isHighImpact.logical_and(isPositiveBalance),
+        isHighImpact.logical_and(isNegativeBalance),
+        isHighImpact.logical_and(isNeutralBalance),
+        isAverageImpact.logical_and(isPositiveBalance),
+        isAverageImpact.logical_and(isNegativeBalance),
+        isAverageImpact.logical_and(isNeutralBalance),
+      ],
+      [
+        S.ISOLATED,
+        S.IGNORED,
+        S.MARGINAL,
+        S.POPULAR,
+        S.REJECTED,
+        S.CONTROVERSIAL,
+        S.APPRECIATED,
+        S.DISLIKED,
+        S.AMBIVALENT,
+      ],
+      S.UNCLASSIFIED, // safety default (unreachable for valid inputs)
+    )
+    .astype("float64");
 };
 
 // ============================================================================

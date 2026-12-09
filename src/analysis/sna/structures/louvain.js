@@ -282,7 +282,7 @@ export function gate(
   }
 
   // 3. (1 - alpha) quantile of the null modularities.
-  const threshold = Number(np.percentile(np.array(nullQs), 100 * (1 - alpha)));
+  const threshold = Number(np.percentile(np.array(nullQs, "float64"), 100 * (1 - alpha)));
 
   // 4. One-sided empirical p-value.
   const exceed = nullQs.filter((value) => value >= observed.q).length;

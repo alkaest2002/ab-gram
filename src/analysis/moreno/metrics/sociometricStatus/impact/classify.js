@@ -37,7 +37,7 @@ const hasNumericThreshold = ({ low, high }) => isFinite(low) || isFinite(high);
  * }}
  */
 const classifyImpact = (impact, thresholds) => {
-  const none = np.zeros(impact.shape).astype("bool"); // all-false mask, same shape as `impact`
+  const none = np.zeros(impact.shape, "bool"); // all-false mask, same shape as `impact`
   const hasLow = isFinite(thresholds.low);
   const hasHigh = isFinite(thresholds.high);
 
@@ -66,21 +66,21 @@ const classifyImpact = (impact, thresholds) => {
  * }}
  */
 const classifyAllAverage = (impact) => {
-  const none = np.zeros(impact.shape).astype("bool");
-  const all = np.ones(impact.shape).astype("bool");
+  const none = np.zeros(impact.shape, "bool");
+  const all = np.ones(impact.shape, "bool");
   return { isLowImpact: none, isHighImpact: none, isAverageImpact: all };
 };
 
 /**
- * Sum a list of boolean masks into a single integer vote-count array.
+ * Sum a list of boolean masks into a single vote-count array.
  *
  * @param {import("numpy-ts").NDArray[]} booleanArrays - Boolean masks.
- * @returns {import("numpy-ts").NDArray} Integer vote counts.
+ * @returns {import("numpy-ts").NDArray} Vote counts.
  */
 const countVotes = (booleanArrays) =>
   np
     .stack(
-      booleanArrays.map((a) => a.astype("int32")),
+      booleanArrays.map((a) => a.astype("float64")),
       0,
     )
     .sum(0);

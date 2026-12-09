@@ -30,7 +30,7 @@ export const createAdjacencyMatrix = (members, preference) => {
 
   // Create the adjacency matrix initialized to 0.
   const size = members.length;
-  const matrix = np.zeros([size, size]);
+  const matrix = np.zeros([size, size], "float64");
 
   // Flat row-major indices of every choice. A missing list, an unknown
   // id and a self-nomination are dropped, matching `createSnaNetwork`.
