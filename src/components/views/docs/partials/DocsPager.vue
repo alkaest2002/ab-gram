@@ -7,7 +7,11 @@
 // --- Imports ------------
 import { RouterLink } from "vue-router";
 
+import ArrowLeftIcon from "@/components/ui/icons/ArrowLeftIcon.vue";
+
 // --- Constants ----------
+const linkClass =
+  "group flex h-full min-w-0 items-center gap-3 rounded-lg border border-line px-4 py-3.5 no-underline transition-colors hover:border-ink/40 focus-visible:border-accent";
 
 // --- Props --------------
 defineProps({
@@ -53,34 +57,40 @@ defineProps({
 </script>
 
 <template>
-  <nav
-    v-if="prev || next"
-    class="mt-14 border-t border-line pt-6"
-    aria-label="Pagine della documentazione"
-  >
-    <ul class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-      <li class="min-w-0 pl-6 leading-normal">
-        <RouterLink v-if="prev" :to="prev.path" class="group block text-left">
-          <span class="block text-xs font-medium tracking-wider text-muted uppercase">
-            indietro
-          </span>
+  <nav v-if="prev || next" class="-mt-6 px-6 lg:px-0 pb-2" aria-label="Pagine della documentazione">
+    <ul class="grid grid-cols-1 gap-3 lg:grid-cols-2">
+      <li v-if="prev" class="min-w-0 leading-normal">
+        <RouterLink :to="prev.path" rel="prev" :class="linkClass">
           <span
-            class="mt-1 block font-medium text-ink transition-colors group-hover:text-accent sm:truncate"
+            class="text-muted transition-[translate,color] group-hover:-translate-x-0.5 group-hover:text-accent"
           >
-            {{ prev.title }}
+            <ArrowLeftIcon size="size-5" />
+          </span>
+          <span class="min-w-0">
+            <span class="eyebrow block">indietro</span>
+            <span
+              class="mt-1 block font-medium text-ink transition-colors group-hover:text-accent lg:truncate"
+            >
+              {{ prev.title }}
+            </span>
           </span>
         </RouterLink>
       </li>
 
-      <li class="min-w-0 pr-6 text-right leading-normal">
-        <RouterLink v-if="next" :to="next.path" class="group block text-right">
-          <span class="block text-xs font-medium tracking-wider text-muted uppercase">
-            avanti
-          </span>
+      <li v-if="next" class="min-w-0 leading-normal lg:col-start-2">
+        <RouterLink :to="next.path" rel="next" :class="[linkClass, 'flex-row-reverse']">
           <span
-            class="mt-1 block font-medium text-ink transition-colors group-hover:text-accent sm:truncate"
+            class="rotate-180 text-muted transition-[translate,color] group-hover:translate-x-0.5 group-hover:text-accent"
           >
-            {{ next.title }}
+            <ArrowLeftIcon size="size-5" />
+          </span>
+          <span class="min-w-0 text-right">
+            <span class="eyebrow block">avanti</span>
+            <span
+              class="mt-1 block font-medium text-ink transition-colors group-hover:text-accent lg:truncate"
+            >
+              {{ next.title }}
+            </span>
           </span>
         </RouterLink>
       </li>
