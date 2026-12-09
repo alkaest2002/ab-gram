@@ -61,7 +61,7 @@ defineProps({
           <tr>
             <td>{{ metrics["min" + degree] ?? 0 }}</td>
             <td>{{ Math.round(metrics["Q1" + degree] ?? 0) }}</td>
-            <td>{{ metrics["median" + degree] ?? 0 }}</td>
+            <td>{{ Math.round(metrics["median" + degree] ?? 0) }}</td>
             <td>{{ Math.round(metrics["Q3" + degree] ?? 0) }}</td>
             <td>{{ metrics["max" + degree] ?? 0 }}</td>
           </tr>
