@@ -22,15 +22,6 @@ AB-Gram combina due approcci complementari:
   collegato a chi, quali sottogruppi emergono e quali posizioni occupano le
   persone nella rete.
 
-A partire dai dati inseriti, l'app genera il **sociogramma**, una rappresentazione
-in cui i punti corrispondono ai membri e le frecce alle scelte o ai rifiuti.
-Calcola inoltre **indici sociometrici e misure di rete**, riferiti sia all'intero
-gruppo sia ai singoli membri.
-
-Il grafico permette di esplorare i legami sociometrici a colpo d'occhio; le misure aiutano
-a descriverle e a confrontarle. Entrambi vanno letti alla luce della domanda
-posta e del contesto in cui sono state raccolte le risposte.
-
 ## 2 A chi si rivolge
 
 L'applicazione si rivolge principalmente a:
@@ -78,27 +69,3 @@ l'analisi**.
 Questo non sostituisce l'attenzione di chi usa l'app: è comunque importante
 tutelare la riservatezza dei partecipanti, soprattutto se sono minorenni, e
 custodire con cura gli eventuali file salvati o esportati.
-
-## 4 Un caso concreto
-
-A inizio anno, un insegnante chiede agli alunni con chi vorrebbero svolgere un
-lavoro di gruppo e, se opportuno, con chi preferirebbero non farlo. Inserisce poi
-le risposte in AB-Gram.
-
-Il sociogramma può mettere in evidenza, per esempio, che **un alunno non ha
-ricevuto scelte**, oppure che **cinque compagni si scelgono soltanto tra loro**.
-Sono configurazioni che in un semplice elenco di risposte potrebbero essere
-meno immediate da riconoscere.
-
-Questi elementi suggeriscono domande da approfondire: l'alunno poco scelto ha
-occasioni per collaborare con gli altri? Il sottogruppo è aperto a nuove
-collaborazioni? L'insegnante può integrare la lettura del sociogramma con
-l'osservazione e valutare attività che favoriscano l'incontro tra compagni
-diversi.
-
-> **Una mappa delle risposte, non un giudizio sulle persone.** I risultati
-> descrivono i legami dichiarati in un preciso momento e rispetto a una
-> specifica domanda. Non ricevere scelte per un progetto non significa
-> necessariamente essere privi di amicizie o esclusi dalla vita della classe.
-> AB-Gram offre un punto di partenza per comprendere il gruppo e orientare gli
-> interventi, non una diagnosi né una spiegazione automatica delle sue dinamiche.

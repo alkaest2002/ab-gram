@@ -5,13 +5,8 @@ order: 2
 
 La **Social Network Analysis** (SNA), o **analisi delle reti sociali**, è un
 insieme di metodi per studiare le relazioni tra persone, gruppi o organizzazioni.
-Il suo punto di partenza è semplice: per comprendere un gruppo non basta
-conoscere le caratteristiche dei singoli membri; occorre osservare anche **chi
+Il suo punto di partenza è semplice: analizzare **chi
 è in relazione con chi** e come queste relazioni si organizzano.
-
-Una rete sociale, in questo senso, non è necessariamente un social network
-online: anche una classe, un gruppo di lavoro o una comunità possono essere
-studiati come reti.
 
 ## 1 Le origini e il contributo di Moreno
 
@@ -45,11 +40,6 @@ In una rete **non orientata**, invece, il legame non distingue una direzione:
 per esempio, una collaborazione tra Anna e Bea può essere rappresentata da
 un'unica linea senza frecce, se interessa soltanto sapere che collaborano.
 
-La rappresentazione dipende dunque da **quale relazione si vuole studiare**.
-Gli stessi membri possono formare reti diverse a seconda della domanda:
-«con chi vorresti studiare?» non descrive necessariamente la stessa rete di
-«a chi chiederesti aiuto?».
-
 ## 3 Le misure di rete
 
 La SNA non si limita a disegnare una mappa: offre misure per descriverne la
@@ -82,17 +72,26 @@ illustrati nelle sezioni dedicate della documentazione.
 
 ## 4 Dalla rete alla lettura del gruppo
 
-AB-Gram rappresenta le scelte e i rifiuti raccolti con il questionario in
-**due reti orientate distinte**: la rete delle scelte e la rete dei rifiuti.
-Su ciascuna calcola misure di gruppo e individuali, affiancandole alla
-visualizzazione del sociogramma.
+AB-Gram rappresenta le scelte e i rifiuti raccolti con il questionario in due
+reti orientate distinte: la rete delle scelte e la rete dei rifiuti. Su ciascuna
+calcola misure di gruppo e individuali, affiancandole alla visualizzazione del
+sociogramma.
 
-Mappe e indicatori aiutano a riconoscere configurazioni relazionali e a
-formulare domande, ma **non sono diagnosi né etichette**. Vanno interpretati
-alla luce del criterio proposto, del contesto e del momento della rilevazione.
-Una mancata scelta, per esempio, non equivale automaticamente a un rifiuto
+Le due reti, però, non si leggono allo stesso modo. I legami positivi tendono a
+collegare tra loro più persone: se A sceglie B e B sceglie C, è plausibile che A
+possa scegliere C, e così si formano catene, sottogruppi e circuiti di
+relazioni. I legami negativi non hanno questa proprietà: se A rifiuta B e B
+rifiuta C, non possiamo dedurre nulla del rapporto tra A e C. Un rifiuto resta
+spesso un fatto circoscritto alla coppia, e le misure che descrivono percorsi,
+vicinanza o coesione sono quindi più difficili da interpretare sulla rete dei
+rifiuti. Per lo stesso motivo, una mancata scelta non equivale a un rifiuto
 esplicito.
 
-In sintesi, la SNA offre strumenti per leggere la **struttura delle relazioni**;
+Mappe e indicatori aiutano a riconoscere configurazioni relazionali e a
+formulare domande, ma non sono diagnosi né etichette. Vanno interpretati alla
+luce del criterio proposto, del contesto e del momento della rilevazione, con
+particolare cautela quando riguardano i rifiuti.
+
+In sintesi, la SNA offre strumenti per leggere la struttura delle relazioni;
 comprendere che cosa quella struttura significhi per il gruppo richiede anche
 ascolto, conoscenza del contesto e attenzione alle persone.
