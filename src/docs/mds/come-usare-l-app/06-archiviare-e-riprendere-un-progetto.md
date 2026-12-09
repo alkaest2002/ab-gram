@@ -23,12 +23,6 @@ contenente una fotografia completa del sociogramma: nomi, scelte e rifiuti.
 è reversibile e non protegge i dati: chiunque possieda il file può recuperare
 nomi e legami sociometrici. L'archivio non è anonimizzato e va custodito con cura.
 
-Il file ha un nome del tipo:
-
-```txt
-sociogram-data-2026-10-10T14-30-00.txt
-```
-
 Il nome riporta la data e l’ora UTC del salvataggio, così puoi distinguere
 facilmente le versioni successive dello stesso progetto.
 
@@ -98,19 +92,3 @@ non una copia del report generato.
    sempre la stessa: potrai tornare a una versione precedente se necessario.
 4. Non modificare il contenuto del file: l'import verifica che i dati siano
    validi e coerenti, e un archivio alterato potrebbe essere rifiutato.
-
-## 6 Archivio del progetto e download JSON del report
-
-I due download hanno scopi diversi:
-
-- **Scarica progetto** produce l'archivio `.txt`, completo di nomi e legami sociometrici,
-  da importare per riprendere il lavoro. È offuscato, non cifrato.
-- **JSON**, nella barra dei comandi del report, produce un file `.json`
-  pensato per ulteriori analisi. I nomi dei membri sono sostituiti con
-  `<REDACTED>`; identificativi, legami sociometrici e risultati dell'analisi
-  restano disponibili. Non sostituisce l'archivio da usare con **Importa progetto**.
-
-Il JSON non è cifrato e la rimozione dei nomi **non garantisce l'anonimato**:
-i legami sociometrici e le altre informazioni possono consentire di riconoscere le
-persone, soprattutto se combinate con dati esterni. Proteggi anche questo
-file e valuta attentamente con chi condividerlo.
