@@ -56,7 +56,7 @@ defineProps({
     <template #eyebrow>Sostieni il progetto</template>
     <template #title>Ti è stata utile l'app?</template>
 
-    Offrici un caffè con una piccola donazione volontaria e libera, tramite &copy; Stripe.
+    Offrici un caffè con una piccola donazione volontaria e libera, tramite Stripe.
 
     <template #actions>
       <BaseLinkButton
