@@ -9,9 +9,8 @@ gli altri. Si dividono in due famiglie:
 
 - gli **indici di Moreno**, che contano in modo semplice le scelte e i rifiuti
   dati e ricevuti da ogni persona;
-- le **metriche della social network analysis (SNA)**, cioè dell'"analisi
-  delle reti sociali", che descrivono diverse forme di posizione strutturale,
-  in alcuni casi tenendo conto anche dei legami indiretti.
+- le **metriche della social network analysis (SNA)** (limitatamente alla rete delle scelte),
+  cioè dell'"analisi delle reti sociali", che descrivono diverse forme di posizione strutturale.
 
 Le misure riguardano le nomine raccolte, nel gruppo e nel momento considerati:
 non sono valutazioni della persona, diagnosi o prove di ruoli sociali stabili.
@@ -21,8 +20,7 @@ membro di cui stiamo calcolando la metrica.
 
 ## 1 Indici di Moreno
 
-Gli indici di Moreno (dal nome dello psicologo Jacob Moreno, ideatore del
-sociogramma) si ricavano da semplici somme sulle righe e sulle colonne delle
+Gli indici di Moreno si ricavano da semplici somme sulle righe e sulle colonne delle
 tabelle che registrano scelte e rifiuti, dette _matrici di adiacenza_:
 
 - $a_{ij} = 1$ se il membro $i$ **sceglie** il membro $j$, altrimenti $0$;
@@ -101,7 +99,7 @@ bl_i = rp_i - rr_i
 $$
 
 - **Espressività** ($ei_i$): **numero totale di opinioni espresse** dal membro
-  nella rilevazione, entro i limiti consentiti.
+  nella rilevazione.
 
 $$
 ei_i = gp_i + gr_i
@@ -133,7 +131,7 @@ $$
 
 ### 1.4 Status sociometrico
 
-Lo **status sociometrico** ($ss_i$) è una categoria descrittiva: classifica
+Lo **status sociometrico** ($ss_i$) classifica
 ogni membro in una di **nove categorie**, combinando due informazioni già viste,
 l'impatto ricevuto (quanto il membro è visibile) e il bilancio tra scelte e
 rifiuti (se prevalgono gli uni o le altre). Le categorie, con il relativo
@@ -151,9 +149,9 @@ codice e la dizione mostrata nel report, sono:
 |   7    | ambivalente | Elementi di ambivalenza |
 |   8    | controverso | Accoglienza dibattuta   |
 
-Le due colonne esprimono lo **stesso risultato** con un intento diverso. La
+Le due colonne (categoria, etichetta nel report) esprimono lo **stesso risultato** con un intento diverso. La
 **categoria** è la classificazione sociometrica in senso stretto, cioè
-un'etichetta analitica riferita ai dati raccolti (ad esempio "rifiutato"). La **dizione nel
+un'etichetta analitica riferita ai dati raccolti (ad esempio "rifiutato"). L'**etichetta nel
 report** ne attenua la formulazione trasformandola in un _segnale_
 o in un _indicatore_ (ad esempio "segnali di rifiuto"). Il report usa infatti
 questa seconda forma per descrivere la posizione di un membro senza
