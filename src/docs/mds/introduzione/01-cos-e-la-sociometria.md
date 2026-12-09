@@ -38,7 +38,7 @@ compagno di lavoro non significa necessariamente sceglierlo anche per
 trascorrere il tempo libero. **Cambiando il criterio, può cambiare la rete delle
 preferenze espresse dai membri.**
 
-Le risposte vengono organizzate e rappresentate attraverso due strumenti:
+Le risposte vengono organizzate e rappresentate attraverso:
 
 - la **matrice sociometrica**, una tabella in cui righe e colonne corrispondono
   ai membri del gruppo e le celle registrano scelte e rifiuti;

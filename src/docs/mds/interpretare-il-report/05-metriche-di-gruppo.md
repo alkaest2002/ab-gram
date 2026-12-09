@@ -42,9 +42,7 @@ $$
 E_{\leftrightarrow} = \sum_{(u,v)\in \mathcal{E}} \mathbf{1}[(v,u)\in \mathcal{E}]
 $$
 
-Attenzione: ogni coppia reciproca è formata da due legami, quindi viene contata
-due volte. Il terzo conteggio nella prima riga del report mostra invece il numero di
-coppie reciproche: si divide il numero di nomine ricambiate per due.
+Attenzione: ogni coppia reciproca è formata da due legami.
 
 ### 4 Legami uscenti ed entranti
 
@@ -74,10 +72,8 @@ mediana, terzo quartile e massimo. Il report mostra una riga per i legami uscent
 - **max** — il grado più grande osservato tra i membri.
 
 I quartili sono calcolati con interpolazione lineare: possono quindi essere
-frazionari anche se i gradi sono interi. Nella tabella del report, però, Q1 e Q3
-sono arrotondati all'intero più vicino; la mediana mantiene il valore calcolato.
-Con pochi membri o molti valori uguali, le percentuali indicate non
-corrispondono necessariamente a quote esatte di persone.
+frazionari anche se i gradi sono interi. Nella tabella del report, però, Q1, mediana e Q3
+sono arrotondati all'intero più vicino.
 
 ### 5 Densità
 
@@ -216,8 +212,7 @@ Nel report, la riga «Indice di coesione» (o «Indice di conflitto») mostra il
 
 ## 12 Un esempio svolto
 
-Immaginiamo un gruppo di quattro membri, con le seguenti matrici delle scelte
-($A$) e dei rifiuti ($B$):
+Immaginiamo un gruppo di quattro membri e la matrice delle scelte $A$:
 
 $$
 A =
@@ -227,112 +222,112 @@ A =
 0 & 1 & 0 & 1 \\\\
 1 & 0 & 0 & 0
 \end{pmatrix}
-\qquad
-B =
-\begin{pmatrix}
-0 & 0 & 1 & 0 \\\\
-1 & 0 & 0 & 0 \\\\
-0 & 0 & 0 & 1 \\\\
-0 & 1 & 0 & 0
-\end{pmatrix}
 $$
 
-Nella matrice $A$ ogni $1$ è una scelta ($1 \to 2$, $1 \to 3$, $2 \to 1$,
-$2 \to 4$, $3 \to 2$, $3 \to 4$, $4 \to 1$); nella matrice $B$ ogni $1$ è un
-rifiuto ($1 \to 3$, $2 \to 1$, $3 \to 4$, $4 \to 2$).
+Ogni $1$ è una scelta ($1 \to 2$, $1 \to 3$, $2 \to 1$, $2 \to 4$, $3 \to 2$,
+$3 \to 4$, $4 \to 1$). Le formule delle sezioni 1–10 si applicano a questa rete.
 
-**Numero di nodi e di legami.** Il gruppo ha $N = 4$ nodi. Le frecce delle
-scelte sono $7$, quindi $E = 7$.
+Nel report i rapporti compaiono come percentuali con una cifra decimale; Q1,
+mediana e Q3 sono arrotondati all'intero più vicino. La prima riga mostra le
+coppie reciproche, cioè la metà di $E_{\leftrightarrow}$.
 
-**Legami reciproci.** L'unica coppia in cui $u$ sceglie $v$ _e_ $v$ sceglie
-$u$ è quella dei membri $1$ e $2$ (ci sono sia $1 \to 2$ sia $2 \to 1$). I due
-legami vengono contati entrambi, perciò $E_{\leftrightarrow} = 2$.
+**Numero di nodi e di legami.** Il gruppo ha $N = 4$ nodi. Le frecce sono
+sette, quindi $E = 7$.
+
+**Legami reciproci.** L'unica coppia in cui la scelta esiste in entrambe le
+direzioni è quella dei membri $1$ e $2$. I due legami vengono contati entrambi,
+perciò $E_{\leftrightarrow} = 2$. Nel report compare $1$ coppia con scelta
+reciproca.
 
 **Legami uscenti ed entranti.** I gradi in uscita sono $2$, $2$, $2$, $1$ (il
-membro $4$ sceglie solo il membro $1$, tutti gli altri ne scelgono due); i gradi
-in ingresso sono $2$, $2$, $1$, $2$ (il membro $3$ è scelto solo dal membro $1$).
-In entrambi i casi la sintesi a cinque numeri è: minimo $1$, primo quartile
-$1{,}75$, mediana $2$, terzo quartile $2$ e massimo $2$. Questi sono i valori
-calcolati; nella tabella del report il primo quartile viene mostrato come $2$.
+membro $4$ sceglie solo il membro $1$); i gradi in ingresso sono $2$, $2$, $1$,
+$2$ (il membro $3$ è scelto solo dal membro $1$). Ordinati, entrambi gli elenchi
+sono $1, 2, 2, 2$. L'indice del quartile è $q(n-1)/100$: per il primo quartile
+vale $0{,}25 \cdot 3 = 0{,}75$, quindi l'interpolazione tra $1$ e $2$ dà
+$1 + 0{,}75 \cdot (2-1) = 1{,}75$. La mediana (indice $1{,}5$) e il terzo
+quartile (indice $2{,}25$) cadono su valori già uguali a $2$. Minimo e massimo
+sono $1$ e $2$. Nella tabella del report Q1, mediana e Q3 diventano $2$, $2$ e
+$2$.
 
-**Densità.** Il rapporto tra i legami presenti e quelli possibili, con
-$N(N-1) = 4 \cdot 3 = 12$ legami possibili:
-
-$$
-\Delta = \frac{E}{N(N-1)} = \frac{7}{12} \approx 0{,}58
-$$
-
-È espressa più della metà delle scelte teoricamente possibili; non è una soglia
-generale per definire una rete «fitta».
-
-**Centralizzazione.** Usiamo come centralità $C_i$ il numero di scelte ricevute:
-il membro $1$ ne riceve $2$ (dal $2$ e dal $4$), il $2$ ne riceve $2$ (dal $1$
-e dal $3$), il $3$ ne riceve $1$ (dal $1$) e il $4$ ne riceve $2$ (dal $2$ e
-dal $3$). Il massimo è $C_{\max} = 2$ e la somma delle distanze dal massimo è
-$(2-2) + (2-2) + (2-1) + (2-2) = 1$. Dividendo per $(N-1)^2 = 9$:
+**Densità.** I legami possibili sono $N(N-1) = 12$:
 
 $$
-C = \frac{1}{9} \approx 0{,}11
+\Delta = \frac{7}{12} \approx 0{,}583
 $$
 
-Le scelte ricevute sono distribuite in modo relativamente uniforme: tre membri
-ne ricevono due e uno ne riceve una.
+Nel report compare come $58{,}3\%$. È più della metà delle scelte teoricamente
+possibili; non è una soglia generale per definire una rete «fitta».
 
-**Reciprocità.** Il numeratore $\sum_{i,j} a_{ij} a_{ji}$ è proprio
-$E_{\leftrightarrow} = 2$, mentre il denominatore è $E = 7$:
+**Frammentazione.** Ignorando la direzione, le sette frecce coprono tutte le
+sei coppie ($\{1,2\}$, $\{1,3\}$, $\{1,4\}$, $\{2,3\}$, $\{2,4\}$,
+$\{3,4\}$). C'è una sola componente connessa, di dimensione $4$:
 
 $$
-R = \frac{2}{7} \approx 0{,}29
+F = 1 - \frac{4 \cdot 3}{4 \cdot 3} = 0
 $$
 
-Meno di un terzo delle scelte viene ricambiato.
+Nel report compare come $0{,}0\%$. Il valore nullo dice che ogni coppia è
+collegata da un percorso, non che la rete sia completa in senso orientato.
 
-**Transitività.** Per questa misura guardiamo il grafico come _non orientato_,
-cioè consideriamo solo se due membri sono collegati (in un senso o nell'altro).
-Qui tutti e sei i possibili collegamenti tra coppie esistono (le frecce coprono
-le coppie $\\{1,2\\}$, $\\{1,3\\}$, $\\{1,4\\}$, $\\{2,3\\}$, $\\{2,4\\}$, $\\{3,4\\}$),
-quindi il grafico è completo: ogni terna di membri forma un triangolo,
-$t_{\triangle} = \binom{4}{3} = 4$. Ogni nodo ha grado $d_v = 3$, quindi
+**Centralizzazione.** Le scelte ricevute sono $2$, $2$, $1$, $2$, quindi
+$C_{\max} = 2$ e $\sum_i (C_{\max} - C_i) = 1$. Il denominatore è
+$(N-1)^2 = 9$:
+
+$$
+C = \frac{1}{9} \approx 0{,}111
+$$
+
+Nel report compare come $11{,}1\%$. Tre membri ne ricevono due e uno ne riceve
+una.
+
+**Reciprocità.** Il numeratore è $E_{\leftrightarrow} = 2$, il denominatore
+$E = 7$:
+
+$$
+R = \frac{2}{7} \approx 0{,}286
+$$
+
+Nel report compare come $28{,}6\%$: meno di un terzo delle scelte è ricambiato.
+
+**Transitività.** Sulla stessa proiezione non orientata, completa, ogni terna è
+un triangolo: $t_{\triangle} = \binom{4}{3} = 4$. Ogni nodo ha grado $3$, quindi
 $\sum_v \binom{d_v}{2} = 4 \cdot \binom{3}{2} = 12$:
 
 $$
 T = \frac{3 \cdot 4}{12} = 1
 $$
 
-Tutte le terne connesse sono chiuse nella proiezione non orientata. Questo
-risultato non implica che le scelte siano tutte reciproche.
+Nel report compare come $100{,}0\%$. La chiusura non implica che le scelte siano
+tutte reciproche: dei sette legami solo due lo sono.
 
-**Coesione.** La somma dei prodotti $a_{ij} a_{ji}$ vale $2$ (i due legami
-reciproci tra $1$ e $2$). La coesione di tipo I la rapporta alle $N(N-1) = 12$
-scelte possibili, quella di tipo II alle $7$ scelte espresse:
+**Coesione.** Il numeratore è di nuovo $2$. Il tipo I lo rapporta alle $12$
+scelte possibili, il tipo II alle $7$ scelte espresse:
 
 $$
-Coh_I = \frac{2}{12} = \frac{1}{6} \approx 0{,}17,
+Coh_I = \frac{2}{12} = \frac{1}{6} \approx 0{,}167,
 \qquad
-Coh_{II} = \frac{2}{7} \approx 0{,}29
+Coh_{II} = \frac{2}{7} \approx 0{,}286
 $$
 
-La coesione di tipo II coincide con la reciprocità, come previsto.
+Il report mostra il tipo I, come $16{,}7\%$. Il tipo II non ha una riga propria:
+coincide con la reciprocità.
 
-**Conflitto.** Nei rifiuti non c'è nessuna coppia reciproca
-($\sum_{i,j} b_{ij} b_{ji} = 0$), quindi entrambi gli indici di conflitto
-valgono $0$: non sono stati rilevati rifiuti reciproci, ma sono presenti
-quattro rifiuti unilaterali. Il valore nullo non dimostra l'assenza di conflitti.
+Riassumendo, per la rete delle scelte:
 
-Riassumendo:
+| Metrica                                  |                          Valore                          |
+| ---------------------------------------- | :------------------------------------------------------: |
+| Numero di nodi ($N$)                     |                           $4$                            |
+| Numero di legami ($E$)                   |                           $7$                            |
+| Legami reciproci ($E_{\leftrightarrow}$) |                     $2$ ($1$ coppia)                     |
+| Legami uscenti ed entranti               | min $1$ · $Q_1\, 1{,}75$ · med $2$ · $Q_3\, 2$ · max $2$ |
+| Densità ($\Delta$)                       |                   $7/12$ ($58{,}3\%$)                    |
+| Frammentazione ($F$)                     |                     $0$ ($0{,}0\%$)                      |
+| Centralizzazione ($C$)                   |                    $1/9$ ($11{,}1\%$)                    |
+| Reciprocità ($R$)                        |                    $2/7$ ($28{,}6\%$)                    |
+| Transitività ($T$)                       |                    $1$ ($100{,}0\%$)                     |
+| Coesione di tipo I ($Coh_I$)             |                    $1/6$ ($16{,}7\%$)                    |
+| Coesione di tipo II ($Coh_{II}$)         |              $2/7$, uguale alla reciprocità              |
 
-| Metrica                                  |                            Valore                            |
-| ---------------------------------------- | :----------------------------------------------------------: |
-| Numero di nodi ($N$)                     |                             $4$                              |
-| Numero di legami ($E$)                   |                             $7$                              |
-| Legami reciproci ($E_{\leftrightarrow}$) |                             $2$                              |
-| Legami uscenti ed entranti               | min $1$ · $Q_1\, 1{,}75$ · mediana $2$ · $Q_3\, 2$ · max $2$ |
-| Densità ($\Delta$)                       |                    $7/12 \approx 0{,}58$                     |
-| Frammentazione ($F$)                     |              $0$ (tutti i membri sono connessi)              |
-| Centralizzazione ($C$)                   |                     $1/9 \approx 0{,}11$                     |
-| Reciprocità ($R$)                        |                     $2/7 \approx 0{,}29$                     |
-| Transitività ($T$)                       |                             $1$                              |
-| Coesione di tipo I ($Coh_I$)             |                     $1/6 \approx 0{,}17$                     |
-| Coesione di tipo II ($Coh_{II}$)         |                     $2/7 \approx 0{,}29$                     |
-| Conflitto di tipo I ($Con_I$)            |                             $0$                              |
-| Conflitto di tipo II ($Con_{II}$)        |                             $0$                              |
+Gli indici di conflitto non sono in tabella: l'esempio riporta solo le scelte,
+quindi mancano le informazioni sui rifiuti. Senza quella matrice non si possono
+calcolare né $Con_I$ né $Con_{II}$.
