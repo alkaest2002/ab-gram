@@ -56,7 +56,7 @@ defineProps({
     <template #eyebrow>Comunità</template>
     <template #title>Entra nella comunità Discord</template>
 
-    Unisciti alla community su Discord per fare domande e restare aggiornato sul progetto.
+    Unisciti alla comunità su Discord per fare domande e restare aggiornato sul progetto.
 
     <template #actions>
       <BaseLinkButton

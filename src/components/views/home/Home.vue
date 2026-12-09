@@ -6,7 +6,7 @@
 <script setup>
 // --- Imports ------------
 import DiscordCard from "@/components/ui/AppDiscordCard.vue";
-import EduCard from "@/components/ui/AppCardEdu.vue";
+import YoutubeCard from "@/components/ui/AppCardYoutube.vue";
 import Hero from "./partials/Hero.vue";
 import GroupPreview from "./partials/GroupPreview.vue";
 import GroupSteps from "./partials/GroupSteps.vue";
@@ -48,7 +48,7 @@ import Featurettes from "./partials/Featurettes.vue";
 <template>
   <!--
       Centred column of home sections: hero, group preview, steps, featurettes,
-      then the Discord and brochure cards.
+      then the Discord and YouTube cards.
     -->
   <div class="page home py-12 sm:py-16">
     <div class="flex flex-col items-center gap-16 text-center sm:gap-16">
@@ -72,10 +72,10 @@ import Featurettes from "./partials/Featurettes.vue";
         <Featurettes />
       </section>
 
-      <!-- Discord / edu cards -->
+      <!-- Discord / YouTube cards -->
       <section class="grid w-full gap-8 lg:grid-cols-2">
-        <DiscordCard :button-variant="'solid'" />
-        <EduCard />
+        <DiscordCard />
+        <YoutubeCard :button-variant="'solid'" />
       </section>
     </div>
   </div>
