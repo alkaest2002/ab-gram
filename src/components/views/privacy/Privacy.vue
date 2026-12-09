@@ -51,7 +51,7 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
       <p class="text-sm text-muted">
         Questa informativa spiega quali dati personali sono utilizzati quando visiti AB-Gram, usi
         l'applicazione o contatti il gestore, secondo il Regolamento (UE) 2016/679 (GDPR). Ultimo
-        aggiornamento: <time datetime="2026-11-20">20 novembre 2026</time>.
+        aggiornamento: <time datetime="2026-12-09">9 dicembre 2026</time>.
       </p>
       <p>
         <span class="font-semibold">In breve</span>: i dati dei tuoi sociogrammi — nomi o codici dei
@@ -59,9 +59,9 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
         Non vengono inviati, registrati o tracciati dal gestore né da servizi esterni, compresi
         Cloudflare e jsDelivr. Questi due servizi trattano solo dati tecnici di navigazione:
         Cloudflare per distribuire e proteggere il sito, jsDelivr per caricare le formule nella
-        documentazione.<br />Se scrivi un'email, accedi alla community o fai una donazione, vengono
-        utilizzati anche i dati necessari a queste attività, ma al di fuori del dominio ab-gram.com,
-        come spiegato di seguito.
+        documentazione.<br />Se scrivi un'email, accedi alla community, apri i tutorial su YouTube o
+        fai una donazione, vengono utilizzati anche i dati necessari a queste attività, ma al di
+        fuori del dominio ab-gram.com, come spiegato di seguito.
       </p>
 
       <section class="space-y-3">
@@ -148,11 +148,11 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
           </li>
         </ul>
         <p>
-          I dati tecnici sono necessari per accedere al sito. Scrivere un'email, usare Discord o
-          fare una donazione è facoltativo: senza i dati necessari a queste attività non è possibile
-          rispondere alla richiesta o completare l'operazione, ma puoi comunque usare AB-Gram. Per i
-          dati dei partecipanti elaborati localmente, chi li utilizza deve individuare la base
-          giuridica adatta al proprio contesto.
+          I dati tecnici sono necessari per accedere al sito. Scrivere un'email, usare Discord,
+          aprire i tutorial su YouTube o fare una donazione è facoltativo: senza i dati necessari a
+          queste attività non è possibile rispondere alla richiesta, vedere i video o completare
+          l'operazione, ma puoi comunque usare AB-Gram. Per i dati dei partecipanti elaborati
+          localmente, chi li utilizza deve individuare la base giuridica adatta al proprio contesto.
         </p>
       </section>
 
@@ -273,6 +273,33 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
           >
             informativa privacy di jsDelivr</a
           >.
+        </p>
+
+        <h3 id="youtube" class="scroll-mt-24">4.5 YouTube: tutorial video</h3>
+        <p>
+          Il sito contiene un collegamento a una playlist di tutorial su YouTube. Non incorpora un
+          lettore video: visitare AB-Gram non invia dati a YouTube. Se apri il collegamento, accedi
+          invece a un servizio esterno, il cui uso è facoltativo.
+        </p>
+        <p>
+          YouTube, un servizio di Google, tratta i dati secondo la propria informativa, come
+          titolare autonomo. Se sei connesso a un account Google, questi possono includere
+          l'account, la cronologia di visualizzazione e le interazioni con i video, oltre
+          all'indirizzo IP e alle informazioni sul dispositivo e sull'uso del servizio. Il gestore
+          di AB-Gram non riceve i dati del tuo account tramite il sito e non pubblica i progetti su
+          YouTube.
+        </p>
+        <p>
+          YouTube può trattare dati fuori dal SEE, anche negli Stati Uniti, con le garanzie
+          descritte nell'informativa di Google. Prima di aprire i video, consulta l'
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            informativa privacy di Google
+          </a>
+          e le
+          <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">
+            condizioni di servizio di YouTube</a
+          >. Non pubblicare, nei commenti o altrove sulla piattaforma, dati identificativi dei
+          partecipanti o report riservati.
         </p>
 
         <h3>Altri collegamenti e destinatari</h3>
@@ -407,6 +434,31 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
           >, che rimanda anche alla sua informativa sui cookie. Fare una donazione è facoltativo e
           non è necessario per usare AB-Gram.
         </p>
+
+        <h3 id="cookie-youtube" class="scroll-mt-24">5.6 YouTube</h3>
+        <p>
+          AB-Gram contiene solo un collegamento alla playlist dei tutorial: non incorpora lettori o
+          script di YouTube. La semplice visita al sito non attiva cookie di YouTube o di Google. Se
+          scegli di aprire il collegamento, YouTube può usare cookie e tecnologie simili secondo le
+          proprie regole e le tue preferenze.
+        </p>
+        <p>
+          Queste tecnologie possono servire al funzionamento del servizio, alla gestione
+          dell'accesso e della sicurezza, alle preferenze, alla misurazione dell'uso e ad altre
+          finalità descritte da Google, comprese quelle pubblicitarie. Non tutti i cookie sono
+          necessariamente tecnici: quelli facoltativi sono soggetti alle scelte e alle regole sul
+          consenso applicabili sulla piattaforma. Per finalità, durate e controlli, consulta l'
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            informativa privacy di Google</a
+          >, che rimanda anche alla sua
+          <a
+            href="https://policies.google.com/technologies/cookies"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            informativa sui cookie</a
+          >. Puoi usare AB-Gram senza aprire YouTube.
+        </p>
       </section>
 
       <section class="space-y-3">
@@ -436,8 +488,8 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
           <li>
             <strong>Donazioni e servizi esterni:</strong> gli eventuali dati ricevuti dal
             beneficiario sono conservati per gestire l'operazione e per i termini richiesti dagli
-            obblighi applicabili. Per i dati conservati da Stripe e Discord valgono anche i tempi e
-            i criteri indicati nelle loro informative.
+            obblighi applicabili. Per i dati conservati da Stripe, Discord e YouTube valgono anche i
+            tempi e i criteri indicati nelle loro informative.
           </li>
         </ul>
       </section>

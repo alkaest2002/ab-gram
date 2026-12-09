@@ -18,7 +18,7 @@ describe("Privacy", () => {
     ]);
   });
 
-  it("groups all five cookie subsections under the cookie section and links them in the index", () => {
+  it("groups every cookie subsection under the cookie section and links them in the index", () => {
     const cookieSection = html.match(/<h2\b[^>]*id="cookie"[^>]*>[\s\S]*?<\/section>/)?.[0];
     expect(cookieSection).toBeDefined();
 
@@ -32,6 +32,7 @@ describe("Privacy", () => {
       "cookie-discord",
       "cookie-jsdelivr",
       "cookie-stripe",
+      "cookie-youtube",
     ]);
     for (const id of cookieHeadings) {
       expect(sidebar).toContain(`href="#${id}"`);
@@ -42,6 +43,7 @@ describe("Privacy", () => {
       "https://discord.com/privacy",
       "https://www.jsdelivr.com/terms/privacy-policy",
       "https://stripe.com/it/privacy",
+      "https://policies.google.com/privacy",
     ]) {
       expect(cookieSection).toContain(`href="${url}"`);
     }
@@ -53,6 +55,7 @@ describe("Privacy", () => {
       "https://discord.com/privacy",
       "https://stripe.com/it/privacy",
       "https://www.jsdelivr.com/terms/privacy-policy",
+      "https://policies.google.com/privacy",
     ]) {
       expect(html).toContain(`href="${url}"`);
     }
@@ -65,7 +68,7 @@ describe("Privacy", () => {
   });
 
   it("shows a machine-readable revision date and a privacy contact", () => {
-    expect(html).toContain('<time datetime="2026-11-20">20 novembre 2026</time>');
+    expect(html).toContain('<time datetime="2026-12-09">9 dicembre 2026</time>');
     expect(html).toContain('href="mailto:info@ab-gram.com"');
   });
 });

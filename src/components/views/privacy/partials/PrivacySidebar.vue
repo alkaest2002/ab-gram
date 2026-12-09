@@ -19,6 +19,7 @@ const sections = [
       { id: "discord", label: "4.2 Discord: community" },
       { id: "stripe", label: "4.3 Stripe: donazioni" },
       { id: "jsdelivr", label: "4.4 jsDelivr: formule nella documentazione" },
+      { id: "youtube", label: "4.5 YouTube: tutorial video" },
     ],
   },
   {
@@ -30,6 +31,7 @@ const sections = [
       { id: "cookie-discord", label: "5.3 Discord" },
       { id: "cookie-jsdelivr", label: "5.4 jsDelivr" },
       { id: "cookie-stripe", label: "5.5 Stripe" },
+      { id: "cookie-youtube", label: "5.6 YouTube" },
     ],
   },
   { id: "conservazione", label: "6 Per quanto tempo restano i dati" },
