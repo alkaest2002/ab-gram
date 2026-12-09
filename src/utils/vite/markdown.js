@@ -22,6 +22,55 @@ function slugify(text) {
 }
 
 /**
+ * Determine whether an href targets a web, email, or telephone resource.
+ *
+ * Protocol-relative URLs (`//host`) count as external. Hash and relative
+ * links do not.
+ *
+ * @param {string} href - The link target.
+ * @returns {boolean} `true` when the href should open outside the app.
+ */
+function isExternal(href) {
+  return /^(?:https?:)?\/\//i.test(href) || /^(?:mailto:|tel:)/i.test(href);
+}
+
+/**
+ * Determine whether an href is an absolute route within the application.
+ *
+ * A leading slash marks an app route. A protocol-relative URL (`//host`) is
+ * excluded so it is not treated as internal.
+ *
+ * @param {string} href - The link target.
+ * @returns {boolean} `true` when the href should become a `RouterLink`.
+ */
+function isInternal(href) {
+  return href.startsWith("/") && !href.startsWith("//");
+}
+
+/**
+ * Find the opening token paired with a closing link token.
+ *
+ * Walks backward through the token stream, skipping nested links, until the
+ * matching `link_open` is found.
+ *
+ * @param {any[]} tokens - Token stream being rendered.
+ * @param {number} idx - Index of the closing link token.
+ * @returns {any} The paired opening token, or `null` when none is present.
+ */
+function findMatchingOpenLink(tokens, idx) {
+  let depth = 0;
+  for (let i = idx - 1; i >= 0; i -= 1) {
+    const token = tokens[i];
+    if (token.type === "link_close") depth += 1;
+    else if (token.type === "link_open") {
+      if (depth === 0) return token;
+      depth -= 1;
+    }
+  }
+  return null;
+}
+
+/**
  * markdown-it core rule that adds an `id` to every heading, so
  * `#hash` links (and the docs table of contents) resolve. The first heading
  * with a slug keeps that slug; each later duplicate is suffixed with its
@@ -64,44 +113,6 @@ export function headingAnchor(md) {
  * @returns {void}
  */
 export function routerLinks(md) {
-  /**
-   * Determine whether an href targets a web, email, or telephone resource.
-   * @param {string} href
-   * @returns {boolean}
-   */
-  function isExternal(href) {
-    return /^(?:https?:)?\/\//i.test(href) || /^(?:mailto:|tel:)/i.test(href);
-  }
-
-  /**
-   * Determine whether an href is an absolute route within the application.
-   * @param {string} href
-   * @returns {boolean}
-   */
-  function isInternal(href) {
-    return href.startsWith("/") && !href.startsWith("//");
-  }
-
-  /**
-   * Find the opening token paired with a closing link token.
-   *
-   * @param {any[]} tokens - Token stream being rendered.
-   * @param {number} idx - Index of the closing link token.
-   * @returns {any} The paired opening token, or `null` when none is present.
-   */
-  function findMatchingOpenLink(tokens, idx) {
-    let depth = 0;
-    for (let i = idx - 1; i >= 0; i -= 1) {
-      const token = tokens[i];
-      if (token.type === "link_close") depth += 1;
-      else if (token.type === "link_open") {
-        if (depth === 0) return token;
-        depth -= 1;
-      }
-    }
-    return null;
-  }
-
   md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
     const token = tokens[idx];
     const href = token.attrGet("href") ?? "";
