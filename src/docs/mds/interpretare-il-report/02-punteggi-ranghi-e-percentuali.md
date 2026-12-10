@@ -50,13 +50,12 @@ mediana, terzo quartile e massimo). Le ultime righe sono **percentuali** (valori
 mostrati con una cifra decimale):
 
 - densità della rete;
-- frammentazione della rete (coppie di membri non collegate da alcun percorso, ignorando la direzione);
+- frammentazione della rete;
 - centralizzazione della rete;
 - transitività della rete;
 - reciprocità della rete;
-- indice di coesione di tipo I nella rete delle scelte, oppure indice di
-  conflitto di tipo I nella rete dei rifiuti. Il tipo II coincide con la
-  reciprocità della rispettiva rete e non è mostrato in una riga separata.
+- indice di coesione nella rete delle scelte
+- indice di conflitto nella rete dei rifiuti.
 
 ## 5 Tipi di legami sociometrici
 
@@ -110,7 +109,7 @@ espresso 10 scelte (punteggio grezzo) e occupa il 1° posto su 10 posizioni
 possibili (rango 1, rango massimo 10).
 
 Attenzione: un rango basso non
-significa automaticamente "meglio". Per una metrica come i rifiuti ricevuti
+significa automaticamente "valore migliore". Per una metrica come i rifiuti ricevuti
 (RR), il rango 1 spetta a chi ne ha ricevuti di più: per capire se quel valore è
 positivo o negativo bisogna guardare il significato della metrica.
 
@@ -165,17 +164,3 @@ da sommare per costruire una graduatoria complessiva.
 
 Non contiene punteggi. Riporta l'elenco delle sigle usate nelle pagine e il loro
 significato esteso.
-
-## 10 In sintesi
-
-| Pagina                          |                                Punteggi grezzi                                |        Ranghi         |                                Percentuali                                |
-| ------------------------------- | :---------------------------------------------------------------------------: | :-------------------: | :-----------------------------------------------------------------------: |
-| Copertina                       |                                       –                                       |           –           |                                     –                                     |
-| Elenco dei membri               |                                       –                                       |           –           |                                     –                                     |
-| Scelte e rifiuti                |                     – (solo identificativi, non punteggi)                     |           –           |                                     –                                     |
-| Rete delle scelte / dei rifiuti | conteggi<br><span class="text-xs text-muted">membri, legami, reciproci</span> |           –           | sì <br><span class="text-xs text-muted">indici di rete e di gruppo</span> |
-| Tipi di relazione               |  conteggi <br><span class="text-xs text-muted">per tipo e per fascia</span>   |           –           |                                     –                                     |
-| Strutture interne della rete    | conteggi <br><span class="text-xs text-muted">strutture per categoria</span>  |           –           |                                     –                                     |
-| Pagine individuali              |                              conteggi e decimali                              |          sì           |                                    sì                                     |
-| Sintesi                         |                                 bonus e malus                                 | segnalazioni di rango |                                     –                                     |
-| Glossario                       |                                       –                                       |           –           |                                     –                                     |

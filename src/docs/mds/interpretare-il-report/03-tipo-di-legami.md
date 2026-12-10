@@ -9,13 +9,12 @@ momento della rilevazione: non descrivono necessariamente un'amicizia, un
 conflitto stabile o tutti i sentimenti delle persone coinvolte.
 
 La direzione conta: `i → j` indica ciò che il membro $i$ esprime verso il
-membro $j$. Per interpretarla, il programma considera anche la risposta nella
+membro $j$. Per interpretarla, l'app AB-Gram considera anche la risposta nella
 direzione opposta, `j → i`.
 
 ## 1 Le matrici delle scelte e dei rifiuti
 
-Le risposte sono rappresentate da due **matrici di adiacenza**, cioè tabelle
-quadrate con gli stessi membri sulle righe e sulle colonne:
+Le risposte sono rappresentate da due **matrici di adiacenza** con gli stessi membri sulle righe e sulle colonne:
 
 - $a_{ij} = 1$ se $i$ sceglie $j$, altrimenti $0$; la matrice $A$ contiene le scelte;
 - $b_{ij} = 1$ se $i$ rifiuta $j$, altrimenti $0$; la matrice $B$ contiene i rifiuti.
