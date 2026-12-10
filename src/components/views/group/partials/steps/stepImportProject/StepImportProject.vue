@@ -12,7 +12,7 @@ import { useGroupStore } from "@/stores/group";
 import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
 import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
 import BaseTextFileReader from "@/components/ui/BaseTextFileReader.vue";
-import FileReaderResult from "@/components/views/group/partials/common/FileReaderResult.vue";
+import BaseTextFileReaderResult from "@/components/ui/BaseTextFileReaderResult.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 import { useGroupValidateData } from "@/composables/groups/useGroupValidateData";
@@ -126,10 +126,10 @@ function onFileReadError({ message }) {
       Il file deve contenere un archivio valido.
     </BaseTextFileReader>
 
-    <FileReaderResult :count="importedCount" :error="importError">
+    <BaseTextFileReaderResult :count="importedCount" :error="importError">
       <p class="text-sm font-medium text-ink">{{ importFilename }}</p>
       <p class="text-sm text-muted">{{ importedSummary }}.</p>
-    </FileReaderResult>
+    </BaseTextFileReaderResult>
   </section>
 
   <StepNavigation

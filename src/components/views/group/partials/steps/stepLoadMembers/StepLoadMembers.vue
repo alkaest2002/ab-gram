@@ -14,7 +14,7 @@ import { useGroupStore } from "@/stores/group";
 import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
 import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
 import BaseTextFileReader from "@/components/ui/BaseTextFileReader.vue";
-import FileReaderResult from "@/components/views/group/partials/common/FileReaderResult.vue";
+import BaseTextFileReaderResult from "@/components/ui/BaseTextFileReaderResult.vue";
 import SortMembers from "./SortMembers.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
@@ -119,10 +119,10 @@ function onFileReadError({ message }) {
       Elenco dei nominativi (es., Rossi Mario), uno per riga.
     </BaseTextFileReader>
 
-    <FileReaderResult :count="loadedCount" :error="loadError">
+    <BaseTextFileReaderResult :count="loadedCount" :error="loadError">
       <p class="text-sm font-medium text-ink">{{ loadFileName }}</p>
       <p class="text-sm text-muted">{{ loadedSummary }}.</p>
-    </FileReaderResult>
+    </BaseTextFileReaderResult>
   </section>
 
   <StepNavigation
