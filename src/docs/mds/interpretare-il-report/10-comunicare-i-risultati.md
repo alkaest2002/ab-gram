@@ -59,12 +59,12 @@ in coerenza con l'informativa e con le regole applicabili.
 
 Nella condivisione:
 
-- preferisci sintesi aggregate quando bastano per decidere;
-- limita report nominativi, matrici e grafici individuali ai destinatari che
+- **preferisci sintesi aggregate** quando bastano per decidere;
+- **limita report nominativi**, matrici e grafici individuali ai destinatari che
   ne hanno effettiva necessità;
-- usa canali e archivi ad accesso controllato, evitando inoltri indiscriminati;
-- concorda tempi di conservazione e modalità di eliminazione delle copie;
-- integra altre informazioni solo se pertinenti e legittimamente disponibili,
+- **usa canali e archivi ad accesso controllato**, evitando inoltri indiscriminati;
+- **concorda tempi di conservazione** e modalità di eliminazione delle copie;
+- **integra altre informazioni** se pertinenti e legittimamente disponibili,
   senza raccogliere dettagli personali non necessari.
 
 **Gli identificativi non rendono automaticamente anonimo un report.** In un

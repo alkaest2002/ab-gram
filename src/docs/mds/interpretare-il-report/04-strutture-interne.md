@@ -194,9 +194,9 @@ Questa voce raggruppa clique, componenti e comunità in cui nessun membro scegli
 
 ## 8 Diadi chiuse
 
-L’ultima voce riguarda coppie di due membri: ciascuno nomina soltanto l’altro, con due scelte reciproche o due rifiuti reciproci. La chiusura riguarda solo le nomine in uscita, non quelle ricevute.
+L’ultima voce riguarda coppie di due membri: ciascuno nomina soltanto l’altro, con due scelte reciproche. La chiusura riguarda solo le nomine in uscita, non quelle ricevute.
 
-Per esempio, se A e B si scelgono soltanto a vicenda, C può scegliere A senza che la diade smetta di essere chiusa. Se invece A nomina anche C, con una scelta o con un rifiuto, la coppia non è più una diade chiusa.
+Per esempio, se A e B si scelgono soltanto a vicenda, C può scegliere A senza che la diade smetta di essere chiusa. Se invece A nomina anche C, con una scelta, la coppia non è più una diade chiusa.
 
 ## 9 In sintesi
 
@@ -215,4 +215,4 @@ che emerge con la domanda del questionario e con le osservazioni sul gruppo.
 | Comunità di Leiden                         | Partizione con modularità elevata e comunità ben connesse |
 | Strutture quasi chiuse                     | Una sola scelta verso l’esterno della struttura           |
 | Strutture chiuse                           | Nessuna scelta verso l’esterno della struttura            |
-| Diadi chiuse                               | Scelta o rifiuto reciproco, senza altre nomine in uscita  |
+| Diadi chiuse                               | Scelta reciproca, senza altre nomine in uscita            |

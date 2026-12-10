@@ -77,21 +77,3 @@ Questa è una proprietà matematica, non un invito a escludere persone.
 Il membro $9$ ha meno scelte ricevute, ma maggiore intermediazione. Nessuno dei
 due risultati smentisce l'altro: rispondono a domande diverse. Analogamente,
 un'intermediazione nulla non rende irrilevanti i legami degli altri membri.
-
-## 3 Come leggere le misure insieme
-
-- **Affianca lo status sociometrico alle centralità**, senza trasformare
-  nessuna misura in una graduatoria del valore delle persone.
-- **Poche scelte e alta intermediazione** suggeriscono una posizione di
-  collegamento nei percorsi della rete. Verifica con l'osservazione se questa
-  posizione corrisponde anche a una funzione di mediazione nella pratica.
-- **Molte scelte e bassa intermediazione** non dimostrano che la visibilità sia
-  solo locale: possono dipendere, per esempio, dalla presenza di molti percorsi
-  alternativi. Occorre guardare alla configurazione complessiva.
-- **Confronta le altre centralità secondo il loro significato**: grado,
-  PageRank, vicinanza e intermediazione descrivono proprietà differenti, non
-  conferme intercambiabili di un'unica "importanza".
-
-In breve: conta sia **quali nomine riceve un membro**, sia **come i suoi legami
-si inseriscono nella rete**. Le interpretazioni restano riferite al criterio
-e al momento della rilevazione, da integrare con la conoscenza del contesto.
