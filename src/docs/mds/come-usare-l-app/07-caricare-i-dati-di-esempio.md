@@ -23,7 +23,7 @@ Se hai già un lavoro in corso, scaricalo prima di caricare la demo: i dati
 di esempio sostituiscono quelli in memoria.
 
 Nella schermata iniziale, nella sezione dedicata ai progetti archiviati, premi
-il pulsante **Dati demo**. L'applicazione carica il gruppo di esempio e ti porta
+il pulsante **Dati demo**. L'app AB-Gram carica il gruppo di esempio e ti porta
 direttamente all'elenco dei membri, da cui puoi proseguire come in un progetto
 normale.
 
@@ -35,7 +35,7 @@ di semplice buonsenso, ispirato a ciò che emerge a grandi linee dai libri e
 dai film (chi va d'accordo con chi, chi proprio no), senza alcuna pretesa
 di fedeltà o di analisi.
 
-## 4 Un'avvertenza per i fan di Harry Potter
+## 4 Un'avvertenza per i fan di Hogwarts
 
 Prima che qualcuno corra a scrivere una Strillettera: i dati sono un semplice
 contenuto dimostrativo e **non intendono rappresentare le vere dinamiche di

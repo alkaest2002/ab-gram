@@ -22,7 +22,7 @@ quadrate con gli stessi membri sulle righe e sulle colonne:
 
 Ogni **riga** rappresenta le risposte espresse da un membro; ogni **colonna**
 quelle ricevute. La diagonale è esclusa dall'analisi: non si considerano scelte
-o rifiuti verso se stessi.
+o rifiuti verso sé stessi.
 
 Per esempio, $a_{12} = 1$ significa che il membro 1 sceglie il membro 2.
 $b_{21} = 0$ significa invece che il membro 2 non ha espresso un rifiuto verso

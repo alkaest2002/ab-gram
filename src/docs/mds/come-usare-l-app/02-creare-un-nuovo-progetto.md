@@ -8,14 +8,13 @@ order: 2
     const store = useGroupStore()
 </script>
 
-Quando apri AB-Gram ti trovi davanti alla schermata iniziale, che propone due
+Quando apri l'app di AB-Gram ti trovi davanti alla schermata iniziale, che propone due
 percorsi:
 
 - **Crea progetto** — avvia un nuovo progetto a partire da una lista di nomi.
 - **Importa progetto** — riprende un progetto archiviato in precedenza.
 
-Prima di iniziare un nuovo progetto o importarne un altro, scarica il progetto
-attuale se vuoi conservarlo: i dati caricati possono essere sostituiti.
+In quest'articolo ci occuperemo della prima opzione (crea progetto).
 
 ## 1 Avviare un nuovo progetto
 
@@ -40,7 +39,7 @@ Ricci Sara
 #### 1.1.1 Limiti
 
 - Minimo **{{ store.minMembersCount }} nominativi**.
-- Al massimo **{{ store.maxMembersCount }} nominativi**.
+- Massimo **{{ store.maxMembersCount }} nominativi**.
 - Ogni nominativo può contenere al massimo **{{ store.maxMemberNameLength }} caratteri**.
 
 ### 1.2 Ordinare i nominativi
@@ -74,7 +73,7 @@ dell'applicazione finché la pagina è aperta. Per questo motivo:
 - Non aggiornare la pagina mentre stai lavorando.
 - Non usare i tasti _indietro_ e _avanti_ del browser.
 
-Per mettere in pausa il lavoro, usa **Scarica progetto** prima di uscire.
+Per mettere in pausa il lavoro (e riprenderlo in un momento successivo), usa **Scarica progetto** prima di uscire.
 Potrai riprenderlo con **Importa progetto**: lasciare semplicemente la pagina
-non equivale a salvarlo. Usa i pulsanti **Indietro** e **Avanti** dell’app
+non equivale a salvarne i dati. Usa i pulsanti **Indietro** e **Avanti** dell’app
 per spostarti tra i passaggi.

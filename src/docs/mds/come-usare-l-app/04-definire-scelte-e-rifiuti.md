@@ -4,16 +4,15 @@ order: 4
 ---
 
 Nel terzo passaggio inserisci le preferenze già raccolte di ogni membro del gruppo: per ciascuno
-indichi le **scelte** (le persone con cui prova affinità) e i **rifiuti** (le
-persone da cui si sente distante).
+indica le **scelte** e i **rifiuti**.
 
-Puoi compilare tutto **con il mouse**, in modo visivo, oppure **con la tastiera**,
-che è molto più veloce, soprattutto nei gruppi numerosi. I due metodi si possono
+Puoi inserire i dati **con il mouse**, in modo visivo, oppure **con la tastiera**,
+che è molto più veloce, soprattutto con i gruppi numerosi. I due metodi si possono
 combinare liberamente.
 
 ## 1 Scegliere il membro
 
-Un **carosello** ti presenta un membro alla volta, mostrandone il numero e il
+Un **carosello** ti presenta un membro alla volta, mostrandone l'ID e il
 nome. Per spostarti usa i pulsanti del carosello, oppure la tastiera:
 
 - **Tab** passa al membro successivo.
@@ -22,8 +21,7 @@ nome. Per spostarti usa i pulsanti del carosello, oppure la tastiera:
 Il passaggio al membro _successivo_ si attiva solo quando il membro corrente è
 completo: devi aver indicato sia le scelte sia i rifiuti, oppure aver dichiarato
 che il membro non ne ha espressi. Il passaggio al membro _precedente_ resta
-invece disponibile anche mentre quello corrente è ancora incompleto, purché il
-precedente sia già stato completato.
+invece sempre disponibile.
 
 ## 2 Indicare scelte e rifiuti
 
@@ -33,33 +31,31 @@ Per ogni membro trovi due elenchi affiancati:
 - **Rifiuti**: le persone da cui il membro si sente distante.
 
 Il membro corrente non compare negli elenchi: nessuno può scegliere o rifiutare
-se stesso. Un contatore in alto mostra quante persone hai selezionato.
+sé stesso.
 
 ### 2.1 Con il mouse
 
 Clicca sulla casella accanto a un nome per selezionarlo; clicca di nuovo per
 rimuoverlo. È l'approccio più immediato, ideale per i primi tentativi o per
-gruppi piccoli.
+gruppi poco numerosi.
 
 ### 2.2 Con la tastiera (consigliato)
 
 Senza staccare le mani dalla tastiera puoi svolgere l'intera compilazione.
 Il focus parte dal campo di ricerca delle scelte.
 
-1. **Cerca** il nome digitandone alcune lettere nel campo _Cerca un nome…_
-   (puoi omettere lettere o cambiarne l’ordine, ma non aggiungerne di estranee).
-2. **Seleziona o deseleziona** il primo risultato premendo **Invio**
-   (vedi [Selezionare con il tasto Invio](#55-selezionare-con-il-tasto-invio)).
-3. **Spostati** con le quattro frecce tra le caselle di controllo e i campi di ricerca. In particolare:
+1. **Cerca** il nome digitandone alcune lettere nel campo _Cerca un nome…_.
+2. **Seleziona o deseleziona** il primo risultato premendo **Invio**.
+3. Se il membro non ha espresso scelte o rifiuti, porta il focus sulla relativa casella di controllo
+   con la freccia **su** e premi **Invio** (o la **barra spaziatrice**).
+4. **Spostati** con le quattro frecce tra le caselle di controllo e i campi di ricerca. In particolare:
    - **Su** e **giù** restano nella stessa colonna, tra la casella di controllo e il campo di ricerca.
    - **Sinistra** e **destra** passano da una colonna all'altra, sulla stessa riga.
-4. Se il membro non ha espresso scelte o rifiuti, porta il focus sulla relativa casella di controllo
-   con la freccia **su** e premi **Invio** (o la **barra spaziatrice**).
-5. Oppure selecziona le scelte e i rifiuti del membro corrente. Quando il membro corrente è completo, **Tab** passa al membro successivo e
+5. Quando il membro corrente è completo, **Tab** passa al membro successivo e
    **Maiusc + Tab** a quello precedente.
 
 > **Consiglio:** dedica qualche minuto a provare la tastiera sul primo membro.
-> Dal secondo in poi il vantaggio in termini di velocità diventa evidente.
+> Dal secondo in poi il vantaggio in termini di velocità diventerà evidente.
 
 ### 2.3 Se un membro non ha espresso scelte o rifiuti
 
@@ -69,17 +65,17 @@ Spunta la casella di controllo corrispondente:
 - **Non ha espresso rifiuti**.
 
 Dalla tastiera, dal campo di ricerca di quell’elenco premi la freccia **su** e
-poi **Invio** (o la **barra spaziatrice**) per spuntare o togliere la casella.
+poi **Invio** (o la **barra spaziatrice**).
 
 ## 3 Una persona scelta e rifiutata
 
-Puoi selezionare la stessa persona sia tra le scelte sia tra i rifiuti. In quel
-caso il nome viene contrassegnato con un avviso, per segnalare la contraddizione
+Puoi selezionare la stessa persona sia tra le scelte sia tra i rifiuti. In questo
+caso, il nome viene contrassegnato con un avviso, per segnalare la contraddizione
 senza impedirti di registrarla.
 
 ## 4 Avanzamento
 
-La barra **Avanzamento** mostra quanti membri hai già completato.
+La barra **Avanzamento** in basso a sinistra mostra quanti membri hai già completato.
 Il pulsante **Avanti** resta disattivato finché non hai completato tutti i membri.
 
 ## 5 Trovare un nome con la ricerca fuzzy
@@ -107,7 +103,7 @@ _Rossi_, perché la `a` non esiste.
 
 ### 5.2 Come sono ordinati i risultati
 
-I nomi sono elencati dal più pertinente al meno pertinente:
+I nomi filtrati sono elencati dal più pertinente al meno pertinente:
 
 1. **Parte esatta del nome**: il testo digitato è una porzione contigua del
    nome. Esempio: `rossi` mette _Rossi_ in cima.
@@ -117,8 +113,7 @@ I nomi sono elencati dal più pertinente al meno pertinente:
    Esempio: `rso` trova _Rossi_.
 
 A parità di pertinenza contano, in misura minore, la lunghezza del nome e
-l'ordine alfabetico. In pratica, il nome che cerchi finisce in alto, anche in un
-gruppo numeroso.
+l'ordine alfabetico.
 
 ### 5.3 Cosa viene ignorato
 
@@ -144,14 +139,14 @@ le iniziali, aggiungi una lettera della seconda parola, ad esempio `fbt`.
 Se due nomi hanno lettere in comune (_Elena Bandiera_ e _Francesco Battaglia_),
 `ban` li fa comparire entrambi: aggiungi una lettera che distingue, come la `d`
 (`band`) o la `t` (`batt`). In generale, se la lista è ancora troppo lunga,
-**scrivi una lettera in più**.
+**scrivi una lettera in più** finché il nome da te cercato non compaia in cima alla lista.
 
 #### 5.4.4 Attenzione agli errori di battitura
 
 Uno scambio di lettere non rovina la ricerca: `vedri` trova ancora _Verdi_,
 perché le lettere ci sono tutte. Una lettera sbagliata invece sì: `verti` non
 trova _Verdi_, perché la `t` non fa parte del nome. Se la ricerca non dà
-risultati, controlla di non aver digitato una lettera estranea al nome.
+risultati, assicurati di non aver digitato una lettera estranea al nome.
 
 #### 5.4.5 Rivedere tutti i nomi
 
@@ -162,23 +157,17 @@ che svuota il campo di ricerca.
 
 Con una ricerca attiva, **Invio** seleziona (o deseleziona) **solo il primo
 membro** dell'elenco filtrato, cioè il più pertinente. Si agisce su un membro
-alla volta, così **l'ordine** in cui compaiono le scelte (o i rifiuti)
-rispecchia quello in cui li hai indicati.
+alla volta, così **l'ordine** di preferenza viene rispettato.
 
-L’ordine di inserimento viene usato per calcolare diverse metriche del
+L’ordine di inserimento viene infatti usato per calcolare diverse metriche del
 report. Ad esempio, il **bonus** e il **malus** tengono conto di _quanto presto_
 un membro è stato scelto o rifiutato. Selezionando un membro alla volta sei
 certo che il primo indicato sia davvero la prima scelta, il secondo la seconda,
-e così via. Se il questionario prevedeva una graduatoria, rispetta quella
-raccolta; altrimenti non interpretare l’ordine come intensità della preferenza.
+e così via.
 
 Se la persona che vuoi indicare **non è il primo elemento** dell'elenco, continua
 ad aggiungere caratteri finché non lo diventa: più precisa è la ricerca, più sei
 certo di selezionare la persona giusta.
-
-**Invio** nel campo di ricerca seleziona un nome e non agisce sulla casella
-_Non ha espresso…_. Per spuntarla, spostati sulla casella con le frecce e premi
-**Invio** lì.
 
 ### 5.6 Esempi rapidi
 

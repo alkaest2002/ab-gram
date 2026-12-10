@@ -28,14 +28,13 @@ Scorri le schede una per una e verifica in particolare che:
 - i nomi siano scritti correttamente e non manchi nessuno;
 - le scelte e i rifiuti corrispondano a quanto indicato da ciascun membro;
 - gli elenchi rispettino l’ordine delle risposte raccolte;
-- gli elenchi vuoti corrispondano a un’assenza dichiarata di preferenze,
-  non a dati dimenticati.
+- gli elenchi vuoti corrispondano a un’assenza dichiarata di preferenze.
 
 ### 1.2 Correggere un membro
 
-Se noti un errore, clicca sulla scheda del membro: l'applicazione ti riporta al
-passaggio delle preferenze, già posizionato su quella persona, così puoi
-correggere subito i dati senza ripartire dall'inizio. Dopo la modifica, torna al
+Se noti un errore, clicca sull'ID del membro: l'app AB-Gram ti riporta al
+passaggio delle preferenze, così puoi
+correggere i dati errati. Dopo la modifica, torna al
 riepilogo per verificare il risultato.
 
 ## 2 Generare il report
@@ -43,47 +42,10 @@ riepilogo per verificare il risultato.
 Quando sei pronto, premi **Avanti**. L'applicazione verifica che i dati siano
 completi e, se tutto è in ordine, genera il report.
 
-### 2.1 Requisiti per la generazione
-
-- Il gruppo deve contenere **almeno 8 membri**.
-- Ogni membro deve avere scelte e rifiuti completi (o aver esplicitamente
-  dichiarato di non averne).
-
-Se una di queste condizioni non è soddisfatta, l'applicazione segnala il
-problema invece di produrre un report incompleto. In tal caso, correggi o
-completa i dati indicati e premi di nuovo **Avanti**.
-
 ## 3 Prima di proseguire: archivia il progetto
 
 Arrivato a questo punto, hai completato la parte più impegnativa del lavoro.
 Ti consigliamo di **scaricare l'archivio del progetto** prima di generare il
 report: l'applicazione non conserva i dati tra una sessione e l'altra, quindi
 l'archivio è l'unico modo per ritrovare il lavoro svolto, ad esempio se vuoi
-correggere qualcosa o rigenerare il report in un secondo momento. Per i dettagli,
-consulta "Archiviare e riprendere un progetto".
-
-## 4 Dopo la generazione
-
-Una volta generato, puoi passare alla sezione "Interpretare il report".
-Nella barra dei comandi del report trovi anche i pulsanti **PDF** e **JSON**.
-
-### 4.1 Scaricare il JSON per l'analisi
-
-Il pulsante **JSON** scarica i dati del report in un formato pensato per
-ulteriori analisi con strumenti esterni. I nomi dei membri sono sostituiti con
-`<REDACTED>`. Gli identificativi, le scelte e i rifiuti, i grafici e i risultati
-dell'analisi restano leggibili: i nodi delle reti riportano l'identificativo, non il nome.
-
-L'oscuramento riguarda solo il JSON scaricato: il report visualizzato e
-il PDF continuano a contenere i nomi. Il JSON non è un archivio per riprendere
-il progetto e non va usato con **Importa progetto**; per questo serve il file
-`.txt` ottenuto con **Scarica progetto**.
-
-**L'oscuramento dei nomi non rende i dati anonimi né cifrati.** I legami sociometrici e gli altri dati
-possono comunque consentire di riconoscere le persone, anche incrociandoli
-con informazioni esterne. Conserva il JSON in un luogo protetto e condividilo
-solo con persone autorizzate.
-
-Anche l'archivio del progetto richiede attenzione: contiene i nomi originali
-ed è **offuscato, non cifrato**. Per le precauzioni di conservazione e
-condivisione, consulta "Archiviare e riprendere un progetto".
+correggere qualcosa o rigenerare il report in un secondo momento.

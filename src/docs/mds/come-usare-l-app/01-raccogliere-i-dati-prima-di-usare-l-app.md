@@ -147,8 +147,8 @@ leggi e interpreti il report.
 
 ### 3.2 Quante scelte e quanti rifiuti raccogliere
 
-AB-Gram non impone un tetto aggiuntivo alle preferenze: ogni membro può
-scegliere o rifiutare ciascuno degli altri membri una sola volta per elenco. Quindi puoi registrare tutte le preferenze raccolte, senza scartarne
+AB-Gram non impone un tetto alle preferenze: ogni membro può
+scegliere o rifiutare ciascuno degli altri membri. Quindi puoi registrare tutte le preferenze raccolte, senza scartarne
 nessuna.
 
 Il numero, però, non è irrilevante. I risultati sono più chiari quando le
@@ -247,8 +247,7 @@ scelte e i suoi rifiuti.
 
 - Prepara un elenco con un nominativo univoco per persona; quando possibile,
   usa codici o pseudonimi e conserva separatamente la corrispondenza con i nomi.
-- Distingui **nessuna preferenza espressa** da **risposta non raccolta**:
-  un’assenza o una scheda mancante non equivalgono a una risposta vuota.
+- Registre i casi di nessuna preferenza espressa.
 - Conserva l’ordine delle scelte e dei rifiuti: alcune metriche lo utilizzano.
   Se vuoi interpretarlo come priorità, chiedi esplicitamente risposte ordinate
   già nel questionario; non ricavare una graduatoria da un elenco non ordinato.

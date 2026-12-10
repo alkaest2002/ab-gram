@@ -4,7 +4,7 @@ order: 3
 ---
 
 Dopo aver caricato i nominativi, in questo passaggio puoi rivedere e correggere
-l'elenco prima di proseguire. È il momento giusto per sistemare refusi,
+l'elenco. È il momento giusto per sistemare refusi,
 aggiungere chi manca e togliere chi non deve far parte del sociogramma: una
 volta avviata la raccolta sociometrica, avere un elenco già "pulito" ti
 eviterà correzioni più laboriose.
@@ -55,8 +55,7 @@ Per poter proseguire, l'elenco deve rispettare due condizioni:
 - **Nessun nome duplicato.** Ogni persona deve avere un nome distinguibile
   dagli altri.
 
-Due persone con lo stesso nome sono ammesse solo se rinominate o distinte (per
-esempio aggiungendo l'iniziale del cognome o un altro elemento che le
+Due persone con lo stesso nome sono ammesse solo se rinominate o distinte (aggiungendo un elemento che le
 differenzi): finché resta un nome vuoto o duplicato, il pulsante **Avanti**
 resta disattivato.
 
@@ -67,11 +66,10 @@ pulsante si riattiva e puoi proseguire.
 
 ## 4 Consigli prima di proseguire
 
-- Rileggi l'elenco una volta completo: è più facile correggere un nome qui che
-  in una fase successiva.
+- Rileggi l'elenco una volta completo.
 - Usa nomi chiari e riconoscibili da chi compilerà o leggerà il sociogramma.
 - Puoi registrare solo le **scelte**, se la rilevazione non comprende i rifiuti.
-  Il report non descriverà però i legami sociometrici non raccolti.
-- Ricorda che l'applicazione non conserva i dati tra una sessione e l'altra:
+  Il report però sarà più povero in termini informativi.
+- Ricorda che l'app AB-Gram non conserva i dati:
   se vuoi interrompere il lavoro, archivia il progetto e importalo di nuovo
   in seguito.

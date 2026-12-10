@@ -15,16 +15,16 @@ aver scaricato l'archivio, il lavoro non salvato andrà perso.
 ## 1 Scaricare l'archivio
 
 Il pulsante con l’icona di download, indicato come **Scarica progetto**,
-è disponibile nella barra di navigazione quando il passaggio lo consente.
-Se è disattivato mentre modifichi i nomi, correggi prima le voci vuote o duplicate. Cliccandolo, l'applicazione scarica un file di testo
-contenente una fotografia completa del sociogramma: nomi, scelte e rifiuti.
+è disponibile nella barra di navigazione.
+Cliccandolo, l'applicazione scarica un file di testo
+contenente nomi, scelte e rifiuti.
 
 **L'archivio è offuscato tramite codifica Base64, non è cifrato.** La codifica
 è reversibile e non protegge i dati: chiunque possieda il file può recuperare
 nomi e legami sociometrici. L'archivio non è anonimizzato e va custodito con cura.
 
 Il nome riporta la data e l’ora UTC del salvataggio, così puoi distinguere
-facilmente le versioni successive dello stesso progetto.
+facilmente versioni successive dello stesso progetto.
 
 ### 1.1 Quando usarlo
 
@@ -46,8 +46,8 @@ Per riaprire un archivio:
 4. Rivedi l’elenco dei membri e prosegui verso le preferenze o il riepilogo.
 
 L’archivio ripristina i nominativi, l’ordine delle preferenze e le indicazioni
-di assenza di scelte o rifiuti, anche se la compilazione era parziale. Non
-ripristina il passaggio o la persona visualizzata al momento del download. Prima di caricare i dati, l'applicazione verifica
+di assenza di scelte o rifiuti, anche se la compilazione era parziale.
+Prima di caricare i dati, l'applicazione verifica
 che il file sia un archivio valido e coerente; se qualcosa non va, mostra un
 messaggio che spiega il problema.
 
@@ -70,25 +70,18 @@ Poiché il file archiviato contiene i nomi e i legami sociometrici e
 documento con informazioni personali. La custodia del file è interamente
 nelle tue mani:
 
-- Salvalo in un luogo protetto, con accesso riservato alle persone autorizzate.
-- Se devi trasferirlo, usa un canale sicuro; se serve cifrarlo, usa strumenti
+- **Salvalo in un luogo protetto**, con accesso riservato alle persone autorizzate.
+- **Se devi trasferirlo, usa un canale sicuro**; se serve cifrarlo, usa strumenti
   esterni adatti, perché AB-Gram non cifra l'archivio.
-- Condividilo solo con chi è autorizzato a vedere nomi e legami sociometrici.
-- Eliminalo, insieme alle copie non più necessarie, quando non ti serve più.
-
-Ogni download crea una nuova copia: non aggiorna automaticamente quelle già
-scaricate. Verifica che il file sia presente prima di chiudere la pagina e
-conserva la versione più recente. L'archivio contiene i dati del progetto,
-non una copia del report generato.
+- **Condividilo solo con chi è autorizzato** a vedere nomi e legami sociometrici.
+- **Eliminalo**, insieme alle copie non più necessarie, **quando non ti serve più**.
 
 ## 5 Buone pratiche
 
-1. Scarica l'archivio ogni volta che raggiungi un punto fermo, e sempre prima
+1. **Scarica l'archivio ogni volta che raggiungi un punto fermo**, e sempre prima
    di chiudere la pagina.
-2. Conserva i file di archivio con nomi riconoscibili: se lavori a più
+2. **Conserva i file di archivio con nomi riconoscibili**: se lavori a più
    progetti, puoi rinominare il file aggiungendo, ad esempio, il nome del
    gruppo, mantenendo la data nel nome.
-3. Nei progetti lunghi, tieni più copie successive invece di sovrascrivere
-   sempre la stessa: potrai tornare a una versione precedente se necessario.
-4. Non modificare il contenuto del file: l'import verifica che i dati siano
+3. **Non modificare il contenuto del file**: l'import verifica che i dati siano
    validi e coerenti, e un archivio alterato potrebbe essere rifiutato.
