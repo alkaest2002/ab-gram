@@ -13,8 +13,7 @@ import { useGroupStore } from "@/stores/group";
 
 import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
 import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
-import BaseTextFileReader from "@/components/ui/BaseTextFileReader.vue";
-import BaseTextFileReaderResult from "@/components/ui/BaseTextFileReaderResult.vue";
+import BaseFileIngest from "@/components/ui/BaseFileIngest.vue";
 import SortMembers from "./SortMembers.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
@@ -42,9 +41,7 @@ const { maxMemberNameLength, maxMembersCount } = storeToRefs(groupStore);
 // --- TemplateRefs -------
 
 // --- State --------------
-const loadFileName = ref("");
-const loadError = ref(null);
-const loadedCount = ref(null);
+const ingestedCount = ref(null);
 
 // How imported names are ordered: "as-is" keeps the file order,
 // "alphabetical" sorts them lexicographically, "shuffle" randomizes them.
@@ -58,12 +55,12 @@ const { goToStep, restartApp } = useGroupNavigation(emit);
 // --- Computed -----------
 // The load step only needs at least one member to advance. Blank or duplicated
 // names are reviewed and fixed in the following "manage members" step.
-const hasLoaded = computed(() => loadedCount.value > 0);
+const hasLoaded = computed(() => ingestedCount.value > 0);
 
 const loadedSummary = computed(() => {
-  if (loadedCount.value === null) return "";
-  const label = loadedCount.value === 1 ? "nome caricato" : "nomi caricati";
-  return `${loadedCount.value} ${label}`;
+  if (ingestedCount.value === null) return "";
+  const label = ingestedCount.value === 1 ? "nome caricato" : "nomi caricati";
+  return `${ingestedCount.value} ${label}`;
 });
 
 // --- Watchers -----------
@@ -71,22 +68,12 @@ const loadedSummary = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
-function onFileSelected({ filename }) {
-  loadFileName.value = filename;
-  loadError.value = null;
-  loadedCount.value = null;
-}
-
-function onFileRead({ lines }) {
+function ingestMembers(lines) {
   const normalizedNames = normalizeNames(lines);
   const orderedNames = orderNames(normalizedNames, orderMode.value);
   const loadedMembers = buildMembers(orderedNames);
   groupStore.initMembers(loadedMembers);
-  loadedCount.value = loadedMembers.length;
-}
-
-function onFileReadError({ message }) {
-  loadError.value = message;
+  return loadedMembers.length;
 }
 
 // --- Expose -------------
@@ -108,21 +95,18 @@ function onFileReadError({ message }) {
 
     <div class="h-px w-full bg-line" aria-hidden="true"></div>
 
-    <BaseTextFileReader
+    <BaseFileIngest
+      v-model:count="ingestedCount"
       :max-lines="maxMembersCount"
       :max-line-length="maxMemberNameLength"
-      @file-selected="onFileSelected"
-      @file-read="onFileRead"
-      @file-read-error="onFileReadError"
+      :post-process-function="ingestMembers"
     >
-      <template #label>{{ loadedCount > 0 ? "Carica un altro file" : "Carica il file" }}</template>
+      <template #label>{{
+        ingestedCount > 0 ? "Carica un altro file" : "Carica il file"
+      }}</template>
       Elenco dei nominativi (es., Rossi Mario), uno per riga.
-    </BaseTextFileReader>
-
-    <BaseTextFileReaderResult :count="loadedCount" :error="loadError">
-      <p class="text-sm font-medium text-ink">{{ loadFileName }}</p>
-      <p class="text-sm text-muted">{{ loadedSummary }}.</p>
-    </BaseTextFileReaderResult>
+      <template #summary>{{ loadedSummary }}.</template>
+    </BaseFileIngest>
   </section>
 
   <StepNavigation

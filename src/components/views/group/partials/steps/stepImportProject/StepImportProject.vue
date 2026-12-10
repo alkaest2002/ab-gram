@@ -11,8 +11,7 @@ import { useGroupStore } from "@/stores/group";
 
 import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
 import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
-import BaseTextFileReader from "@/components/ui/BaseTextFileReader.vue";
-import BaseTextFileReaderResult from "@/components/ui/BaseTextFileReaderResult.vue";
+import BaseFileIngest from "@/components/ui/BaseFileIngest.vue";
 
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 import { useGroupValidateData } from "@/composables/groups/useGroupValidateData";
@@ -36,9 +35,7 @@ const groupStore = useGroupStore();
 // --- TemplateRefs -------
 
 // --- State --------------
-const importFilename = ref(null);
-const importError = ref(null);
-const importedCount = ref(null);
+const ingestedCount = ref(null);
 
 // --- Injections ---------
 
@@ -47,12 +44,12 @@ const { validate } = useGroupValidateData();
 const { goToStep, restartApp } = useGroupNavigation(emit);
 
 // --- Computed -----------
-const hasImported = computed(() => importedCount.value !== null);
+const hasImported = computed(() => ingestedCount.value !== null);
 
 const importedSummary = computed(() => {
-  if (importedCount.value === null) return "";
-  const label = importedCount.value === 1 ? "membro importato" : "membri importati";
-  return `${importedCount.value} ${label}`;
+  if (ingestedCount.value === null) return "";
+  const label = ingestedCount.value === 1 ? "membro importato" : "membri importati";
+  return `${ingestedCount.value} ${label}`;
 });
 
 // --- Watchers -----------
@@ -67,21 +64,14 @@ function decodeBase64(value) {
   return new TextDecoder().decode(bytes);
 }
 
-function onFileSelected({ filename }) {
-  importFilename.value = filename;
-  importError.value = null;
-  importedCount.value = null;
-}
-
-function onFileRead({ lines }) {
+function ingestArchive(lines) {
   try {
     const json = decodeBase64(lines.join("").trim());
     const parsed = JSON.parse(json);
 
     const result = validate(parsed);
     if (!result.isValid) {
-      importError.value = result.errors.join(" ");
-      return;
+      return { error: result.errors.join(" ") };
     }
 
     // Replace the store state with the validated snapshot: reset first, then
@@ -93,14 +83,10 @@ function onFileRead({ lines }) {
       }
     }
 
-    importedCount.value = result.data.members.length;
+    return result.data.members.length;
   } catch {
-    importError.value = "Il file non è un archivio sociogramma valido.";
+    return { error: "Il file non è un archivio sociogramma valido." };
   }
-}
-
-function onFileReadError({ message }) {
-  importError.value = message;
 }
 
 // --- Expose -------------
@@ -117,19 +103,11 @@ function onFileReadError({ message }) {
 
     <div class="h-px w-full bg-line" aria-hidden="true"></div>
 
-    <BaseTextFileReader
-      @file-selected="onFileSelected"
-      @file-read="onFileRead"
-      @file-read-error="onFileReadError"
-    >
+    <BaseFileIngest v-model:count="ingestedCount" :post-process-function="ingestArchive">
       <template #label>Importa da file</template>
       Il file deve contenere un archivio valido.
-    </BaseTextFileReader>
-
-    <BaseTextFileReaderResult :count="importedCount" :error="importError">
-      <p class="text-sm font-medium text-ink">{{ importFilename }}</p>
-      <p class="text-sm text-muted">{{ importedSummary }}.</p>
-    </BaseTextFileReaderResult>
+      <template #summary>{{ importedSummary }}.</template>
+    </BaseFileIngest>
   </section>
 
   <StepNavigation

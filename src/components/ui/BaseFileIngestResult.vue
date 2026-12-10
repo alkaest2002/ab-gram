@@ -11,9 +11,9 @@ import { computed } from "vue";
 
 // --- Props --------------
 const props = defineProps({
-  // How many textRows were read. `null` hides the success row.
+  // Accepted records. `null` hides the success row.
   count: { type: Number, default: null },
-  // Read-failure message. `null` hides the error row.
+  // Failure message. When set, it replaces the success row.
   error: { type: String, default: null },
 });
 
@@ -36,7 +36,7 @@ const props = defineProps({
 // --- Composables --------
 
 // --- Computed -----------
-const hasResult = computed(() => props.count !== null);
+const hasResult = computed(() => props.count !== null && !props.error);
 
 // --- Watchers -----------
 
@@ -53,6 +53,7 @@ const hasResult = computed(() => props.count !== null);
       v-if="hasResult"
       class="flex items-center gap-3 rounded-lg border border-line p-3"
       role="status"
+      aria-atomic="true"
     >
       <span
         class="grid size-8 shrink-0 place-items-center rounded-md border border-line text-accent"
@@ -62,12 +63,17 @@ const hasResult = computed(() => props.count !== null);
           <path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </span>
-      <div class="min-w-0 pt-0.5" aria-atomic="true">
+      <div class="min-w-0 pt-0.5">
         <slot />
       </div>
     </div>
 
-    <div v-if="error" class="flex items-start gap-3 rounded-lg border border-line p-3" role="alert">
+    <div
+      v-else-if="error"
+      class="flex items-start gap-3 rounded-lg border border-line p-3"
+      role="alert"
+      aria-atomic="true"
+    >
       <span
         class="grid size-8 shrink-0 place-items-center rounded-md border border-line text-reject"
         aria-hidden="true"
