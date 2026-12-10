@@ -58,13 +58,23 @@ export const useGroupStore = defineStore("group", () => {
   });
 
   /**
-   * Whether every loaded dislike list is empty.
+   * Whether every loaded dislikes list is empty.
    *
    * Checks list length, not the `noDislikes` flag. An empty group is `true`.
    * @type {import("vue").ComputedRef<boolean>}
    */
   const allMembersHaveNoDislikes = computed(() => {
     return members.value.every((member) => (member.dislikes ?? []).length === 0);
+  });
+
+  /**
+   * Whether every loaded likes list is empty.
+   *
+   * Checks list length, not the `noLikes` flag. An empty group is `true`.
+   * @type {import("vue").ComputedRef<boolean>}
+   */
+  const allMembersHaveNoLikes = computed(() => {
+    return members.value.every((member) => (member.likes ?? []).length === 0);
   });
 
   /**
@@ -177,6 +187,7 @@ export const useGroupStore = defineStore("group", () => {
     maxMembersCount,
     maxMemberNameLength,
     allMembersHaveNoDislikes,
+    allMembersHaveNoLikes,
     initMembers,
     addMember,
     updateMember,
