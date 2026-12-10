@@ -12,8 +12,9 @@ Il report prodotto da AB-Gram è organizzato in pagine da leggere in sequenza,
 dalla copertina al glossario. La copertina e l'elenco dei membri inquadrano il
 gruppo; scelte e rifiuti, le reti, i tipi di relazione e le strutture della
 rete delle scelte ne analizzano i legami; le pagine individuali approfondiscono
-la posizione di ciascun membro; la sintesi li riepiloga in un colpo d'occhio e
-il glossario chiude il documento.
+la posizione di ciascun membro; la sintesi li riepiloga in un colpo d'occhio; la
+distribuzione dei ranghi mostra, metrica per metrica, quanti membri condividono
+lo stesso rango; il glossario chiude il documento.
 
 ## 1 Le sezioni del report
 
@@ -76,7 +77,7 @@ connesse e reciproche, comunità di Louvain e di Leiden.
 
 Il report distingue poi le **strutture quasi chiuse**, con una sola scelta verso l’esterno, dalle **strutture chiuse**, senza scelte verso l’esterno. In entrambi i casi le scelte in entrata non influiscono sulla classificazione.
 
-L’ultima voce, **Diadi chiuse**, elenca le coppie in cui ciascuno nomina soltanto l’altro: entrambi si scelgono o entrambi si rifiutano. Le nomine ricevute da altri membri sono ammesse.
+L’ultima voce, **Diadi chiuse**, elenca le coppie in cui ciascuno ceglie soltanto l’altro. Le nomine ricevute da altri membri sono ammesse.
 
 ### 1.8 Pagine individuali dei membri
 
@@ -85,7 +86,7 @@ Per ogni membro viene generata una pagina dedicata, che contiene:
 - il grafico ego;
 - le metriche individuali di centralità;
 - i tipi di legami sociometrici;
-- le strutture interne alla rete delle scelte;
+- Il grado di partecipazione del membro alle strutture interne alla rete delle scelte;
 - lo status sociometrico.
 
 ### 1.9 Sintesi
@@ -106,8 +107,7 @@ le tacche, disposte a intervalli uguali lungo il bordo, indicano **un membro
 ciascuna**. Per esempio, se quattro membri sono al rango 2, compare un solo
 cerchio con il numero **2** e quattro tacche.
 
-Il grigio indica **quanti membri condividono quel rango**: un cerchio bianco
-con bordo indica un solo membro; i cerchi diventano più scuri al crescere del
+I cerchi diventano più scuri al crescere del
 conteggio. La scala è comune alle righe e si basa sul conteggio più alto della
 pagina: la stessa tonalità indica lo stesso numero di membri, anche per metriche
 diverse. Nel report a schermo, passa il puntatore su un cerchio per leggere il
@@ -129,7 +129,8 @@ esteso.
    relazione per capire come sono distribuiti i legami nel gruppo.
 3. **Scendi nel dettaglio.** Consulta le pagine individuali per approfondire
    la posizione di ciascun membro, poi la sintesi per confrontarli in un colpo
-   d'occhio.
+   d'occhio e la distribuzione dei ranghi per vedere come quei ranghi si
+   concentrano nel gruppo.
 4. **Chiarisci i termini.** Ricorri al glossario ogni volta che incontri una
    sigla poco chiara.
 
