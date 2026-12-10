@@ -66,6 +66,12 @@ const egoPlotByMemberId = computed(() => {
 
 const members = computed(() => props.reportData?.membersData?.members ?? []);
 
+const membersHaveNoPreferences = computed(
+  () =>
+    props.reportData.membersData.allMembersHaveNoDislikes &&
+    props.reportData.membersData.allMembersHaveNoLikes,
+);
+
 // --- Watchers -----------
 
 // --- Lifecycle ----------
@@ -85,50 +91,52 @@ const members = computed(() => props.reportData?.membersData?.members ?? []);
     <PageCover />
     <PageListOfMembers :members-data="reportData.membersData" />
     <PageListOfPreferences :members-data="reportData.membersData" />
-    <PageGroupMetrics
-      type-of-sna="likes"
-      :members="members"
-      :sna-plot="reportData.analysisData?.snaLikesPlots?.[0] ?? null"
-      :sna-metrics="reportData.analysisData?.snaLikesGroupLevelMetrics ?? {}"
-      :moreno-metrics="reportData.analysisData?.morenoGroupLevelMetrics ?? {}"
-      :node-info="reportData.analysisData?.snaLikesNodeInfo ?? []"
-      @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
-    />
-    <PageGroupMetrics
-      v-if="!reportData.membersData.allMembersHaveNoDislikes"
-      type-of-sna="dislikes"
-      :members="members"
-      :sna-plot="reportData.analysisData?.snaDislikesPlots?.[0] ?? null"
-      :sna-metrics="reportData.analysisData?.snaDislikesGroupLevelMetrics ?? {}"
-      :moreno-metrics="reportData.analysisData?.morenoGroupLevelMetrics ?? {}"
-      :node-info="reportData.analysisData?.snaDislikesNodeInfo ?? []"
-      @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
-    />
-    <PageEdgeTypes :edge-types="reportData.analysisData?.edgeTypes ?? {}" />
-    <PageSnaStructures
-      type-of-sna="likes"
-      :structures="reportData.analysisData?.snaLikesStructures ?? {}"
-    />
-    <PageMemberMetrics
-      v-for="member in members"
-      :key="member.id"
-      :member="member"
-      :ego-plot="egoPlotByMemberId[member.id] ?? null"
-      :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
-      :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
-      :edge-types="reportData.analysisData?.edgeTypes ?? {}"
-      :likes-structures="reportData.analysisData?.snaLikesStructures ?? {}"
-      :dislikes-structures="reportData.analysisData?.snaDislikesStructures ?? {}"
-    />
-    <PageSummary
-      :members-data="reportData.membersData"
-      :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
-      :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
-    />
-    <PageRankDistribution
-      :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
-      :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
-    />
-    <PageGlossary />
+    <template v-if="!membersHaveNoPreferences">
+      <PageGroupMetrics
+        type-of-sna="likes"
+        :members="members"
+        :sna-plot="reportData.analysisData?.snaLikesPlots?.[0] ?? null"
+        :sna-metrics="reportData.analysisData?.snaLikesGroupLevelMetrics ?? {}"
+        :moreno-metrics="reportData.analysisData?.morenoGroupLevelMetrics ?? {}"
+        :node-info="reportData.analysisData?.snaLikesNodeInfo ?? []"
+        @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
+      />
+      <PageGroupMetrics
+        v-if="!reportData.membersData.allMembersHaveNoDislikes"
+        type-of-sna="dislikes"
+        :members="members"
+        :sna-plot="reportData.analysisData?.snaDislikesPlots?.[0] ?? null"
+        :sna-metrics="reportData.analysisData?.snaDislikesGroupLevelMetrics ?? {}"
+        :moreno-metrics="reportData.analysisData?.morenoGroupLevelMetrics ?? {}"
+        :node-info="reportData.analysisData?.snaDislikesNodeInfo ?? []"
+        @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
+      />
+      <PageEdgeTypes :edge-types="reportData.analysisData?.edgeTypes ?? {}" />
+      <PageSnaStructures
+        type-of-sna="likes"
+        :structures="reportData.analysisData?.snaLikesStructures ?? {}"
+      />
+      <PageMemberMetrics
+        v-for="member in members"
+        :key="member.id"
+        :member="member"
+        :ego-plot="egoPlotByMemberId[member.id] ?? null"
+        :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
+        :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
+        :edge-types="reportData.analysisData?.edgeTypes ?? {}"
+        :likes-structures="reportData.analysisData?.snaLikesStructures ?? {}"
+        :dislikes-structures="reportData.analysisData?.snaDislikesStructures ?? {}"
+      />
+      <PageSummary
+        :members-data="reportData.membersData"
+        :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
+        :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
+      />
+      <PageRankDistribution
+        :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
+        :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
+      />
+      <PageGlossary />
+    </template>
   </article>
 </template>

@@ -48,6 +48,7 @@ const reportData = computed(() => ({
   appVersion: appVersion.value,
   membersData: {
     allMembersHaveNoDislikes: groupStore.allMembersHaveNoDislikes,
+    allMembersHaveNoLikes: groupStore.allMembersHaveNoLikes,
     ...groupStore.$state,
   },
   analysisData: reportStore.$state,
