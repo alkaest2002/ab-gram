@@ -84,7 +84,7 @@ async function onFileRead({ lines }) {
       error.value = "Caricamento non riuscito.";
       return;
     }
-
+    // Update count with the result
     count.value = result;
   } catch (caught) {
     error.value = caught instanceof Error ? caught.message : "Caricamento non riuscito.";
