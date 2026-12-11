@@ -12,7 +12,18 @@ sui risultati: un valore, da solo, non descrive la qualità delle relazioni.
 Le formule si riferiscono a reti dirette senza legami verso sé stessi e
 considerano separatamente scelte e rifiuti, senza pesarne l'ordine.
 
+Sotto ogni titolo una tabella riassume il grafo usato, se le frecce vengono
+seguite e l'intervallo dei valori.
+
 ### 1 Numero di nodi
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Non usate</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>intero $\ge 0$</td></tr>
+  </tbody>
+</table>
 
 Il numero di membri del gruppo. Nella formula, $V$ è l'insieme dei nodi e le
 barre verticali $|\cdot|$ significano "quanti elementi contiene".
@@ -23,6 +34,14 @@ $$
 
 ### 2 Numero di legami
 
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Non seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $N(N-1)$</td></tr>
+  </tbody>
+</table>
+
 Il numero di frecce presenti nel grafico, cioè il numero di scelte espresse
 (oppure di rifiuti). Qui $\mathcal{E}$ è l'insieme dei legami.
 
@@ -31,6 +50,14 @@ E = |\mathcal{E}|
 $$
 
 ### 3 Legami reciproci
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, nei due versi</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $N(N-1)$, sempre pari</td></tr>
+  </tbody>
+</table>
 
 Un legame è **reciproco** quando esiste anche la freccia nella direzione opposta
 (se $u$ sceglie $v$, anche $v$ sceglie $u$). La formula passa in rassegna ogni
@@ -45,6 +72,14 @@ $$
 Attenzione: ogni coppia reciproca è formata da due legami.
 
 ### 4 Legami uscenti ed entranti
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in uscita e in entrata</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $N - 1$</td></tr>
+  </tbody>
+</table>
 
 Ogni membro esprime dei legami verso gli altri (le sue scelte o i suoi rifiuti)
 e ne riceve dagli altri. Il numero di frecce che **partono** da un membro è il
@@ -77,6 +112,14 @@ sono arrotondati all'intero più vicino.
 
 ### 5 Densità
 
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Non seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$; $0$ con meno di due nodi</td></tr>
+  </tbody>
+</table>
+
 Indica **quanto la rete è "fitta"**: è il rapporto tra i legami che ci sono e
 quelli che potrebbero esserci. Vale $1$ in un grafico completo (tutti hanno
 scelto tutti) e $0$ in un grafico senza legami.
@@ -86,6 +129,14 @@ $$
 $$
 
 ### 6 Frammentazione
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Non orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Non seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$; $0$ con meno di due nodi</td></tr>
+  </tbody>
+</table>
 
 È la quota di coppie di membri tra cui non esiste alcun percorso, neppure
 indiretto, ignorando la direzione delle frecce. Se le componenti connesse
@@ -99,6 +150,14 @@ Vale $0$ se tutti i membri sono collegati da percorsi, anche quando la densità
 è bassa; vale $1$ se tutti sono isolati.
 
 ### 7 Centralizzazione
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in entrata</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$; $0$ con meno di due nodi</td></tr>
+  </tbody>
+</table>
 
 Indica **quanto i legami ricevuti si concentrano su un membro**. Ogni nodo ha una
 _centralità_ $C_i$, un valore che descrive la sua posizione strutturale (ad
@@ -117,6 +176,14 @@ $$
 
 ### 8 Reciprocità
 
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, nei due versi</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$; $0$ se non ci sono legami</td></tr>
+  </tbody>
+</table>
+
 Indica **quanta parte dei legami viene ricambiata**: è il rapporto tra i legami
 ricambiati e tutti i legami presenti. Non misura l'intensità o la stabilità
 dei legami sociometrici. Se non ci sono legami, il programma restituisce $0$ per
@@ -127,6 +194,14 @@ R = \frac{\sum_{i,j} a_{ij} a_{ji}}{\sum_{i,j} a_{ij}}
 $$
 
 ### 9 Transitività
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Non orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Non seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$; $0$ se non ci sono terne connesse</td></tr>
+  </tbody>
+</table>
 
 Misura la tendenza dei "vicini" di un nodo a essere collegati anche tra loro:
 in altre parole, se $A$ è collegato a $B$ e a $C$, quanto è probabile che anche
@@ -143,6 +218,14 @@ T = \frac{3 t_{\triangle}}{\sum_{v \in V} \binom{d_v}{2}}
 $$
 
 ### 10 Indice di coesione
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, nei due versi</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$. Il tipo I vale $0$ con meno di due nodi; il tipo II vale $0$ se non ci sono scelte</td></tr>
+  </tbody>
+</table>
 
 L'indice di coesione descrive **la presenza di scelte reciproche** nel gruppo.
 È un indicatore strutturale, non una misura completa dell'unità o del benessere
@@ -173,6 +256,14 @@ Coh_{II} = \frac{\sum_{i,j} a_{ij} a_{ji}}{\sum_{i,j} a_{ij}}
 $$
 
 ### 11 Indice di conflitto
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, nei due versi</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$. Il tipo I vale $0$ con meno di due nodi; il tipo II vale $0$ se non ci sono rifiuti</td></tr>
+  </tbody>
+</table>
 
 L'indice di conflitto è il "gemello" della coesione applicato ai rifiuti:
 descrive **la presenza di rifiuti reciproci rilevati**. Non misura tutte le
