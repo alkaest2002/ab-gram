@@ -168,3 +168,23 @@ blockquote p {
 .prose {
   --tw-prose-bullets: var(--color-ink);
 }
+
+/*
+ * Display formulas keep an intrinsic width in ex, so object-fit never changes
+ * the layout size and wide equations overflow the column on small viewports.
+ * The container must have a definite width first: otherwise it shrink-wraps
+ * the SVG and max-width: 100% is just the SVG's own width. height: auto then
+ * follows the viewBox, so the formula shrinks instead of stretching. Inline
+ * math is left alone so it does not shrink mid-sentence or lose its baseline.
+ */
+mjx-container[display="true"] {
+  display: block;
+  width: 100%;
+}
+
+mjx-container[display="true"] > svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
