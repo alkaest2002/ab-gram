@@ -40,9 +40,13 @@ seguite e l'intervallo dei valori.
 
 ### 1.1 GP (scelte date)
 
-| Grafo     | Frecce             | Intervallo    |
-| --------- | ------------------ | ------------- |
-| Orientato | Seguite, in uscita | $0$ … $n - 1$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in uscita</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $n - 1$</td></tr>
+  </tbody>
+</table>
 
 **Scelte date positive** ($gp_i$): quante scelte ha espresso.
 
@@ -52,9 +56,13 @@ $$
 
 ### 1.2 RP (scelte ricevute)
 
-| Grafo     | Frecce              | Intervallo    |
-| --------- | ------------------- | ------------- |
-| Orientato | Seguite, in entrata | $0$ … $n - 1$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in entrata</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $n - 1$</td></tr>
+  </tbody>
+</table>
 
 **Scelte ricevute positive** ($rp_i$): quante scelte ha ricevuto il membro $i$.
 Più è alto, più il membro è scelto dai compagni.
@@ -65,9 +73,13 @@ $$
 
 ### 1.3 MP (scelte reciproche)
 
-| Grafo     | Frecce                 | Intervallo    |
-| --------- | ---------------------- | ------------- |
-| Orientato | Seguite, nei due versi | $0$ … $n - 1$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, nei due versi</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $n - 1$</td></tr>
+  </tbody>
+</table>
 
 **Reciprocità positiva** ($mp_i$): quante scelte del membro sono ricambiate,
 cioè con quante persone c'è una scelta a vicenda.
@@ -78,9 +90,13 @@ $$
 
 ### 1.4 GR (rifiuti dati)
 
-| Grafo     | Frecce             | Intervallo    |
-| --------- | ------------------ | ------------- |
-| Orientato | Seguite, in uscita | $0$ … $n - 1$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in uscita</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $n - 1$</td></tr>
+  </tbody>
+</table>
 
 **Scelte date negative** ($gr_i$): quanti rifiuti ha espresso.
 
@@ -90,9 +106,13 @@ $$
 
 ### 1.5 RR (rifiuti ricevuti)
 
-| Grafo     | Frecce              | Intervallo    |
-| --------- | ------------------- | ------------- |
-| Orientato | Seguite, in entrata | $0$ … $n - 1$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in entrata</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $n - 1$</td></tr>
+  </tbody>
+</table>
 
 **Scelte ricevute negative** ($rr_i$): quanti rifiuti ha ricevuto.
 
@@ -102,9 +122,13 @@ $$
 
 ### 1.6 MR (rifiuti reciproci)
 
-| Grafo     | Frecce                 | Intervallo    |
-| --------- | ---------------------- | ------------- |
-| Orientato | Seguite, nei due versi | $0$ … $n - 1$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, nei due versi</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $n - 1$</td></tr>
+  </tbody>
+</table>
 
 **Reciprocità negativa** ($mr_i$): quanti rifiuti del membro sono ricambiati,
 cioè con quante persone c'è un rifiuto a vicenda.
@@ -118,9 +142,13 @@ rispondere a domande più specifiche.
 
 ### 1.7 IM (impatto)
 
-| Grafo     | Frecce              | Intervallo       |
-| --------- | ------------------- | ---------------- |
-| Orientato | Seguite, in entrata | $0$ … $2(n - 1)$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in entrata</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $2(n - 1)$</td></tr>
+  </tbody>
+</table>
 
 **Impatto** ($im_i$): quante opinioni ha ricevuto in totale, positive e negative.
 Dice **quanto il membro è "visibile"** agli occhi degli altri, indipendentemente
@@ -132,9 +160,13 @@ $$
 
 ### 1.8 BL (bilancio)
 
-| Grafo     | Frecce              | Intervallo           |
-| --------- | ------------------- | -------------------- |
-| Orientato | Seguite, in entrata | $-(n - 1)$ … $n - 1$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in entrata</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$-(n - 1)$ … $n - 1$</td></tr>
+  </tbody>
+</table>
 
 **Bilancio** ($bl_i$): la differenza tra scelte e rifiuti ricevuti. È positivo se
 riceve più scelte che rifiuti, negativo nel caso opposto.
@@ -145,9 +177,13 @@ $$
 
 ### 1.9 EI (espressività)
 
-| Grafo     | Frecce             | Intervallo       |
-| --------- | ------------------ | ---------------- |
-| Orientato | Seguite, in uscita | $0$ … $2(n - 1)$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in uscita</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $2(n - 1)$</td></tr>
+  </tbody>
+</table>
 
 **Espressività** ($ei_i$): **numero totale di opinioni espresse** dal membro
 nella rilevazione.
@@ -158,9 +194,13 @@ $$
 
 ### 1.10 OR (orientamento)
 
-| Grafo     | Frecce             | Intervallo           |
-| --------- | ------------------ | -------------------- |
-| Orientato | Seguite, in uscita | $-(n - 1)$ … $n - 1$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in uscita</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$-(n - 1)$ … $n - 1$</td></tr>
+  </tbody>
+</table>
 
 **Orientamento** ($or_i$): la differenza tra scelte e rifiuti espressi. È
 positivo se il membro tende a scegliere più che a rifiutare, negativo se accade
@@ -172,9 +212,13 @@ $$
 
 ### 1.11 AI (affiliazione)
 
-| Grafo     | Frecce  | Intervallo               |
-| --------- | ------- | ------------------------ |
-| Orientato | Seguite | $-2(n - 1)$ … $2(n - 1)$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$-2(n - 1)$ … $2(n - 1)$</td></tr>
+  </tbody>
+</table>
 
 **Affiliazione** ($ai_i$): somma di bilancio e orientamento. Unisce in un solo
 numero lo squilibrio tra nomine positive e negative, ricevute ed espresse.
@@ -186,9 +230,13 @@ $$
 
 ### 1.12 II (influenza)
 
-| Grafo     | Frecce  | Intervallo       |
-| --------- | ------- | ---------------- |
-| Orientato | Seguite | $0$ … $2(n - 1)$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $2(n - 1)$</td></tr>
+  </tbody>
+</table>
 
 **Influenza** ($ii_i$): scelte ricevute più scelte reciproche. Le scelte
 ricambiate "pesano" quindi il doppio: è una scelta di costruzione dell'indice,
@@ -200,9 +248,13 @@ $$
 
 ### 1.13 Status sociometrico
 
-| Grafo     | Frecce  | Intervallo       |
-| --------- | ------- | ---------------- |
-| Orientato | Seguite | Codici $0$ … $8$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>Codici $0$ … $8$</td></tr>
+  </tbody>
+</table>
 
 Lo **status sociometrico** ($ss_i$) classifica
 ogni membro in una di **nove categorie**, combinando due informazioni già viste,
@@ -312,9 +364,13 @@ fare da intermediario; la sua formula normalizzata si applica per $n \ge 3$.
 
 ### 2.1 DG (grado entrante)
 
-| Grafo     | Frecce              | Intervallo |
-| --------- | ------------------- | ---------- |
-| Orientato | Seguite, in entrata | $0$ … $1$  |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in entrata</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$</td></tr>
+  </tbody>
+</table>
 
 La **centralità di grado entrante** conta le scelte ricevute dal membro,
 rapportate al numero di altri membri ($n-1$). Vale $1$ quando il membro è
@@ -330,9 +386,13 @@ uscente o totale.
 
 ### 2.2 PK (PageRank)
 
-| Grafo     | Frecce  | Intervallo                                                                              |
-| --------- | ------- | --------------------------------------------------------------------------------------- |
-| Orientato | Seguite | Almeno $\dfrac{1 - \alpha}{n}$, e minore di $1$. La somma dei PageRank del gruppo è $1$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>Almeno $\dfrac{1 - \alpha}{n}$, e minore di $1$. La somma dei PageRank del gruppo è $1$</td></tr>
+  </tbody>
+</table>
 
 Il **PageRank** (l'algoritmo ideato per ordinare le pagine web) dà importanza ai
 legami ricevuti **in base all'importanza di chi li esprime**: essere scelti da
@@ -356,15 +416,15 @@ Questa forma vale quando ogni nodo ha almeno un legame uscente. Se ci sono
 nodi senza uscite, l'implementazione redistribuisce uniformemente la loro massa:
 al secondo membro si aggiunge $\frac{\alpha}{n}\sum_{j:\,d_{\text{out}}(j)=0} PR(j)$.
 
-I valori sono quote di una stessa massa: sommati su tutti i membri danno $1$.
-Nessuno scende sotto $\dfrac{1 - \alpha}{n}$, la quota del salto a caso, e
-nessuno arriva a $1$: quella quota resta distribuita su tutto il gruppo.
-
 ### 2.3 HA e HU (autorità e hub HITS)
 
-| Grafo     | Frecce  | Intervallo                                                                                        |
-| --------- | ------- | ------------------------------------------------------------------------------------------------- |
-| Orientato | Seguite | $0$ … $1$ se converge e c'è almeno un legame; somma $1$. Senza legami, $0$. **—** se non converge |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$ se converge e c'è almeno un legame; somma $1$. Senza legami, $0$</td></tr>
+  </tbody>
+</table>
 
 **HITS** distingue **due ruoli complementari** che un membro può avere
 contemporaneamente:
@@ -390,9 +450,13 @@ Se la rete non ha legami, entrambi i punteggi valgono zero. Se HITS non converge
 
 ### 2.4 BT (intermediazione)
 
-| Grafo     | Frecce  | Intervallo |
-| --------- | ------- | ---------- |
-| Orientato | Seguite | $0$ … $1$  |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$</td></tr>
+  </tbody>
+</table>
 
 La **centralità di intermediazione** misura quanto il membro **fa da ponte**:
 quante volte si trova sulla strada più breve tra due altri membri. Chi ha
@@ -409,12 +473,15 @@ $$
 C_B(i) = \frac{\sum_{s,t \ne i,\;s \ne t,\;\sigma_{st}>0} \frac{\sigma_{st}(i)}{\sigma_{st}}}{(n-1)(n-2)}
 $$
 
-### 2.5 Vicinanza in entrata (CL) e in uscita (BD)
+### 2.5 CL (vicinanza in entrata)
 
-| Formula | Grafo     | Frecce              | Intervallo |
-| ------- | --------- | ------------------- | ---------- |
-| CL      | Orientato | Seguite, in entrata | $0$ … $1$  |
-| BD      | Orientato | Seguite, in uscita  | $0$ … $1$  |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in entrata</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$</td></tr>
+  </tbody>
+</table>
 
 La **centralità di vicinanza in entrata (CL)** misura quanto il membro è **vicino** agli altri,
 nella direzione dei legami **entranti**: l'implementazione considera quanti
@@ -433,15 +500,29 @@ Per esempio, nella catena $A \to B \to C$, sia $B$ sia $C$ ricevono una scelta d
 Solo $A$ può raggiungere $B$, in un passo: la vicinanza di $B$ è $1/2$.
 Entrambi gli altri membri raggiungono $C$, in due passi da $A$ e in uno da $B$: la vicinanza di $C$ è $2/3$.
 
-Per la **vicinanza in uscita (BD, broadcast)** la domanda si inverte: quali altri membri può raggiungere $i$ seguendo le frecce, e in quanti passi? AB-Gram calcola la stessa CL sul grafo a frecce invertite. Sul grafo originale contano quindi le distanze da $i$ agli altri e la correzione di Wasserman–Faust usa la quota di altri membri raggiungibili da $i$.
+### 2.6 BD (vicinanza in uscita)
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in uscita</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$</td></tr>
+  </tbody>
+</table>
+
+La **vicinanza in uscita (BD, broadcast)** inverte la domanda: quali altri membri può raggiungere $i$ seguendo le frecce, e in quanti passi? AB-Gram calcola la stessa CL sul grafo a frecce invertite. Sul grafo originale contano quindi le distanze da $i$ agli altri e la correzione di Wasserman–Faust usa la quota di altri membri raggiungibili da $i$.
 
 Nella stessa catena, $A$ raggiunge $B$ in un passo e $C$ in due, ma nessuno raggiunge $A$: per $A$ si ha **BD = $2/3$ e CL = $0$**. All'estremo opposto, $C$ non raggiunge nessuno: per $C$ si ha **BD = $0$ e CL = $2/3$**.
 
-### 2.6 BC (centralità di ponte)
+### 2.7 BC (centralità di ponte)
 
-| Grafo     | Frecce  | Intervallo                          |
-| --------- | ------- | ----------------------------------- |
-| Orientato | Seguite | $0$ … meno di $1$, punteggio grezzo |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … meno di $1$, punteggio grezzo</td></tr>
+  </tbody>
+</table>
 
 Quanto dipende la coesione del gruppo da una singola scelta data o ricevuta dal membro? La **centralità di ponte** di Valente e Fujimoto (2010) misura la perdita media di coesione quando si toglie una di queste frecce alla volta. A differenza di BT, non conta i percorsi più brevi che attraversano il membro: conta quanto si allungano o si interrompono i percorsi nella rete delle scelte.
 
@@ -449,29 +530,41 @@ Per calcolare la coesione si considerano tutte le coppie ordinate di membri dist
 
 Nella catena A → B → C, la coesione è (1 + 1 + ½)/6 = 5/12. Togliendo una qualsiasi delle due frecce resta una sola coppia raggiungibile: la coesione scende a 1/6. Per B entrambe le perdite valgono 1/4, quindi anche BC vale 1/4; per A e C vale zero. Il report mostra il **punteggio grezzo**: è utile per confrontare i membri dello stesso gruppo, non come valore normalizzato tra reti di dimensione o densità diversa.
 
-### 2.7 CN (coreness)
+### 2.8 CN (coreness)
 
-| Grafo     | Frecce      | Intervallo       |
-| --------- | ----------- | ---------------- |
-| Orientato | Non seguite | $0$ … $2(n - 1)$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Non seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $2(n - 1)$</td></tr>
+  </tbody>
+</table>
 
 La **CN** si calcola considerando la rete delle scelte, non quella dei rifiuti. La coreness è il più alto valore di $k$ per cui il membro appartiene a un nucleo dove ciascuno ha almeno $k$ legami con gli altri membri del nucleo. Si contano solo le scelte date e ricevute **all’interno del nucleo**: una scelta reciproca vale due legami per ciascuno dei due membri. Un membro isolato ha CN pari a $0$.
 
-### 2.8 LC (clustering locale)
+### 2.9 LC (clustering locale)
 
-| Grafo         | Frecce      | Intervallo |
-| ------------- | ----------- | ---------- |
-| Non orientato | Non seguite | $0$ … $1$; |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Non orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Non seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$;</td></tr>
+  </tbody>
+</table>
 
 Il **clustering locale** indica quanto sono collegati tra loro i vicini di un membro nella rete delle scelte. Sono vicini sia i membri che lo scelgono sia quelli che lui sceglie. Con $k$ vicini distinti ci sono $k(k-1)/2$ coppie possibili: **LC** è la frazione di queste coppie unite da almeno una scelta, in qualunque direzione. Una scelta reciproca conta una sola volta.
 
 Per esempio, con tre vicini e una sola coppia collegata, LC vale $1/3$. Se nessuna coppia è collegata, vale $0$. Con meno di due vicini non ci sono coppie da confrontare: il report mostra **—** per il valore e per il rango, non uno zero.
 
-### 2.9 PC (distanza dai nodi centrali)
+### 2.10 PC (distanza dai nodi centrali)
 
-| Grafo     | Frecce             | Intervallo    |
-| --------- | ------------------ | ------------- |
-| Orientato | Seguite, in uscita | $0$ … $n - 1$ |
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in uscita</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $n - 1$</td></tr>
+  </tbody>
+</table>
 
 **PC** indica il numero minimo di passi necessari per raggiungere un nodo centrale seguendo le frecce delle scelte.
 
@@ -479,7 +572,7 @@ Per individuare i nodi centrali, l'app prende fino a tre membri per ciascuna di 
 
 Se Ada sceglie Bruno e Bruno sceglie Carla, che è un nodo centrale, Ada può raggiungere Carla in due passi. Se Ada non è centrale e non sceglie direttamente alcun nodo centrale, il suo PC è quindi 2. **Una distanza minore precede una maggiore**: i nodi centrali hanno PC 0 e rango 1. Se da un membro non parte alcun percorso verso un nodo centrale, PC e rango non sono disponibili.
 
-### 2.10 Un esempio svolto
+### 2.11 Un esempio svolto
 
 Riprendiamo il gruppo di quattro membri di prima, usando solo la matrice delle
 scelte $A$ (le frecce sono: $1 \to 2$, $1 \to 3$, $2 \to 1$, $2 \to 4$,
@@ -527,41 +620,3 @@ Qualche esempio di come si arriva ai numeri:
 - **CN.** Sommando scelte date e ricevute, i quattro membri hanno rispettivamente $4, 4, 3, 3$ legami: l’intero gruppo è quindi un nucleo di ordine $3$. Per ottenere un nucleo di ordine $4$ bisognerebbe escludere i membri $3$ e $4$. Resterebbero $1$ e $2$, con la sola scelta reciproca: due legami ciascuno, non quattro. La CN è dunque $3$ per tutti e quattro. A parità di punteggio condividono il rango $1$, che è anche il rango massimo.
 
 - **PC.** Per la centralità di grado entrante i primi tre sono $1, 2, 4$: hanno tutti $2/3$, e il $3$ resta fuori perché ha $1/3$. Sia per PageRank sia per autorità HITS i primi tre sono anch’essi $1, 2, 4$, in ordine diverso. Il $3$ non è quindi un nodo centrale. Raggiunge il $2$ e il $4$ in un passo, quindi ha PC $= 1$; gli altri tre hanno PC $= 0$. Nella classifica una distanza minore precede: i tre centri condividono il rango $1$ e il membro $3$ ha rango $2$, che è anche il rango massimo.
-
-## 3 In sintesi: quale metrica scegliere?
-
-**Parti dalla domanda, non dalla classifica.** Nell'esempio, i membri $1$ e $4$
-ricevono entrambi due scelte: sono alla pari per RP e per grado entrante (DG).
-Eppure il $1$ è primo per PageRank e il $4$ per autorità HITS. Non è una
-contraddizione: DG conta ogni scelta allo stesso modo; PageRank tiene conto
-anche di chi sceglie e di come ripartisce le proprie scelte; HITS distingue
-chi viene scelto dagli hub (autorità) da chi sceglie le autorità (hub).
-
-Per distinguere **vicinanza** e **intermediazione**, guarda gli estremi del
-percorso. Per CL il membro è la **destinazione**: conta quanti altri possono
-raggiungerlo e in quanti passaggi. La vicinanza può essere un buon indicatore del
-**potenziale di diffusione** di un messaggio: se ogni passaggio richiede circa lo
-stesso tempo, chi ha percorsi brevi verso molti membri può raggiungerli rapidamente.
-Conta però il verso: se il messaggio segue le frecce delle nomine, serve la vicinanza
-**in uscita (BD)**. Il CL entrante di AB-Gram descrive quel potenziale se il messaggio
-viaggia nel verso opposto, da chi è scelto a chi lo sceglie; se tutte le nomine
-sono reciproche, le due misure coincidono.
-
-Per BT, invece, il membro è un **passaggio
-intermedio** tra due altri. Anche con poche scelte ricevute può fare da ponte
-tra due sottogruppi. È un ruolo potenziale: il report registra nomine, non
-messaggi, e non dimostra che le informazioni seguano i percorsi più brevi.
-
-| Metrica SNA                     | Domanda a cui risponde                                                                   | Valore alto significa                                                                                                       |
-| ------------------------------- | ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| DG — Grado entrante             | Quante scelte riceve?                                                                    | È scelto da molti membri                                                                                                    |
-| PK — PageRank                   | Chi lo sceglie ha a sua volta un PageRank alto?                                          | Riceve contributi elevati secondo PageRank                                                                                  |
-| HA — HITS (autorità)            | Riceve legami da hub con punteggi alti?                                                  | Riceve legami da hub con punteggi alti                                                                                      |
-| HU — HITS (hub)                 | Indica autorità con punteggi alti?                                                       | Indica nodi con alta autorità HITS                                                                                          |
-| BT — Intermediazione            | Quanto fa da ponte tra gli altri?                                                        | Molti percorsi più brevi passano da lui                                                                                     |
-| CL — Vicinanza                  | Quanto è facile raggiungerlo?                                                            | Molti membri lo raggiungono in pochi passaggi                                                                               |
-| BD — Vicinanza in uscita        | Quanto facilmente raggiunge gli altri?                                                   | Raggiunge molti membri in pochi passaggi                                                                                    |
-| BC — Centralità di ponte        | Quanto pesa una sua scelta sulla coesione?                                               | Togliere una sua scelta data o ricevuta riduce molto la coesione, in media                                                  |
-| CN                              | A quale nucleo appartiene?                                                               | Nel nucleo ogni membro ha molti legami interni, dati o ricevuti                                                             |
-| LC                              | Quanto sono collegati tra loro i suoi vicini?                                            | Molte coppie di vicini sono unite da almeno una scelta                                                                      |
-| PC — Distanza dai nodi centrali | Quanti passi deve fare, seguendo le scelte, per raggiungere il nodo centrale più vicino? | Servono più passi: qui una distanza minore ha un rango migliore. Se nessun centro è raggiungibile, non si assegna un rango. |
