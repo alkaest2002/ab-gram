@@ -31,17 +31,17 @@ Ogni codice corrisponde a una categoria ben precisa. La tabella mostra sia la
 **categoria tecnica** usata dall'algoritmo, sia la **formulazione usata nel
 report**:
 
-| Codice | Categoria tecnica | Nel report              | Impatto | Bilancio  |
-| :----: | ----------------- | ----------------------- | :-----: | :-------: |
-|   0    | isolato           | segnali di isolamento   | nessuno |     —     |
-|   1    | ignorato          | riscontro assente       | nessuno |     —     |
-|   2    | marginale         | indizi di marginalità   |  basso  | qualunque |
-|   3    | apprezzato        | apprezzato              |  medio  | positivo  |
-|   4    | popolare          | popolare                |  alto   | positivo  |
-|   5    | malvisto          | note di disapprovazione |  medio  | negativo  |
-|   6    | rifiutato         | segnali di rifiuto      |  alto   | negativo  |
-|   7    | ambivalente       | elementi di ambivalenza |  medio  |  neutro   |
-|   8    | controverso       | accoglienza dibattuta   |  alto   |  neutro   |
+| Codice | Categoria   | Nel report              |
+| :----: | ----------- | ----------------------- |
+|   0    | isolato     | segnali di isolamento   |
+|   1    | ignorato    | riscontro assente       |
+|   2    | marginale   | indizi di marginalità   |
+|   3    | apprezzato  | apprezzato              |
+|   4    | popolare    | popolare                |
+|   5    | malvisto    | note di disapprovazione |
+|   6    | rifiutato   | segnali di rifiuto      |
+|   7    | ambivalente | elementi di ambivalenza |
+|   8    | controverso | accoglienza dibattuta   |
 
 > **Il report descrive ciò che emerge dalle risposte, non la persona.** Per esempio, alla categoria tecnica _rifiutato_ corrisponde la dicitura _segnali di rifiuto_. Il risultato è lo stesso, ma la formulazione invita a interpretarlo nel contesto del gruppo e della rilevazione.
 

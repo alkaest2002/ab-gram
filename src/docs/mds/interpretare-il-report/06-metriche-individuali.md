@@ -316,29 +316,24 @@ B =
 \end{pmatrix}
 $$
 
-Prendiamo il membro $1$. Sulla prima riga di $A$ leggiamo le sue due scelte date ($2$ e $3$): GP vale $2$. Sulla prima colonna leggiamo le due scelte ricevute ($2$ e $4$): anche RP vale $2$. Solo il membro $2$ compare in entrambi i conteggi, quindi MP vale $1$.
+Prendiamo il membro $1$. Sulla prima riga di $A$ leggiamo le sue due scelte date ($2$ e $3$): GP vale $2$. Sulla prima colonna leggiamo le due scelte ricevute ($2$ e $4$): anche RP vale $2$. Solo il membro $2$ compare in entrambi i conteggi, quindi MP vale $1$. La tabella riporta soltanto i primi due membri, che sono anche gli unici a scegliersi a vicenda.
 
-| Metrica                         | Membro 1 | Membro 2 | Membro 3 | Membro 4 |
-| ------------------------------- | :------: | :------: | :------: | :------: |
-| Scelte date positive ($gp$)     |    2     |    2     |    2     |    1     |
-| Scelte date negative ($gr$)     |    1     |    1     |    1     |    1     |
-| Scelte ricevute positive ($rp$) |    2     |    2     |    1     |    2     |
-| Scelte ricevute negative ($rr$) |    1     |    1     |    1     |    1     |
-| Reciprocità positiva ($mp$)     |    1     |    1     |    0     |    0     |
-| Reciprocità negativa ($mr$)     |    0     |    0     |    0     |    0     |
-| Impatto ($im$)                  |    3     |    3     |    2     |    3     |
-| Bilancio ($bl$)                 |    1     |    1     |    0     |    1     |
-| Espressività ($ei$)             |    3     |    3     |    3     |    2     |
-| Orientamento ($or$)             |    1     |    1     |    1     |    0     |
-| Affiliazione ($ai$)             |    2     |    2     |    1     |    1     |
-| Influenza ($ii$)                |    3     |    3     |    1     |    2     |
+| Metrica                         | Membro 1 | Membro 2 |
+| ------------------------------- | :------: | :------: |
+| Scelte date positive ($gp$)     |    2     |    2     |
+| Scelte date negative ($gr$)     |    1     |    1     |
+| Scelte ricevute positive ($rp$) |    2     |    2     |
+| Scelte ricevute negative ($rr$) |    1     |    1     |
+| Reciprocità positiva ($mp$)     |    1     |    1     |
+| Reciprocità negativa ($mr$)     |    0     |    0     |
+| Impatto ($im$)                  |    3     |    3     |
+| Bilancio ($bl$)                 |    1     |    1     |
+| Espressività ($ei$)             |    3     |    3     |
+| Orientamento ($or$)             |    1     |    1     |
+| Affiliazione ($ai$)             |    2     |    2     |
+| Influenza ($ii$)                |    3     |    3     |
 
-I membri $1$ e $2$ si distinguono per questi indici: sono gli unici ad avere una scelta
-reciproca (si scelgono tra loro) e hanno i valori più alti di affiliazione e
-influenza. Il membro $3$ è invece il meno scelto e con il bilancio più basso.
-Con gli impatti ordinati $[2, 3, 3, 3]$, largest gap individua una sola coda bassa:
-il membro $3$ è marginale (codice $2$). Gli altri tre restano nella fascia media
-e hanno status ambivalente (codice $7$).
+I membri $1$ e $2$ hanno gli stessi indici: si scelgono a vicenda e condividono i valori più alti di affiliazione e influenza. Il membro $3$ è invece il meno scelto ($rp = 1$) e ha l'impatto più basso ($im = 2$). Con gli impatti ordinati $[2, 3, 3, 3]$, largest gap individua una sola coda bassa: il membro $3$ è marginale (codice $2$). Gli altri tre restano nella fascia media e hanno status ambivalente (codice $7$).
 
 ## 2 Metriche SNA
 
@@ -576,21 +571,21 @@ Se Ada sceglie Bruno e Bruno sceglie Carla, che è un nodo centrale, Ada può ra
 
 Riprendiamo il gruppo di quattro membri di prima, usando solo la matrice delle
 scelte $A$ (le frecce sono: $1 \to 2$, $1 \to 3$, $2 \to 1$, $2 \to 4$,
-$3 \to 2$, $3 \to 4$, $4 \to 1$). La tabella segue l’ordine del report. Per PK, HA e HU sono riportati i valori dopo la convergenza, arrotondati a tre decimali.
+$3 \to 2$, $3 \to 4$, $4 \to 1$). La tabella segue l’ordine del report e riporta soltanto i primi due membri. Per PK, HA e HU sono riportati i valori dopo la convergenza, arrotondati a tre decimali.
 
-| Metrica                         |       Membro 1       |       Membro 2       |         Membro 3         |         Membro 4         |
-| ------------------------------- | :------------------: | :------------------: | :----------------------: | :----------------------: |
-| DG — Grado entrante             | $2/3 \approx 0{,}67$ | $2/3 \approx 0{,}67$ |   $1/3 \approx 0{,}33$   |   $2/3 \approx 0{,}67$   |
-| PK — PageRank                   |        0,337         |        0,258         |          0,181           |          0,224           |
-| HA — Autorità HITS              |        0,227         |        0,305         |          0,121           |          0,347           |
-| HU — Hub HITS                   |        0,227         |        0,305         |          0,347           |          0,121           |
-| BT — Intermediazione            |    $3/6 = 0{,}50$    | $1/6 \approx 0{,}17$ | $0{,}5/6 \approx 0{,}08$ | $0{,}5/6 \approx 0{,}08$ |
-| CL — Vicinanza in entrata       |    $3/4 = 0{,}75$    |    $3/4 = 0{,}75$    |      $3/5 = 0{,}60$      |      $3/4 = 0{,}75$      |
-| BD — Vicinanza in uscita        |        $3/4$         |        $3/4$         |          $3/4$           |          $3/5$           |
-| BC — Centralità di ponte        |         1/9          |         1/18         |          19/216          |          19/216          |
-| LC                              |          1           |          1           |            1             |            1             |
-| CN                              |          3           |          3           |            3             |            3             |
-| PC — Distanza dai nodi centrali |          0           |          0           |            1             |            0             |
+| Metrica                         |       Membro 1       |       Membro 2       |
+| ------------------------------- | :------------------: | :------------------: |
+| DG — Grado entrante             | $2/3 \approx 0{,}67$ | $2/3 \approx 0{,}67$ |
+| PK — PageRank                   |        0,337         |        0,258         |
+| HA — Autorità HITS              |        0,227         |        0,305         |
+| HU — Hub HITS                   |        0,227         |        0,305         |
+| BT — Intermediazione            |    $3/6 = 0{,}50$    | $1/6 \approx 0{,}17$ |
+| CL — Vicinanza in entrata       |    $3/4 = 0{,}75$    |    $3/4 = 0{,}75$    |
+| BD — Vicinanza in uscita        |        $3/4$         |        $3/4$         |
+| BC — Centralità di ponte        |         1/9          |         1/18         |
+| LC                              |          1           |          1           |
+| CN                              |          3           |          3           |
+| PC — Distanza dai nodi centrali |          0           |          0           |
 
 Qualche esempio di come si arriva ai numeri:
 
