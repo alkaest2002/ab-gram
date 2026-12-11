@@ -29,7 +29,7 @@ Il numero di membri del gruppo. Nella formula, $V$ è l'insieme dei nodi e le
 barre verticali $|\cdot|$ significano "quanti elementi contiene".
 
 $$
-N = |V|
+n = |V|
 $$
 
 ### 2 Numero di legami
@@ -38,7 +38,7 @@ $$
   <tbody>
     <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
     <tr><th scope="row">Frecce</th><td>Non seguite</td></tr>
-    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $N(N-1)$</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $n(n-1)$</td></tr>
   </tbody>
 </table>
 
@@ -55,18 +55,18 @@ $$
   <tbody>
     <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
     <tr><th scope="row">Frecce</th><td>Seguite, nei due versi</td></tr>
-    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $N(N-1)$, sempre pari</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $n(n-1)$, sempre pari</td></tr>
   </tbody>
 </table>
 
 Un legame è **reciproco** quando esiste anche la freccia nella direzione opposta
-(se $u$ sceglie $v$, anche $v$ sceglie $u$). La formula passa in rassegna ogni
-legame $(u,v)$ e aggiunge $1$ se il legame di ritorno $(v,u)$ esiste, $0$ in
+(se $i$ sceglie $j$, anche $j$ sceglie $i$). La formula passa in rassegna ogni
+legame $(i,j)$ e aggiunge $1$ se il legame di ritorno $(j,i)$ esiste, $0$ in
 caso contrario. Il simbolo $\mathbf{1}[\dots]$ (detto _indicatore_) vale infatti
 $1$ quando la condizione tra parentesi è vera e $0$ quando è falsa.
 
 $$
-E_{\leftrightarrow} = \sum_{(u,v)\in \mathcal{E}} \mathbf{1}[(v,u)\in \mathcal{E}]
+E_{\leftrightarrow} = \sum_{(i,j)\in \mathcal{E}} \mathbf{1}[(j,i)\in \mathcal{E}]
 $$
 
 Attenzione: ogni coppia reciproca è formata da due legami.
@@ -77,7 +77,7 @@ Attenzione: ogni coppia reciproca è formata da due legami.
   <tbody>
     <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
     <tr><th scope="row">Frecce</th><td>Seguite, in uscita e in entrata</td></tr>
-    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $N - 1$</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $n - 1$</td></tr>
   </tbody>
 </table>
 
@@ -88,10 +88,14 @@ suo _grado in uscita_ (o **legami uscenti**), mentre il numero di frecce che
 $a_{ij}$ vale $1$ quando $i$ sceglie $j$ e $0$ altrimenti:
 
 $$
-d_i^{\text{out}} = \sum_j a_{ij},
+d_{\text{out}}(i) = \sum_j a_{ij},
 \qquad
-d_i^{\text{in}} = \sum_j a_{ji}
+d_{\text{in}}(i) = \sum_j a_{ji}
 $$
+
+Sulla rete delle scelte questi gradi coincidono con gli indici individuali
+$gp_i$ e $rp_i$; sulla rete dei rifiuti, con $gr_i$ e $rr_i$ (documento
+successivo).
 
 Invece di elencare il grado di ogni membro, il report riassume la distribuzione
 di questi valori con una **sintesi a cinque numeri**: minimo, primo quartile,
@@ -125,7 +129,7 @@ quelli che potrebbero esserci. Vale $1$ in un grafico completo (tutti hanno
 scelto tutti) e $0$ in un grafico senza legami.
 
 $$
-\Delta = \frac{E}{N(N-1)}
+\Delta = \frac{E}{n(n-1)}
 $$
 
 ### 6 Frammentazione
@@ -140,10 +144,10 @@ $$
 
 È la quota di coppie di membri tra cui non esiste alcun percorso, neppure
 indiretto, ignorando la direzione delle frecce. Se le componenti connesse
-hanno dimensioni $s_i$ e il gruppo ha $N \ge 2$ membri:
+hanno dimensioni $s_i$ e il gruppo ha $n \ge 2$ membri:
 
 $$
-F = 1 - \frac{\sum_i s_i(s_i-1)}{N(N-1)}
+F = 1 - \frac{\sum_i s_i(s_i-1)}{n(n-1)}
 $$
 
 Vale $0$ se tutti i membri sono collegati da percorsi, anche quando la densità
@@ -159,19 +163,18 @@ Vale $0$ se tutti i membri sono collegati da percorsi, anche quando la densità
   </tbody>
 </table>
 
-Indica **quanto i legami ricevuti si concentrano su un membro**. Ogni nodo ha una
-_centralità_ $C_i$, un valore che descrive la sua posizione strutturale (ad
-esempio in base a quante scelte riceve); $C_{\max}$ è la centralità più alta
-del gruppo. In questa sezione $C_i$ è il numero di scelte ricevute dal nodo $i$
-(centralità di grado in ingresso): con questa scelta il denominatore $(N-1)^2$ è
-il valore massimo possibile, raggiunto nella stella (una persona riceve $N-1$
-scelte, tutte le altre nessuna). La formula misura quanto gli altri nodi restano distanti dal più
-centrale. Vale $0$ se tutti i nodi sono ugualmente centrali, $1$ se tutto è
-concentrato in un unico nodo (come in una "stella", con una persona al centro e
-tutte le altre collegate solo a lei).
+Indica **quanto i legami ricevuti si concentrano su un membro**. La centralità
+di ciascun nodo è il suo grado in ingresso $d_{\text{in}}(i)$ (sezione 4);
+$d_{\text{in}}^{\max}$ è il grado in ingresso più alto del gruppo. Con questa
+scelta il denominatore $(n-1)^2$ è il valore massimo possibile, raggiunto nella
+stella (una persona riceve $n-1$ legami, tutte le altre nessuno). La formula
+misura quanto gli altri nodi restano distanti dal più centrale. Vale $0$ se tutti
+i nodi sono ugualmente centrali, $1$ se tutto è concentrato in un unico nodo
+(come in una "stella", con una persona al centro e tutte le altre collegate solo
+a lei).
 
 $$
-C = \frac{\sum_{i=1}^{N} (C_{\max} - C_i)}{(N - 1)^2}
+C = \frac{\sum_{i=1}^{n} (d_{\text{in}}^{\max} - d_{\text{in}}(i))}{(n - 1)^2}
 $$
 
 ### 8 Reciprocità
@@ -207,14 +210,14 @@ Misura la tendenza dei "vicini" di un nodo a essere collegati anche tra loro:
 in altre parole, se $A$ è collegato a $B$ e a $C$, quanto è probabile che anche
 $B$ e $C$ siano collegati? È il _coefficiente di clustering globale_: descrive
 la chiusura dei collegamenti, non dimostra l'esistenza di amicizie. Nella formula, $t_{\triangle}$ è il numero di **triangoli** presenti
-nella rete (tre membri tutti collegati tra loro) e $d_v$ è il **numero di
+nella rete (tre membri tutti collegati tra loro) e $d(v)$ è il **numero di
 legami** del nodo $v$ (grado, calcolato sul grafico non orientato: due membri
-sono collegati se almeno uno dei due sceglie l'altro); il termine $\binom{d_v}{2}$ conta in quanti modi si
+sono collegati se almeno uno dei due sceglie l'altro); il termine $\binom{d(v)}{2}$ conta in quanti modi si
 possono scegliere due dei suoi vicini. Il risultato vale $1$ quando ogni terna
 di nodi collegati forma un triangolo.
 
 $$
-T = \frac{3 t_{\triangle}}{\sum_{v \in V} \binom{d_v}{2}}
+T = \frac{3 t_{\triangle}}{\sum_{v \in V} \binom{d(v)}{2}}
 $$
 
 ### 10 Indice di coesione
@@ -238,11 +241,11 @@ per due). Si distinguono due versioni, che rispondono a domande diverse.
 **Coesione di tipo I.** Rapporto tra le scelte reciproche e tutte le scelte
 _possibili_: misura quanto il gruppo è coeso rispetto a quanto potrebbe esserlo.
 Vale $1$ quando tutti si scelgono a vicenda e $0$ quando nessuna scelta è
-ricambiata. Il denominatore $N(N-1)$ è il numero di scelte possibili (ogni
+ricambiata. Il denominatore $n(n-1)$ è il numero di scelte possibili (ogni
 membro può scegliere ogni altro).
 
 $$
-Coh_I = \frac{\sum_{i,j} a_{ij} a_{ji}}{N(N-1)}
+Coh_I = \frac{\sum_{i,j} a_{ij} a_{ji}}{n(n-1)}
 $$
 
 **Coesione di tipo II.** Rapporto tra le scelte reciproche e le scelte
@@ -277,7 +280,7 @@ _possibili_: vale $1$ quando tutti si rifiutano a vicenda e $0$ quando nessun
 rifiuto è ricambiato.
 
 $$
-Con_I = \frac{\sum_{i,j} b_{ij} b_{ji}}{N(N-1)}
+Con_I = \frac{\sum_{i,j} b_{ij} b_{ji}}{n(n-1)}
 $$
 
 **Conflitto di tipo II.** Rapporto tra i rifiuti reciproci e i rifiuti
@@ -322,7 +325,7 @@ Nel report i rapporti compaiono come percentuali con una cifra decimale; Q1,
 mediana e Q3 sono arrotondati all'intero più vicino. La prima riga mostra le
 coppie reciproche, cioè la metà di $E_{\leftrightarrow}$.
 
-**Numero di nodi e di legami.** Il gruppo ha $N = 4$ nodi. Le frecce sono
+**Numero di nodi e di legami.** Il gruppo ha $n = 4$ nodi. Le frecce sono
 sette, quindi $E = 7$.
 
 **Legami reciproci.** L'unica coppia in cui la scelta esiste in entrambe le
@@ -340,7 +343,7 @@ quartile (indice $2{,}25$) cadono su valori già uguali a $2$. Minimo e massimo
 sono $1$ e $2$. Nella tabella del report Q1, mediana e Q3 diventano $2$, $2$ e
 $2$.
 
-**Densità.** I legami possibili sono $N(N-1) = 12$:
+**Densità.** I legami possibili sono $n(n-1) = 12$:
 
 $$
 \Delta = \frac{7}{12} \approx 0{,}583
@@ -361,8 +364,8 @@ Nel report compare come $0{,}0\%$. Il valore nullo dice che ogni coppia è
 collegata da un percorso, non che la rete sia completa in senso orientato.
 
 **Centralizzazione.** Le scelte ricevute sono $2$, $2$, $1$, $2$, quindi
-$C_{\max} = 2$ e $\sum_i (C_{\max} - C_i) = 1$. Il denominatore è
-$(N-1)^2 = 9$:
+$d_{\text{in}}^{\max} = 2$ e $\sum_i (d_{\text{in}}^{\max} - d_{\text{in}}(i)) = 1$. Il denominatore è
+$(n-1)^2 = 9$:
 
 $$
 C = \frac{1}{9} \approx 0{,}111
@@ -382,7 +385,7 @@ Nel report compare come $28{,}6\%$: meno di un terzo delle scelte è ricambiato.
 
 **Transitività.** Sulla stessa proiezione non orientata, completa, ogni terna è
 un triangolo: $t_{\triangle} = \binom{4}{3} = 4$. Ogni nodo ha grado $3$, quindi
-$\sum_v \binom{d_v}{2} = 4 \cdot \binom{3}{2} = 12$:
+$\sum_v \binom{d(v)}{2} = 4 \cdot \binom{3}{2} = 12$:
 
 $$
 T = \frac{3 \cdot 4}{12} = 1
@@ -407,7 +410,7 @@ Riassumendo, per la rete delle scelte:
 
 | Metrica                                  |                          Valore                          |
 | ---------------------------------------- | :------------------------------------------------------: |
-| Numero di nodi ($N$)                     |                           $4$                            |
+| Numero di nodi ($n$)                     |                           $4$                            |
 | Numero di legami ($E$)                   |                           $7$                            |
 | Legami reciproci ($E_{\leftrightarrow}$) |                     $2$ ($1$ coppia)                     |
 | Legami uscenti ed entranti               | min $1$ · $Q_1\, 1{,}75$ · med $2$ · $Q_3\, 2$ · max $2$ |
