@@ -36,11 +36,13 @@ const computeMemberInStructures = (memberIds, structures) => {
     Array.isArray(structures[category]?.structures),
   );
 
-  // One zeroed row per member, so members absent from every list are still reported.
+  // One row per member with the final shape from the start, so members absent
+  // from every list are still reported
+  // e.g. { memberId: { category: { count: 0, share: 0 }, ... } }
   const result = Object.fromEntries(
     memberIds.map((memberId) => [
       memberId,
-      Object.fromEntries(categoryNames.map((category) => [category, 0])),
+      Object.fromEntries(categoryNames.map((category) => [category, { count: 0, share: 0 }])),
     ]),
   );
 
@@ -48,19 +50,19 @@ const computeMemberInStructures = (memberIds, structures) => {
   for (const category of categoryNames) {
     for (const structure of structures[category].structures) {
       for (const memberId of structure) {
-        if (Object.hasOwn(result, memberId)) result[memberId][category] += 1;
+        if (Object.hasOwn(result, memberId)) result[memberId][category].count += 1;
       }
     }
   }
 
   // Normalize by the category length, not by the member's total memberships.
-  for (const counts of Object.values(result)) {
-    for (const category of categoryNames) {
-      const total = structures[category].structures.length;
-      counts[category] = {
-        count: counts[category],
-        share: total === 0 ? 0 : counts[category] / total,
-      };
+  // An empty category leaves share at its initial 0.
+  for (const category of categoryNames) {
+    const total = structures[category].structures.length;
+    if (total === 0) continue;
+
+    for (const counts of Object.values(result)) {
+      counts[category].share = counts[category].count / total;
     }
   }
 
