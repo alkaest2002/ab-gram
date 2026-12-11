@@ -112,7 +112,7 @@ async function onFileChange(event) {
         </p>
       </div>
 
-      <BaseClickButton button-variant="outline" :disabled="isReadingFile" @click="pick">
+      <BaseClickButton button-variant="solid" :disabled="isReadingFile" @click="pick">
         {{ isReadingFile ? "Lettura…" : "Scegli file" }}
       </BaseClickButton>
     </div>
