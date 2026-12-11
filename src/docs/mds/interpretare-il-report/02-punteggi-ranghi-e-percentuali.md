@@ -68,8 +68,9 @@ Non ci sono ranghi né percentuali.
 ## 6 Strutture interne alla rete delle scelte
 
 Per ogni categoria di strutture riportata (clique, componenti,
-comunità di Louvain e comunità di Leiden) mostra il **numero di strutture
-individuate**: un punteggio grezzo espresso come conteggio.
+comunità di Louvain e di Leiden, strutture quasi chiuse, strutture chiuse e
+diadi chiuse) mostra il **numero di strutture individuate**: un punteggio
+grezzo espresso come conteggio.
 
 ## 7 Pagine individuali dei membri
 
@@ -124,9 +125,10 @@ compare in questa sezione). Per ogni tipo ci sono due numeri:
 
 ### 7.4 Strutture interne
 
-Mostra, per la rete delle scelte, le otto categorie DYA, DYS,
-CLQ, WCC, SCC, SCM, LVN (comunità di Louvain) e LDN (comunità di Leiden). Per
-ogni categoria ci sono due numeri:
+Mostra, per la rete delle scelte, undici categorie: DYA (diadi asimmetriche), DYS (diadi simmetriche), CLQ (clique), WCC (componenti debolmente connesse), SCC (componenti fortemente connesse),
+SCM (componenti fortemente connesse e reciproche), LVN (comunità di Louvain), LDN (comunità di Leiden), QCS (strutture quasi
+chiuse), CS (strutture chiuse) e CD (diadi chiuse). Per ogni categoria ci sono
+due numeri:
 
 - il **conteggio grezzo**: quante strutture di quel tipo contengono il membro;
 - la **percentuale**: la quota sul totale delle strutture di quel tipo,

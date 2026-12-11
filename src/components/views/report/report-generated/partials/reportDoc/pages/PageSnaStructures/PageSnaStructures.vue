@@ -19,32 +19,32 @@ const SNA_STRUCTURE_CONFIG = {
     dislikes: "Strutture della rete dei rifiuti",
   },
   categories: [
-    { key: "cliques", label: "Clique" },
-    { key: "weakComponents", label: "Componenti debolmente connesse" },
-    { key: "strongComponents", label: "Componenti fortemente connesse" },
+    { key: "cliques", label: "CLQ - Clique" },
+    { key: "weakComponents", label: "WCC - Componenti debolmente connesse" },
+    { key: "strongComponents", label: "SCC - Componenti fortemente connesse" },
     {
       key: "strongComponentsWithReciprocalEdges",
-      label: "Componenti fortemente connesse con legami reciproci",
+      label: "SCM - Componenti fortemente connesse con legami reciproci",
     },
     {
       key: "louvainCommunities",
-      label: "Comunità di Louvain",
+      label: "LVN - Comunità di Louvain",
     },
     {
       key: "leidenCommunities",
-      label: "Comunità di Leiden",
+      label: "LDN - Comunità di Leiden",
     },
     {
       key: "quasiClosedStructures",
-      label: "Strutture quasi chiuse",
+      label: "QCS - Strutture quasi chiuse",
     },
     {
       key: "closedStructures",
-      label: "Strutture chiuse",
+      label: "CS - Strutture chiuse",
     },
     {
       key: "closedDyads",
-      label: "Diadi chiuse",
+      label: "CD - Diadi chiuse",
     },
   ],
 };

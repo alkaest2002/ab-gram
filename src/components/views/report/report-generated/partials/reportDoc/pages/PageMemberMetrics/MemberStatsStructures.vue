@@ -18,6 +18,9 @@ const STRUCTURES_CONFIG = [
   { id: "strongComponentsWithReciprocalEdges", label: "SCM" },
   { id: "louvainCommunities", label: "LVN" },
   { id: "leidenCommunities", label: "LDN" },
+  { id: "quasiClosedStructures", label: "QCS" },
+  { id: "closedStructures", label: "CS" },
+  { id: "closedDyads", label: "CD" },
 ];
 
 // --- Props --------------

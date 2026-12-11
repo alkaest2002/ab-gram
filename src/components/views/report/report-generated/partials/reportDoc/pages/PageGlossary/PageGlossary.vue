@@ -18,12 +18,15 @@ const GLOSSARY = [
   // Get metrics with labels.
   ...getMetrics().filter(({ label }) => label),
 
-  // SNA structures.
+  // SNA structures. Closed categories use the same codes as the member page.
+  { label: "CD", extendedLabel: "Diadi chiuse (rete delle scelte)" },
   { label: "CLQ", extendedLabel: "Clique (rete delle scelte)" },
+  { label: "CS", extendedLabel: "Strutture chiuse (rete delle scelte)" },
   { label: "DYA", extendedLabel: "Diadi asimmetriche (rete delle scelte)" },
   { label: "DYS", extendedLabel: "Diadi simmetriche (rete delle scelte)" },
   { label: "LDN", extendedLabel: "Comunità di Leiden (rete delle scelte)" },
   { label: "LVN", extendedLabel: "Comunità di Louvain (rete delle scelte)" },
+  { label: "QCS", extendedLabel: "Strutture quasi chiuse (rete delle scelte)" },
   { label: "SCC", extendedLabel: "Componenti fortemente connesse (rete delle scelte)" },
   {
     label: "SCM",
@@ -87,7 +90,7 @@ const entries = [...GLOSSARY].sort((a, b) =>
         <div
           v-for="entry in entries"
           :key="entry.label"
-          class="flex items-center gap-[2mm] py-[.5mm] border-b border-line last:border-b-0"
+          class="flex items-center gap-[2mm] py-[.3mm] border-b border-line last:border-b-0"
         >
           <dt
             class="w-[8mm] shrink-0 whitespace-nowrap font-mono text-report-body font-semibold tracking-wider text-ink"

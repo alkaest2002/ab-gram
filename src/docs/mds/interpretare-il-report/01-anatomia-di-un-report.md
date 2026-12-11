@@ -77,7 +77,7 @@ connesse e reciproche, comunità di Louvain e di Leiden.
 
 Il report distingue poi le **strutture quasi chiuse**, con una sola scelta verso l’esterno, dalle **strutture chiuse**, senza scelte verso l’esterno. In entrambi i casi le scelte in entrata non influiscono sulla classificazione.
 
-L’ultima voce, **Diadi chiuse**, elenca le coppie in cui ciascuno ceglie soltanto l’altro. Le nomine ricevute da altri membri sono ammesse.
+L’ultima voce, **Diadi chiuse**, elenca le coppie in cui ciascuno sceglie soltanto l’altro. Le nomine ricevute da altri membri sono ammesse.
 
 ### 1.8 Pagine individuali dei membri
 
@@ -86,7 +86,7 @@ Per ogni membro viene generata una pagina dedicata, che contiene:
 - il grafico ego;
 - le metriche individuali di centralità;
 - i tipi di legami sociometrici;
-- Il grado di partecipazione del membro alle strutture interne alla rete delle scelte;
+- il grado di partecipazione del membro alle strutture interne alla rete delle scelte;
 - lo status sociometrico.
 
 ### 1.9 Sintesi

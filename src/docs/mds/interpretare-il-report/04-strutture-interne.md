@@ -205,14 +205,16 @@ per i legami diretti, le componenti per i
 percorsi e le comunità per la concentrazione delle scelte. Poi confronta ciò
 che emerge con la domanda del questionario e con le osservazioni sul gruppo.
 
-| Struttura                                  | Criterio                                                  |
-| ------------------------------------------ | --------------------------------------------------------- |
-| Clique                                     | Almeno una scelta diretta tra ogni coppia                 |
-| Componente forte con soli legami reciproci | Percorsi formati soltanto da scelte reciproche            |
-| Componente forte                           | Percorsi in entrambi i versi seguendo le frecce           |
-| Componente debole                          | Percorsi ignorando la direzione delle scelte              |
-| Comunità di Louvain                        | Partizione con modularità elevata                         |
-| Comunità di Leiden                         | Partizione con modularità elevata e comunità ben connesse |
-| Strutture quasi chiuse                     | Una sola scelta verso l’esterno della struttura           |
-| Strutture chiuse                           | Nessuna scelta verso l’esterno della struttura            |
-| Diadi chiuse                               | Scelta reciproca, senza altre nomine in uscita            |
+| Sigla | Struttura                                  | Criterio                                                  |
+| :---: | ------------------------------------------ | --------------------------------------------------------- |
+|  CLQ  | Clique                                     | Almeno una scelta diretta tra ogni coppia                 |
+|  SCM  | Componente forte con soli legami reciproci | Percorsi formati soltanto da scelte reciproche            |
+|  SCC  | Componente forte                           | Percorsi in entrambi i versi seguendo le frecce           |
+|  WCC  | Componente debole                          | Percorsi ignorando la direzione delle scelte              |
+|  LVN  | Comunità di Louvain                        | Partizione con modularità elevata                         |
+|  LDN  | Comunità di Leiden                         | Partizione con modularità elevata e comunità ben connesse |
+|  QCS  | Strutture quasi chiuse                     | Una sola scelta verso l’esterno della struttura           |
+|  CS   | Strutture chiuse                           | Nessuna scelta verso l’esterno della struttura            |
+|  CD   | Diadi chiuse                               | Scelta reciproca, senza altre nomine in uscita            |
+
+Le pagine individuali usano le stesse sigle e aggiungono DYA (diadi asimmetriche) e DYS (diadi simmetriche), che in questa pagina non hanno una voce propria.
