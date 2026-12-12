@@ -108,10 +108,11 @@ La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
 
 #### 4.2.2 Classificazione per 4–6 membri visibili
 
-##### 4.2.2.1 LARGEST GAP
+Con pochi membri visibili un percentile o un quartile si sposta di molto a ogni singola opinione. I tre metodi di questa fascia non usano ranghi: cercano un salto netto tra impatti consecutivi, oppure un punteggio condiviso dalla maggioranza. **Largest gap** e **Small groups** partono dai salti; **Majority baseline** dal punteggio più diffuso. Ognuno può segnalare una sola coda, entrambe o nessuna, e si astiene se la separazione non è chiara.
 
-<table class="mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
+<table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
+    <tr><th colspan="2" scope="col" class="text-start"><strong>LARGEST GAP</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>dividere la distribuzione in corrispondenza dei <strong>due salti più grandi</strong> tra impatti consecutivi. Sugli impatti visibili ordinati $x_0 \le x_1 \le \dots \le x_{N-1}$ i salti sono $g_i = x_{i+1} - x_i$ per $i = 0, \dots, N-2$; i due salti più ampi individuano le due separazioni tra coda bassa, fascia media e coda alta</li><li>bilaterale con due salti selezionati; se si usa un solo salto, può segnalare soltanto il lato meno numeroso. Anche con due salti proposti può restare una sola coda o nessuna</li></ul></td></tr>
     <tr><th scope="row">Calcolo</th><td><ul><li><strong>Due salti distinguibili dagli altri:</strong> si usano entrambi, anche se hanno la stessa ampiezza. Le parità tra salti non selezionati non contano.</li><li><strong>Secondo e terzo salto di pari ampiezza:</strong> si usa soltanto il salto massimo e si segnala il lato meno numeroso.</li><li><strong>Nessuna scelta univoca nel caso precedente:</strong> se il massimo non è unico o separa due lati ugualmente numerosi, il metodo si astiene.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li>Con due salti di indici $c_1 &lt; c_2$:<ul><li><strong>Basso:</strong> $L = x_{c_1}$, l'ultimo valore della coda bassa.</li><li><strong>Alto:</strong> $H = x_{c_2 + 1}$, il primo valore della coda alta.</li></ul></li></ul></td></tr>
@@ -120,10 +121,9 @@ La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
   </tbody>
 </table>
 
-##### 4.2.2.2 MAJORITY BASELINE
-
-<table class="mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
+<table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
+    <tr><th colspan="2" scope="col" class="text-start"><strong>MAJORITY BASELINE</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>Il riferimento è il punteggio di impatto condiviso da <strong>più della metà</strong> dei membri visibili.</li><li>Il metodo valuta separatamente la coda bassa e quella alta.</li></ul></td></tr>
     <tr><th scope="row">Calcolo</th><td><ul><li>Si confronta ogni punteggio con il riferimento: uno scarto di <strong>almeno due opinioni</strong> verso il basso o verso l’alto rende il punteggio candidato alla rispettiva coda.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Bassa:</strong> $L$ è il maggiore dei punteggi candidati alla coda bassa.</li><li><strong>Alta:</strong> $H$ è il minore dei punteggi candidati alla coda alta.</li><li>Un lato senza candidati resta disattivato. Le soglie proposte passano al controllo comune (§ 4.2.5).</li></ul></td></tr>
@@ -132,10 +132,9 @@ La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
   </tbody>
 </table>
 
-##### 4.2.2.3 SMALL GROUPS
-
-<table class="mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
+<table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
+    <tr><th colspan="2" scope="col" class="text-start"><strong>SMALL GROUPS</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>il metodo cerca il <strong>salto più grande</strong> tra impatti consecutivi. Se il salto soddisfa i criteri di ampiezza e dominanza, il metodo segnala solo il gruppo meno numeroso. A parità di numerosità, propone il gruppo a sinistra come basso e quello a destra come alto, senza fascia media</li><li>unilaterale se le code hanno numerosità diversa; bilaterale se hanno pari numerosità</li></ul></td></tr>
     <tr><th scope="row">Calcolo</th><td><ul><li>Sugli impatti visibili ordinati $x_0 \le x_1 \le \dots \le x_{N-1}$, i salti tra valori consecutivi sono $g_i = x_i - x_{i-1}$ per $i = 1, \dots, N-1$.</li><li>Siano $g_{\max}$ il salto più grande e $g_2$ il secondo per grandezza; sia inoltre $R = x_{N-1} - x_0$ l'escursione totale.</li><li>Se il salto è dominante, sia $k$ l'indice del valore <strong>sopra</strong> il salto massimo (il salto è tra $x_{k-1}$ e $x_k$).</li><li>Se più salti massimi hanno la stessa ampiezza, viene scelto il <strong>primo</strong> nella sequenza ordinata, diversamente dalla regola di astensione del metodo largest gap.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Coda bassa più piccola:</strong> $L = x_{k-1}$ e $H = +\infty$.</li><li><strong>Coda alta più piccola:</strong> $L = -\infty$ e $H = x_k$.</li><li><strong>Code di pari numerosità:</strong> $L = x_{k-1}$ e $H = x_k$.</li></ul></td></tr>
@@ -146,10 +145,11 @@ La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
 
 #### 4.2.3 Strategie per 7–35 membri visibili
 
-##### 4.2.3.1 FISHER-JENKS NATURAL BREAKS
+Da sette membri visibili si può cercare una struttura nella distribuzione, non solo un salto isolato. **Fisher-Jenks Natural Breaks** raggruppa gli impatti in classi omogenee e propone entrambe le fasce estreme. **Head/Tail Breaks** e **Inverted Head/Tail Breaks** seguono invece una coda sbilanciata: il primo può segnalare solo gli impatti alti, il secondo solo quelli bassi. I tre metodi restano ammessi fino a 35 membri visibili.
 
-<table class="mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
+<table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
+    <tr><th colspan="2" scope="col" class="text-start"><strong>FISHER-JENKS NATURAL BREAKS</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>individuare i <strong>raggruppamenti naturali</strong> della distribuzione: il criterio dei <em>natural breaks</em> di Jenks riduce la variabilità all'interno dei gruppi per individuare le classi di impatto <strong>basso</strong>, <strong>medio</strong> e <strong>alto</strong></li><li>bilaterale: propone le due classi estreme; possono restare attive entrambe, una sola o nessuna</li></ul></td></tr>
     <tr><th scope="row">Calcolo</th><td><ul><li>Sugli impatti dei membri visibili, ordinati $x_0 \le x_1 \le \dots \le x_{N-1}$, si cercano i $k-1$ tagli che minimizzano la somma degli scarti quadratici dalle medie dei rispettivi gruppi, detta $SDCM$.</li><li>Si usa $k=5$ se ci sono almeno cinque valori distinti, altrimenti $k=3$ se ce ne sono tre o quattro.</li><li><strong>Prima di unire i gruppi</strong>, si misura la quota di variabilità spiegata dalla suddivisione con l'indice <strong>goodness of variance fit</strong> $GVF = 1 - \frac{SDCM}{SDAM}$, dove $SDAM$ è la somma degli scarti quadratici dalla media complessiva degli impatti.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Basso:</strong> $L = x_{i-1}$, cioè l'ultimo valore della <strong>prima</strong> classe (la più bassa).</li><li><strong>Alto:</strong> $H = x_{j}$, cioè il primo valore della <strong>terza</strong> classe (la più alta).</li></ul></td></tr>
@@ -158,10 +158,9 @@ La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
   </tbody>
 </table>
 
-##### 4.2.3.2 HEAD/TAIL BREAKS
-
-<table class="mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
+<table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
+    <tr><th colspan="2" scope="col" class="text-start"><strong>HEAD/TAIL BREAKS</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>nelle distribuzioni <strong>a coda pesante</strong> pochi valori molto alti si staccano nettamente dalla massa dei valori piccoli. Il metodo <em>head/tail breaks</em> separa ricorsivamente la "testa" (la minoranza di valori grandi) dalla "coda" (il resto)</li><li>unilaterale alto: può segnalare solo la testa finale, mai gli impatti bassi</li></ul></td></tr>
     <tr><th scope="row">Calcolo</th><td><ul><li>Si calcola la media dei valori correnti: è il punto di taglio.</li><li>La <em>testa</em> comprende i valori <strong>maggiori della media</strong>.</li><li>Se la testa comprende almeno il $40\\%$ dei valori del passo corrente, il metodo si ferma. Altrimenti ripete il calcolo solo sulla testa.</li><li>Se tutti i valori rimasti sono uguali, non si eseguono altri tagli.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Basso:</strong> $L = -\infty$: il lato basso non viene <strong>mai</strong> segnalato.</li><li><strong>Alto:</strong> $H$ = il primo valore dell'<strong>ultima</strong> classe (la più alta), cioè la "testa" finale.</li></ul></td></tr>
@@ -170,10 +169,9 @@ La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
   </tbody>
 </table>
 
-##### 4.2.3.3 INVERTED HEAD/TAIL BREAKS
-
-<table class="mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
+<table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
+    <tr><th colspan="2" scope="col" class="text-start"><strong>INVERTED HEAD/TAIL BREAKS</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>è l'immagine speculare del metodo <em>head/tail</em>: nelle distribuzioni con una <strong>coda rada verso il basso</strong>, pochi valori molto bassi si staccano nettamente dalla massa dei valori più alti. Il metodo separa ricorsivamente la "coda" (la minoranza di valori piccoli) dal resto</li><li>unilaterale basso: può segnalare solo la coda finale, mai gli impatti alti</li></ul></td></tr>
     <tr><th scope="row">Calcolo</th><td><ul><li>Si calcola la media dei valori correnti: è il punto di taglio.</li><li>La <em>coda</em> comprende i valori <strong>minori della media</strong>.</li><li>Se la coda comprende almeno il $40\\%$ dei valori del passo corrente, il metodo si ferma. Altrimenti ripete il calcolo solo sulla coda.</li><li>Se tutti i valori rimasti sono uguali, non si eseguono altri tagli.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Basso:</strong> $L$ = il valore più alto della <strong>coda finale</strong> (l'ultima classe, la più bassa).</li><li><strong>Alto:</strong> $H = +\infty$: il lato alto non viene <strong>mai</strong> segnalato.</li></ul></td></tr>
@@ -184,10 +182,11 @@ La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
 
 #### 4.2.4 Strategie per 15–35 membri visibili
 
-##### 4.2.4.1 PERCENTILI
+Con almeno quindici membri visibili le posizioni relative e i criteri per i valori insoliti diventano stabili abbastanza da votare. Questi tre metodi si aggiungono a quelli del paragrafo precedente, non li sostituiscono: tra 15 e 35 possono quindi essere ammessi fino a sei metodi. **Percentili** individua le due code per rango. **Robust Z-Score** e **Tukey Fences** segnalano gli impatti lontani dal centro, usando la mediana e i quartili, meno sensibili ai valori estremi. Robust Z-Score e Tukey Fences si astengono anche sopra i 35 membri visibili.
 
-<table class="mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
+<table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
+    <tr><th colspan="2" scope="col" class="text-start"><strong>PERCENTILI</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>individuare le posizioni <strong>relativamente basse e alte</strong> nel gruppo</li><li>bilaterale: propone due code di pari numerosità nominale; possono restare attive entrambe, una sola o nessuna</li></ul></td></tr>
     <tr><th scope="row">Calcolo</th><td><ul><li>Sugli impatti visibili ordinati $x_0 \le \dots \le x_{N-1}$, si pone $r = \lceil 0{,}15N \rceil$. Il simbolo $\lceil\cdot\rceil$ indica l'arrotondamento all'intero superiore.</li><li>Il programma usa quindi il rango più vicino per la coda bassa e lo stesso rango contato dall'alto per la coda alta, <strong>senza interpolazione</strong>.</li><li>Non è la stessa convenzione dei quartili dei gradi descritti nelle metriche di gruppo; la soglia alta può inoltre differire dall'usuale percentile all'$85\\%$ calcolato contando dal basso.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Basso:</strong> $L = x_{r-1}$.</li><li><strong>Alto:</strong> $H = x_{N-r}$.</li></ul></td></tr>
@@ -196,10 +195,9 @@ La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
   </tbody>
 </table>
 
-##### 4.2.4.2 ROBUST Z-SCORE
-
-<table class="mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
+<table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
+    <tr><th colspan="2" scope="col" class="text-start"><strong>ROBUST Z-SCORE</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>un impatto è insolito se è lontano dalla <strong>mediana</strong> rispetto a quanto se ne discostano di solito gli altri impatti. Per misurare questo scostamento tipico si usa la <strong>deviazione assoluta mediana</strong> (MAD). Il criterio è poco sensibile ai valori estremi, ma non è sempre preferibile agli altri metodi</li><li>bilaterale: cerca anomalie in entrambe le direzioni; può segnalare una sola coda o nessuna</li></ul></td></tr>
     <tr><th scope="row">Calcolo</th><td><ul><li>Calcolare la mediana $m$ degli impatti visibili e $MAD = \max\bigl(\text{mediana}(\lvert x_i-m\rvert),\ 0{,}5\bigr)$. Il minimo evita la divisione per zero.</li><li>Con $z_i = \frac{x_i-m}{1{,}4826\cdot MAD}$, sono anomali i valori con $\lvert z_i\rvert > 3{,}5$.</li><li>$F_L = m - 3{,}5 \cdot 1{,}4826 \cdot MAD$.</li><li>$F_H = m + 3{,}5 \cdot 1{,}4826 \cdot MAD$.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Basso:</strong> $L = \max\\{x_i : x_i &lt; F_L\\}$. Se nessun valore soddisfa $x_i &lt; F_L$, si pone $L = -\infty$.</li><li><strong>Alto:</strong> $H = \min\\{x_i : x_i > F_H\\}$. Se nessun valore soddisfa $x_i > F_H$, si pone $H = +\infty$.</li></ul></td></tr>
@@ -207,10 +205,9 @@ La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
   </tbody>
 </table>
 
-##### 4.2.4.3 TUKEY FENCES
-
-<table class="mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
+<table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
+    <tr><th colspan="2" scope="col" class="text-start"><strong>TUKEY FENCES</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>una variante del criterio di Tukey per i <strong>valori anomali</strong>, basata sui quartili. Il programma usa un moltiplicatore $1$, non il consueto $1{,}5$ degli <em>inner fences</em> del box plot. Sugli impatti visibili ordinati $x_0 \le \dots \le x_{N-1}$, si individuano i quartili contando lo stesso numero di posizioni dai due estremi. Si usano quindi valori osservati, senza interpolazione.</li><li>bilaterale: cerca valori oltre entrambi i recinti; può segnalare una sola coda o nessuna</li></ul></td></tr>
     <tr><th scope="row">Calcolo</th><td><ul><li>Calcolare $Q_1 = x_{\lceil 0{,}25N \rceil - 1}, Q_3 = x_{N - \lceil 0{,}25N \rceil}$.</li><li>Calcolare lo scarto interquartile $IQR = Q_3 - Q_1$.</li><li>$F_L = Q_1 - IQR$.</li><li>$F_H = Q_3 + IQR$.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Basso:</strong> $L = \max\\{x_i : x_i &lt; F_L\\}$. Se nessun valore soddisfa $x_i &lt; F_L$, si pone $L = -\infty$.</li><li><strong>Alto:</strong> $H = \min\\{x_i : x_i > F_H\\}$. Se nessun valore soddisfa $x_i > F_H$, si pone $H = +\infty$.</li></ul></td></tr>
