@@ -505,7 +505,13 @@ Entrambi gli altri membri raggiungono $C$, in due passi da $A$ e in uno da $B$: 
   </tbody>
 </table>
 
-La **vicinanza in uscita (BD, broadcast)** inverte la domanda: quali altri membri può raggiungere $i$ seguendo le frecce, e in quanti passi? AB-Gram calcola la stessa CL sul grafo a frecce invertite. Sul grafo originale contano quindi le distanze da $i$ agli altri e la correzione di Wasserman–Faust usa la quota di altri membri raggiungibili da $i$.
+La **vicinanza in uscita (BD, broadcast)** inverte la domanda: quali altri membri può raggiungere $i$ seguendo le frecce, e in quanti passi? AB-Gram calcola la stessa CL sul grafo a frecce invertite. Sul grafo originale, $S_i$ è l'insieme degli altri membri raggiungibili da $i$ e $d(i,j)$ è la lunghezza del percorso più breve da $i$ a $j$.
+
+$$
+BD(i) = \frac{|S_i|}{n-1} \cdot \frac{|S_i|}{\sum_{j \in S_i} d(i,j)}
+$$
+
+Se $i$ non raggiunge nessuno, $S_i$ è vuoto e BD vale $0$.
 
 Nella stessa catena, $A$ raggiunge $B$ in un passo e $C$ in due, ma nessuno raggiunge $A$: per $A$ si ha **BD = $2/3$ e CL = $0$**. All'estremo opposto, $C$ non raggiunge nessuno: per $C$ si ha **BD = $0$ e CL = $2/3$**.
 
@@ -521,7 +527,19 @@ Nella stessa catena, $A$ raggiunge $B$ in un passo e $C$ in due, ma nessuno ragg
 
 Quanto dipende la coesione del gruppo da una singola scelta data o ricevuta dal membro? La **centralità di ponte** di Valente e Fujimoto (2010) misura la perdita media di coesione quando si toglie una di queste frecce alla volta. A differenza di BT, non conta i percorsi più brevi che attraversano il membro: conta quanto si allungano o si interrompono i percorsi nella rete delle scelte.
 
-Per calcolare la coesione si considerano tutte le coppie ordinate di membri distinti: un percorso minimo di un passo contribuisce con 1, uno di due passi con ½, una destinazione irraggiungibile con 0. La coesione è la media di questi contributi. Per ogni freccia del membro si confronta la coesione della rete originale con quella della rete senza quella freccia; **BC** è la media delle differenze. Due scelte reciproche si valutano separatamente. Le autoscelte sono ignorate e chi ha meno di due vicini distinti ha BC pari a zero.
+Per calcolare la coesione si considerano tutte le coppie ordinate di membri distinti: un percorso minimo di un passo contribuisce con 1, uno di due passi con ½, una destinazione irraggiungibile con 0. La coesione è la media di questi contributi. Nella formula, $d(s,t)$ è la lunghezza del percorso più breve da $s$ a $t$; se $t$ non è raggiungibile da $s$, quel termine vale $0$ anziché $1/d(s,t)$.
+
+$$
+C(G) = \frac{1}{n(n-1)} \sum_{s \ne t} \frac{1}{d(s,t)}
+$$
+
+Per ogni freccia del membro si confronta la coesione della rete originale con quella della rete senza quella freccia. **BC** è la media delle differenze. $E(i)$ è l'insieme delle frecce date o ricevute da $i$, e $d(i)$ ne è il numero: due scelte reciproche si valutano separatamente e le autoscelte sono ignorate. $G - e$ è la rete senza la freccia $e$.
+
+$$
+BC(i) = \frac{1}{d(i)} \sum_{e \in E(i)} \bigl(C(G) - C(G - e)\bigr)
+$$
+
+Chi ha meno di due vicini distinti ha BC pari a zero.
 
 Nella catena A → B → C, la coesione è (1 + 1 + ½)/6 = 5/12. Togliendo una qualsiasi delle due frecce resta una sola coppia raggiungibile: la coesione scende a 1/6. Per B entrambe le perdite valgono 1/4, quindi anche BC vale 1/4; per A e C vale zero. Il report mostra il **punteggio grezzo**: è utile per confrontare i membri dello stesso gruppo, non come valore normalizzato tra reti di dimensione o densità diversa.
 
@@ -535,7 +553,13 @@ Nella catena A → B → C, la coesione è (1 + 1 + ½)/6 = 5/12. Togliendo una 
   </tbody>
 </table>
 
-La **CN** si calcola considerando la rete delle scelte, non quella dei rifiuti. La coreness è il più alto valore di $k$ per cui il membro appartiene a un nucleo dove ciascuno ha almeno $k$ legami con gli altri membri del nucleo. Si contano solo le scelte date e ricevute **all’interno del nucleo**: una scelta reciproca vale due legami per ciascuno dei due membri. Un membro isolato ha CN pari a $0$.
+La **CN** si calcola considerando la rete delle scelte, non quella dei rifiuti. Sia $H_k$ il più grande insieme di membri in cui ciascuno ha almeno $k$ legami con gli altri membri dell'insieme. Si contano solo le scelte date e ricevute **all’interno** di $H_k$: una scelta reciproca vale due legami per ciascuno dei due membri.
+
+$$
+CN(i) = \max\{ k : i \in H_k \}
+$$
+
+Un membro isolato ha CN pari a $0$: non entra in alcun insieme con $k \ge 1$.
 
 ### 2.9 LC (clustering locale)
 
@@ -547,7 +571,11 @@ La **CN** si calcola considerando la rete delle scelte, non quella dei rifiuti. 
   </tbody>
 </table>
 
-Il **clustering locale** indica quanto sono collegati tra loro i vicini di un membro nella rete delle scelte. Sono vicini sia i membri che lo scelgono sia quelli che lui sceglie. Con $k$ vicini distinti ci sono $k(k-1)/2$ coppie possibili: **LC** è la frazione di queste coppie unite da almeno una scelta, in qualunque direzione. Una scelta reciproca conta una sola volta.
+Il **clustering locale** indica quanto sono collegati tra loro i vicini di un membro nella rete delle scelte. Sono vicini sia i membri che lo scelgono sia quelli che lui sceglie. Sia $k_i$ il numero di vicini distinti di $i$ e $T_i$ il numero di coppie non ordinate di quei vicini unite da almeno una scelta, in qualunque direzione. Una scelta reciproca conta una sola volta.
+
+$$
+LC(i) = \frac{T_i}{\binom{k_i}{2}} = \frac{2 T_i}{k_i(k_i - 1)}
+$$
 
 Per esempio, con tre vicini e una sola coppia collegata, LC vale $1/3$. Se nessuna coppia è collegata, vale $0$. Con meno di due vicini non ci sono coppie da confrontare: il report mostra **—** per il valore e per il rango, non uno zero.
 
@@ -563,7 +591,11 @@ Per esempio, con tre vicini e una sola coppia collegata, LC vale $1/3$. Se nessu
 
 **PC** indica il numero minimo di passi necessari per raggiungere un nodo centrale seguendo le frecce delle scelte.
 
-Per individuare i nodi centrali, l'app prende fino a tre membri per ciascuna di tre misure: centralità di grado entrante (la stessa misura del riquadro DG, cioè le scelte ricevute), PageRank e autorità HITS. Per ogni misura considera i punteggi finiti più alti; a parità di punteggio mantiene l'ordine dei membri. Chi compare in più elenchi conta una sola volta.
+Per individuare i nodi centrali, l'app prende fino a tre membri per ciascuna di tre misure: centralità di grado entrante (la stessa misura del riquadro DG, cioè le scelte ricevute), PageRank e autorità HITS. Per ogni misura considera i punteggi finiti più alti; a parità di punteggio mantiene l'ordine dei membri. Chi compare in più elenchi conta una sola volta. Sia $C$ l'insieme di questi nodi e $d(i, c)$ la lunghezza del percorso più breve da $i$ a $c$ seguendo le frecce. Se $i$ appartiene a $C$, si pone $d(i, i) = 0$.
+
+$$
+PC(i) = \min_{c \in C} d(i, c)
+$$
 
 Se Ada sceglie Bruno e Bruno sceglie Carla, che è un nodo centrale, Ada può raggiungere Carla in due passi. Se Ada non è centrale e non sceglie direttamente alcun nodo centrale, il suo PC è quindi 2. **Una distanza minore precede una maggiore**: i nodi centrali hanno PC 0 e rango 1. Se da un membro non parte alcun percorso verso un nodo centrale, PC e rango non sono disponibili.
 

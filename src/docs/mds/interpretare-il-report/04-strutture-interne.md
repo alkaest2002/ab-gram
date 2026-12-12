@@ -149,6 +149,16 @@ suddivisione rispetto al modello di riferimento:
 - $Q$ positivo: i legami interni sono più numerosi del previsto;
 - $Q$ negativo: i legami interni sono meno numerosi del previsto.
 
+Louvain lavora sulla rete orientata. Sia $c$ una comunità della suddivisione,
+$E$ il numero di scelte, $L_c$ il numero di scelte che restano dentro $c$ e
+$d_{\text{in}}(c)$, $d_{\text{out}}(c)$ la somma dei gradi entranti e uscenti
+dei suoi membri. Il secondo termine è il numero di scelte interne attese se
+ogni freccia dipendesse solo dai gradi:
+
+$$
+Q = \sum_c \left( \frac{L_c}{E} - \frac{d_{\text{in}}(c)\, d_{\text{out}}(c)}{E^2} \right)
+$$
+
 $Q$ non misura il benessere del gruppo e non dimostra, da solo, che esistano
 sottogruppi socialmente significativi. Un valore vicino a zero non prova che
 i legami sociometrici siano casuali; un valore elevato non equivale a un test di
@@ -178,6 +188,14 @@ producono quindi lo stesso collegamento. Louvain lavora invece sulla rete
 orientata, in cui le due frecce di una scelta reciproca restano distinte.
 Poiché i due algoritmi partono da rappresentazioni diverse della rete, un
 $Q$ più alto non basta per dire quale suddivisione sia più informativa.
+
+Sulla proiezione non orientata Leiden usa la formula di Newman. Qui $m$ è il
+numero di collegamenti della proiezione, $L_c$ il numero di quelli interni alla
+comunità $c$ e $d(c)$ la somma dei gradi dei suoi membri:
+
+$$
+Q = \sum_c \left( \frac{L_c}{m} - \left( \frac{d(c)}{2m} \right)^2 \right)
+$$
 
 Come per Louvain, ogni membro viene assegnato a una sola comunità nella
 suddivisione ottenuta, e tra comunità diverse possono esistere scelte.
