@@ -404,7 +404,7 @@ Poiché l'importanza di ciascun membro dipende da quella degli altri, il calcolo
 procede per approssimazioni successive, fino a quando i valori si stabilizzano.
 
 $$
-PR(i) = \frac{1 - \alpha}{n} + \alpha \sum_{j \in \text{In}(i)} \frac{PR(j)}{d_{\text{out}}(j)}, \qquad \alpha = 0.85
+PR(i) = \frac{1 - \alpha}{n} + \alpha \sum_{j \in \text{In}(i)} \frac{PR(j)}{d_{\text{out}}(j)}
 $$
 
 Questa forma vale quando ogni nodo ha almeno un legame uscente. Se ci sono
