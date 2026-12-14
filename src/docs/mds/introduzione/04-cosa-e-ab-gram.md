@@ -4,8 +4,9 @@ order: 4
 ---
 
 **AB-Gram** è un'applicazione per esplorare le **relazioni all'interno di un
-gruppo**. A partire dalle scelte e dai rifiuti espressi dai suoi membri, costruisce
-una mappa dei legami e calcola misure che aiutano a leggerne la struttura.
+gruppo**. A partire dalle scelte e dai rifiuti espressi dai suoi membri,
+costruisce una mappa dei legami e calcola misure che aiutano a leggerne la
+struttura.
 
 È pensata per chi lavora con i gruppi e vuole comprenderne le dinamiche senza
 dover usare strumenti di analisi complessi. Per iniziare non servono competenze
@@ -28,17 +29,17 @@ L'applicazione si rivolge principalmente a:
 
 - **Insegnanti ed educatori**, per comprendere le relazioni nella classe o nel
   gruppo che seguono e individuare situazioni da approfondire.
-- **Psicologi e sociologi**, per affiancare all'osservazione una rappresentazione
-  delle relazioni e misure utili all'analisi.
+- **Psicologi e sociologi**, per affiancare all'osservazione una
+  rappresentazione delle relazioni e misure utili all'analisi.
 - **Coordinatori di gruppi di lavoro**, per esplorare le preferenze di
   collaborazione e riconoscere sottogruppi o persone che collegano parti diverse
   del team.
 
 Il contesto può essere una classe scolastica, un gruppo educativo o un gruppo di
-lavoro: ciò che conta è definire **quale gruppo si sta osservando e quale tipo di
-relazione si vuole conoscere**. Chiedere «Con chi vorresti lavorare?» non equivale
-a chiedere «Con chi trascorri il tempo libero?»: le risposte descrivono aspetti
-diversi delle relazioni.
+lavoro: ciò che conta è definire **quale gruppo si sta osservando e quale tipo
+di relazione si vuole conoscere**. Chiedere «Con chi vorresti lavorare?» non
+equivale a chiedere «Con chi trascorri il tempo libero?»: le risposte descrivono
+aspetti diversi delle relazioni.
 
 ## 3 Le tre caratteristiche principali
 

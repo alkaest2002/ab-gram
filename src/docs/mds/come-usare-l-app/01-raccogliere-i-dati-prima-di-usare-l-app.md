@@ -29,18 +29,18 @@ ridotta al minimo.
 Ecco l'ordine in cui procedere. Ogni passaggio è approfondito nelle sezioni
 successive.
 
-1. **Stabilisci il criterio sociometrico.** Scegli la domanda da porre al gruppo,
-   riferita a una situazione concreta e significativa, e decidi se il criterio è
-   affettivo-relazionale o funzionale (sezione 2).
+1. **Stabilisci il criterio sociometrico.** Scegli la domanda da porre al
+   gruppo, riferita a una situazione concreta e significativa, e decidi se il
+   criterio è affettivo-relazionale o funzionale (sezione 2).
 2. **Decidi cosa raccogliere.** Per ogni membro dovrai annotare le _scelte_ e i
    _rifiuti_ espressi in relazione al criterio, valutando in anticipo come
    aiutare il gruppo a rispondere con misura (sezione 3).
 3. **Scegli il supporto e prepara la scheda.** Decidi se lavorare su carta o in
    formato elettronico e prepara le schede o il modulo, riportando in cima il
    criterio (sezione 4).
-4. **Comunica il criterio e raccogli le risposte.** Spiega al gruppo a cosa serve
-   la rilevazione, rassicura sulla riservatezza e raccogli scelte e rifiuti di
-   ciascun membro (sezioni 3 e 4).
+4. **Comunica il criterio e raccogli le risposte.** Spiega al gruppo a cosa
+   serve la rilevazione, rassicura sulla riservatezza e raccogli scelte e
+   rifiuti di ciascun membro (sezioni 3 e 4).
 5. **Verifica e ordina i dati.** Controlla che per ogni membro siano registrate
    le sue scelte e i suoi rifiuti e annota chi non ne ha espressi.
 
@@ -58,15 +58,15 @@ formulare la domanda diventano molto più semplici da individuare.
 
 ### 2.1 Due famiglie di criteri
 
-Nella pratica, i criteri si possono ricondurre a due grandi famiglie, secondo una
-distinzione ripresa dalla letteratura sociometrica a partire da Moreno e
+Nella pratica, i criteri si possono ricondurre a due grandi famiglie, secondo
+una distinzione ripresa dalla letteratura sociometrica a partire da Moreno e
 Jennings.
 
 - **Criteri affettivo-relazionali.** Riguardano la dimensione dello stare
-  insieme e della convivenza: con chi si desidera, o non si desidera, condividere
-  un viaggio, un alloggio, una pausa o un momento di svago. Le scelte che ne
-  derivano si fondano soprattutto sull'intesa personale e sulla sintonia, più che
-  sulle competenze della persona nominata.
+  insieme e della convivenza: con chi si desidera, o non si desidera,
+  condividere un viaggio, un alloggio, una pausa o un momento di svago. Le
+  scelte che ne derivano si fondano soprattutto sull'intesa personale e sulla
+  sintonia, più che sulle competenze della persona nominata.
 
 - **Criteri funzionali.** Riguardano ciò che il gruppo deve fare, oltre al
   semplice stare insieme. Vi rientrano due tipi di situazioni: quelle in cui si
@@ -104,11 +104,11 @@ Qualche accorgimento utile:
   del gruppo;
 - **usa lo stesso criterio** sia per le scelte sia per i rifiuti, in modo che le
   due informazioni siano coerenti tra loro;
-- **comunica il criterio al gruppo prima di raccogliere le risposte**,
-  spiegando a cosa serve la rilevazione.
+- **comunica il criterio al gruppo prima di raccogliere le risposte**, spiegando
+  a cosa serve la rilevazione.
 
-Tieni presente, infine, che la stessa persona può essere scelta con un criterio e
-non con un altro: un buon compagno di viaggio non è necessariamente un buon
+Tieni presente, infine, che la stessa persona può essere scelta con un criterio
+e non con un altro: un buon compagno di viaggio non è necessariamente un buon
 coordinatore. Se vuoi esplorare più aspetti della vita del gruppo, usa criteri
 diversi in rilevazioni distinte.
 
@@ -117,10 +117,10 @@ diversi in rilevazioni distinte.
 Per ogni membro del gruppo, in relazione al criterio scelto, devi annotare due
 informazioni:
 
-- **Scelte**: le persone con cui il membro prova affinità, cioè con cui
-  vorrebbe realizzare quanto espresso nel criterio sociometrico.
-- **Rifiuti**: le persone con cui il membro preferirebbe non svolgere
-  l’attività o condividere la situazione indicata nel criterio.
+- **Scelte**: le persone con cui il membro prova affinità, cioè con cui vorrebbe
+  realizzare quanto espresso nel criterio sociometrico.
+- **Rifiuti**: le persone con cui il membro preferirebbe non svolgere l’attività
+  o condividere la situazione indicata nel criterio.
 
 Ricorda che la direzione conta: la scelta parte da **chi** la esprime e arriva a
 **chi** è scelto. Se un membro non ha espresso né scelte né rifiuti, annotalo:
@@ -129,8 +129,8 @@ potrai registrarlo nell'app.
 ### 3.1 È possibile raccogliere solo le scelte
 
 Scelte e rifiuti descrivono aspetti diversi dei legami sociometrici. Decidi cosa
-raccogliere in base allo scopo della rilevazione e al contesto, senza forzare
-le persone a esprimere rifiuti. È possibile limitarsi alle sole **scelte**:
+raccogliere in base allo scopo della rilevazione e al contesto, senza forzare le
+persone a esprimere rifiuti. È possibile limitarsi alle sole **scelte**:
 l'applicazione accetta un gruppo in cui ogni membro ha espresso scelte e nessun
 rifiuto.
 
@@ -147,9 +147,9 @@ leggi e interpreti il report.
 
 ### 3.2 Quante scelte e quanti rifiuti raccogliere
 
-AB-Gram non impone un tetto alle preferenze: ogni membro può
-scegliere o rifiutare ciascuno degli altri membri. Quindi puoi registrare tutte le preferenze raccolte, senza scartarne
-nessuna.
+AB-Gram non impone un tetto alle preferenze: ogni membro può scegliere o
+rifiutare ciascuno degli altri membri. Quindi puoi registrare tutte le
+preferenze raccolte, senza scartarne nessuna.
 
 Il numero, però, non è irrilevante. I risultati sono più chiari quando le
 preferenze sono focalizzate, cioè quando ciascuno indica le persone con cui
@@ -161,32 +161,33 @@ _prima_ della raccolta, aiutando il gruppo a rispondere con misura.
 Alcuni membri tendono a scegliere o a rifiutare quasi tutti. Non puoi (e non
 devi) impedirlo, ma puoi ridurne la frequenza con qualche accorgimento:
 
-- **spiega a cosa serve la rilevazione** e perché la precisione conta: scegliere o
-  rifiutare tutti distingue poco le singole relazioni, ma resta un dato da registrare;
+- **spiega a cosa serve la rilevazione** e perché la precisione conta: scegliere
+  o rifiutare tutti distingue poco le singole relazioni, ma resta un dato da
+  registrare;
 - **riporta sempre il criterio** e invita a pensare alla situazione concreta
   («con chi faresti davvero questa gita?»), non a una simpatia generica;
 - **chiedi di partire da chi viene in mente per primo** e di fermarsi quando i
   nomi successivi non sono più davvero importanti;
-- **suggerisci a voce un ordine di grandezza**, ad esempio «poche persone, quelle
-  che contano davvero per te», senza fissare un tetto;
-- **chiarisci che lasciare vuoto è lecito**: non c'è alcun obbligo di scegliere o
-  di rifiutare qualcuno;
+- **suggerisci a voce un ordine di grandezza**, ad esempio «poche persone,
+  quelle che contano davvero per te», senza fissare un tetto;
+- **chiarisci che lasciare vuoto è lecito**: non c'è alcun obbligo di scegliere
+  o di rifiutare qualcuno;
 - **per i rifiuti, distingui la distanza dall'antipatia**: si indica solo chi si
   preferirebbe non avere accanto _per quella specifica situazione_;
 - **rassicura sulla sincerità e sulla riservatezza**: non ci sono risposte
   giuste o sbagliate e le risposte non saranno mostrate al gruppo.
 
-Se nonostante questo qualcuno risponde in modo generalizzato, **registra comunque
-le sue risposte**. Una risposta generalizzata, da sola, non permette di dedurre motivazioni o
-caratteristiche psicologiche. Interpretala nel contesto della rilevazione,
-senza attribuire etichette alla persona.
+Se nonostante questo qualcuno risponde in modo generalizzato, **registra
+comunque le sue risposte**. Una risposta generalizzata, da sola, non permette di
+dedurre motivazioni o caratteristiche psicologiche. Interpretala nel contesto
+della rilevazione, senza attribuire etichette alla persona.
 
 #### 3.2.2 Inserire solo le prime _n_ scelte e/o i primi _n_ rifiuti
 
 Non esiste un comando di troncamento automatico: puoi scegliere di inserire
-manualmente, per ciascun membro, soltanto
-le **prime _n_ scelte** e/o i **primi _n_ rifiuti**. Il valore di _n_ lo
-stabilisci tu caso per caso e può essere diverso per scelte e rifiuti.
+manualmente, per ciascun membro, soltanto le **prime _n_ scelte** e/o i **primi
+_n_ rifiuti**. Il valore di _n_ lo stabilisci tu caso per caso e può essere
+diverso per scelte e rifiuti.
 
 **Il consiglio di partenza è eseguire sempre l'analisi con tutte le informazioni
 raccolte.** L'elaborazione dei dati in AB-Gram è computazionalmente molto
@@ -198,13 +199,13 @@ interpretazione, e anche allora con estrema parsimonia.
 Il troncamento è **basato sulla persona**: non è una regola da applicare
 all'intero gruppo, ma una decisione che riguarda singoli membri. È giustificato
 solo per chi ha espresso un numero **significativamente elevato di scelte o di
-rifiuti** rispetto agli altri; per tutti gli altri le risposte vanno inserite per
-intero.
+rifiuti** rispetto agli altri; per tutti gli altri le risposte vanno inserite
+per intero.
 
 **Usa questa possibilità molto, molto raramente**, perché ha dei costi:
 
-- si **perde informazione**, comprese le risposte generalizzate che, come
-  visto, hanno un significato in sé;
+- si **perde informazione**, comprese le risposte generalizzate che, come visto,
+  hanno un significato in sé;
 - si **assume che l'ordine dei nomi rifletta l'intensità** della preferenza,
   cosa vera solo se la raccolta è stata impostata in questo modo;
 - si introduce una **scelta arbitraria** (il valore di _n_) che può modificare i
@@ -223,8 +224,8 @@ In questo caso:
 
 - **individua le persone da troncare** e stabilisci il numero massimo di scelte
   e di rifiuti;
-- **scegli _n_ dopo aver osservato la distribuzione delle risposte**, non in modo
-  aprioristico;
+- **scegli _n_ dopo aver osservato la distribuzione delle risposte**, non in
+  modo aprioristico;
 - **preserva il più possibile le informazioni**;
 - **conserva i dati completi** e **dichiara il troncamento** quando presenti o
   discuti i risultati.
@@ -245,14 +246,15 @@ scelte e i suoi rifiuti.
 
 ## 5 Controlli prima di aprire l'app
 
-- Prepara un elenco con un nominativo univoco per persona; quando possibile,
-  usa codici o pseudonimi e conserva separatamente la corrispondenza con i nomi.
+- Prepara un elenco con un nominativo univoco per persona; quando possibile, usa
+  codici o pseudonimi e conserva separatamente la corrispondenza con i nomi.
 - Registre i casi di nessuna preferenza espressa.
 - Conserva l’ordine delle scelte e dei rifiuti: alcune metriche lo utilizzano.
   Se vuoi interpretarlo come priorità, chiedi esplicitamente risposte ordinate
   già nel questionario; non ricavare una graduatoria da un elenco non ordinato.
-- Annota criterio, data e condizioni della rilevazione separatamente: l’app
-  non prevede campi dedicati a queste informazioni.
+- Annota criterio, data e condizioni della rilevazione separatamente: l’app non
+  prevede campi dedicati a queste informazioni.
 - Raccogli le risposte individualmente e non rendere visibili al gruppo quelle
   altrui. Se usi moduli o fogli online, verifica anche come quei servizi
-  conservano e condividono i dati: le garanzie di AB-Gram non si estendono a essi.
+  conservano e condividono i dati: le garanzie di AB-Gram non si estendono a
+  essi.

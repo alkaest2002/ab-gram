@@ -8,22 +8,48 @@ order: 7
     const store = useGroupStore();
 </script>
 
-Lo **status sociometrico** ($ss_i$) descrive la posizione di un membro nel gruppo al momento della rilevazione. È una **categoria**, non un punteggio: dipende dal gruppo, dalla domanda posta e dalle risposte raccolte. Non è una diagnosi né una caratteristica stabile della persona.
+Lo **status sociometrico** ($ss_i$) descrive la posizione di un membro nel
+gruppo al momento della rilevazione. È una **categoria**, non un punteggio:
+dipende dal gruppo, dalla domanda posta e dalle risposte raccolte. Non è una
+diagnosi né una caratteristica stabile della persona.
 
-Per interpretare lo status è utile distinguere due aspetti: l’**impatto** indica quante opinioni il membro ha ricevuto, contando insieme scelte e rifiuti; il **bilancio** indica se prevalgono le scelte, i rifiuti o nessuno dei due.
+Per interpretare lo status è utile distinguere due aspetti: l’**impatto** indica
+quante opinioni il membro ha ricevuto, contando insieme scelte e rifiuti; il
+**bilancio** indica se prevalgono le scelte, i rifiuti o nessuno dei due.
 
 ## 1 Dalle risposte allo status
 
-Facciamo un esempio: una persona riceve quattro opinioni. Sono tante o poche? Se quasi tutti gli altri ne ricevono una, quattro sembrano tante; se quasi tutti ne ricevono dieci, le stesse quattro sembrano poche. È questo confronto con il gruppo che ci interessa quando parliamo di **impatto**. Per ora non importa se le quattro opinioni siano scelte o rifiuti.
+Facciamo un esempio: una persona riceve quattro opinioni. Sono tante o poche? Se
+quasi tutti gli altri ne ricevono una, quattro sembrano tante; se quasi tutti ne
+ricevono dieci, le stesse quattro sembrano poche. È questo confronto con il
+gruppo che ci interessa quando parliamo di **impatto**. Per ora non importa se
+le quattro opinioni siano scelte o rifiuti.
 
-Come si decide, allora, dove finisce un impatto basso e dove comincia uno medio o alto? Il report dispone di **nove metodi**, ma ne usa solo alcuni, a seconda di quanti membri hanno ricevuto almeno un’opinione (i **membri visibili**). Per ciascuno di loro, ogni metodo applicabile può votare per un impatto basso, medio o alto, oppure astenersi. Solo dopo si guarda al **bilancio**: di quelle quattro opinioni, quante sono scelte e quante rifiuti?
+Come si decide, allora, dove finisce un impatto basso e dove comincia uno medio
+o alto? Il report dispone di **nove metodi**, ma ne usa solo alcuni, a seconda
+di quanti membri hanno ricevuto almeno un’opinione (i **membri visibili**). Per
+ciascuno di loro, ogni metodo applicabile può votare per un impatto basso, medio
+o alto, oppure astenersi. Solo dopo si guarda al **bilancio**: di quelle quattro
+opinioni, quante sono scelte e quante rifiuti?
 
 Sintesi del procedimento:
 
-1. **Conteggio delle opinioni.** Il primo passo è contare il numero di scelte/rifiuti espressi e ricevuti. Se un membro non è stato scelto/rifiutato dagli altri, il suo status è già definito: _isolato_ se lui stesso non ha espresso alcuna opinione, _ignorato_ se ne ha espresse. Invece, per chi ha ricevuto almeno una scelta o un rifiuto, il procedimento prosegue.
-2. **Classificazione dell’impatto.** I metodi applicabili confrontano il totale delle opinioni ricevute da ciascun membro visibile con quelli degli altri membri visibili. Il report combina i voti per assegnare la fascia di impatto. Se nessun metodo vota per quel membro, il suo impatto è medio.
-3. **Classificazione del bilancio.** Il bilancio è positivo se prevalgono nettamente le scelte, negativo se prevalgono nettamente i rifiuti, neutro negli altri casi. Non basta una maggioranza numerica: per esempio, con due scelte e un rifiuto il bilancio resta neutro.
-4. **Incrocio tra impatto e bilancio.** Per i membri visibili, la tabella del §2 mostra quale status sociometrico corrisponde a ciascuna combinazione di impatto e bilancio.
+1. **Conteggio delle opinioni.** Il primo passo è contare il numero di
+   scelte/rifiuti espressi e ricevuti. Se un membro non è stato scelto/rifiutato
+   dagli altri, il suo status è già definito: _isolato_ se lui stesso non ha
+   espresso alcuna opinione, _ignorato_ se ne ha espresse. Invece, per chi ha
+   ricevuto almeno una scelta o un rifiuto, il procedimento prosegue.
+2. **Classificazione dell’impatto.** I metodi applicabili confrontano il totale
+   delle opinioni ricevute da ciascun membro visibile con quelli degli altri
+   membri visibili. Il report combina i voti per assegnare la fascia di impatto.
+   Se nessun metodo vota per quel membro, il suo impatto è medio.
+3. **Classificazione del bilancio.** Il bilancio è positivo se prevalgono
+   nettamente le scelte, negativo se prevalgono nettamente i rifiuti, neutro
+   negli altri casi. Non basta una maggioranza numerica: per esempio, con due
+   scelte e un rifiuto il bilancio resta neutro.
+4. **Incrocio tra impatto e bilancio.** Per i membri visibili, la tabella del §2
+   mostra quale status sociometrico corrisponde a ciascuna combinazione di
+   impatto e bilancio.
 
 ## 2 Le categorie sociometriche
 
@@ -43,22 +69,30 @@ report**:
 |   7    | ambivalente | elementi di ambivalenza |
 |   8    | controverso | accoglienza dibattuta   |
 
-> **Il report descrive ciò che emerge dalle risposte, non la persona.** Per esempio, alla categoria tecnica _rifiutato_ corrisponde la dicitura _segnali di rifiuto_. Il risultato è lo stesso, ma la formulazione invita a interpretarlo nel contesto del gruppo e della rilevazione.
+> **Il report descrive ciò che emerge dalle risposte, non la persona.** Per
+> esempio, alla categoria tecnica _rifiutato_ corrisponde la dicitura _segnali
+> di rifiuto_. Il risultato è lo stesso, ma la formulazione invita a
+> interpretarlo nel contesto del gruppo e della rilevazione.
 
-**Il codice numerico è un identificatore, non un punteggio.** I numeri da 0 a 8 sono
-soltanto una convenzione per identificare le categorie: non indicano un ordine,
-un punteggio o una gravità crescente. Due codici vicini non sono più simili tra
-loro di due codici lontani; ciò che conta è esclusivamente la categoria a cui
-il codice è associato.
+**Il codice numerico è un identificatore, non un punteggio.** I numeri da 0 a 8
+sono soltanto una convenzione per identificare le categorie: non indicano un
+ordine, un punteggio o una gravità crescente. Due codici vicini non sono più
+simili tra loro di due codici lontani; ciò che conta è esclusivamente la
+categoria a cui il codice è associato.
 
-La categoria dipende dal **livello di impatto** (basso, medio, alto) e dal **bilancio** (positivo, negativo, neutro). Le prime due righe sono un caso a parte: un membro che **non riceve alcuna opinione** è
-classificato solo in base al fatto che ne abbia espresse (ignorato) o meno (isolato).
+La categoria dipende dal **livello di impatto** (basso, medio, alto) e dal
+**bilancio** (positivo, negativo, neutro). Le prime due righe sono un caso a
+parte: un membro che **non riceve alcuna opinione** è classificato solo in base
+al fatto che ne abbia espresse (ignorato) o meno (isolato).
 
-Se vuoi interpretare una dicitura del report, puoi fermarti a questa tabella. Per capire come viene assegnato lo status, prosegui con il §3; per seguire il calcolo su un gruppo di sette membri, vai al §6.
+Se vuoi interpretare una dicitura del report, puoi fermarti a questa tabella.
+Per capire come viene assegnato lo status, prosegui con il §3; per seguire il
+calcolo su un gruppo di sette membri, vai al §6.
 
 ## 3 I dati in ingresso
 
-L'algoritmo di assegnazione dello status sociometrico riceve quattro valori per ogni membro:
+L'algoritmo di assegnazione dello status sociometrico riceve quattro valori per
+ogni membro:
 
 - $rp_i$: **scelte ricevute**;
 - $rr_i$: **rifiuti ricevuti**;
@@ -67,12 +101,15 @@ L'algoritmo di assegnazione dello status sociometrico riceve quattro valori per 
 
 > **Attenzione alla notazione.** In questa pagina $n_i$ indica l'impatto del
 > singolo membro (quante opinioni ha ricevuto), **non** il numero di membri del
-> gruppo. Con $N$ indichiamo invece il numero di
-> membri **visibili**, cioè con $n_i > 0$.
+> gruppo. Con $N$ indichiamo invece il numero di membri **visibili**, cioè con
+> $n_i > 0$.
 
 ## 4 L'algoritmo di assegnazione
 
-L’assegnazione procede in quattro passi: si verifica la visibilità, si classifica l’impatto, si valuta il bilancio e si assegna la categoria. Non tutti i membri attraversano tutti i passi: per chi non ha ricevuto opinioni basta il primo.
+L’assegnazione procede in quattro passi: si verifica la visibilità, si
+classifica l’impatto, si valuta il bilancio e si assegna la categoria. Non tutti
+i membri attraversano tutti i passi: per chi non ha ricevuto opinioni basta il
+primo.
 
 ### 4.1 Visibilità: isolato e ignorato
 
@@ -84,31 +121,43 @@ membro ha ricevuto opinioni ($n_i > 0$) e se ne ha espresse
 - **ignorato**: $n_i = 0$ e $\mathrm{espressività}_i > 0$.
 
 L’assenza di opinioni va interpretata con cautela: prima di trarne conclusioni
-sui legami sociometrici nel gruppo, occorre escludere mancate risposte o dati incompleti.
+sui legami sociometrici nel gruppo, occorre escludere mancate risposte o dati
+incompleti.
 
-Per chi ha ricevuto almeno un’opinione ($n_i > 0$), la classificazione prosegue al passo successivo.
+Per chi ha ricevuto almeno un’opinione ($n_i > 0$), la classificazione prosegue
+al passo successivo.
 
 ### 4.2 Classificazione dell'impatto
 
 #### 4.2.1 Classificare l'impatto
 
-Il report confronta ogni membro che ha ricevuto almeno un'opinione con gli altri membri visibili, in base al numero di opinioni ricevute, e lo assegna a una delle tre fasce seguenti:
+Il report confronta ogni membro che ha ricevuto almeno un'opinione con gli altri
+membri visibili, in base al numero di opinioni ricevute, e lo assegna a una
+delle tre fasce seguenti:
 
 - **Impatto basso**: il membro ha ricevuto poche opinioni rispetto agli altri.
 - **Impatto alto**: il membro ha ricevuto molte opinioni rispetto agli altri.
-- **Impatto medio**: il numero di opinioni non rientra in nessuna delle due fasce estreme.
+- **Impatto medio**: il numero di opinioni non rientra in nessuna delle due
+  fasce estreme.
 
-Le nove strategie si distinguono per il numero di membri visibili a cui si applicano:
+Le nove strategie si distinguono per il numero di membri visibili a cui si
+applicano:
 
 - **4–6:** Largest gap, Majority Baseline e Small groups.
-- **7–35:** Fisher-Jenks Natural Breaks, Head/Tail Breaks e Inverted Head/Tail Breaks.
+- **7–35:** Fisher-Jenks Natural Breaks, Head/Tail Breaks e Inverted Head/Tail
+  Breaks.
 - **15–35:** Percentili, Robust Z-Score e Tukey Fences.
 
 La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
 
 #### 4.2.2 Classificazione per 4–6 membri visibili
 
-Con pochi membri visibili un percentile o un quartile si sposta di molto a ogni singola opinione. I tre metodi di questa fascia non usano ranghi: cercano un salto netto tra impatti consecutivi, oppure un punteggio condiviso dalla maggioranza. **Largest gap** e **Small groups** partono dai salti; **Majority baseline** dal punteggio più diffuso. Ognuno può segnalare una sola coda, entrambe o nessuna, e si astiene se la separazione non è chiara.
+Con pochi membri visibili un percentile o un quartile si sposta di molto a ogni
+singola opinione. I tre metodi di questa fascia non usano ranghi: cercano un
+salto netto tra impatti consecutivi, oppure un punteggio condiviso dalla
+maggioranza. **Largest gap** e **Small groups** partono dai salti; **Majority
+baseline** dal punteggio più diffuso. Ognuno può segnalare una sola coda,
+entrambe o nessuna, e si astiene se la separazione non è chiara.
 
 <table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
@@ -145,7 +194,12 @@ Con pochi membri visibili un percentile o un quartile si sposta di molto a ogni 
 
 #### 4.2.3 Strategie per 7–35 membri visibili
 
-Da sette membri visibili si può cercare una struttura nella distribuzione, non solo un salto isolato. **Fisher-Jenks Natural Breaks** raggruppa gli impatti in classi omogenee e propone entrambe le fasce estreme. **Head/Tail Breaks** e **Inverted Head/Tail Breaks** seguono invece una coda sbilanciata: il primo può segnalare solo gli impatti alti, il secondo solo quelli bassi. I tre metodi restano ammessi fino a 35 membri visibili.
+Da sette membri visibili si può cercare una struttura nella distribuzione, non
+solo un salto isolato. **Fisher-Jenks Natural Breaks** raggruppa gli impatti in
+classi omogenee e propone entrambe le fasce estreme. **Head/Tail Breaks** e
+**Inverted Head/Tail Breaks** seguono invece una coda sbilanciata: il primo può
+segnalare solo gli impatti alti, il secondo solo quelli bassi. I tre metodi
+restano ammessi fino a 35 membri visibili.
 
 <table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
@@ -182,7 +236,14 @@ Da sette membri visibili si può cercare una struttura nella distribuzione, non 
 
 #### 4.2.4 Strategie per 15–35 membri visibili
 
-Con almeno quindici membri visibili le posizioni relative e i criteri per i valori insoliti diventano stabili abbastanza da votare. Questi tre metodi si aggiungono a quelli del paragrafo precedente, non li sostituiscono: tra 15 e 35 possono quindi essere ammessi fino a sei metodi. **Percentili** individua le due code per rango. **Robust Z-Score** e **Tukey Fences** segnalano gli impatti lontani dal centro, usando la mediana e i quartili, meno sensibili ai valori estremi. Robust Z-Score e Tukey Fences si astengono anche sopra i 35 membri visibili.
+Con almeno quindici membri visibili le posizioni relative e i criteri per i
+valori insoliti diventano stabili abbastanza da votare. Questi tre metodi si
+aggiungono a quelli del paragrafo precedente, non li sostituiscono: tra 15 e 35
+possono quindi essere ammessi fino a sei metodi. **Percentili** individua le due
+code per rango. **Robust Z-Score** e **Tukey Fences** segnalano gli impatti
+lontani dal centro, usando la mediana e i quartili, meno sensibili ai valori
+estremi. Robust Z-Score e Tukey Fences si astengono anche sopra i 35 membri
+visibili.
 
 <table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
@@ -220,11 +281,25 @@ Con almeno quindici membri visibili le posizioni relative e i criteri per i valo
 
 Questo controllo si applica a tutti i nove metodi.
 
-1. **Non separare impatti uguali.** Se il confine proposto divide due membri con lo stesso impatto, si elimina la soglia corrispondente anziché spostarla. Si contano quindi i membri delle fasce rimaste. Se non resta alcuna soglia, il metodo si astiene.
-2. **Verificare la numerosità della fascia media.** La fascia media deve contenere più membri di **ciascuna** coda attiva, non delle due code sommate. Per esempio, due membri nella fascia bassa, tre nella media e due nell’alta soddisfano il criterio. Se il criterio è rispettato, le soglie rimaste sono definitive.
-3. **Valutare una fusione, se necessaria.** Se la verifica fallisce con una sola soglia attiva, il metodo si astiene. Con due soglie, prova a unire la fascia media a quella bassa oppure a quella alta. Una fusione è ammessa solo se la nuova fascia media è più numerosa della coda rimasta. Se entrambe sono ammesse, si sceglie quella che mantiene i valori più omogenei all’interno delle fasce (minor **costo di Ward**). Se i costi sono equivalenti o nessuna fusione è ammessa, il metodo si astiene.
+1. **Non separare impatti uguali.** Se il confine proposto divide due membri con
+   lo stesso impatto, si elimina la soglia corrispondente anziché spostarla. Si
+   contano quindi i membri delle fasce rimaste. Se non resta alcuna soglia, il
+   metodo si astiene.
+2. **Verificare la numerosità della fascia media.** La fascia media deve
+   contenere più membri di **ciascuna** coda attiva, non delle due code sommate.
+   Per esempio, due membri nella fascia bassa, tre nella media e due nell’alta
+   soddisfano il criterio. Se il criterio è rispettato, le soglie rimaste sono
+   definitive.
+3. **Valutare una fusione, se necessaria.** Se la verifica fallisce con una sola
+   soglia attiva, il metodo si astiene. Con due soglie, prova a unire la fascia
+   media a quella bassa oppure a quella alta. Una fusione è ammessa solo se la
+   nuova fascia media è più numerosa della coda rimasta. Se entrambe sono
+   ammesse, si sceglie quella che mantiene i valori più omogenei all’interno
+   delle fasce (minor **costo di Ward**). Se i costi sono equivalenti o nessuna
+   fusione è ammessa, il metodo si astiene.
 
-Dopo una fusione resta una sola soglia: il metodo voterà soltanto per la coda che ha mantenuto, non per i membri della fascia accorpata.
+Dopo una fusione resta una sola soglia: il metodo voterà soltanto per la coda
+che ha mantenuto, non per i membri della fascia accorpata.
 
 #### 4.2.6 Applicazione delle soglie di ciascun metodo
 
@@ -234,16 +309,16 @@ sono già stati classificati al Passo 1):
 - **impatto basso**: $n_i \le L$, se il lato basso è attivo ($L$ finito);
 - **impatto alto**: $n_i \ge H$, se il lato alto è attivo ($H$ finito);
 - **impatto medio**: $L < n_i < H$, ma solo quando **entrambe** le soglie sono
-  finite. Se una sola soglia è attiva, il metodo **si astiene** per i membri
-  che non rientrano nella coda corrispondente.
+  finite. Se una sola soglia è attiva, il metodo **si astiene** per i membri che
+  non rientrano nella coda corrispondente.
 
 Le soglie sono **inclusive** ($\le$ e $\ge$): se più membri si trovano
-esattamente su una soglia attiva, vengono tutti classificati dalla stessa
-parte. Nel metodo dei percentili la quota nominale del $15\\%$ può essere
-superata per l'arrotondamento del numero di membri della coda; se invece una
-parità attraversa il confine di rango scelto, il controllo di separazione
-disattiva quella coda, anziché ampliarla. Se un membro risultasse sia basso
-sia alto, prevale sempre "basso".
+esattamente su una soglia attiva, vengono tutti classificati dalla stessa parte.
+Nel metodo dei percentili la quota nominale del $15\\%$ può essere superata per
+l'arrotondamento del numero di membri della coda; se invece una parità
+attraversa il confine di rango scelto, il controllo di separazione disattiva
+quella coda, anziché ampliarla. Se un membro risultasse sia basso sia alto,
+prevale sempre "basso".
 
 #### 4.2.7 La votazione tra i metodi
 
@@ -258,34 +333,35 @@ ciascun metodo esprime un voto oppure si astiene. Prevale la classe con il
    disattivato) il metodo **si astiene** e non esprime alcun voto. Se un valore
    soddisfa entrambe le condizioni, prevale "basso".
 2. Per ogni numerosità supportata ($4 \le N \le 35$), almeno tre metodi sono
-   ammessi in base alla numerosità: con $N = 4$ sono largest gap, majority baseline e
-   small groups.
-   Un metodo ammesso che **non individua alcuna divisione** ($L = -\infty$, $H = +\infty$) **si astiene del tutto**: non
+   ammessi in base alla numerosità: con $N = 4$ sono largest gap, majority
+   baseline e small groups. Un metodo ammesso che **non individua alcuna
+   divisione** ($L = -\infty$, $H = +\infty$) **si astiene del tutto**: non
    partecipa al voto. Se _tutti_ i metodi si astengono, non c'è alcuna divisione
    e tutti restano a impatto medio.
 3. Per ogni membro si contano i voti espressi per basso, medio e alto. Un membro
-   per cui **nessun** metodo ha votato resta a impatto medio; negli altri casi la
-   classe finale è quella con **più voti**.
+   per cui **nessun** metodo ha votato resta a impatto medio; negli altri casi
+   la classe finale è quella con **più voti**.
 4. **In caso di parità**, una classe non media (basso o alto) **prevale sulla
    media**; tra basso e alto prevale **basso**.
 
 In questo modo un metodo che non vede alcuna divisione non può annacquare il
-segnale degli altri: se un solo metodo riconosce una coda, la sua classificazione
-resta l'unica disponibile e viene adottata. Allo stesso modo, un metodo a una
-sola soglia (come _head/tail_) vota solo per la coda che segnala e non "spinge"
-i restanti membri verso la classe media.
+segnale degli altri: se un solo metodo riconosce una coda, la sua
+classificazione resta l'unica disponibile e viene adottata. Allo stesso modo, un
+metodo a una sola soglia (come _head/tail_) vota solo per la coda che segnala e
+non "spinge" i restanti membri verso la classe media.
 
-**Perché combinare più metodi?** È una scelta euristica per non dipendere da
-un solo criterio di soglia. Non garantisce però maggiore accuratezza: i metodi
-lavorano sugli stessi dati, possono produrre risultati correlati e non hanno
-una probabilità nota di individuare una classificazione «corretta».
+**Perché combinare più metodi?** È una scelta euristica per non dipendere da un
+solo criterio di soglia. Non garantisce però maggiore accuratezza: i metodi
+lavorano sugli stessi dati, possono produrre risultati correlati e non hanno una
+probabilità nota di individuare una classificazione «corretta».
 
 ### 4.3 Classificazione del bilancio
 
 Per classificare il bilancio non basta confrontare il numero di scelte ($rp$)
 con quello dei rifiuti ($rr$). Si usa un **rapporto di soglia variabile**:
-quando un membro riceve poche opinioni, il criterio di prevalenza è più severo. La logica è: poche opinioni ricevute $\Rightarrow$ meno certezza
-$\Rightarrow$ serve uno squilibrio più netto per parlare di prevalenza.
+quando un membro riceve poche opinioni, il criterio di prevalenza è più severo.
+La logica è: poche opinioni ricevute $\Rightarrow$ meno certezza $\Rightarrow$
+serve uno squilibrio più netto per parlare di prevalenza.
 
 La soglia $t(n_i)$ dipende dall'impatto $n_i$:
 
@@ -296,10 +372,17 @@ $$
 In pratica:
 
 - con $n_i \le 3$ la soglia vale $2{,}0$ (serve **più del doppio**);
-- dalla quarta alla quindicesima opinione, la soglia scende ogni volta dello stesso passo: il calo complessivo di $0{,}5$ è ripartito sulle **12 opinioni aggiuntive** che portano il totale da 3 a 15. A 9 opinioni la soglia è $1{,}75$; a 12 è ancora $1{,}625$;
-- a 15 opinioni la soglia raggiunge $1{,}5$ e resta a quel valore anche se il totale aumenta.
+- dalla quarta alla quindicesima opinione, la soglia scende ogni volta dello
+  stesso passo: il calo complessivo di $0{,}5$ è ripartito sulle **12 opinioni
+  aggiuntive** che portano il totale da 3 a 15. A 9 opinioni la soglia è
+  $1{,}75$; a 12 è ancora $1{,}625$;
+- a 15 opinioni la soglia raggiunge $1{,}5$ e resta a quel valore anche se il
+  totale aumenta.
 
-Per esempio, con 2 scelte e 1 rifiuto il bilancio è **neutro**: le scelte sono esattamente il doppio dei rifiuti, ma devono essere _più_ del doppio. Con 6 scelte e 3 rifiuti la proporzione è identica, ma le opinioni sono 9: il rapporto di 2 supera la soglia di $1{,}75$ e il bilancio è **positivo**.
+Per esempio, con 2 scelte e 1 rifiuto il bilancio è **neutro**: le scelte sono
+esattamente il doppio dei rifiuti, ma devono essere _più_ del doppio. Con 6
+scelte e 3 rifiuti la proporzione è identica, ma le opinioni sono 9: il rapporto
+di 2 supera la soglia di $1{,}75$ e il bilancio è **positivo**.
 
 A questo punto il bilancio è:
 
@@ -307,14 +390,14 @@ A questo punto il bilancio è:
 - **negativo** se $rr_i > t(n_i) \cdot rp_i$;
 - **neutro** in tutti gli altri casi.
 
-Questa classe di bilancio non è il semplice segno dell'indice $bl_i = rp_i - rr_i$:
-può risultare neutra anche se i due conteggi sono diversi. È una regola
-operativa, non un test di significatività.
+Questa classe di bilancio non è il semplice segno dell'indice
+$bl_i = rp_i - rr_i$: può risultare neutra anche se i due conteggi sono diversi.
+È una regola operativa, non un test di significatività.
 
-Per i membri visibili, due conseguenze utili da ricordare: chi riceve solo scelte ($rr_i = 0$) ha
-sempre bilancio positivo, e viceversa per chi riceve solo rifiuti; il bilancio
-neutro compare solo quando scelte e rifiuti sono abbastanza vicini da non
-superare la soglia.
+Per i membri visibili, due conseguenze utili da ricordare: chi riceve solo
+scelte ($rr_i = 0$) ha sempre bilancio positivo, e viceversa per chi riceve solo
+rifiuti; il bilancio neutro compare solo quando scelte e rifiuti sono abbastanza
+vicini da non superare la soglia.
 
 ### 4.4 Assegnazione finale: l'albero di decisione
 
@@ -336,64 +419,65 @@ categoria associata alla **prima condizione soddisfatta**.
 
 Nota una conseguenza della priorità 3: **l'impatto basso vince sul bilancio**.
 Un membro nella fascia bassa è "marginale" anche se le sue poche opinioni sono
-per lo più negative. Per scelta dell'algoritmo, in questa fascia il bilancio
-non viene usato per distinguere ulteriormente lo status. È una priorità
-operativa: «basso» è relativo alla distribuzione e non significa necessariamente
-che il numero assoluto di opinioni sia trascurabile.
+per lo più negative. Per scelta dell'algoritmo, in questa fascia il bilancio non
+viene usato per distinguere ulteriormente lo status. È una priorità operativa:
+«basso» è relativo alla distribuzione e non significa necessariamente che il
+numero assoluto di opinioni sia trascurabile.
 
 ## 5 Bonus e malus: distinguere dentro lo stesso status
 
 Lo status sociometrico raggruppa i membri in **nove categorie**, ma non dice
 nulla sull'ordine tra due membri che ricadono nella **stessa** categoria. Per
-questo si usano due punteggi complementari, il **bonus** ($bns_i$) e il **malus**
-($mls_i$), che tengono conto **dell'ordine** con cui un membro viene scelto o
-rifiutato, e non solo del numero di scelte e rifiuti ricevuti (cioè di $rp_i$ e
-$rr_i$).
+questo si usano due punteggi complementari, il **bonus** ($bns_i$) e il
+**malus** ($mls_i$), che tengono conto **dell'ordine** con cui un membro viene
+scelto o rifiutato, e non solo del numero di scelte e rifiuti ricevuti (cioè di
+$rp_i$ e $rr_i$).
 
-Per calcolare i due punteggi si assume che ciascun membro indichi **in ordine
-di preferenza** le persone che sceglie e, in un elenco distinto, quelle che
-rifiuta. Sia
-$p_j(i)$ la posizione, a partire da $1$, del membro $i$ nella sequenza
-ordinata delle scelte (per il bonus) o dei rifiuti (per il malus) del membro
-$j$. Ogni scelta o rifiuto ricevuto "pesa" di più se il membro è indicato tra i
-primi e di meno se è indicato tra gli ultimi:
+Per calcolare i due punteggi si assume che ciascun membro indichi **in ordine di
+preferenza** le persone che sceglie e, in un elenco distinto, quelle che
+rifiuta. Sia $p_j(i)$ la posizione, a partire da $1$, del membro $i$ nella
+sequenza ordinata delle scelte (per il bonus) o dei rifiuti (per il malus) del
+membro $j$. Ogni scelta o rifiuto ricevuto "pesa" di più se il membro è indicato
+tra i primi e di meno se è indicato tra gli ultimi:
 
 $$
 bns_i = \sum_{j \in S_i} (M - p_j(i) + 1), \qquad mls_i = \sum_{j \in R_i} (M - p_j(i) + 1)
 $$
 
-dove $M$ è il numero massimo teorico di membri ($35$), $S_i$ è l'insieme dei membri
-che scelgono $i$ e $R_i$ è l'insieme dei membri che lo rifiutano. Il termine
-$M - p_j(i) + 1$ vale $M$ quando $i$ è indicato per primo e diminuisce di $1$
-per ogni posizione successiva.
+dove $M$ è il numero massimo teorico di membri ($35$), $S_i$ è l'insieme dei
+membri che scelgono $i$ e $R_i$ è l'insieme dei membri che lo rifiutano. Il
+termine $M - p_j(i) + 1$ vale $M$ quando $i$ è indicato per primo e diminuisce
+di $1$ per ogni posizione successiva.
 
-- Un **bonus alto** ($bns_i$) può dipendere da molte scelte ricevute,
-  da posizioni iniziali nelle liste o da entrambe le cose.
-- Un **malus alto** ($mls_i$) può dipendere da molti rifiuti ricevuti,
-  da posizioni iniziali nelle liste o da entrambe le cose.
+- Un **bonus alto** ($bns_i$) può dipendere da molte scelte ricevute, da
+  posizioni iniziali nelle liste o da entrambe le cose.
+- Un **malus alto** ($mls_i$) può dipendere da molti rifiuti ricevuti, da
+  posizioni iniziali nelle liste o da entrambe le cose.
 
 L'ordine indica una priorità solo se la consegna chiedeva esplicitamente di
 ordinare le scelte e i rifiuti. Il programma attribuisce un peso alla posizione
-registrata, ma non può stabilire se rifletta l'intensità della preferenza o del rifiuto.
+registrata, ma non può stabilire se rifletta l'intensità della preferenza o del
+rifiuto.
 
 Questi punteggi consentono un confronto descrittivo tra membri nello stesso
 status, tenendo distinti numero e ordine delle nomine. Non definiscono da soli
 una graduatoria sociale: bonus e malus possono entrambi essere alti e non vanno
 ridotti automaticamente a un unico giudizio di posizione «favorevole».
 
-Il **valore assoluto** di $bns_i$ e $mls_i$ **non ha di per sé alcun significato**:
-non esiste una soglia oltre la quale un punteggio è "buono" o "cattivo", né un
-valore da considerare normale o anormale. Il punteggio dipende infatti da quanti
-membri scelgono o rifiutano il soggetto e dalla posizione che gli assegnano, e
-per questo va usato **solo per confronti** — tra membri dello stesso gruppo,
-di norma all'interno della stessa categoria di status — e non come misura assoluta.
+Il **valore assoluto** di $bns_i$ e $mls_i$ **non ha di per sé alcun
+significato**: non esiste una soglia oltre la quale un punteggio è "buono" o
+"cattivo", né un valore da considerare normale o anormale. Il punteggio dipende
+infatti da quanti membri scelgono o rifiutano il soggetto e dalla posizione che
+gli assegnano, e per questo va usato **solo per confronti** — tra membri dello
+stesso gruppo, di norma all'interno della stessa categoria di status — e non
+come misura assoluta.
 
 ## 6 Un esempio svolto
 
 ### 6.1 Calcolo dello status sociometrico
 
-In questo gruppo di **sette membri** non ci sono rifiuti. Ogni riga riporta
-le scelte di un membro, dalla prima all'ultima:
+In questo gruppo di **sette membri** non ci sono rifiuti. Ogni riga riporta le
+scelte di un membro, dalla prima all'ultima:
 
 | Membro | Scelte (in ordine) |
 | ------ | ------------------ |
@@ -405,8 +489,8 @@ le scelte di un membro, dalla prima all'ultima:
 | 6      | 1, 2               |
 | 7      | 1, 2               |
 
-Dalle nomine ricaviamo $rp$ (scelte ricevute), $gp$
-(scelte espresse) e l'impatto $n_i = rp_i$ (non essendoci rifiuti, $rr = 0$):
+Dalle nomine ricaviamo $rp$ (scelte ricevute), $gp$ (scelte espresse) e
+l'impatto $n_i = rp_i$ (non essendoci rifiuti, $rr = 0$):
 
 | Membro | $rp$ | $gp$ | $n_i = rp_i$ |
 | ------ | ---- | ---- | ------------ |
@@ -424,19 +508,24 @@ ignorato: tutti proseguono.
 **Passo 2 — Impatto.** Gli impatti, ordinati, sono $[2, 2, 2, 2, 3, 6, 6]$ con
 $N = 7$. Calcoliamo le soglie proposte dai nove metodi.
 
-- **Jenks.** Ci sono solo tre valori distinti, quindi si usa $k=3$. Le classi $[2, 2, 2, 2]$, $[3]$ e $[6, 6]$
-  hanno varianza interna nulla: $SDCM = 0$, $SDAM = 150/7$ e
-  $GVF = 1$. Solo unendo la fascia media alla coda bassa si ottiene una maggioranza: cinque membri contro i due della coda alta. Restano quindi $L = -\infty$ e $H = 6$.
+- **Jenks.** Ci sono solo tre valori distinti, quindi si usa $k=3$. Le classi
+  $[2, 2, 2, 2]$, $[3]$ e $[6, 6]$ hanno varianza interna nulla: $SDCM = 0$,
+  $SDAM = 150/7$ e $GVF = 1$. Solo unendo la fascia media alla coda bassa si
+  ottiene una maggioranza: cinque membri contro i due della coda alta. Restano
+  quindi $L = -\infty$ e $H = 6$.
 - **Largest gap.** Con $N = 7 > 6$ il metodo non è ammesso e si astiene.
-- **Head/tail.** La media è $23/7 \approx 3{,}286$. La testa $[6, 6]$
-  contiene $2/7 < 0{,}4$ dei membri; alla successiva iterazione i valori sono
-  uguali e non si producono altri tagli. Quindi $L = -\infty$ e $H = 6$.
+- **Head/tail.** La media è $23/7 \approx 3{,}286$. La testa $[6, 6]$ contiene
+  $2/7 < 0{,}4$ dei membri; alla successiva iterazione i valori sono uguali e
+  non si producono altri tagli. Quindi $L = -\infty$ e $H = 6$.
 - **Inverted head/tail.** Alla stessa media, la coda è $[2, 2, 2, 2, 3]$:
   contiene $5/7 \ge 0{,}4$ dei membri, quindi la ricorsione si arresta subito.
-  Restano solo due membri nella fascia media contro cinque nella coda bassa: il metodo si astiene.
+  Restano solo due membri nella fascia media contro cinque nella coda bassa: il
+  metodo si astiene.
 - **Percentili.** Con $N = 7 < 15$ il metodo non è ammesso e si astiene.
-- **Tukey e robust z-score.** Con soli sette membri visibili entrambi si astengono: ne servono almeno quindici.
-- **Majority baseline e Small groups.** Entrambi si applicano solo con 4–6 membri visibili: con $N = 7$ si astengono.
+- **Tukey e robust z-score.** Con soli sette membri visibili entrambi si
+  astengono: ne servono almeno quindici.
+- **Majority baseline e Small groups.** Entrambi si applicano solo con 4–6
+  membri visibili: con $N = 7$ si astengono.
 
 Etichettando i sette membri in ordine di membro (basso/medio/alto) si ottiene:
 
@@ -454,7 +543,8 @@ Etichettando i sette membri in ordine di membro (basso/medio/alto) si ottiene:
 | **Voto**           | **alto, alto, medio, medio, medio, medio, medio** |
 
 Nella tabella, $\cdot$ indica un membro su cui il metodo si astiene (non vota).
-I membri $1$ e $2$ ricevono ciascuno due voti per l’impatto alto: uno da Jenks e uno da head/tail. Gli altri cinque non ricevono voti e restano a impatto medio.
+I membri $1$ e $2$ ricevono ciascuno due voti per l’impatto alto: uno da Jenks e
+uno da head/tail. Gli altri cinque non ricevono voti e restano a impatto medio.
 
 **Passo 3 — Bilancio.** Non ci sono rifiuti ($rr = 0$), quindi il bilancio è
 sempre positivo.
@@ -471,21 +561,22 @@ sempre positivo.
 | 6      | medio + positivo | apprezzato | 3      |
 | 7      | medio + positivo | apprezzato | 3      |
 
-I membri $1$ e $2$ finiscono entrambi nella categoria **popolare**:
-ricevono lo stesso numero di scelte ($6$). Per distinguerli serve guardare
-**all'ordine** delle nomine.
+I membri $1$ e $2$ finiscono entrambi nella categoria **popolare**: ricevono lo
+stesso numero di scelte ($6$). Per distinguerli serve guardare **all'ordine**
+delle nomine.
 
 ### 6.2 Calcolo del bonus/malus
 
-Con $M = 35$, il contributo di una nomina al posto $p_j(i)$ è
-$M - p_j(i) + 1$. Calcoliamo il bonus dei due membri **popolari**:
+Con $M = 35$, il contributo di una nomina al posto $p_j(i)$ è $M - p_j(i) + 1$.
+Calcoliamo il bonus dei due membri **popolari**:
 
-- **Membro 1.** È indicato per primo da tutti e sei i membri che lo
-  scelgono: $bns_1 = 6 \cdot 35 = 210$.
-- **Membro 2.** È indicato per primo solo dal membro $1$ e per secondo
-  dagli altri cinque: $bns_2 = 35 + 5 \cdot 34 = 205$.
+- **Membro 1.** È indicato per primo da tutti e sei i membri che lo scelgono:
+  $bns_1 = 6 \cdot 35 = 210$.
+- **Membro 2.** È indicato per primo solo dal membro $1$ e per secondo dagli
+  altri cinque: $bns_2 = 35 + 5 \cdot 34 = 205$.
 
-Poiché non ci sono rifiuti, il malus è $0$ per tutti. La tabella riporta i risultati per ciascun membro:
+Poiché non ci sono rifiuti, il malus è $0$ per tutti. La tabella riporta i
+risultati per ciascun membro:
 
 | Membro | Status     | $bns_i$ | $mls_i$ |
 | ------ | ---------- | ------- | ------- |
@@ -497,16 +588,17 @@ Poiché non ci sono rifiuti, il malus è $0$ per tutti. La tabella riporta i ris
 | 6      | apprezzato | 62      | 0       |
 | 7      | apprezzato | 60      | 0       |
 
-Il membro $1$ ha un bonus più alto del membro $2$ ($210$ contro $205$):
-compare più spesso **al primo posto** tra le scelte. A parità di status e di scelte ricevute,
-la differenza di bonus riflette l'ordine delle nomine, non il valore sociale delle due persone.
+Il membro $1$ ha un bonus più alto del membro $2$ ($210$ contro $205$): compare
+più spesso **al primo posto** tra le scelte. A parità di status e di scelte
+ricevute, la differenza di bonus riflette l'ordine delle nomine, non il valore
+sociale delle due persone.
 
 ## 7 Un secondo esempio: rifiuti e malus
 
 ### 7.1 Calcolo dello status sociometrico
 
-In questo secondo gruppo di **sette membri** non ci sono scelte. Ogni riga riporta
-i rifiuti espressi da un membro, dal primo all'ultimo:
+In questo secondo gruppo di **sette membri** non ci sono scelte. Ogni riga
+riporta i rifiuti espressi da un membro, dal primo all'ultimo:
 
 | Membro | Rifiuti (in ordine) |
 | ------ | ------------------- |
@@ -518,8 +610,8 @@ i rifiuti espressi da un membro, dal primo all'ultimo:
 | 6      | 4, 5                |
 | 7      | 4, 5                |
 
-Dalle nomine ricaviamo $rr$ (rifiuti ricevuti), $gr$
-(rifiuti espressi) e l'impatto $n_i = rr_i$ (non essendoci scelte, $rp = 0$):
+Dalle nomine ricaviamo $rr$ (rifiuti ricevuti), $gr$ (rifiuti espressi) e
+l'impatto $n_i = rr_i$ (non essendoci scelte, $rp = 0$):
 
 | Membro | $rr$ | $gr$ | $n_i = rr_i$ |
 | ------ | ---- | ---- | ------------ |
@@ -537,19 +629,24 @@ ignorato: tutti proseguono.
 **Passo 2 — Impatto.** Gli impatti, ordinati, sono $[1, 1, 1, 1, 2, 6, 6]$ con
 $N = 7$. Calcoliamo le soglie proposte dai nove metodi.
 
-- **Jenks.** Ci sono solo tre valori distinti, quindi si usa $k=3$. Le classi $[1, 1, 1, 1]$, $[2]$ e $[6, 6]$
-  hanno varianza interna nulla: $SDCM = 0$, $SDAM = 236/7$ e
-  $GVF = 1$. Solo unendo la fascia media alla coda bassa si ottiene una maggioranza: cinque membri contro i due della coda alta. Restano quindi $L = -\infty$ e $H = 6$.
+- **Jenks.** Ci sono solo tre valori distinti, quindi si usa $k=3$. Le classi
+  $[1, 1, 1, 1]$, $[2]$ e $[6, 6]$ hanno varianza interna nulla: $SDCM = 0$,
+  $SDAM = 236/7$ e $GVF = 1$. Solo unendo la fascia media alla coda bassa si
+  ottiene una maggioranza: cinque membri contro i due della coda alta. Restano
+  quindi $L = -\infty$ e $H = 6$.
 - **Largest gap.** Con $N = 7 > 6$ il metodo non è ammesso e si astiene.
-- **Head/tail.** La media è $18/7 \approx 2{,}571$. La testa $[6, 6]$
-  contiene $2/7 < 0{,}4$ dei membri; alla successiva iterazione i valori sono
-  uguali e non si producono altri tagli. Quindi $L = -\infty$ e $H = 6$.
+- **Head/tail.** La media è $18/7 \approx 2{,}571$. La testa $[6, 6]$ contiene
+  $2/7 < 0{,}4$ dei membri; alla successiva iterazione i valori sono uguali e
+  non si producono altri tagli. Quindi $L = -\infty$ e $H = 6$.
 - **Inverted head/tail.** Alla stessa media, la coda è $[1, 1, 1, 1, 2]$:
   contiene $5/7 \ge 0{,}4$ dei membri, quindi la ricorsione si arresta subito.
-  Restano solo due membri nella fascia media contro cinque nella coda bassa: il metodo si astiene.
+  Restano solo due membri nella fascia media contro cinque nella coda bassa: il
+  metodo si astiene.
 - **Percentili.** Con $N = 7 < 15$ il metodo non è ammesso e si astiene.
-- **Tukey e robust z-score.** Con soli sette membri visibili entrambi si astengono: ne servono almeno quindici.
-- **Majority baseline e Small groups.** Entrambi si applicano solo con 4–6 membri visibili: con $N = 7$ si astengono.
+- **Tukey e robust z-score.** Con soli sette membri visibili entrambi si
+  astengono: ne servono almeno quindici.
+- **Majority baseline e Small groups.** Entrambi si applicano solo con 4–6
+  membri visibili: con $N = 7$ si astengono.
 
 Etichettando i sette membri in ordine di membro (basso/medio/alto) si ottiene:
 
@@ -567,7 +664,8 @@ Etichettando i sette membri in ordine di membro (basso/medio/alto) si ottiene:
 | **Voto**           | **medio, medio, medio, alto, alto, medio, medio** |
 
 Nella tabella, $\cdot$ indica un membro su cui il metodo si astiene (non vota).
-I membri $4$ e $5$ ricevono ciascuno due voti per l’impatto alto: uno da Jenks e uno da head/tail. Gli altri cinque non ricevono voti e restano a impatto medio.
+I membri $4$ e $5$ ricevono ciascuno due voti per l’impatto alto: uno da Jenks e
+uno da head/tail. Gli altri cinque non ricevono voti e restano a impatto medio.
 
 **Passo 3 — Bilancio.** Non ci sono scelte ($rp = 0$), quindi il bilancio è
 sempre negativo.
@@ -584,21 +682,22 @@ sempre negativo.
 | 6      | medio + negativo | malvisto  | 5      |
 | 7      | medio + negativo | malvisto  | 5      |
 
-I membri $4$ e $5$ finiscono entrambi nella categoria **rifiutato**:
-ricevono lo stesso numero di rifiuti ($6$). Per distinguerli serve guardare
-**all'ordine** delle nomine.
+I membri $4$ e $5$ finiscono entrambi nella categoria **rifiutato**: ricevono lo
+stesso numero di rifiuti ($6$). Per distinguerli serve guardare **all'ordine**
+delle nomine.
 
 ### 7.2 Calcolo del bonus/malus
 
-Con $M = 35$, il contributo di una nomina al posto $p_j(i)$ è
-$M - p_j(i) + 1$. Calcoliamo il malus dei due membri **rifiutati**:
+Con $M = 35$, il contributo di una nomina al posto $p_j(i)$ è $M - p_j(i) + 1$.
+Calcoliamo il malus dei due membri **rifiutati**:
 
-- **Membro 4.** È indicato per primo da tutti e sei i membri che lo
-  rifiutano: $mls_4 = 6 \cdot 35 = 210$.
-- **Membro 5.** È indicato per primo solo dal membro $4$ e per secondo
-  dagli altri cinque: $mls_5 = 35 + 5 \cdot 34 = 205$.
+- **Membro 4.** È indicato per primo da tutti e sei i membri che lo rifiutano:
+  $mls_4 = 6 \cdot 35 = 210$.
+- **Membro 5.** È indicato per primo solo dal membro $4$ e per secondo dagli
+  altri cinque: $mls_5 = 35 + 5 \cdot 34 = 205$.
 
-Poiché non ci sono scelte, il bonus è $0$ per tutti. La tabella riporta i risultati per ciascun membro:
+Poiché non ci sono scelte, il bonus è $0$ per tutti. La tabella riporta i
+risultati per ciascun membro:
 
 | Membro | Status    | $bns_i$ | $mls_i$ |
 | ------ | --------- | ------- | ------- |
@@ -610,6 +709,7 @@ Poiché non ci sono scelte, il bonus è $0$ per tutti. La tabella riporta i risu
 | 6      | malvisto  | 0       | 67      |
 | 7      | malvisto  | 0       | 32      |
 
-Il membro $4$ ha un malus più alto del membro $5$ ($210$ contro $205$):
-compare più spesso **al primo posto** tra i rifiuti. A parità di status e di rifiuti ricevuti,
-la differenza di malus riflette l'ordine delle nomine. Da sola non misura la gravità del rifiuto o del disagio.
+Il membro $4$ ha un malus più alto del membro $5$ ($210$ contro $205$): compare
+più spesso **al primo posto** tra i rifiuti. A parità di status e di rifiuti
+ricevuti, la differenza di malus riflette l'ordine delle nomine. Da sola non
+misura la gravità del rifiuto o del disagio.

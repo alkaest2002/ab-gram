@@ -3,21 +3,24 @@ title: Tipi di legami
 order: 3
 ---
 
-AB-Gram classifica i legami sociometrici a partire dalle **scelte e dai rifiuti registrati**
-per ciascuna coppia di membri. Queste risposte si riferiscono alla domanda e al
-momento della rilevazione: non descrivono necessariamente un'amicizia, un
-conflitto stabile o tutti i sentimenti delle persone coinvolte.
+AB-Gram classifica i legami sociometrici a partire dalle **scelte e dai rifiuti
+registrati** per ciascuna coppia di membri. Queste risposte si riferiscono alla
+domanda e al momento della rilevazione: non descrivono necessariamente
+un'amicizia, un conflitto stabile o tutti i sentimenti delle persone coinvolte.
 
-La direzione conta: `i → j` indica ciò che il membro $i$ esprime verso il
-membro $j$. Per interpretarla, l'app AB-Gram considera anche la risposta nella
+La direzione conta: `i → j` indica ciò che il membro $i$ esprime verso il membro
+$j$. Per interpretarla, l'app AB-Gram considera anche la risposta nella
 direzione opposta, `j → i`.
 
 ## 1 Le matrici delle scelte e dei rifiuti
 
-Le risposte sono rappresentate da due **matrici di adiacenza** con gli stessi membri sulle righe e sulle colonne:
+Le risposte sono rappresentate da due **matrici di adiacenza** con gli stessi
+membri sulle righe e sulle colonne:
 
-- $a_{ij} = 1$ se $i$ sceglie $j$, altrimenti $0$; la matrice $A$ contiene le scelte;
-- $b_{ij} = 1$ se $i$ rifiuta $j$, altrimenti $0$; la matrice $B$ contiene i rifiuti.
+- $a_{ij} = 1$ se $i$ sceglie $j$, altrimenti $0$; la matrice $A$ contiene le
+  scelte;
+- $b_{ij} = 1$ se $i$ rifiuta $j$, altrimenti $0$; la matrice $B$ contiene i
+  rifiuti.
 
 Ogni **riga** rappresenta le risposte espresse da un membro; ogni **colonna**
 quelle ricevute. La diagonale è esclusa dall'analisi: non si considerano scelte
@@ -41,8 +44,8 @@ Nelle formule, i valori $1$ e $0$ sono trattati come vero e falso.
 
 Le definizioni seguenti descrivono la **direzione da $i$ a $j$**, come nel
 calcolo del programma. Quando $j$ esprime sia una scelta sia un rifiuto verso
-$i$, la stessa direzione può comparire in più tipi: le categorie non sono
-sempre mutuamente esclusive.
+$i$, la stessa direzione può comparire in più tipi: le categorie non sono sempre
+mutuamente esclusive.
 
 ## 3 I sette tipi di legami sociometrici del report
 
@@ -55,12 +58,13 @@ a_{ij} \land \neg b_{ij} \land a_{ji}
 $$
 
 Se nessuno dei due esprime rifiuti, la coppia è T1 e il report la elenca una
-sola volta. La definizione non esclude un eventuale rifiuto di $j$ verso $i$:
-in quel caso la direzione $i \to j$ appartiene anche a T5.
+sola volta. La definizione non esclude un eventuale rifiuto di $j$ verso $i$: in
+quel caso la direzione $i \to j$ appartiene anche a T5.
 
 ### 3.2 T2 — Scelte non reciproche
 
-$i$ sceglie $j$ senza rifiutarlo; $j$ non esprime né scelta né rifiuto verso $i$.
+$i$ sceglie $j$ senza rifiutarlo; $j$ non esprime né scelta né rifiuto verso
+$i$.
 
 $$
 a_{ij} \land \neg b_{ij} \land \neg a_{ji} \land \neg b_{ji}
@@ -68,7 +72,8 @@ $$
 
 ### 3.3 T3 — Rifiuti non reciproci
 
-$i$ rifiuta $j$ senza sceglierlo; $j$ non esprime né scelta né rifiuto verso $i$.
+$i$ rifiuta $j$ senza sceglierlo; $j$ non esprime né scelta né rifiuto verso
+$i$.
 
 $$
 b_{ij} \land \neg a_{ij} \land \neg a_{ji} \land \neg b_{ji}
@@ -132,6 +137,7 @@ Queste sono **etichette operative del report**, non giudizi sulle persone né
 prove della qualità complessiva di una relazione. Vanno lette insieme alle
 risposte di partenza, soprattutto nei casi di scelta e rifiuto compresenti.
 
-Nella pagina generale T1 (scelte reciproche) e T4 (rifiuti reciproci)
-contano una coppia una sola volta. Nelle pagine individuali il conteggio segue invece l'attribuzione al membro:
-i tipi reciproci T1 e T4 contano la coppia una volta per ciascun membro.
+Nella pagina generale T1 (scelte reciproche) e T4 (rifiuti reciproci) contano
+una coppia una sola volta. Nelle pagine individuali il conteggio segue invece
+l'attribuzione al membro: i tipi reciproci T1 e T4 contano la coppia una volta
+per ciascun membro.

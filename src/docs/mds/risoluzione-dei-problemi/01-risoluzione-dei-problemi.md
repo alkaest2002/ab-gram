@@ -9,24 +9,25 @@ order: 1
 </script>
 
 Questa pagina raccoglie i problemi più frequenti, organizzati secondo i quattro
-passaggi del sociogramma. Cerca il passaggio in cui ti trovi, individua il sintomo
-e segui i controlli nell'ordine indicato. I problemi del report e quelli di
-salvataggio e recupero del lavoro sono raccolti in due sezioni separate.
+passaggi del sociogramma. Cerca il passaggio in cui ti trovi, individua il
+sintomo e segui i controlli nell'ordine indicato. I problemi del report e quelli
+di salvataggio e recupero del lavoro sono raccolti in due sezioni separate.
 
-> **Prima di ricaricare o chiudere la pagina**, scarica il progetto con **Scarica
-> progetto**, se il pulsante è disponibile. I dati restano solo nella memoria
-> dell'applicazione: ricaricare la pagina non è un tentativo di riparazione sicuro.
+> **Prima di ricaricare o chiudere la pagina**, scarica il progetto con
+> **Scarica progetto**, se il pulsante è disponibile. I dati restano solo nella
+> memoria dell'applicazione: ricaricare la pagina non è un tentativo di
+> riparazione sicuro.
 
 ## Come trovare la soluzione
 
 - **Passaggio 1 — Caricamento o importazione:** sezione 1, per il file dei
   nominativi, il pulsante «Avanti» e l'archivio di un progetto precedente.
-- **Passaggio 2 — Gestione dei membri:** sezione 2, per nomi duplicati o vuoti
-  e passaggio bloccato.
-- **Passaggio 3 — Scelte e rifiuti:** sezione 3, per compilazione incompleta
-  e avvisi di contraddizione.
-- **Passaggio 4 — Riepilogo e generazione:** sezione 4, per i controlli finali
-  e il report che non si genera.
+- **Passaggio 2 — Gestione dei membri:** sezione 2, per nomi duplicati o vuoti e
+  passaggio bloccato.
+- **Passaggio 3 — Scelte e rifiuti:** sezione 3, per compilazione incompleta e
+  avvisi di contraddizione.
+- **Passaggio 4 — Riepilogo e generazione:** sezione 4, per i controlli finali e
+  il report che non si genera.
 - **Report generato:** sezione 5, per rete dei rifiuti, grafici, sigle e PDF.
 - **Salvataggio e recupero del lavoro:** sezione 6, per i dati non più visibili
   dopo aver chiuso o ricaricato la pagina.
@@ -41,7 +42,8 @@ anche se entrambi hanno estensione `.txt`.
 
 Se il file viene rifiutato, controlla prima che sia un elenco di nomi in testo
 semplice, non un documento Word, un foglio di calcolo o un archivio di progetto.
-Se invece mancano persone o i nomi risultano tagliati, verifica i limiti di lettura.
+Se invece mancano persone o i nomi risultano tagliati, verifica i limiti di
+lettura.
 
 **Soluzione**
 
@@ -56,10 +58,10 @@ Se invece mancano persone o i nomi risultano tagliati, verifica i limiti di lett
 - Rimuovi righe vuote o intestazioni: ogni riga non vuota viene letta come un
   nome.
 - Se hai esportato i nomi da un foglio di calcolo, salva come testo semplice e
-  verifica che non siano rimasti separatori (virgole, punti e virgola) all'interno
-  delle righe.
-- Se compaiono caratteri anomali al posto delle lettere accentate, salva di nuovo
-  il file in UTF-8 e ricaricalo prima di inserire le preferenze.
+  verifica che non siano rimasti separatori (virgole, punti e virgola)
+  all'interno delle righe.
+- Se compaiono caratteri anomali al posto delle lettere accentate, salva di
+  nuovo il file in UTF-8 e ricaricalo prima di inserire le preferenze.
 
 ### 1.2 Il pulsante «Avanti» resta disattivato dopo il caricamento
 
@@ -82,9 +84,9 @@ coerenti**. Se il controllo non passa, mostra un errore di validazione.
   renderlo incoerente.
 - Non confondere i due file `.txt`: l'elenco dei soli nominativi va caricato
   creando un nuovo progetto; l'archivio va aperto con **Importa progetto**.
-- Leggi il messaggio di validazione e prova, se disponibile, una copia precedente
-  dell'archivio. Non è necessario che tutte le preferenze siano già complete:
-  un archivio può contenere un lavoro ancora in corso.
+- Leggi il messaggio di validazione e prova, se disponibile, una copia
+  precedente dell'archivio. Non è necessario che tutte le preferenze siano già
+  complete: un archivio può contenere un lavoro ancora in corso.
 - Se il file proviene da una versione diversa dell'app, conserva l'originale.
   Puoi esportarlo di nuovo solo se riesci ancora ad aprirlo nella versione che
   l'ha creato; altrimenti non è garantito che sia recuperabile.
@@ -126,10 +128,10 @@ espresso scelte o rifiuti.
 
 **Soluzione**
 
-- Per le **scelte**, inserisci almeno una scelta oppure spunta
-  _«Non ha espresso scelte»_.
-- Per i **rifiuti**, inserisci almeno un rifiuto oppure spunta
-  _«Non ha espresso rifiuti»_.
+- Per le **scelte**, inserisci almeno una scelta oppure spunta _«Non ha espresso
+  scelte»_.
+- Per i **rifiuti**, inserisci almeno un rifiuto oppure spunta _«Non ha espresso
+  rifiuti»_.
 - Controlla la barra di avanzamento: indica quanti membri restano da completare.
 
 Non spuntare le caselle solo per sbloccare il passaggio: usale quando
@@ -157,21 +159,23 @@ l'applicazione segnala il problema invece di produrre un report parziale.
 
 Assicurati che:
 
-- il gruppo contenga **almeno {{ store.minMembersCount }} membri e non più di {{ store.maxMembersCount }} membri**;
-- i nomi siano compilati, distinti e non superino **{{ store.maxMemberNameLength }} caratteri**;
+- il gruppo contenga **almeno {{ store.minMembersCount }} membri e non più di
+  {{ store.maxMembersCount }} membri**;
+- i nomi siano compilati, distinti e non superino
+  **{{ store.maxMemberNameLength }} caratteri**;
 - **ogni membro** abbia scelte e rifiuti completi, oppure abbia dichiarato di
   non averne con le apposite caselle.
 
 Dal riepilogo puoi cliccare sulla scheda di un membro per tornare subito alle
-sue preferenze e completarle. Per correggere l'elenco dei nominativi, torna
-al passaggio di gestione dei membri usando i comandi dell'applicazione.
+sue preferenze e completarle. Per correggere l'elenco dei nominativi, torna al
+passaggio di gestione dei membri usando i comandi dell'applicazione.
 
 ## 5 Dopo la generazione — Lettura ed esportazione del report
 
 ### 5.1 La rete (o la pagina) dei rifiuti non compare
 
-Nel report la **Rete dei rifiuti** compare solo se è stato registrato almeno
-un rifiuto. La sua assenza, da sola, non indica un problema di generazione.
+Nel report la **Rete dei rifiuti** compare solo se è stato registrato almeno un
+rifiuto. La sua assenza, da sola, non indica un problema di generazione.
 
 **Soluzione**
 
@@ -208,8 +212,8 @@ del report.
 
 ### 5.3 Nel report vedo sigle che non capisco
 
-Le pagine del report usano sigle brevi (ad esempio `RP`, `MP`, `CLQ`, `T1`)
-per risparmiare spazio.
+Le pagine del report usano sigle brevi (ad esempio `RP`, `MP`, `CLQ`, `T1`) per
+risparmiare spazio.
 
 **Soluzione**
 
@@ -220,13 +224,13 @@ nelle pagine _Metriche individuali_ e _Metriche di gruppo_ di questa guida.
 ### 5.4 Il lavoro scaricato non contiene il report
 
 **Scarica progetto** salva i dati del sociogramma, non una copia delle pagine
-del report. L'archivio serve a riprendere la compilazione e a generare nuovamente
-il report nell'applicazione.
+del report. L'archivio serve a riprendere la compilazione e a generare
+nuovamente il report nell'applicazione.
 
 **Soluzione**
 
-Per conservare anche il report, usa la funzione di stampa del report e scegli
-il salvataggio in PDF nella finestra di stampa del browser. Conserva anche
+Per conservare anche il report, usa la funzione di stampa del report e scegli il
+salvataggio in PDF nella finestra di stampa del browser. Conserva anche
 l'archivio se vuoi poter modificare in seguito nomi, scelte e rifiuti.
 
 ### 5.5 Il report stampato o il PDF ha un'impaginazione anomala
@@ -236,27 +240,28 @@ contenuti tagliati, sovrapposti o fuori posto, controlla il browser utilizzato.
 
 **Soluzione**
 
-Usa **Chrome, Edge, Firefox o Safari aggiornato all'ultima versione disponibile**
-e riprova a stampare o salvare il report in PDF. Prima di aggiornare il browser
-o passare a un altro, usa **Scarica progetto** per conservare i dati; potrai
-riaprirli con **Importa progetto** e generare nuovamente il report.
+Usa **Chrome, Edge, Firefox o Safari aggiornato all'ultima versione
+disponibile** e riprova a stampare o salvare il report in PDF. Prima di
+aggiornare il browser o passare a un altro, usa **Scarica progetto** per
+conservare i dati; potrai riaprirli con **Importa progetto** e generare
+nuovamente il report.
 
 ## 6 In qualsiasi passaggio — Salvataggio e recupero del lavoro
 
 ### 6.1 Ho perso il lavoro dopo aver aggiornato la pagina
 
 AB-Gram **non salva i dati nella cache del browser**: restano nella memoria
-dell'applicazione durante la sessione. Chiudere o ricaricare la pagina fa perdere
-i dati non esportati; anche uscire dall'app con la navigazione del browser può
-interrompere il lavoro.
+dell'applicazione durante la sessione. Chiudere o ricaricare la pagina fa
+perdere i dati non esportati; anche uscire dall'app con la navigazione del
+browser può interrompere il lavoro.
 
 **Soluzione**
 
 Se hai già ricaricato la pagina, scegli **Importa progetto** e apri l'ultimo
-archivio scaricato. Recupererai i dati presenti al momento di quel download,
-non le modifiche successive. **Senza un archivio, l'applicazione non può
-recuperare il lavoro della sessione precedente.** Se l'importazione fallisce,
-segui i controlli della sezione 1.3.
+archivio scaricato. Recupererai i dati presenti al momento di quel download, non
+le modifiche successive. **Senza un archivio, l'applicazione non può recuperare
+il lavoro della sessione precedente.** Se l'importazione fallisce, segui i
+controlli della sezione 1.3.
 
 Per evitare che accada di nuovo:
 

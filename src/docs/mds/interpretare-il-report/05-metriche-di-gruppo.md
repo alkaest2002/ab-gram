@@ -3,11 +3,11 @@ title: Metriche di gruppo
 order: 5
 ---
 
-Le metriche di gruppo **riassumono la struttura sociale con pochi numeri**.
-Sono utili per confrontare gruppi diversi, oppure lo stesso gruppo in momenti
+Le metriche di gruppo **riassumono la struttura sociale con pochi numeri**. Sono
+utili per confrontare gruppi diversi, oppure lo stesso gruppo in momenti
 diversi, purché siano confrontabili le domande, i criteri di raccolta e i limiti
-al numero di nomine. Dimensione del gruppo e partecipazione possono incidere
-sui risultati: un valore, da solo, non descrive la qualità delle relazioni.
+al numero di nomine. Dimensione del gruppo e partecipazione possono incidere sui
+risultati: un valore, da solo, non descrive la qualità delle relazioni.
 
 Le formule si riferiscono a reti dirette senza legami verso sé stessi e
 considerano separatamente scelte e rifiuti, senza pesarne l'ordine.
@@ -99,7 +99,8 @@ successivo).
 
 Invece di elencare il grado di ogni membro, il report riassume la distribuzione
 di questi valori con una **sintesi a cinque numeri**: minimo, primo quartile,
-mediana, terzo quartile e massimo. Il report mostra una riga per i legami uscenti e una per quelli entranti:
+mediana, terzo quartile e massimo. Il report mostra una riga per i legami
+uscenti e una per quelli entranti:
 
 - **min** — il grado più piccolo osservato tra i membri;
 - **Q1** (primo quartile) — il valore al di sotto del quale si colloca il 25%
@@ -111,8 +112,8 @@ mediana, terzo quartile e massimo. Il report mostra una riga per i legami uscent
 - **max** — il grado più grande osservato tra i membri.
 
 I quartili sono calcolati con interpolazione lineare: possono quindi essere
-frazionari anche se i gradi sono interi. Nella tabella del report, però, Q1, mediana e Q3
-sono arrotondati all'intero più vicino.
+frazionari anche se i gradi sono interi. Nella tabella del report, però, Q1,
+mediana e Q3 sono arrotondati all'intero più vicino.
 
 ### 5 Densità
 
@@ -143,15 +144,15 @@ $$
 </table>
 
 È la quota di coppie di membri tra cui non esiste alcun percorso, neppure
-indiretto, ignorando la direzione delle frecce. Se le componenti connesse
-hanno dimensioni $s_i$ e il gruppo ha $n \ge 2$ membri:
+indiretto, ignorando la direzione delle frecce. Se le componenti connesse hanno
+dimensioni $s_i$ e il gruppo ha $n \ge 2$ membri:
 
 $$
 F = 1 - \frac{\sum_i s_i(s_i-1)}{n(n-1)}
 $$
 
-Vale $0$ se tutti i membri sono collegati da percorsi, anche quando la densità
-è bassa; vale $1$ se tutti sono isolati.
+Vale $0$ se tutti i membri sono collegati da percorsi, anche quando la densità è
+bassa; vale $1$ se tutti sono isolati.
 
 ### 7 Centralizzazione
 
@@ -168,10 +169,10 @@ di ciascun nodo è il suo grado in ingresso $d_{\text{in}}(i)$ (sezione 4);
 $d_{\text{in}}^{\max}$ è il grado in ingresso più alto del gruppo. Con questa
 scelta il denominatore $(n-1)^2$ è il valore massimo possibile, raggiunto nella
 stella (una persona riceve $n-1$ legami, tutte le altre nessuno). La formula
-misura quanto gli altri nodi restano distanti dal più centrale. Vale $0$ se tutti
-i nodi sono ugualmente centrali, $1$ se tutto è concentrato in un unico nodo
-(come in una "stella", con una persona al centro e tutte le altre collegate solo
-a lei).
+misura quanto gli altri nodi restano distanti dal più centrale. Vale $0$ se
+tutti i nodi sono ugualmente centrali, $1$ se tutto è concentrato in un unico
+nodo (come in una "stella", con una persona al centro e tutte le altre collegate
+solo a lei).
 
 $$
 C = \frac{\sum_{i=1}^{n} (d_{\text{in}}^{\max} - d_{\text{in}}(i))}{(n - 1)^2}
@@ -188,8 +189,8 @@ $$
 </table>
 
 Indica **quanta parte dei legami viene ricambiata**: è il rapporto tra i legami
-ricambiati e tutti i legami presenti. Non misura l'intensità o la stabilità
-dei legami sociometrici. Se non ci sono legami, il programma restituisce $0$ per
+ricambiati e tutti i legami presenti. Non misura l'intensità o la stabilità dei
+legami sociometrici. Se non ci sono legami, il programma restituisce $0$ per
 convenzione, non perché siano state osservate scelte non ricambiate.
 
 $$
@@ -206,15 +207,16 @@ $$
   </tbody>
 </table>
 
-Misura la tendenza dei "vicini" di un nodo a essere collegati anche tra loro:
-in altre parole, se $A$ è collegato a $B$ e a $C$, quanto è probabile che anche
-$B$ e $C$ siano collegati? È il _coefficiente di clustering globale_: descrive
-la chiusura dei collegamenti, non dimostra l'esistenza di amicizie. Nella formula, $t_{\triangle}$ è il numero di **triangoli** presenti
-nella rete (tre membri tutti collegati tra loro) e $d(v)$ è il **numero di
-legami** del nodo $v$ (grado, calcolato sul grafico non orientato: due membri
-sono collegati se almeno uno dei due sceglie l'altro); il termine $\binom{d(v)}{2}$ conta in quanti modi si
-possono scegliere due dei suoi vicini. Il risultato vale $1$ quando ogni terna
-di nodi collegati forma un triangolo.
+Misura la tendenza dei "vicini" di un nodo a essere collegati anche tra loro: in
+altre parole, se $A$ è collegato a $B$ e a $C$, quanto è probabile che anche $B$
+e $C$ siano collegati? È il _coefficiente di clustering globale_: descrive la
+chiusura dei collegamenti, non dimostra l'esistenza di amicizie. Nella formula,
+$t_{\triangle}$ è il numero di **triangoli** presenti nella rete (tre membri
+tutti collegati tra loro) e $d(v)$ è il **numero di legami** del nodo $v$
+(grado, calcolato sul grafico non orientato: due membri sono collegati se almeno
+uno dei due sceglie l'altro); il termine $\binom{d(v)}{2}$ conta in quanti modi
+si possono scegliere due dei suoi vicini. Il risultato vale $1$ quando ogni
+terna di nodi collegati forma un triangolo.
 
 $$
 T = \frac{3 t_{\triangle}}{\sum_{v \in V} \binom{d(v)}{2}}
@@ -230,13 +232,13 @@ $$
   </tbody>
 </table>
 
-L'indice di coesione descrive **la presenza di scelte reciproche** nel gruppo.
-È un indicatore strutturale, non una misura completa dell'unità o del benessere
+L'indice di coesione descrive **la presenza di scelte reciproche** nel gruppo. È
+un indicatore strutturale, non una misura completa dell'unità o del benessere
 del gruppo. Qui $a_{ij}$ vale $1$ se $i$ sceglie $j$ e $0$ altrimenti, così il
 prodotto $a_{ij}a_{ji}$ vale $1$ solo quando la scelta è ricambiata. Il
-numeratore $\sum_{i,j} a_{ij}a_{ji}$ è esattamente il numero di legami
-reciproci $E_{\leftrightarrow}$ descritto sopra (ogni coppia ricambiata conta
-per due). Si distinguono due versioni, che rispondono a domande diverse.
+numeratore $\sum_{i,j} a_{ij}a_{ji}$ è esattamente il numero di legami reciproci
+$E_{\leftrightarrow}$ descritto sopra (ogni coppia ricambiata conta per due). Si
+distinguono due versioni, che rispondono a domande diverse.
 
 **Coesione di tipo I.** Rapporto tra le scelte reciproche e tutte le scelte
 _possibili_: misura quanto il gruppo è coeso rispetto a quanto potrebbe esserlo.
@@ -251,8 +253,8 @@ $$
 **Coesione di tipo II.** Rapporto tra le scelte reciproche e le scelte
 effettivamente _espresse_: misura quanta parte delle scelte fatte viene
 ricambiata, senza tener conto di quante scelte si sarebbero potute fare.
-Coincide con l'_indice di reciprocità_ della rete, ossia con la stessa misura
-di reciprocità vista sopra applicata alle scelte.
+Coincide con l'_indice di reciprocità_ della rete, ossia con la stessa misura di
+reciprocità vista sopra applicata alle scelte.
 
 $$
 Coh_{II} = \frac{\sum_{i,j} a_{ij} a_{ji}}{\sum_{i,j} a_{ij}}
@@ -270,10 +272,10 @@ $$
 
 L'indice di conflitto è il "gemello" della coesione applicato ai rifiuti:
 descrive **la presenza di rifiuti reciproci rilevati**. Non misura tutte le
-forme di conflitto e non consente, da solo, di dedurre tensioni effettive. Qui $b_{ij}$
-vale $1$ se $i$ rifiuta $j$ e $0$ altrimenti, quindi $b_{ij}b_{ji}$ vale $1$
-solo quando il rifiuto è ricambiato. Anche in questo caso si distinguono due
-versioni.
+forme di conflitto e non consente, da solo, di dedurre tensioni effettive. Qui
+$b_{ij}$ vale $1$ se $i$ rifiuta $j$ e $0$ altrimenti, quindi $b_{ij}b_{ji}$
+vale $1$ solo quando il rifiuto è ricambiato. Anche in questo caso si
+distinguono due versioni.
 
 **Conflitto di tipo I.** Rapporto tra i rifiuti reciproci e tutti i rifiuti
 _possibili_: vale $1$ quando tutti si rifiutano a vicenda e $0$ quando nessun
@@ -285,9 +287,9 @@ $$
 
 **Conflitto di tipo II.** Rapporto tra i rifiuti reciproci e i rifiuti
 effettivamente _espressi_: misura quanta parte dei rifiuti fatti viene
-ricambiata. Coincide con l'_indice di reciprocità_ della rete dei rifiuti,
-ossia con la stessa misura di reciprocità vista sopra, applicata però ai
-legami negativi.
+ricambiata. Coincide con l'_indice di reciprocità_ della rete dei rifiuti, ossia
+con la stessa misura di reciprocità vista sopra, applicata però ai legami
+negativi.
 
 $$
 Con_{II} = \frac{\sum_{i,j} b_{ij} b_{ji}}{\sum_{i,j} b_{ij}}
@@ -297,8 +299,8 @@ Per gli indici di tipo II, in assenza di scelte o di rifiuti il programma
 restituisce $0$ per convenzione. Anche densità e centralizzazione valgono $0$
 con meno di due nodi; la transitività vale $0$ se non ci sono terne connesse.
 Questi casi vanno distinti da quelli in cui la struttura è osservabile ma la
-misura risulta nulla. Anche gli indici di tipo I valgono $0$ per convenzione
-con meno di due nodi.
+misura risulta nulla. Anche gli indici di tipo I valgono $0$ per convenzione con
+meno di due nodi.
 
 Nel report, la riga «Indice di coesione» (o «Indice di conflitto») mostra il
 **tipo I**. Il tipo II non ha una riga separata, perché coincide con la
@@ -325,8 +327,8 @@ Nel report i rapporti compaiono come percentuali con una cifra decimale; Q1,
 mediana e Q3 sono arrotondati all'intero più vicino. La prima riga mostra le
 coppie reciproche, cioè la metà di $E_{\leftrightarrow}$.
 
-**Numero di nodi e di legami.** Il gruppo ha $n = 4$ nodi. Le frecce sono
-sette, quindi $E = 7$.
+**Numero di nodi e di legami.** Il gruppo ha $n = 4$ nodi. Le frecce sono sette,
+quindi $E = 7$.
 
 **Legami reciproci.** L'unica coppia in cui la scelta esiste in entrambe le
 direzioni è quella dei membri $1$ e $2$. I due legami vengono contati entrambi,
@@ -352,9 +354,9 @@ $$
 Nel report compare come $58{,}3\%$. È più della metà delle scelte teoricamente
 possibili; non è una soglia generale per definire una rete «fitta».
 
-**Frammentazione.** Ignorando la direzione, le sette frecce coprono tutte le
-sei coppie ($\{1,2\}$, $\{1,3\}$, $\{1,4\}$, $\{2,3\}$, $\{2,4\}$,
-$\{3,4\}$). C'è una sola componente connessa, di dimensione $4$:
+**Frammentazione.** Ignorando la direzione, le sette frecce coprono tutte le sei
+coppie ($\{1,2\}$, $\{1,3\}$, $\{1,4\}$, $\{2,3\}$, $\{2,4\}$, $\{3,4\}$). C'è
+una sola componente connessa, di dimensione $4$:
 
 $$
 F = 1 - \frac{4 \cdot 3}{4 \cdot 3} = 0
@@ -364,7 +366,8 @@ Nel report compare come $0{,}0\%$. Il valore nullo dice che ogni coppia è
 collegata da un percorso, non che la rete sia completa in senso orientato.
 
 **Centralizzazione.** Le scelte ricevute sono $2$, $2$, $1$, $2$, quindi
-$d_{\text{in}}^{\max} = 2$ e $\sum_i (d_{\text{in}}^{\max} - d_{\text{in}}(i)) = 1$. Il denominatore è
+$d_{\text{in}}^{\max} = 2$ e
+$\sum_i (d_{\text{in}}^{\max} - d_{\text{in}}(i)) = 1$. Il denominatore è
 $(n-1)^2 = 9$:
 
 $$

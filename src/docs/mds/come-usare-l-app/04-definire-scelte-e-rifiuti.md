@@ -3,17 +3,17 @@ title: Definire scelte e rifiuti
 order: 4
 ---
 
-Nel terzo passaggio inserisci le preferenze già raccolte di ogni membro del gruppo: per ciascuno
-indica le **scelte** e i **rifiuti**.
+Nel terzo passaggio inserisci le preferenze già raccolte di ogni membro del
+gruppo: per ciascuno indica le **scelte** e i **rifiuti**.
 
-Puoi inserire i dati **con il mouse**, in modo visivo, oppure **con la tastiera**,
-che è molto più veloce, soprattutto con i gruppi numerosi. I due metodi si possono
-combinare liberamente.
+Puoi inserire i dati **con il mouse**, in modo visivo, oppure **con la
+tastiera**, che è molto più veloce, soprattutto con i gruppi numerosi. I due
+metodi si possono combinare liberamente.
 
 ## 1 Scegliere il membro
 
-Un **carosello** ti presenta un membro alla volta, mostrandone l'ID e il
-nome. Per spostarti usa i pulsanti del carosello, oppure la tastiera:
+Un **carosello** ti presenta un membro alla volta, mostrandone l'ID e il nome.
+Per spostarti usa i pulsanti del carosello, oppure la tastiera:
 
 - **Tab** passa al membro successivo.
 - **Maiusc + Tab** passa al membro precedente;
@@ -41,16 +41,20 @@ gruppi poco numerosi.
 
 ### 2.2 Con la tastiera (consigliato)
 
-Senza staccare le mani dalla tastiera puoi svolgere l'intera compilazione.
-Il focus parte dal campo di ricerca delle scelte.
+Senza staccare le mani dalla tastiera puoi svolgere l'intera compilazione. Il
+focus parte dal campo di ricerca delle scelte.
 
 1. **Cerca** il nome digitandone alcune lettere nel campo _Cerca un nome…_.
 2. **Seleziona o deseleziona** il primo risultato premendo **Invio**.
-3. Se il membro non ha espresso scelte o rifiuti, porta il focus sulla relativa casella di controllo
-   con la freccia **su** e premi **Invio** (o la **barra spaziatrice**).
-4. **Spostati** con le quattro frecce tra le caselle di controllo e i campi di ricerca. In particolare:
-   - **Su** e **giù** restano nella stessa colonna, tra la casella di controllo e il campo di ricerca.
-   - **Sinistra** e **destra** passano da una colonna all'altra, sulla stessa riga.
+3. Se il membro non ha espresso scelte o rifiuti, porta il focus sulla relativa
+   casella di controllo con la freccia **su** e premi **Invio** (o la **barra
+   spaziatrice**).
+4. **Spostati** con le quattro frecce tra le caselle di controllo e i campi di
+   ricerca. In particolare:
+   - **Su** e **giù** restano nella stessa colonna, tra la casella di controllo
+     e il campo di ricerca.
+   - **Sinistra** e **destra** passano da una colonna all'altra, sulla stessa
+     riga.
 5. Quando il membro corrente è completo, **Tab** passa al membro successivo e
    **Maiusc + Tab** a quello precedente.
 
@@ -69,21 +73,22 @@ poi **Invio** (o la **barra spaziatrice**).
 
 ## 3 Una persona scelta e rifiutata
 
-Puoi selezionare la stessa persona sia tra le scelte sia tra i rifiuti. In questo
-caso, il nome viene contrassegnato con un avviso, per segnalare la contraddizione
-senza impedirti di registrarla.
+Puoi selezionare la stessa persona sia tra le scelte sia tra i rifiuti. In
+questo caso, il nome viene contrassegnato con un avviso, per segnalare la
+contraddizione senza impedirti di registrarla.
 
 ## 4 Avanzamento
 
-La barra **Avanzamento** in basso a sinistra mostra quanti membri hai già completato.
-Il pulsante **Avanti** resta disattivato finché non hai completato tutti i membri.
+La barra **Avanzamento** in basso a sinistra mostra quanti membri hai già
+completato. Il pulsante **Avanti** resta disattivato finché non hai completato
+tutti i membri.
 
 ## 5 Trovare un nome con la ricerca fuzzy
 
-Nelle liste delle **scelte** e dei **rifiuti** c'è un campo _Cerca un nome…_.
-La ricerca non richiede di scrivere il nome completo né di rispettarne la
-grafia: è una **ricerca fuzzy**, pensata per trovare un nome anche quando digiti
-poche lettere o le scrivi in un ordine diverso.
+Nelle liste delle **scelte** e dei **rifiuti** c'è un campo _Cerca un nome…_. La
+ricerca non richiede di scrivere il nome completo né di rispettarne la grafia: è
+una **ricerca fuzzy**, pensata per trovare un nome anche quando digiti poche
+lettere o le scrivi in un ordine diverso.
 
 ### 5.1 La regola d'oro
 
@@ -139,7 +144,8 @@ le iniziali, aggiungi una lettera della seconda parola, ad esempio `fbt`.
 Se due nomi hanno lettere in comune (_Elena Bandiera_ e _Francesco Battaglia_),
 `ban` li fa comparire entrambi: aggiungi una lettera che distingue, come la `d`
 (`band`) o la `t` (`batt`). In generale, se la lista è ancora troppo lunga,
-**scrivi una lettera in più** finché il nome da te cercato non compaia in cima alla lista.
+**scrivi una lettera in più** finché il nome da te cercato non compaia in cima
+alla lista.
 
 #### 5.4.4 Attenzione agli errori di battitura
 
@@ -150,8 +156,8 @@ risultati, assicurati di non aver digitato una lettera estranea al nome.
 
 #### 5.4.5 Rivedere tutti i nomi
 
-Per tornare a vedere tutti i membri, cancella il testo oppure premi **Esc**,
-che svuota il campo di ricerca.
+Per tornare a vedere tutti i membri, cancella il testo oppure premi **Esc**, che
+svuota il campo di ricerca.
 
 ### 5.5 Selezionare con il tasto Invio
 
@@ -165,9 +171,9 @@ un membro è stato scelto o rifiutato. Selezionando un membro alla volta sei
 certo che il primo indicato sia davvero la prima scelta, il secondo la seconda,
 e così via.
 
-Se la persona che vuoi indicare **non è il primo elemento** dell'elenco, continua
-ad aggiungere caratteri finché non lo diventa: più precisa è la ricerca, più sei
-certo di selezionare la persona giusta.
+Se la persona che vuoi indicare **non è il primo elemento** dell'elenco,
+continua ad aggiungere caratteri finché non lo diventa: più precisa è la
+ricerca, più sei certo di selezionare la persona giusta.
 
 ### 5.6 Esempi rapidi
 

@@ -8,18 +8,19 @@ Chi è collegato direttamente, e chi soltanto tramite altri membri? Le
 di scelte: le clique mostrano i legami diretti, le componenti i percorsi e le
 comunità di Louvain e Leiden la concentrazione dei legami.
 
-La soglia di **almeno tre nodi** vale per clique e componenti, non per diadi o comunità.
+La soglia di **almeno tre nodi** vale per clique e componenti, non per diadi o
+comunità.
 
 Come nella sezione precedente, $a_{ij} = 1$ significa che il membro $i$
 **sceglie** il membro $j$, e $a_{ij} = 0$ che non lo sceglie.
 
 ## Che cos'è una struttura interna
 
-Con **struttura interna** indichiamo un insieme di membri individuato nella
-rete secondo un criterio preciso. Clique e componenti connesse hanno
-definizioni matematiche esatte; Louvain e Leiden sono invece algoritmi euristici
-che cercano una suddivisione con modularità elevata, senza garantire di trovare
-la migliore possibile.
+Con **struttura interna** indichiamo un insieme di membri individuato nella rete
+secondo un criterio preciso. Clique e componenti connesse hanno definizioni
+matematiche esatte; Louvain e Leiden sono invece algoritmi euristici che cercano
+una suddivisione con modularità elevata, senza garantire di trovare la migliore
+possibile.
 
 Occorre distinguere due piani: **la struttura presente nei dati** e **il suo
 significato nel gruppo reale**. Il secondo richiede un confronto con le
@@ -33,9 +34,9 @@ legami positivi della matrice $A$. L'obiettivo è descrivere le connessioni
 espresse rispetto al criterio del questionario.
 
 Anche una rete di rifiuti può essere analizzata matematicamente, ma richiede
-un'interpretazione diversa: una catena di rifiuti non equivale a un percorso
-di affinità. Inoltre, un rifiuto riferito a un'attività specifica non dimostra,
-da solo, ostilità o conflitto tra le persone.
+un'interpretazione diversa: una catena di rifiuti non equivale a un percorso di
+affinità. Inoltre, un rifiuto riferito a un'attività specifica non dimostra, da
+solo, ostilità o conflitto tra le persone.
 
 ## 1 Clique
 
@@ -56,46 +57,48 @@ Si parla di clique **massimale** quando non è possibile aggiungere un altro
 membro mantenendo questa proprietà. "Massimale" non significa necessariamente
 "la più grande della rete".
 
-Una coppia collegata è tecnicamente una clique di due membri; il report la esclude perché non raggiunge la soglia
-di tre nodi. Le clique descrivono una trama fitta di scelte dirette, non
-necessariamente una cerchia di amici o un gruppo affiatato.
+Una coppia collegata è tecnicamente una clique di due membri; il report la
+esclude perché non raggiunge la soglia di tre nodi. Le clique descrivono una
+trama fitta di scelte dirette, non necessariamente una cerchia di amici o un
+gruppo affiatato.
 
 ## 2 Componenti connesse
 
 Una **componente connessa** è un insieme massimale di membri collegati da
-percorsi secondo un dato criterio. Un percorso può passare attraverso più
-membri intermedi: non richiede una scelta diretta tra ogni coppia.
+percorsi secondo un dato criterio. Un percorso può passare attraverso più membri
+intermedi: non richiede una scelta diretta tra ogni coppia.
 
 Si distinguono tre varianti:
 
-- **Componenti deboli**: tutti i membri sono raggiungibili tra loro
-  **ignorando la direzione** delle scelte.
+- **Componenti deboli**: tutti i membri sono raggiungibili tra loro **ignorando
+  la direzione** delle scelte.
 - **Componenti forti**: da ogni membro si può raggiungere ogni altro membro
   **seguendo le frecce**. Il percorso di ritorno può passare per membri diversi.
-- **Componenti forti con soli legami reciproci**: si usano soltanto i legami
-  per cui $a_{ij} = a_{ji} = 1$. Poiché ogni collegamento vale nei due versi,
-  queste componenti sono gli insiemi connessi della rete che conserva
-  soltanto le scelte reciproche.
+- **Componenti forti con soli legami reciproci**: si usano soltanto i legami per
+  cui $a_{ij} = a_{ji} = 1$. Poiché ogni collegamento vale nei due versi, queste
+  componenti sono gli insiemi connessi della rete che conserva soltanto le
+  scelte reciproche.
 
 ### 2.1 Una rete, tre modi di leggerla
 
-Immagina cinque membri. A e B si scelgono a vicenda, così come B e C.
-C sceglie D, D sceglie A ed E sceglie D. Non ci sono altre scelte.
+Immagina cinque membri. A e B si scelgono a vicenda, così come B e C. C sceglie
+D, D sceglie A ed E sceglie D. Non ci sono altre scelte.
 
 $$
 A \leftrightarrow B \leftrightarrow C, \qquad C \rightarrow D \rightarrow A, \qquad E \rightarrow D
 $$
 
-1. **Ignora la direzione delle frecce.** Anche E è collegato agli altri tramite D:
-   la componente debole comprende tutti e cinque i membri.
+1. **Ignora la direzione delle frecce.** Anche E è collegato agli altri tramite
+   D: la componente debole comprende tutti e cinque i membri.
 2. **Segui le frecce e cerca una via di ritorno.** Il ciclo
-   $A \rightarrow B \rightarrow C \rightarrow D \rightarrow A$ permette a ciascuno
-   dei primi quattro membri di raggiungere gli altri e tornare al punto di partenza.
-   E può entrare nel ciclo, ma dal ciclo non si può raggiungere E. Per questo E
-   non fa parte della componente forte $\\{A,B,C,D\\}$ mostrata nel report.
+   $A \rightarrow B \rightarrow C \rightarrow D \rightarrow A$ permette a
+   ciascuno dei primi quattro membri di raggiungere gli altri e tornare al punto
+   di partenza. E può entrare nel ciclo, ma dal ciclo non si può raggiungere E.
+   Per questo E non fa parte della componente forte $\\{A,B,C,D\\}$ mostrata nel
+   report.
 3. **Conserva solo le scelte reciproche.** Rimane la catena
-   $A \leftrightarrow B \leftrightarrow C$: A e C sono collegati tramite B, anche
-   se non si scelgono direttamente. Né D né E ha legami reciproci.
+   $A \leftrightarrow B \leftrightarrow C$: A e C sono collegati tramite B,
+   anche se non si scelgono direttamente. Né D né E ha legami reciproci.
 
 Con la soglia di **almeno tre membri**, il report mostra $\\{A,B,C,D,E\\}$ come
 componente debole, $\\{A,B,C,D\\}$ come componente forte e $\\{A,B,C\\}$ come
@@ -114,8 +117,8 @@ forte, a sua volta contenuta in una componente debole. Un criterio più
 restrittivo può dividere la rete in insiemi più piccoli, ma non misura una
 maggiore "solidità" affettiva dei rapporti.
 
-Solo tra **componenti deboli distinte** non esistono scelte di collegamento,
-in nessuna direzione, nei dati raccolti. Tra componenti forti distinte possono
+Solo tra **componenti deboli distinte** non esistono scelte di collegamento, in
+nessuna direzione, nei dati raccolti. Tra componenti forti distinte possono
 invece esserci scelte a senso unico. In entrambi i casi, non si può concludere
 che nella realtà manchino contatti o comunicazioni.
 
@@ -125,19 +128,18 @@ che nella realtà manchino contatti o comunicazioni.
 
 - **La clique richiede una scelta diretta tra ogni coppia**, in almeno una
   direzione.
-- **La componente richiede un percorso**, secondo il criterio adottato.
-  Può quindi contenere lunghe catene di intermediari e poche scelte dirette.
+- **La componente richiede un percorso**, secondo il criterio adottato. Può
+  quindi contenere lunghe catene di intermediari e poche scelte dirette.
 
 ## 4 Comunità di Louvain
 
 L'algoritmo di **Louvain** cerca una suddivisione della rete con **modularità**
-elevata: privilegia comunità nelle quali le scelte interne sono più numerose
-di quanto previsto da un modello di riferimento che tiene conto dei gradi
-dei nodi.
+elevata: privilegia comunità nelle quali le scelte interne sono più numerose di
+quanto previsto da un modello di riferimento che tiene conto dei gradi dei nodi.
 
-Non cerca gruppi necessariamente separati: tra comunità diverse possono
-esistere scelte. Ogni membro viene assegnato a una sola comunità nella
-suddivisione ottenuta.
+Non cerca gruppi necessariamente separati: tra comunità diverse possono esistere
+scelte. Ogni membro viene assegnato a una sola comunità nella suddivisione
+ottenuta.
 
 ### 4.1 La modularità Q
 
@@ -152,23 +154,24 @@ suddivisione rispetto al modello di riferimento:
 Louvain lavora sulla rete orientata. Sia $c$ una comunità della suddivisione,
 $E$ il numero di scelte, $L_c$ il numero di scelte che restano dentro $c$ e
 $d_{\text{in}}(c)$, $d_{\text{out}}(c)$ la somma dei gradi entranti e uscenti
-dei suoi membri. Il secondo termine è il numero di scelte interne attese se
-ogni freccia dipendesse solo dai gradi:
+dei suoi membri. Il secondo termine è il numero di scelte interne attese se ogni
+freccia dipendesse solo dai gradi:
 
 $$
 Q = \sum_c \left( \frac{L_c}{E} - \frac{d_{\text{in}}(c)\, d_{\text{out}}(c)}{E^2} \right)
 $$
 
 $Q$ non misura il benessere del gruppo e non dimostra, da solo, che esistano
-sottogruppi socialmente significativi. Un valore vicino a zero non prova che
-i legami sociometrici siano casuali; un valore elevato non equivale a un test di
+sottogruppi socialmente significativi. Un valore vicino a zero non prova che i
+legami sociometrici siano casuali; un valore elevato non equivale a un test di
 significatività. I confronti tra reti diverse richiedono cautela.
 
 ### 4.2 Cosa cambia rispetto alle altre strutture
 
-Clique e componenti seguono definizioni esatte, ma le clique possono
-sovrapporsi e quindi non costituiscono necessariamente una partizione. Le comunità di Louvain
-costituiscono invece una partizione ottenuta tramite ottimizzazione euristica.
+Clique e componenti seguono definizioni esatte, ma le clique possono sovrapporsi
+e quindi non costituiscono necessariamente una partizione. Le comunità di
+Louvain costituiscono invece una partizione ottenuta tramite ottimizzazione
+euristica.
 
 La suddivisione può variare tra esecuzioni e al cambiare dei dati. È utile per
 formulare ipotesi sull'organizzazione della rete, non per attribuire ai membri
@@ -182,12 +185,12 @@ I membri di una stessa comunità sono collegati da percorsi interni alla
 comunità: non serve che ogni coppia abbia un legame diretto.
 
 Nel report le comunità di Leiden vengono calcolate sulla **proiezione non
-orientata** della rete delle scelte: due membri sono collegati quando almeno
-uno dei due sceglie l'altro. Una scelta a senso unico e una scelta reciproca
+orientata** della rete delle scelte: due membri sono collegati quando almeno uno
+dei due sceglie l'altro. Una scelta a senso unico e una scelta reciproca
 producono quindi lo stesso collegamento. Louvain lavora invece sulla rete
-orientata, in cui le due frecce di una scelta reciproca restano distinte.
-Poiché i due algoritmi partono da rappresentazioni diverse della rete, un
-$Q$ più alto non basta per dire quale suddivisione sia più informativa.
+orientata, in cui le due frecce di una scelta reciproca restano distinte. Poiché
+i due algoritmi partono da rappresentazioni diverse della rete, un $Q$ più alto
+non basta per dire quale suddivisione sia più informativa.
 
 Sulla proiezione non orientata Leiden usa la formula di Newman. Qui $m$ è il
 numero di collegamenti della proiezione, $L_c$ il numero di quelli interni alla
@@ -202,26 +205,37 @@ suddivisione ottenuta, e tra comunità diverse possono esistere scelte.
 
 ## 6 Strutture quasi chiuse
 
-Una struttura è quasi chiusa se dai suoi membri parte una sola scelta verso l’esterno. Se due membri scelgono la stessa persona esterna, le scelte in uscita sono due: la struttura non è quasi chiusa.
+Una struttura è quasi chiusa se dai suoi membri parte una sola scelta verso
+l’esterno. Se due membri scelgono la stessa persona esterna, le scelte in uscita
+sono due: la struttura non è quasi chiusa.
 
-Questa voce e la successiva considerano solo gruppi di almeno tre membri. Se all’esterno non rimane alcun nodo con legami in entrata o in uscita, il gruppo è escluso: i nodi isolati non bastano a renderlo un sottogruppo. Se più categorie individuano lo stesso insieme di membri, il report lo elenca una sola volta. Le scelte in entrata possono essere in qualunque numero.
+Questa voce e la successiva considerano solo gruppi di almeno tre membri. Se
+all’esterno non rimane alcun nodo con legami in entrata o in uscita, il gruppo è
+escluso: i nodi isolati non bastano a renderlo un sottogruppo. Se più categorie
+individuano lo stesso insieme di membri, il report lo elenca una sola volta. Le
+scelte in entrata possono essere in qualunque numero.
 
 ## 7 Strutture chiuse
 
-Questa voce raggruppa clique, componenti e comunità in cui nessun membro sceglie qualcuno all’esterno. Le scelte in entrata sono ammesse.
+Questa voce raggruppa clique, componenti e comunità in cui nessun membro sceglie
+qualcuno all’esterno. Le scelte in entrata sono ammesse.
 
 ## 8 Diadi chiuse
 
-L’ultima voce riguarda coppie di due membri: ciascuno nomina soltanto l’altro, con due scelte reciproche. La chiusura riguarda solo le nomine in uscita, non quelle ricevute.
+L’ultima voce riguarda coppie di due membri: ciascuno nomina soltanto l’altro,
+con due scelte reciproche. La chiusura riguarda solo le nomine in uscita, non
+quelle ricevute.
 
-Per esempio, se A e B si scelgono soltanto a vicenda, C può scegliere A senza che la diade smetta di essere chiusa. Se invece A nomina anche C, con una scelta, la coppia non è più una diade chiusa.
+Per esempio, se A e B si scelgono soltanto a vicenda, C può scegliere A senza
+che la diade smetta di essere chiusa. Se invece A nomina anche C, con una
+scelta, la coppia non è più una diade chiusa.
 
 ## 9 In sintesi
 
-Per leggere il report, parti dalla domanda che ti interessa: cerca le clique
-per i legami diretti, le componenti per i
-percorsi e le comunità per la concentrazione delle scelte. Poi confronta ciò
-che emerge con la domanda del questionario e con le osservazioni sul gruppo.
+Per leggere il report, parti dalla domanda che ti interessa: cerca le clique per
+i legami diretti, le componenti per i percorsi e le comunità per la
+concentrazione delle scelte. Poi confronta ciò che emerge con la domanda del
+questionario e con le osservazioni sul gruppo.
 
 | Sigla | Struttura                                  | Criterio                                                  |
 | :---: | ------------------------------------------ | --------------------------------------------------------- |
@@ -235,4 +249,6 @@ che emerge con la domanda del questionario e con le osservazioni sul gruppo.
 |  CS   | Strutture chiuse                           | Nessuna scelta verso l’esterno della struttura            |
 |  CD   | Diadi chiuse                               | Scelta reciproca, senza altre nomine in uscita            |
 
-Le pagine individuali usano le stesse sigle e aggiungono DYA (diadi asimmetriche) e DYS (diadi simmetriche), che in questa pagina non hanno una voce propria.
+Le pagine individuali usano le stesse sigle e aggiungono DYA (diadi
+asimmetriche) e DYS (diadi simmetriche), che in questa pagina non hanno una voce
+propria.

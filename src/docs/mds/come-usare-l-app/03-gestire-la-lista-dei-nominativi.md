@@ -4,10 +4,9 @@ order: 3
 ---
 
 Dopo aver caricato i nominativi, in questo passaggio puoi rivedere e correggere
-l'elenco. È il momento giusto per sistemare refusi,
-aggiungere chi manca e togliere chi non deve far parte del sociogramma: una
-volta avviata la raccolta sociometrica, avere un elenco già "pulito" ti
-eviterà correzioni più laboriose.
+l'elenco. È il momento giusto per sistemare refusi, aggiungere chi manca e
+togliere chi non deve far parte del sociogramma: una volta avviata la raccolta
+sociometrica, avere un elenco già "pulito" ti eviterà correzioni più laboriose.
 
 ## 1 Modificare l'elenco
 
@@ -16,8 +15,8 @@ Puoi intervenire sull'elenco in qualsiasi momento di questo passaggio:
 - **Modifica** un nome cliccandoci sopra: si apre il campo di testo, dove puoi
   correggere il nominativo. Premi **Invio** per confermare la modifica oppure
   **Esc** per annullarla e ripristinare il nome precedente.
-- **Aggiungi** una persona con il pulsante in fondo all'elenco. Il nuovo
-  membro compare come ultima voce, pronto per essere compilato.
+- **Aggiungi** una persona con il pulsante in fondo all'elenco. Il nuovo membro
+  compare come ultima voce, pronto per essere compilato.
 - **Elimina** una persona con il pulsante a destra del nome.
 
 Un riquadro di riepilogo, sempre visibile, mostra a colpo d'occhio lo stato
@@ -33,34 +32,35 @@ ciascuno associato a un ID diverso.
 
 Alcune cose da sapere sugli ID:
 
-- **Sono assegnati automaticamente.** Non devi sceglierli né inserirli: l'applicazione
-  li attribuisce quando carichi o aggiungi i nominativi. Correggere un nome
-  non cambia il suo ID.
+- **Sono assegnati automaticamente.** Non devi sceglierli né inserirli:
+  l'applicazione li attribuisce quando carichi o aggiungi i nominativi.
+  Correggere un nome non cambia il suo ID.
 - **Non hanno alcun significato particolare.** Non indicano un ruolo, una
   posizione o un ordine di importanza: l'ID di una persona non dice nulla su di
   lei.
 - **Servono a rappresentare ogni membro in modo compatto.** Al posto del nome
-  completo, che può essere lungo, l'ID permette di identificare ciascuna
-  persona in uno spazio ridotto, ad esempio nelle rappresentazioni sintetiche
-  del sociogramma.
+  completo, che può essere lungo, l'ID permette di identificare ciascuna persona
+  in uno spazio ridotto, ad esempio nelle rappresentazioni sintetiche del
+  sociogramma.
 
-Per questo motivo, quando consulti il sociogramma non cercare un significato nell’ordine degli identificativi: due persone con identificativi consecutivi non hanno necessariamente
-qualcosa in comune.
+Per questo motivo, quando consulti il sociogramma non cercare un significato
+nell’ordine degli identificativi: due persone con identificativi consecutivi non
+hanno necessariamente qualcosa in comune.
 
 ## 3 Controlli automatici
 
 Per poter proseguire, l'elenco deve rispettare due condizioni:
 
 - **Nessun nome vuoto.** Ogni voce deve contenere un nominativo.
-- **Nessun nome duplicato.** Ogni persona deve avere un nome distinguibile
-  dagli altri.
+- **Nessun nome duplicato.** Ogni persona deve avere un nome distinguibile dagli
+  altri.
 
-Due persone con lo stesso nome sono ammesse solo se rinominate o distinte (aggiungendo un elemento che le
-differenzi): finché resta un nome vuoto o duplicato, il pulsante **Avanti**
-resta disattivato.
+Due persone con lo stesso nome sono ammesse solo se rinominate o distinte
+(aggiungendo un elemento che le differenzi): finché resta un nome vuoto o
+duplicato, il pulsante **Avanti** resta disattivato.
 
-Se il pulsante **Avanti** non si attiva, controlla il riquadro di riepilogo:
-se il numero di nomi vuoti o duplicati è maggiore di zero, individua le voci
+Se il pulsante **Avanti** non si attiva, controlla il riquadro di riepilogo: se
+il numero di nomi vuoti o duplicati è maggiore di zero, individua le voci
 interessate e correggile oppure eliminale. Appena l'elenco è in regola, il
 pulsante si riattiva e puoi proseguire.
 
@@ -70,6 +70,5 @@ pulsante si riattiva e puoi proseguire.
 - Usa nomi chiari e riconoscibili da chi compilerà o leggerà il sociogramma.
 - Puoi registrare solo le **scelte**, se la rilevazione non comprende i rifiuti.
   Il report però sarà più povero in termini informativi.
-- Ricorda che l'app AB-Gram non conserva i dati:
-  se vuoi interrompere il lavoro, archivia il progetto e importalo di nuovo
-  in seguito.
+- Ricorda che l'app AB-Gram non conserva i dati: se vuoi interrompere il lavoro,
+  archivia il progetto e importalo di nuovo in seguito.

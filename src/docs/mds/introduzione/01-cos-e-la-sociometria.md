@@ -13,10 +13,10 @@ relazionale in un determinato gruppo**, rispetto a una situazione specifica.
 
 ## 1 Le origini
 
-La sociometria è stata ideata e formalizzata dallo psichiatra americano
-**Jacob L. Moreno** negli anni Trenta del Novecento. Moreno partì da un'idea
-semplice: per comprendere un gruppo non basta osservarlo dall'esterno, occorre
-conoscere anche le preferenze espresse dai suoi membri.
+La sociometria è stata ideata e formalizzata dallo psichiatra americano **Jacob
+L. Moreno** negli anni Trenta del Novecento. Moreno partì da un'idea semplice:
+per comprendere un gruppo non basta osservarlo dall'esterno, occorre conoscere
+anche le preferenze espresse dai suoi membri.
 
 Chiedere con chi una persona vorrebbe svolgere un'attività, e con chi
 preferirebbe non svolgerla, permette di esplorare una rete di legami che non
@@ -112,9 +112,9 @@ La definizione e il metodo di calcolo di ciascuna metrica disponibile in
 
 ## 4 A cosa serve e come interpretarla
 
-Affiancata all'osservazione e alla
-conoscenza del contesto, la sociometrica può orientare interventi educativi e organizzativi
-nella scuola, nel lavoro e nello sport.
+Affiancata all'osservazione e alla conoscenza del contesto, la sociometrica può
+orientare interventi educativi e organizzativi nella scuola, nel lavoro e nello
+sport.
 
 I risultati sociometrici richiedono però alcune cautele. Essi:
 

@@ -4,9 +4,9 @@ order: 2
 ---
 
 La **Social Network Analysis** (SNA), o **analisi delle reti sociali**, è un
-insieme di metodi per studiare le relazioni tra persone, gruppi o organizzazioni.
-Il suo punto di partenza è semplice: analizzare **chi
-è in relazione con chi** e come queste relazioni si organizzano.
+insieme di metodi per studiare le relazioni tra persone, gruppi o
+organizzazioni. Il suo punto di partenza è semplice: analizzare **chi è in
+relazione con chi** e come queste relazioni si organizzano.
 
 ## 1 Le origini e il contributo di Moreno
 
@@ -16,10 +16,9 @@ teoria dei grafi, la sociologia, l'antropologia e la psicologia sociale. La
 **sociogramma**, Moreno rappresenta le persone come punti e le loro scelte come
 linee, rendendo visibile la struttura dei legami sociometrici nel gruppo.
 
-La SNA riprende e amplia questa prospettiva con strumenti matematici e metodi
-di analisi. Non coincide quindi con la sociometria, ma permette anche di
-analizzare i dati raccolti attraverso un questionario sociometrico: è ciò che
-fa AB-Gram.
+La SNA riprende e amplia questa prospettiva con strumenti matematici e metodi di
+analisi. Non coincide quindi con la sociometria, ma permette anche di analizzare
+i dati raccolti attraverso un questionario sociometrico: è ciò che fa AB-Gram.
 
 ## 2 Nodi, legami e direzione
 
@@ -27,14 +26,14 @@ Una rete è costituita da due elementi:
 
 - i **nodi** (o attori), cioè le persone, i gruppi o le organizzazioni che ne
   fanno parte;
-- gli **archi** (o legami), cioè le connessioni tra i nodi: per esempio una scelta,
-  una collaborazione o uno scambio di informazioni.
+- gli **archi** (o legami), cioè le connessioni tra i nodi: per esempio una
+  scelta, una collaborazione o uno scambio di informazioni.
 
-Quando il legame va da un attore a un altro, la rete si dice **orientata**.
-Per esempio, se Anna sceglie Bea come compagna di lavoro, si disegna una
-freccia da Anna verso Bea. Questo non implica che Bea scelga Anna: se lo fa,
-si aggiunge una seconda freccia, nella direzione opposta. Si ha così una
-**scelta reciproca**, all'interno di una rete che resta orientata.
+Quando il legame va da un attore a un altro, la rete si dice **orientata**. Per
+esempio, se Anna sceglie Bea come compagna di lavoro, si disegna una freccia da
+Anna verso Bea. Questo non implica che Bea scelga Anna: se lo fa, si aggiunge
+una seconda freccia, nella direzione opposta. Si ha così una **scelta
+reciproca**, all'interno di una rete che resta orientata.
 
 In una rete **non orientata**, invece, il legame non distingue una direzione:
 per esempio, una collaborazione tra Anna e Bea può essere rappresentata da
@@ -51,7 +50,8 @@ Descrivono la rete nel suo insieme e aiutano a rispondere a domande come:
 
 - **Quanti legami ci sono rispetto a quelli possibili?** È la domanda a cui
   risponde la densità.
-- **Quanto spesso le scelte sono ricambiate?** È ciò che descrive la reciprocità.
+- **Quanto spesso le scelte sono ricambiate?** È ciò che descrive la
+  reciprocità.
 - **I legami si concentrano attorno a pochi membri?** È un aspetto studiato
   dalle misure di centralizzazione.
 
@@ -59,13 +59,13 @@ Descrivono la rete nel suo insieme e aiutano a rispondere a domande come:
 
 Descrivono la posizione di ciascun membro nella rete. Tra queste, le misure di
 **centralità** mettono in evidenza aspetti diversi: ricevere molte scelte,
-raggiungere gli altri attraverso pochi passaggi o trovarsi lungo i percorsi
-che collegano parti diverse della rete.
+raggiungere gli altri attraverso pochi passaggi o trovarsi lungo i percorsi che
+collegano parti diverse della rete.
 
-Non esiste quindi un'unica centralità, né una misura che stabilisca il
-**valore di una persona**. Essere centrali nella rete delle scelte ha un
-significato diverso dall'esserlo nella rete dei rifiuti; anche all'interno
-della stessa rete, misure diverse possono restituire indicazioni differenti.
+Non esiste quindi un'unica centralità, né una misura che stabilisca il **valore
+di una persona**. Essere centrali nella rete delle scelte ha un significato
+diverso dall'esserlo nella rete dei rifiuti; anche all'interno della stessa
+rete, misure diverse possono restituire indicazioni differenti.
 
 La definizione e il significato di ciascuna metrica calcolata da AB-Gram sono
 illustrati nelle sezioni dedicate della documentazione.

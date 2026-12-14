@@ -3,8 +3,8 @@ title: Grafici di rete e grafici ego
 order: 8
 ---
 
-Il report contiene due tipi di grafico: il grafico di rete, che mostra il
-gruppo nel suo insieme, e il grafico ego, che mostra i legami sociometrici dal punto di
+Il report contiene due tipi di grafico: il grafico di rete, che mostra il gruppo
+nel suo insieme, e il grafico ego, che mostra i legami sociometrici dal punto di
 vista di un singolo membro.
 
 ## 1 Il grafico di rete
@@ -17,8 +17,8 @@ rifiuti in rosso.
 
 - Ogni nodo è un membro, rappresentato da un cerchio colorato con il suo
   identificativo.
-- Ogni linea rappresenta una scelta o un rifiuto rilevato dal questionario,
-  non l'insieme delle relazioni reali tra due persone.
+- Ogni linea rappresenta una scelta o un rifiuto rilevato dal questionario, non
+  l'insieme delle relazioni reali tra due persone.
 
 ### 1.2 Freccia e spessore
 
@@ -37,14 +37,14 @@ separazione nel disegno non dimostra un isolamento nella vita del gruppo.
 
 ### 1.4 Posizione dei nodi
 
-La disposizione è calcolata da un algoritmo _force-directed_ (a forze
-simulate): i nodi si respingono e i collegamenti tendono ad avvicinare i nodi
-connessi. È un metodo per rendere leggibile la rete, non una misura delle
-distanze sociali o affettive.
+La disposizione è calcolata da un algoritmo _force-directed_ (a forze simulate):
+i nodi si respingono e i collegamenti tendono ad avvicinare i nodi connessi. È
+un metodo per rendere leggibile la rete, non una misura delle distanze sociali o
+affettive.
 
-**Essere al centro del disegno non significa essere più importanti nel
-gruppo; essere ai bordi non significa essere esclusi.** Anche nella rete dei
-rifiuti, due nodi collegati possono apparire vicini per effetto dell'algoritmo.
+**Essere al centro del disegno non significa essere più importanti nel gruppo;
+essere ai bordi non significa essere esclusi.** Anche nella rete dei rifiuti,
+due nodi collegati possono apparire vicini per effetto dell'algoritmo.
 
 La disposizione iniziale è casuale: orientamento, forma e posizione dei nodi
 possono cambiare tra generazioni basate sugli stessi dati. Per confrontare le
@@ -62,10 +62,9 @@ stampa) apre il pannello di personalizzazione, diviso in tre schede:
 bozze, **Annulla** le scarta entrambe. La scheda **Rigenera** ha i propri
 pulsanti, perché ricalcola il disegno.
 
-Su nodi e linee vale lo stesso ordine: il colore prevale
-sull'evidenziazione, e l'evidenziazione prevale sull'attenuazione. Un nodo o una
-linea colorati non vengono attenuati, anche se il filtro di evidenziazione li
-escluderebbe.
+Su nodi e linee vale lo stesso ordine: il colore prevale sull'evidenziazione, e
+l'evidenziazione prevale sull'attenuazione. Un nodo o una linea colorati non
+vengono attenuati, anche se il filtro di evidenziazione li escluderebbe.
 
 #### Evidenziare parti della rete
 
@@ -90,22 +89,22 @@ di un nodo colora o scolorisce solo quel nodo.
 
 #### Rigenerare la disposizione
 
-Se il grafico risulta troppo affollato o poco leggibile è possibile
-ricalcolare la disposizione dei nodi regolando due parametri:
+Se il grafico risulta troppo affollato o poco leggibile è possibile ricalcolare
+la disposizione dei nodi regolando due parametri:
 
 - lo **Scaling ratio** governa quanto il grafico è disteso: valori più alti
   distanziano i gruppi e li rendono più leggibili, valori più bassi li
   compattano. È il primo valore da aumentare con i gruppi numerosi.
-- la **Gravity** attira i nodi verso il centro: valori alti mantengono il grafico
-  raccolto, valori troppo alti ne schiacciano la struttura nascondendo i
+- la **Gravity** attira i nodi verso il centro: valori alti mantengono il
+  grafico raccolto, valori troppo alti ne schiacciano la struttura nascondendo i
   sottogruppi.
 
-Premendo **Rigenera grafico** l'algoritmo viene rieseguito con i nuovi parametri.
-Poiché la disposizione iniziale è casuale, rigenerare il grafico anche con gli
-stessi parametri può produrre un layout diverso: prova più volte finché non
-ottieni una disposizione leggibile. La rigenerazione cambia il disegno, non
-le risposte o le metriche: non scegliere una disposizione perché sembra
-confermare un'ipotesi sul gruppo.
+Premendo **Rigenera grafico** l'algoritmo viene rieseguito con i nuovi
+parametri. Poiché la disposizione iniziale è casuale, rigenerare il grafico
+anche con gli stessi parametri può produrre un layout diverso: prova più volte
+finché non ottieni una disposizione leggibile. La rigenerazione cambia il
+disegno, non le risposte o le metriche: non scegliere una disposizione perché
+sembra confermare un'ipotesi sul gruppo.
 
 ### 1.6 Ruotare il grafico
 
@@ -169,9 +168,9 @@ I piccoli triangoli accanto a un nodo indicano la direzione del legame:
 
 ## 3 Come leggere i due grafici
 
-Usa il grafico di rete (scelte o rifiuti) per avere il quadro d'insieme del gruppo, poi passa
-ai grafici ego per approfondire la posizione di ciascun membro rispetto a tutti
-gli altri, limitatamente alle risposte raccolte.
+Usa il grafico di rete (scelte o rifiuti) per avere il quadro d'insieme del
+gruppo, poi passa ai grafici ego per approfondire la posizione di ciascun membro
+rispetto a tutti gli altri, limitatamente alle risposte raccolte.
 
 I grafici possono rendere riconoscibili le persone anche quando usano codici.
 Non mostrarli al gruppo né diffonderli senza valutare finalità, destinatari e

@@ -19,8 +19,8 @@ per:
 
 ## 2 Come caricarli
 
-Se hai già un lavoro in corso, scaricalo prima di caricare la demo: i dati
-di esempio sostituiscono quelli in memoria.
+Se hai già un lavoro in corso, scaricalo prima di caricare la demo: i dati di
+esempio sostituiscono quelli in memoria.
 
 Nella schermata iniziale, nella sezione dedicata ai progetti archiviati, premi
 il pulsante **Dati demo**. L'app AB-Gram carica il gruppo di esempio e ti porta
@@ -30,10 +30,10 @@ normale.
 ## 3 Cosa contengono
 
 I dati di esempio riprendono alcuni personaggi della saga di Harry Potter. Si
-tratta di **dati fittizi**, ma non casuali. Le scelte e i rifiuti seguono un criterio
-di semplice buonsenso, ispirato a ciò che emerge a grandi linee dai libri e
-dai film (chi va d'accordo con chi, chi proprio no), senza alcuna pretesa
-di fedeltà o di analisi.
+tratta di **dati fittizi**, ma non casuali. Le scelte e i rifiuti seguono un
+criterio di semplice buonsenso, ispirato a ciò che emerge a grandi linee dai
+libri e dai film (chi va d'accordo con chi, chi proprio no), senza alcuna
+pretesa di fedeltà o di analisi.
 
 ## 4 Un'avvertenza per i fan di Hogwarts
 
@@ -43,11 +43,11 @@ gruppo** della saga. Nessun Cappello Parlante è stato consultato, nessuna
 Giratempo è stata usata per verificare chi simpatizzasse con chi.
 
 Se nel sociogramma qualcuno sceglie un personaggio che, secondo te, non
-sopporterebbe nemmeno con un Incantesimo Confundus, o se un rifiuto ti sembra
-un affronto alla tua Casa del cuore, ricorda che sono scelte inventate. Servono
+sopporterebbe nemmeno con un Incantesimo Confundus, o se un rifiuto ti sembra un
+affronto alla tua Casa del cuore, ricorda che sono scelte inventate. Servono
 soltanto a farti prendere confidenza con l'applicazione, non a descrivere
-relazioni "reali" tra i personaggi né a offrire un'interpretazione
-sociometrica del Mondo Magico.
+relazioni "reali" tra i personaggi né a offrire un'interpretazione sociometrica
+del Mondo Magico.
 
 In breve: **ogni somiglianza con i veri rapporti di Hogwarts è puramente
 casuale**, e le discussioni su chi sia davvero amico di chi vanno risolte, come
