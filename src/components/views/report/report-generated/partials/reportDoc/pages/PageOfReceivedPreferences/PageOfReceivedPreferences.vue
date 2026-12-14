@@ -82,8 +82,8 @@ function withReceivedPreferences(members) {
 
   return members.map((member) => ({
     ...member,
-    likes: receivedLikes.get(member.id) ?? [],
-    dislikes: receivedDislikes.get(member.id) ?? [],
+    receivedLikes: receivedLikes.get(member.id) ?? [],
+    receivedDislikes: receivedDislikes.get(member.id) ?? [],
   }));
 }
 
@@ -113,7 +113,7 @@ function chipClass(kind, mutual) {
 
               <div class="flex min-w-0 flex-wrap gap-1">
                 <span
-                  v-for="like in row.likes"
+                  v-for="like in row.receivedLikes"
                   :key="`l-${like.id}`"
                   class="inline-flex h-5 items-center rounded-md border px-1.5 font-mono text-report-label font-medium"
                   :class="chipClass('like', like.mutual)"
@@ -121,7 +121,7 @@ function chipClass(kind, mutual) {
                   + {{ like.id }}
                 </span>
                 <span
-                  v-for="dislike in row.dislikes"
+                  v-for="dislike in row.receivedDislikes"
                   :key="`d-${dislike.id}`"
                   class="inline-flex h-5 items-center rounded-md border px-1.5 font-mono text-report-label font-medium"
                   :class="chipClass('dislike', dislike.mutual)"
@@ -129,7 +129,7 @@ function chipClass(kind, mutual) {
                   - {{ dislike.id }}
                 </span>
                 <span
-                  v-if="!row.likes.length && !row.dislikes.length"
+                  v-if="!row.receivedLikes.length && !row.receivedDislikes.length"
                   class="inline-flex h-5 items-center font-mono text-report-label text-muted"
                 >
                   —
