@@ -5,11 +5,23 @@
 
 <script setup>
 // --- Imports ------------
+import { computed } from "vue";
+
 import BasePage from "../BasePage.vue";
 
 import { useColumns } from "@/composables/report/useColumns";
 
 // --- Constants ----------
+const CHIP_CLASS = {
+  like: {
+    mutual: "border-accent bg-accent/80 text-canvas",
+    oneSided: "border-accent text-accent",
+  },
+  dislike: {
+    mutual: "border-reject bg-reject/80 text-canvas",
+    oneSided: "border-reject text-reject",
+  },
+};
 
 // --- Props --------------
 const props = defineProps({
@@ -30,20 +42,43 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-const members = props.membersData?.members ?? [];
 
 // --- Injections ---------
 
 // --- Composables --------
-const columns = useColumns(members);
 
 // --- Computed -----------
+const preferenceRows = computed(() => withMutualFlags(props.membersData?.members ?? []));
+
+const columns = useColumns(preferenceRows);
 
 // --- Watchers -----------
 
 // --- Lifecycle ----------
 
 // --- Methods ------------
+function withMutualFlags(members) {
+  const likesById = new Map(members.map((member) => [member.id, new Set(member.likes ?? [])]));
+  const dislikesById = new Map(
+    members.map((member) => [member.id, new Set(member.dislikes ?? [])]),
+  );
+
+  return members.map((member) => ({
+    ...member,
+    likes: (member.likes ?? []).map((id) => ({
+      id,
+      mutual: likesById.get(id)?.has(member.id) ?? false,
+    })),
+    dislikes: (member.dislikes ?? []).map((id) => ({
+      id,
+      mutual: dislikesById.get(id)?.has(member.id) ?? false,
+    })),
+  }));
+}
+
+function chipClass(kind, mutual) {
+  return CHIP_CLASS[kind][mutual ? "mutual" : "oneSided"];
+}
 
 // --- Expose -------------
 </script>
@@ -51,7 +86,7 @@ const columns = useColumns(members);
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 id="listOfPreferences" class="text-report-title">Scelte e rifiuti</h2>
+      <h2 id="listOfGivenPreferences" class="text-report-title">Scelte e rifiuti espressi</h2>
     </template>
 
     <template #default>
@@ -68,17 +103,19 @@ const columns = useColumns(members);
               <div class="flex min-w-0 flex-wrap gap-1">
                 <span
                   v-for="like in row.likes"
-                  :key="`l-${like}`"
-                  class="inline-flex h-5 items-center rounded-md border border-accent px-1.5 font-mono text-report-label font-medium text-accent"
+                  :key="`l-${like.id}`"
+                  class="inline-flex h-5 items-center rounded-md border px-1.5 font-mono text-report-label font-medium"
+                  :class="chipClass('like', like.mutual)"
                 >
-                  + {{ like }}
+                  + {{ like.id }}
                 </span>
                 <span
                   v-for="dislike in row.dislikes"
-                  :key="`d-${dislike}`"
-                  class="inline-flex h-5 items-center rounded-md border border-reject px-1.5 font-mono text-report-label font-medium text-reject"
+                  :key="`d-${dislike.id}`"
+                  class="inline-flex h-5 items-center rounded-md border px-1.5 font-mono text-report-label font-medium"
+                  :class="chipClass('dislike', dislike.mutual)"
                 >
-                  - {{ dislike }}
+                  - {{ dislike.id }}
                 </span>
                 <span
                   v-if="!row.likes.length && !row.dislikes.length"

@@ -11,7 +11,7 @@ import { RouterLink } from "vue-router";
 // --- Constants ----------
 const allSections = [
   { label: "Nominativi", hash: "#listOfMembers" },
-  { label: "Scelte e rifiuti", hash: "#listOfPreferences" },
+  { label: "Scelte e rifiuti espressi", hash: "#listOfGivenPreferences" },
   { label: "Rete delle scelte", hash: "#likesNetwork" },
   { label: "Rete dei rifiuti", hash: "#dislikesNetwork" },
   { label: "Legami sociometrici", hash: "#edgeTypes" },

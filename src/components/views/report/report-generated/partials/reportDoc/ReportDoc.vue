@@ -9,7 +9,7 @@ import { computed, provide, ref } from "vue";
 
 import PageCover from "./pages/PageCover/PageCover.vue";
 import PageListOfMembers from "./pages/PageListOfMembers/PageListOfMembers.vue";
-import PageListOfPreferences from "./pages/PageListOfPreferences/PageListOfPreferences.vue";
+import PageListOfGivenPreferences from "./pages/PageListOfGivenPreferences/PageListOfGivenPreferences.vue";
 import PageGroupMetrics from "./pages/PageGroupMetrics/PageGroupMetrics.vue";
 import PageSnaStructures from "./pages/PageSnaStructures/PageSnaStructures.vue";
 import PageEdgeTypes from "./pages/PageEdgeTypes/PageEdgeTypes.vue";
@@ -90,7 +90,7 @@ const membersHaveNoPreferences = computed(
         -->
     <PageCover />
     <PageListOfMembers :members-data="reportData.membersData" />
-    <PageListOfPreferences :members-data="reportData.membersData" />
+    <PageListOfGivenPreferences :members-data="reportData.membersData" />
     <template v-if="!membersHaveNoPreferences">
       <PageGroupMetrics
         type-of-sna="likes"
