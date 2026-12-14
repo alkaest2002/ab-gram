@@ -10,11 +10,11 @@ order: 1
 
 Il report prodotto da AB-Gram è organizzato in pagine da leggere in sequenza,
 dalla copertina al glossario. La copertina e l'elenco dei membri inquadrano il
-gruppo; scelte e rifiuti, le reti, i tipi di relazione e le strutture della
-rete delle scelte ne analizzano i legami; le pagine individuali approfondiscono
-la posizione di ciascun membro; la sintesi li riepiloga in un colpo d'occhio; la
-distribuzione dei ranghi mostra, metrica per metrica, quanti membri condividono
-lo stesso rango; il glossario chiude il documento.
+gruppo; scelte e rifiuti espressi e ricevuti, le reti, i tipi di relazione e le
+strutture della rete delle scelte ne analizzano i legami; le pagine individuali
+approfondiscono la posizione di ciascun membro; la sintesi li riepiloga in un
+colpo d'occhio; la distribuzione dei ranghi mostra, metrica per metrica, quanti
+membri condividono lo stesso rango; il glossario chiude il documento.
 
 ## 1 Le sezioni del report
 
@@ -22,7 +22,8 @@ Le pagine si susseguono in quest'ordine:
 
 - Copertina
 - Elenco dei membri
-- Scelte e rifiuti
+- Scelte e rifiuti espressi
+- Scelte e rifiuti ricevuti
 - Rete delle scelte
 - Rete dei rifiuti _(solo se presenti rifiuti)_
 - Tipi di relazione
@@ -47,29 +48,40 @@ Elenca tutti i membri del gruppo con il rispettivo identificativo.
 Gli identificativi qui assegnati sono quelli usati in tutto il resto del
 report.
 
-### 1.3 Scelte e rifiuti
+### 1.3 Scelte e rifiuti espressi
 
 Mostra, per ogni membro, le scelte (`+`) e i rifiuti (`-`) espressi, indicati
-tramite gli identificativi dei membri a cui si riferiscono.
+tramite gli identificativi dei membri a cui si riferiscono. Gli identificativi
+seguono l'ordine in cui le preferenze sono state registrate. Il riempimento
+colorato indica una preferenza reciproca; il bordo senza riempimento indica
+una preferenza a senso unico.
 
-### 1.4 Rete delle scelte
+### 1.4 Scelte e rifiuti ricevuti
+
+Mostra, per ogni membro, le scelte (`+`) e i rifiuti (`-`) ricevuti dagli
+altri membri, indicati tramite gli identificativi di chi li ha espressi. Gli
+identificativi seguono l'ordine dell'elenco dei membri, non l'ordine in cui
+sono stati nominati. Il riempimento colorato e il bordo senza riempimento
+hanno lo stesso significato della pagina precedente.
+
+### 1.5 Rete delle scelte
 
 Presenta il grafico della rete delle scelte insieme alle metriche di
 gruppo.
 
-### 1.5 Rete dei rifiuti
+### 1.6 Rete dei rifiuti
 
 Analoga alla rete delle scelte, ma riferita ai rifiuti. Compare solo quando
 almeno un membro ha espresso un rifiuto.
 
-### 1.6 Tipi di legami sociometrici
+### 1.7 Tipi di legami sociometrici
 
 Classifica ogni legame sociometrico in sette tipi, raggruppati in tre fasce: legami
 sociometrici positivi, legami sociometrici potenzialmente problematici e
 legami sociometrici problematici.
 Si tratta di etichette operative, non di giudizi sulle persone.
 
-### 1.7 Strutture interne alla rete delle scelte
+### 1.8 Strutture interne alla rete delle scelte
 
 Scompone la rete delle scelte in clique, componenti
 debolmente connesse, componenti fortemente connesse, componenti fortemente
@@ -79,7 +91,7 @@ Il report distingue poi le **strutture quasi chiuse**, con una sola scelta verso
 
 L’ultima voce, **Diadi chiuse**, elenca le coppie in cui ciascuno sceglie soltanto l’altro. Le nomine ricevute da altri membri sono ammesse.
 
-### 1.8 Pagine individuali dei membri
+### 1.9 Pagine individuali dei membri
 
 Per ogni membro viene generata una pagina dedicata, che contiene:
 
@@ -89,7 +101,7 @@ Per ogni membro viene generata una pagina dedicata, che contiene:
 - il grado di partecipazione del membro alle strutture interne alla rete delle scelte;
 - lo status sociometrico.
 
-### 1.9 Sintesi
+### 1.10 Sintesi
 
 Riepiloga tutti i membri in un unico elenco compatto: per ciascuno mostra
 l'identificativo, il nome, il bonus e il malus (`BNS/MLS`), lo status
@@ -99,7 +111,7 @@ per ciascuna metrica, un puntino colorato indica uno dei primi tre ranghi;
 un anello attorno al puntino distingue il primo rango. Il puntino è grigio
 se il membro non figura tra i primi tre ranghi.
 
-### 1.10 Distribuzione dei ranghi
+### 1.11 Distribuzione dei ranghi
 
 Ogni riga corrisponde a una metrica individuale. I cerchi mostrano i ranghi in
 ordine crescente, una sola volta ciascuno. Il numero al centro indica il rango;
@@ -116,7 +128,7 @@ conteggio esatto.
 Il trattino (`-`), se presente, compare per ultimo e raggruppa i membri senza
 un rango disponibile per quella metrica. Non indica l’ultimo posto.
 
-### 1.11 Glossario
+### 1.12 Glossario
 
 Chiude il report con le sigle utilizzate nelle pagine e il loro significato
 esteso.
@@ -125,8 +137,9 @@ esteso.
 
 1. **Inquadra il gruppo.** Parti dalla copertina, leggendo le note di avviso, e
    dall'elenco dei membri.
-2. **Osserva i legami.** Prosegui con scelte e rifiuti, le reti e i tipi di
-   relazione per capire come sono distribuiti i legami nel gruppo.
+2. **Osserva i legami.** Prosegui con scelte e rifiuti espressi e ricevuti, le
+   reti e i tipi di relazione per capire come sono distribuiti i legami nel
+   gruppo.
 3. **Scendi nel dettaglio.** Consulta le pagine individuali per approfondire
    la posizione di ciascun membro, poi la sintesi per confrontarli in un colpo
    d'occhio e la distribuzione dei ranghi per vedere come quei ranghi si

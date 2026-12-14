@@ -14,11 +14,11 @@ import { useColumns } from "@/composables/report/useColumns";
 // --- Constants ----------
 const CHIP_CLASS = {
   like: {
-    mutual: "border-accent bg-accent/80 text-canvas",
+    mutual: "border-accent bg-accent/70 text-canvas",
     oneSided: "border-accent text-accent",
   },
   dislike: {
-    mutual: "border-reject bg-reject/80 text-canvas",
+    mutual: "border-reject bg-reject/70 text-canvas",
     oneSided: "border-reject text-reject",
   },
 };
