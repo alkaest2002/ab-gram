@@ -91,7 +91,10 @@ const membersHaveNoPreferences = computed(
         -->
     <PageCover />
     <PageListOfMembers :members-data="reportData.membersData" />
-    <PageListOfGivenPreferences :members-data="reportData.membersData" />
+    <PageListOfGivenPreferences
+      :members-data="reportData.membersData"
+      :edge-types="reportData.analysisData?.edgeTypes ?? {}"
+    />
     <PageOfReceivedPreferences :members-data="reportData.membersData" />
     <template v-if="!membersHaveNoPreferences">
       <PageGroupMetrics
