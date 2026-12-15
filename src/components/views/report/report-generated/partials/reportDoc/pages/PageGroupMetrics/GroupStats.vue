@@ -6,7 +6,6 @@
 <script setup>
 // --- Imports ------------
 import { computed } from "vue";
-
 import GroupStatsTypeDistribution from "./GroupStatsTypeDistribution.vue";
 import GroupStatsTypeProgress from "./GroupStatsTypeProgress.vue";
 import GroupStatsTypeValue from "./GroupStatsTypeValue.vue";
@@ -15,8 +14,6 @@ import GroupStatsTypeValue from "./GroupStatsTypeValue.vue";
 
 // --- Props --------------
 const props = defineProps({
-  // Group members (`id`, `name`, `likes`, `dislikes`).
-  members: { type: Array, default: () => [] },
   // Raw group-level metrics, shaped like `getGroupLevelMetrics` (metrics and
   // `rawValuesById`). Only the first row is read: a group has one graph.
   snaMetrics: { type: Object, default: () => ({}) },

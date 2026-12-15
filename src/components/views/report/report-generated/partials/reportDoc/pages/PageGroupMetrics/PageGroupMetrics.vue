@@ -94,7 +94,6 @@ const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
           @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
         />
         <GroupStats
-          :members="members"
           :sna-metrics="snaMetrics"
           :type-of-sna="typeOfSna"
           :accent-color="accentColor"
