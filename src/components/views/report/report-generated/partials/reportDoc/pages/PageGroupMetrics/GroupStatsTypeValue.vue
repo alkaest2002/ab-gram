@@ -12,8 +12,8 @@ import GroupStatsRow from "./GroupStatsRow.vue";
 
 // --- Props --------------
 const props = defineProps({
-  // Group-level metrics shown as single values.
-  metrics: { type: Object, required: true },
+  // Flattened group-level SNA metrics shown as single values.
+  snaMetrics: { type: Object, required: true },
   // Preference type. Selects the per-type labels.
   typeOfSna: String,
 });
@@ -54,8 +54,8 @@ const round = (value) => Math.round(Number(value ?? 0));
 <template>
   <tbody class="font-display text-report-figure font-bold text-ink whitespace-nowrap">
     <GroupStatsRow :label="`Membri · ${typeOfPreference} · ${typeOfMutualPreference}`"
-      >{{ round(metrics.numberOfNodes) }} · {{ round(metrics.numberOfEdges) }} ·
-      {{ round(metrics.numberOfMutualPairs) }}</GroupStatsRow
+      >{{ round(snaMetrics.numberOfNodes) }} · {{ round(snaMetrics.numberOfEdges) }} ·
+      {{ round(snaMetrics.numberOfMutualPairs) }}</GroupStatsRow
     >
   </tbody>
 </template>

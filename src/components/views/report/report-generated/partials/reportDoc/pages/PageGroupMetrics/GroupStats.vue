@@ -64,10 +64,10 @@ const metrics = computed(() => {
 <template>
   <div class="sna-stats pt-1">
     <table class="w-full text-left">
-      <GroupStatsTypeValue :metrics="metrics" :type-of-sna="typeOfSna" />
-      <GroupStatsTypeDistribution :metrics="metrics" />
+      <GroupStatsTypeValue :sna-metrics="metrics" :type-of-sna="typeOfSna" />
+      <GroupStatsTypeDistribution :sna-metrics="metrics" />
       <GroupStatsTypeProgress
-        :metrics="metrics"
+        :sna-metrics="metrics"
         :moreno-metrics="morenoMetrics"
         :type-of-sna="typeOfSna"
         :accent-color="accentColor"

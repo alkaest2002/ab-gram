@@ -14,8 +14,8 @@ import GroupStatsRow from "./GroupStatsRow.vue";
 
 // --- Props --------------
 const props = defineProps({
-  // Group-level SNA metrics drawn as progress bars.
-  metrics: { type: Object, required: true },
+  // Flattened group-level SNA metrics drawn as progress bars.
+  snaMetrics: { type: Object, required: true },
   // Complementary Moreno metrics drawn alongside the SNA bars.
   morenoMetrics: Object,
   // Preference type. Selects the per-type labels.
@@ -55,7 +55,7 @@ const rows = computed(() => {
   const [metric] = getMetrics([dislikes ? "conflict" : "cohesion"]);
   const index = readMetricIndex(props.morenoMetrics, metric.id);
   return [
-    ...networkMetrics.map(({ id, extendedLabel }) => [extendedLabel, props.metrics[id]]),
+    ...networkMetrics.map(({ id, extendedLabel }) => [extendedLabel, props.snaMetrics[id]]),
     [metric.extendedLabel, props.morenoMetrics?.rawValuesById?.[0]?.[index]],
   ].map(([label, value]) => ({ label, percent: Number(value ?? 0) * 100 }));
 });

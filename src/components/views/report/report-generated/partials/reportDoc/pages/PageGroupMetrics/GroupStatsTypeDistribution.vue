@@ -12,8 +12,8 @@ const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };
 
 // --- Props --------------
 defineProps({
-  // Group-level metrics used for the degree distribution.
-  metrics: { type: Object, required: true },
+  // Flattened group-level SNA metrics used for the degree distribution.
+  snaMetrics: { type: Object, required: true },
 });
 
 // --- Model --------------
@@ -59,11 +59,11 @@ defineProps({
         </thead>
         <tbody>
           <tr>
-            <td>{{ metrics["min" + degree] ?? 0 }}</td>
-            <td>{{ Math.round(metrics["Q1" + degree] ?? 0) }}</td>
-            <td>{{ Math.round(metrics["median" + degree] ?? 0) }}</td>
-            <td>{{ Math.round(metrics["Q3" + degree] ?? 0) }}</td>
-            <td>{{ metrics["max" + degree] ?? 0 }}</td>
+            <td>{{ snaMetrics["min" + degree] ?? 0 }}</td>
+            <td>{{ Math.round(snaMetrics["Q1" + degree] ?? 0) }}</td>
+            <td>{{ Math.round(snaMetrics["median" + degree] ?? 0) }}</td>
+            <td>{{ Math.round(snaMetrics["Q3" + degree] ?? 0) }}</td>
+            <td>{{ snaMetrics["max" + degree] ?? 0 }}</td>
           </tr>
         </tbody>
       </table>
