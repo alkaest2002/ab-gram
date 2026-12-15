@@ -62,9 +62,7 @@ decimale):
 - frammentazione della rete;
 - centralizzazione della rete;
 - transitività della rete;
-- reciprocità della rete;
-- indice di coesione nella rete delle scelte
-- indice di conflitto nella rete dei rifiuti.
+- reciprocità della rete.
 
 ## 6 Tipi di legami sociometrici
 

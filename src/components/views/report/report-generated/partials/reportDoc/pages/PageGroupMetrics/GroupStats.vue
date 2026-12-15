@@ -15,11 +15,11 @@ import GroupStatsTypeValue from "./GroupStatsTypeValue.vue";
 
 // --- Props --------------
 const props = defineProps({
+  // Group members (`id`, `name`, `likes`, `dislikes`).
+  members: { type: Array, default: () => [] },
   // Raw group-level metrics, shaped like `getGroupLevelMetrics` (metrics and
   // `rawValuesById`). Only the first row is read: a group has one graph.
   snaMetrics: { type: Object, default: () => ({}) },
-  // Raw complementary Moreno metrics, shaped like `getGroupLevelMetrics`.
-  morenoMetrics: { type: Object, default: () => ({}) },
   // Preference type, selects the per-type labels below.
   typeOfSna: { type: String, default: "likes" },
   // Accent color for the progress bars.
@@ -45,7 +45,7 @@ const props = defineProps({
 // --- Composables --------
 
 // --- Computed -----------
-const metrics = computed(() => {
+const snaFlattenedMetrics = computed(() => {
   const values = props.snaMetrics?.rawValuesById?.[0] ?? [];
   return Object.fromEntries(
     (props.snaMetrics?.metrics ?? []).map((key, i) => [key, values[i] ?? 0]),
@@ -64,14 +64,9 @@ const metrics = computed(() => {
 <template>
   <div class="sna-stats pt-1">
     <table class="w-full text-left">
-      <GroupStatsTypeValue :sna-metrics="metrics" :type-of-sna="typeOfSna" />
-      <GroupStatsTypeDistribution :sna-metrics="metrics" />
-      <GroupStatsTypeProgress
-        :sna-metrics="metrics"
-        :moreno-metrics="morenoMetrics"
-        :type-of-sna="typeOfSna"
-        :accent-color="accentColor"
-      />
+      <GroupStatsTypeValue :sna-metrics="snaFlattenedMetrics" :type-of-sna="typeOfSna" />
+      <GroupStatsTypeDistribution :sna-metrics="snaFlattenedMetrics" />
+      <GroupStatsTypeProgress :sna-metrics="snaFlattenedMetrics" :accent-color="accentColor" />
     </table>
   </div>
 </template>

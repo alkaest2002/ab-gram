@@ -37,7 +37,7 @@ const props = defineProps({
   accentColor: { type: String, default: "" },
   // Preference type, selects the per-type legend text below.
   typeOfSna: { type: String, default: "likes" },
-  // Members used to rebuild the graph during regeneration.
+  // Group members (`id`, `name`, `likes`, `dislikes`).
   members: { type: Array, default: () => [] },
   // Per-node metadata for the emphasis controls.
   nodeInfo: { type: Array, default: () => [] },

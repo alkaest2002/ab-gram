@@ -222,91 +222,7 @@ $$
 T = \frac{3 t_{\triangle}}{\sum_{v \in V} \binom{d(v)}{2}}
 $$
 
-### 10 Indice di coesione
-
-<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
-  <tbody>
-    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
-    <tr><th scope="row">Frecce</th><td>Seguite, nei due versi</td></tr>
-    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$. Il tipo I vale $0$ con meno di due nodi; il tipo II vale $0$ se non ci sono scelte</td></tr>
-  </tbody>
-</table>
-
-L'indice di coesione descrive **la presenza di scelte reciproche** nel gruppo. È
-un indicatore strutturale, non una misura completa dell'unità o del benessere
-del gruppo. Qui $a_{ij}$ vale $1$ se $i$ sceglie $j$ e $0$ altrimenti, così il
-prodotto $a_{ij}a_{ji}$ vale $1$ solo quando la scelta è ricambiata. Il
-numeratore $\sum_{i,j} a_{ij}a_{ji}$ è esattamente il numero di legami reciproci
-$E_{\leftrightarrow}$ descritto sopra (ogni coppia ricambiata conta per due). Si
-distinguono due versioni, che rispondono a domande diverse.
-
-**Coesione di tipo I.** Rapporto tra le scelte reciproche e tutte le scelte
-_possibili_: misura quanto il gruppo è coeso rispetto a quanto potrebbe esserlo.
-Vale $1$ quando tutti si scelgono a vicenda e $0$ quando nessuna scelta è
-ricambiata. Il denominatore $n(n-1)$ è il numero di scelte possibili (ogni
-membro può scegliere ogni altro).
-
-$$
-Coh_I = \frac{\sum_{i,j} a_{ij} a_{ji}}{n(n-1)}
-$$
-
-**Coesione di tipo II.** Rapporto tra le scelte reciproche e le scelte
-effettivamente _espresse_: misura quanta parte delle scelte fatte viene
-ricambiata, senza tener conto di quante scelte si sarebbero potute fare.
-Coincide con l'_indice di reciprocità_ della rete, ossia con la stessa misura di
-reciprocità vista sopra applicata alle scelte.
-
-$$
-Coh_{II} = \frac{\sum_{i,j} a_{ij} a_{ji}}{\sum_{i,j} a_{ij}}
-$$
-
-### 11 Indice di conflitto
-
-<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
-  <tbody>
-    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
-    <tr><th scope="row">Frecce</th><td>Seguite, nei due versi</td></tr>
-    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$. Il tipo I vale $0$ con meno di due nodi; il tipo II vale $0$ se non ci sono rifiuti</td></tr>
-  </tbody>
-</table>
-
-L'indice di conflitto è il "gemello" della coesione applicato ai rifiuti:
-descrive **la presenza di rifiuti reciproci rilevati**. Non misura tutte le
-forme di conflitto e non consente, da solo, di dedurre tensioni effettive. Qui
-$b_{ij}$ vale $1$ se $i$ rifiuta $j$ e $0$ altrimenti, quindi $b_{ij}b_{ji}$
-vale $1$ solo quando il rifiuto è ricambiato. Anche in questo caso si
-distinguono due versioni.
-
-**Conflitto di tipo I.** Rapporto tra i rifiuti reciproci e tutti i rifiuti
-_possibili_: vale $1$ quando tutti si rifiutano a vicenda e $0$ quando nessun
-rifiuto è ricambiato.
-
-$$
-Con_I = \frac{\sum_{i,j} b_{ij} b_{ji}}{n(n-1)}
-$$
-
-**Conflitto di tipo II.** Rapporto tra i rifiuti reciproci e i rifiuti
-effettivamente _espressi_: misura quanta parte dei rifiuti fatti viene
-ricambiata. Coincide con l'_indice di reciprocità_ della rete dei rifiuti, ossia
-con la stessa misura di reciprocità vista sopra, applicata però ai legami
-negativi.
-
-$$
-Con_{II} = \frac{\sum_{i,j} b_{ij} b_{ji}}{\sum_{i,j} b_{ij}}
-$$
-
-Per gli indici di tipo II, in assenza di scelte o di rifiuti il programma
-restituisce $0$ per convenzione. Anche densità e centralizzazione valgono $0$
-con meno di due nodi; la transitività vale $0$ se non ci sono terne connesse.
-Questi casi vanno distinti da quelli in cui la struttura è osservabile ma la
-misura risulta nulla. Anche gli indici di tipo I valgono $0$ per convenzione con
-meno di due nodi.
-
-Nel report, la riga «Indice di coesione» (o «Indice di conflitto») mostra il
-**tipo I**. Il tipo II non ha una riga separata, perché coincide con la
-«Reciprocità della rete» delle scelte (o dei rifiuti).
-
-## 12 Un esempio svolto
+## 10 Un esempio svolto
 
 Immaginiamo un gruppo di quattro membri e la matrice delle scelte $A$:
 
@@ -321,7 +237,7 @@ A =
 $$
 
 Ogni $1$ è una scelta ($1 \to 2$, $1 \to 3$, $2 \to 1$, $2 \to 4$, $3 \to 2$,
-$3 \to 4$, $4 \to 1$). Le formule delle sezioni 1–10 si applicano a questa rete.
+$3 \to 4$, $4 \to 1$). Le formule delle sezioni 1–9 si applicano a questa rete.
 
 Nel report i rapporti compaiono come percentuali con una cifra decimale; Q1,
 mediana e Q3 sono arrotondati all'intero più vicino. La prima riga mostra le
@@ -397,18 +313,6 @@ $$
 Nel report compare come $100{,}0\%$. La chiusura non implica che le scelte siano
 tutte reciproche: dei sette legami solo due lo sono.
 
-**Coesione.** Il numeratore è di nuovo $2$. Il tipo I lo rapporta alle $12$
-scelte possibili, il tipo II alle $7$ scelte espresse:
-
-$$
-Coh_I = \frac{2}{12} = \frac{1}{6} \approx 0{,}167,
-\qquad
-Coh_{II} = \frac{2}{7} \approx 0{,}286
-$$
-
-Il report mostra il tipo I, come $16{,}7\%$. Il tipo II non ha una riga propria:
-coincide con la reciprocità.
-
 Riassumendo, per la rete delle scelte:
 
 | Metrica                                  |                          Valore                          |
@@ -422,9 +326,3 @@ Riassumendo, per la rete delle scelte:
 | Centralizzazione ($C$)                   |                    $1/9$ ($11{,}1\%$)                    |
 | Reciprocità ($R$)                        |                    $2/7$ ($28{,}6\%$)                    |
 | Transitività ($T$)                       |                    $1$ ($100{,}0\%$)                     |
-| Coesione di tipo I ($Coh_I$)             |                    $1/6$ ($16{,}7\%$)                    |
-| Coesione di tipo II ($Coh_{II}$)         |              $2/7$, uguale alla reciprocità              |
-
-Gli indici di conflitto non sono in tabella: l'esempio riporta solo le scelte,
-quindi mancano le informazioni sui rifiuti. Senza quella matrice non si possono
-calcolare né $Con_I$ né $Con_{II}$.

@@ -32,14 +32,12 @@ const props = defineProps({
     required: true,
     validator: (value) => ["likes", "dislikes"].includes(value),
   },
-  // Members used to rebuild the graph during plot regeneration.
+  // Group members (`id`, `name`, `likes`, `dislikes`).
   members: { type: Array, default: () => [] },
   // Network plot payload for this preference type.
   snaPlot: { type: Object, default: null },
   // Group-level SNA metrics for this preference network.
   snaMetrics: { type: Object, default: () => ({}) },
-  // Complementary Moreno metrics for this preference network.
-  morenoMetrics: { type: Object, default: () => ({}) },
   // Per-node metadata for the plot emphasis controls.
   nodeInfo: { type: Array, default: () => [] },
 });
@@ -96,8 +94,8 @@ const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
           @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
         />
         <GroupStats
+          :members="members"
           :sna-metrics="snaMetrics"
-          :moreno-metrics="morenoMetrics"
           :type-of-sna="typeOfSna"
           :accent-color="accentColor"
         />

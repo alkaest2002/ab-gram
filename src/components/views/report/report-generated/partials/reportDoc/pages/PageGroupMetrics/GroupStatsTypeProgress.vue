@@ -6,7 +6,6 @@
 <script setup>
 // --- Imports ------------
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
-import { readMetricIndex } from "@/analysis/common/statsHelpers";
 import { computed } from "vue";
 import GroupStatsRow from "./GroupStatsRow.vue";
 
@@ -16,10 +15,6 @@ import GroupStatsRow from "./GroupStatsRow.vue";
 const props = defineProps({
   // Flattened group-level SNA metrics drawn as progress bars.
   snaMetrics: { type: Object, required: true },
-  // Complementary Moreno metrics drawn alongside the SNA bars.
-  morenoMetrics: Object,
-  // Preference type. Selects the per-type labels.
-  typeOfSna: String,
   // Accent color for the progress bars.
   accentColor: String,
 });
@@ -50,15 +45,12 @@ const networkMetrics = getMetrics([
 // --- Composables --------
 
 // --- Computed -----------
-const rows = computed(() => {
-  const dislikes = props.typeOfSna === "dislikes";
-  const [metric] = getMetrics([dislikes ? "conflict" : "cohesion"]);
-  const index = readMetricIndex(props.morenoMetrics, metric.id);
-  return [
-    ...networkMetrics.map(({ id, extendedLabel }) => [extendedLabel, props.snaMetrics[id]]),
-    [metric.extendedLabel, props.morenoMetrics?.rawValuesById?.[0]?.[index]],
-  ].map(([label, value]) => ({ label, percent: Number(value ?? 0) * 100 }));
-});
+const rows = computed(() =>
+  networkMetrics.map(({ id, extendedLabel }) => ({
+    label: extendedLabel,
+    percent: Number(props.snaMetrics[id] ?? 0) * 100,
+  })),
+);
 
 // --- Watchers -----------
 
