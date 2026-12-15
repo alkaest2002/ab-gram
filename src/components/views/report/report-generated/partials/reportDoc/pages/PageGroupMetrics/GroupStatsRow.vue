@@ -44,13 +44,15 @@ defineProps({
 </script>
 
 <template>
-  <tr class="align-baseline">
+  <!-- `h-px` is the share unit: the table is full height, so the leftover
+       band is split equally across these rows. -->
+  <tr class="h-px align-middle">
     <td
-      class="py-[1.3mm] pr-[4mm] font-mono text-report-caption font-medium tracking-widest text-muted uppercase"
+      class="pr-[4mm] font-mono text-report-caption font-medium tracking-widest text-muted uppercase"
     >
       {{ label }}
     </td>
-    <td class="py-[1.3mm] text-right">
+    <td class="text-right">
       <slot />
     </td>
   </tr>
