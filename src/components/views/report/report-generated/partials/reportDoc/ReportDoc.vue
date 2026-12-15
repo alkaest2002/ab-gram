@@ -90,19 +90,18 @@ const membersHaveNoPreferences = computed(
           numbering stays correct via the registry provided above.
         -->
     <PageCover />
-    <PageListOfMembers :members-data="reportData.membersData" />
+    <PageListOfMembers :members="members" />
     <PageListOfGivenPreferences
-      :members-data="reportData.membersData"
+      :members="members"
       :edge-types="reportData.analysisData?.edgeTypes ?? {}"
     />
-    <PageOfReceivedPreferences :members-data="reportData.membersData" />
+    <PageOfReceivedPreferences :members="members" />
     <template v-if="!membersHaveNoPreferences">
       <PageGroupMetrics
         type-of-sna="likes"
         :members="members"
         :sna-plot="reportData.analysisData?.snaLikesPlots?.[0] ?? null"
         :sna-metrics="reportData.analysisData?.snaLikesGroupLevelMetrics ?? {}"
-        :moreno-metrics="reportData.analysisData?.morenoGroupLevelMetrics ?? {}"
         :node-info="reportData.analysisData?.snaLikesNodeInfo ?? []"
         @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
       />
@@ -112,7 +111,6 @@ const membersHaveNoPreferences = computed(
         :members="members"
         :sna-plot="reportData.analysisData?.snaDislikesPlots?.[0] ?? null"
         :sna-metrics="reportData.analysisData?.snaDislikesGroupLevelMetrics ?? {}"
-        :moreno-metrics="reportData.analysisData?.morenoGroupLevelMetrics ?? {}"
         :node-info="reportData.analysisData?.snaDislikesNodeInfo ?? []"
         @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
       />
@@ -133,7 +131,7 @@ const membersHaveNoPreferences = computed(
         :dislikes-structures="reportData.analysisData?.snaDislikesStructures ?? {}"
       />
       <PageSummary
-        :members-data="reportData.membersData"
+        :members="members"
         :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
         :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
       />

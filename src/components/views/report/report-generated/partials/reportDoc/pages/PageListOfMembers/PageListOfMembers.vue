@@ -13,8 +13,8 @@ import { useColumns } from "@/composables/report/useColumns";
 
 // --- Props --------------
 const props = defineProps({
-  // Members payload for the name list.
-  membersData: { type: Object, required: true },
+  // Group members (`id`, `name`, `likes`, `dislikes`).
+  members: { type: Array, default: () => [] },
 });
 
 // --- Model --------------
@@ -30,12 +30,11 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-const members = props.membersData?.members ?? [];
 
 // --- Injections ---------
 
 // --- Composables --------
-const columns = useColumns(members);
+const columns = useColumns(() => props.members);
 
 // --- Computed -----------
 

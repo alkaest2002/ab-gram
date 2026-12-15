@@ -25,8 +25,8 @@ const CHIP_CLASS = {
 
 // --- Props --------------
 const props = defineProps({
-  // Members payload, including each member's likes and dislikes.
-  membersData: { type: Object, required: true },
+  // Group members (`id`, `name`, `likes`, `dislikes`).
+  members: { type: Array, default: () => [] },
 });
 
 // --- Model --------------
@@ -48,7 +48,7 @@ const props = defineProps({
 // --- Composables --------
 
 // --- Computed -----------
-const preferenceRows = computed(() => withReceivedPreferences(props.membersData?.members ?? []));
+const preferenceRows = computed(() => withReceivedPreferences(props.members ?? []));
 
 const columns = useColumns(preferenceRows);
 

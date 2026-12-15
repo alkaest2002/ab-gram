@@ -31,8 +31,8 @@ const SORT_FIELDS = [
 
 // --- Props --------------
 const props = defineProps({
-  // Members payload for the summary cards.
-  membersData: { type: Object, required: true },
+  // Group members (`id`, `name`, `likes`, `dislikes`).
+  members: { type: Array, default: () => [] },
   // Individual-level Moreno metrics (likes + dislikes combined), used only to
   // read the sociometric status code.
   morenoMetrics: { type: Object, default: () => ({}) },
@@ -79,10 +79,8 @@ const [statusMetric, bonusMetric, malusMetric] = getMetrics(["ss", "bns", "mls"]
 // --- Composables --------
 
 // --- Computed -----------
-const members = computed(() => props.membersData?.members ?? []);
-
 // Cards built once from the source data — independent of the active sort key.
-const cards = computed(() => members.value.map(buildCard));
+const cards = computed(() => (props.members ?? []).map(buildCard));
 
 // A lightweight re-sort whenever `sortKey` changes; cards are NOT rebuilt.
 const sortedCards = computed(() =>

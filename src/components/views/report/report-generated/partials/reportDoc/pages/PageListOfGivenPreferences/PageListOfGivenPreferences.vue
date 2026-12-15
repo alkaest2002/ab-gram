@@ -25,8 +25,8 @@ const CHIP_CLASS = {
 
 // --- Props --------------
 const props = defineProps({
-  // Members payload, including each member's likes and dislikes.
-  membersData: { type: Object, required: true },
+  // Group members (`id`, `name`, `likes`, `dislikes`).
+  members: { type: Array, default: () => [] },
   // `getEdgeTypes` result. Mutual chips are the type I and type IV pairs;
   // those lists are already computed, so this page only looks them up.
   edgeTypes: { type: Object, default: () => ({}) },
@@ -51,9 +51,7 @@ const props = defineProps({
 // --- Composables --------
 
 // --- Computed -----------
-const preferenceRows = computed(() =>
-  withMutualFlags(props.membersData?.members ?? [], props.edgeTypes),
-);
+const preferenceRows = computed(() => withMutualFlags(props.members ?? [], props.edgeTypes));
 
 const columns = useColumns(preferenceRows);
 
