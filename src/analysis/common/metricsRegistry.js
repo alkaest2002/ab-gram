@@ -481,6 +481,14 @@ export const METRICS_BY_ID = Object.freeze({
     extendedLabel: "Frammentazione della rete",
     label: null,
   }),
+  globalEfficiency: Object.freeze({
+    id: "globalEfficiency",
+    source: "sna",
+    type: "group",
+    rankDirection: "desc",
+    extendedLabel: "Efficienza globale della rete",
+    label: null,
+  }),
 });
 
 /**

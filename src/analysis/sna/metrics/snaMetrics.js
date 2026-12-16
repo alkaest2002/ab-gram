@@ -34,6 +34,7 @@ const GROUP_LEVEL_METRICS = getMetrics([
   "networkReciprocity",
   "networkTransitivity",
   "networkFragmentation",
+  "globalEfficiency",
 ]);
 const GROUP_LEVEL_METRIC_KEYS = GROUP_LEVEL_METRICS.map((metric) => metric.id);
 
@@ -91,6 +92,7 @@ const computeGroupLevelMetrics = (graph) => {
     networkReciprocity: groupMetrics.computeNetworkReciprocity(graph),
     networkTransitivity: groupMetrics.computeNetworkTransitivity(graph),
     networkFragmentation: groupMetrics.computeNetworkFragmentation(graph),
+    globalEfficiency: groupMetrics.computeGlobalEfficiency(graph),
   };
 
   // Ensure the returned row is in the same order as `GROUP_LEVEL_METRIC_KEYS`.

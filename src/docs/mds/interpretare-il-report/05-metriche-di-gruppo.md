@@ -154,7 +154,30 @@ $$
 Vale $0$ se tutti i membri sono collegati da percorsi, anche quando la densità è
 bassa; vale $1$ se tutti sono isolati.
 
-### 7 Centralizzazione
+### 7 Efficienza globale
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Seguite, in uscita</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$; non definita con meno di due nodi</td></tr>
+  </tbody>
+</table>
+
+Per ogni coppia di membri si guarda quanti passi servono per andare dall'uno all'altro
+seguendo le frecce, e si prende l'inverso di quel numero: 1 se basta una freccia, 1/2
+se ne servono due, e così via. Se il percorso non esiste, il valore è 0.
+L'efficienza globale è la media di questi valori su tutte le coppie.
+
+$$
+E_{\mathrm{glob}} = \frac{1}{n(n-1)} \sum_{i \neq j} \frac{1}{d(i,j)}
+$$
+
+A differenza della frammentazione, questa misura tiene conto sia della direzione delle frecce sia
+della lunghezza dei percorsi. Inoltre, non coincide con la densità: una catena ha pochi legami,
+ma i suoi membri restano comunque raggiungibili, sia pure in più passi.
+
+### 8 Centralizzazione
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -178,7 +201,7 @@ $$
 C = \frac{\sum_{i=1}^{n} (d_{\text{in}}^{\max} - d_{\text{in}}(i))}{(n - 1)^2}
 $$
 
-### 8 Reciprocità
+### 9 Reciprocità
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -197,7 +220,7 @@ $$
 R = \frac{\sum_{i,j} a_{ij} a_{ji}}{\sum_{i,j} a_{ij}}
 $$
 
-### 9 Transitività
+### 10 Transitività
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -222,7 +245,7 @@ $$
 T = \frac{3 t_{\triangle}}{\sum_{v \in V} \binom{d(v)}{2}}
 $$
 
-## 10 Un esempio svolto
+## 11 Un esempio svolto
 
 Immaginiamo un gruppo di quattro membri e la matrice delle scelte $A$:
 
@@ -237,7 +260,7 @@ A =
 $$
 
 Ogni $1$ è una scelta ($1 \to 2$, $1 \to 3$, $2 \to 1$, $2 \to 4$, $3 \to 2$,
-$3 \to 4$, $4 \to 1$). Le formule delle sezioni 1–9 si applicano a questa rete.
+$3 \to 4$, $4 \to 1$). Le formule delle sezioni 1–10 si applicano a questa rete.
 
 Nel report i rapporti compaiono come percentuali con una cifra decimale; Q1,
 mediana e Q3 sono arrotondati all'intero più vicino. La prima riga mostra le
@@ -281,6 +304,20 @@ $$
 Nel report compare come $0{,}0\%$. Il valore nullo dice che ogni coppia è
 collegata da un percorso, non che la rete sia completa in senso orientato.
 
+**Efficienza globale.** Le dodici coppie ordinate si ripartiscono in sette
+distanze di un passo ($1 \to 2$, $1 \to 3$, $2 \to 1$, $2 \to 4$, $3 \to 2$,
+$3 \to 4$, $4 \to 1$) e cinque di due passi ($1 \to 4$ via $2$ oppure via $3$,
+$2 \to 3$ via $1$, $3 \to 1$ via $2$, $4 \to 2$ via $1$, $4 \to 3$ via $1$).
+Nessuna coppia resta irraggiungibile:
+
+$$
+E_{\mathrm{glob}} = \frac{7 \cdot 1 + 5 \cdot \tfrac{1}{2}}{12} = \frac{19}{24} \approx 0{,}792
+$$
+
+Nel report compare come $79{,}2\%$. Tutti sono raggiungibili, ma non sempre in
+un solo passo, quindi l'efficienza resta alta senza arrivare a $1$, a differenza
+della densità.
+
 **Centralizzazione.** Le scelte ricevute sono $2$, $2$, $1$, $2$, quindi
 $d_{\text{in}}^{\max} = 2$ e
 $\sum_i (d_{\text{in}}^{\max} - d_{\text{in}}(i)) = 1$. Il denominatore è
@@ -323,6 +360,7 @@ Riassumendo, per la rete delle scelte:
 | Legami uscenti ed entranti               | min $1$ · $Q_1\, 1{,}75$ · med $2$ · $Q_3\, 2$ · max $2$ |
 | Densità ($\Delta$)                       |                   $7/12$ ($58{,}3\%$)                    |
 | Frammentazione ($F$)                     |                     $0$ ($0{,}0\%$)                      |
+| Efficienza globale ($E_{\mathrm{glob}}$) |                   $19/24$ ($79{,}2\%$)                   |
 | Centralizzazione ($C$)                   |                    $1/9$ ($11{,}1\%$)                    |
 | Reciprocità ($R$)                        |                    $2/7$ ($28{,}6\%$)                    |
 | Transitività ($T$)                       |                    $1$ ($100{,}0\%$)                     |

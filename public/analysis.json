@@ -334,6 +334,14 @@
     "tentativePsychologicalMeaning": "Higher fragmentation means more pairs belong to separate parts of the observed preference network; it does not establish why they are disconnected."
   },
   {
+    "id": "sna.globalEfficiency",
+    "type": "metric",
+    "scope": "group",
+    "measures": "Mean inverse directed shortest-path length over ordered member pairs. Unreachable pairs contribute zero. Undefined for fewer than two members.",
+    "comparisonMetrics": ["sna.networkDensity", "sna.networkFragmentation"],
+    "tentativePsychologicalMeaning": "Higher efficiency means observed directed preferences connect members in fewer steps; it does not show that those paths are used."
+  },
+  {
     "id": "sna.networkCentralization",
     "type": "metric",
     "scope": "group",

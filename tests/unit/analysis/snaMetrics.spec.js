@@ -75,6 +75,7 @@ const GROUP_COLUMNS = [
   "networkReciprocity",
   "networkTransitivity",
   "networkFragmentation",
+  "globalEfficiency",
 ];
 
 const INDIVIDUAL_COLUMNS = [
@@ -118,7 +119,7 @@ describe("getGroupLevelMetrics", () => {
     expect(result.ids).toEqual(["likes"]);
     expect(result.metrics).toEqual(GROUP_COLUMNS);
     expect(result.rawValuesById[0]).toEqual([
-      3, 6, 6, 3, 2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 0, 1, 0, 1, 1, 0,
+      3, 6, 6, 3, 2, 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 0, 1, 0, 1, 1, 0, 1,
     ]);
     // A single group row means every metric column ranks itself as 1.
     expect(result.rankedValuesById).toEqual([GROUP_COLUMNS.map(() => 1)]);
@@ -154,6 +155,8 @@ describe("getGroupLevelMetrics", () => {
     expect(byName.networkCentralization).toBeCloseTo(1, 10);
     expect(byName.networkReciprocity).toBe(0);
     expect(byName.networkTransitivity).toBe(0);
+    // Only the three edges into the center are directed paths; the rest are unreachable.
+    expect(byName.globalEfficiency).toBe(0.25);
   });
 
   it("counts only pairs outside the three-node chain as disconnected", () => {
@@ -163,6 +166,17 @@ describe("getGroupLevelMetrics", () => {
     );
     const result = getGroupLevelMetrics(graph);
     expect(result.rawValuesById[0][result.metrics.indexOf("networkFragmentation")]).toBe(0.5);
+    // a→b and b→c contribute 1, a→c contributes 1/2; reverse edges are absent.
+    expect(result.rawValuesById[0][result.metrics.indexOf("globalEfficiency")]).toBeCloseTo(
+      5 / 24,
+      10,
+    );
+  });
+
+  it("counts a one-way edge once and leaves the return pair unreachable", () => {
+    const graph = createSnaNetwork([makeMember("a", ["b"]), makeMember("b")], "likes");
+    const result = getGroupLevelMetrics(graph);
+    expect(result.rawValuesById[0][result.metrics.indexOf("globalEfficiency")]).toBe(0.5);
   });
 
   it("handles a single-node graph without dividing by zero", () => {
@@ -170,9 +184,10 @@ describe("getGroupLevelMetrics", () => {
 
     const result = getGroupLevelMetrics(likesNetwork);
 
-    expect(result.rawValuesById[0]).toEqual([
+    expect(result.rawValuesById[0].slice(0, -1)).toEqual([
       1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     ]);
+    expect(result.rawValuesById[0].at(-1)).toBeNaN();
   });
 });
 

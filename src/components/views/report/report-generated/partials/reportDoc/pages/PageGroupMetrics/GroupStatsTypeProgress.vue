@@ -35,6 +35,7 @@ const props = defineProps({
 const networkMetrics = getMetrics([
   "networkDensity",
   "networkFragmentation",
+  "globalEfficiency",
   "networkCentralization",
   "networkTransitivity",
   "networkReciprocity",
@@ -46,10 +47,14 @@ const networkMetrics = getMetrics([
 
 // --- Computed -----------
 const rows = computed(() =>
-  networkMetrics.map(({ id, extendedLabel }) => ({
-    label: extendedLabel,
-    percent: Number(props.snaMetrics[id] ?? 0) * 100,
-  })),
+  networkMetrics.map(({ id, extendedLabel }) => {
+    const value = Number(props.snaMetrics[id]);
+    return {
+      label: extendedLabel,
+      // Fewer than two nodes leaves global efficiency undefined. The bar shows 0%.
+      percent: Number.isFinite(value) ? value * 100 : 0,
+    };
+  }),
 );
 
 // --- Watchers -----------

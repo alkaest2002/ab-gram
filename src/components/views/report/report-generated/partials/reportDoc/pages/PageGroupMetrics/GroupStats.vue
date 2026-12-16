@@ -60,11 +60,10 @@ const snaFlattenedMetrics = computed(() => {
 
 <template>
   <div class="sna-stats pt-1">
-    <!-- `h-[88%]` plus `h-px` on each row (GroupStatsRow) splits the band
-         evenly, leaving a little room at the bottom so the shares stay tight.
-         A 1px base makes the leftover height shared, instead of going to the
-         tallest rows. -->
-    <table class="h-[88%] w-full border-collapse text-left">
+    <!-- `h-[96%]` plus `h-px` on each row (GroupStatsRow) splits the band
+         evenly, leaving a little room at the bottom. A 1px base makes the
+         leftover height shared, instead of going to the tallest rows. -->
+    <table class="h-[92%] w-full border-collapse text-left">
       <GroupStatsTypeValue :sna-metrics="snaFlattenedMetrics" :type-of-sna="typeOfSna" />
       <GroupStatsTypeDistribution :sna-metrics="snaFlattenedMetrics" />
       <GroupStatsTypeProgress :sna-metrics="snaFlattenedMetrics" :accent-color="accentColor" />

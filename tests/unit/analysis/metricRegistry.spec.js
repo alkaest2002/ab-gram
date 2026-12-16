@@ -24,7 +24,8 @@ const categories = [
     `numberOfNodes numberOfEdges numberOfMutualEdges numberOfMutualPairs
     minOutDegree Q1OutDegree medianOutDegree Q3OutDegree maxOutDegree IQROutDegree
     minInDegree Q1InDegree medianInDegree Q3InDegree maxInDegree IQRInDegree
-    networkDensity networkCentralization networkReciprocity networkTransitivity networkFragmentation`,
+    networkDensity networkCentralization networkReciprocity networkTransitivity networkFragmentation
+    globalEfficiency`,
   ],
 ];
 
@@ -37,9 +38,9 @@ describe("metric registry", () => {
     }
   });
 
-  it("contains exactly the 55 expected IDs in their respective categories", () => {
+  it("contains exactly the 56 expected IDs in their respective categories", () => {
     const metrics = getMetrics();
-    expect(metrics).toHaveLength(55);
+    expect(metrics).toHaveLength(56);
     for (const [source, type, ids] of categories) {
       const matches = metrics.filter((metric) => metric.source === source && metric.type === type);
       expect(new Set(matches.map(({ id }) => id)), `${source}/${type}`).toEqual(

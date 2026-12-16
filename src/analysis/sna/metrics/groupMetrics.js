@@ -380,3 +380,43 @@ export const computeNetworkFragmentation = (graph) => {
   );
   return 1 - connectedPairs / (n * (n - 1));
 };
+
+/**
+ * Average inverse shortest-path length over all ordered node pairs.
+ *
+ * Unreachable pairs contribute `0` (`1 / ∞`). Distances are unweighted hop
+ * counts along directed out-edges, so a complete digraph scores `1` and a
+ * graph with no paths scores `0`.
+ *
+ * Formula for `n >= 2`, where `d(i, j)` is the directed distance from `i` to `j`:
+ *
+ *   $$ E = \frac{1}{n(n - 1)} \sum_{i \neq j} \frac{1}{d(i, j)} $$
+ *
+ * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
+ * @returns {number} Global efficiency in `[0, 1]`, or `NaN` for fewer than two nodes.
+ */
+export const computeGlobalEfficiency = (graph) => {
+  const n = graph.order;
+  if (n < 2) return NaN;
+
+  let total = 0;
+
+  graph.forEachNode((source) => {
+    const dist = new Map([[source, 0]]);
+    const queue = [source];
+
+    for (let i = 0; i < queue.length; i++) {
+      const node = queue[i];
+      const d = dist.get(node);
+
+      graph.forEachOutNeighbor(node, (neighbor) => {
+        if (dist.has(neighbor)) return;
+        dist.set(neighbor, d + 1);
+        total += 1 / (d + 1);
+        queue.push(neighbor);
+      });
+    }
+  });
+
+  return total / (n * (n - 1));
+};

@@ -60,6 +60,7 @@ decimale):
 
 - densità della rete;
 - frammentazione della rete;
+- efficienza globale della rete;
 - centralizzazione della rete;
 - transitività della rete;
 - reciprocità della rete.

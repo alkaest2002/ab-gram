@@ -38,11 +38,21 @@ const morenoIndividualMetrics = (members) => {
 
 describe("report network examples: chapters 05/06", () => {
   it.each([
-    ["likes", 7, 2, [1, 1.75, 2, 2, 2], 7 / 12, 1 / 9, 2 / 7, 1],
-    ["dislikes", 4, 0, [1, 1, 1, 1, 1], 1 / 3, 0, 0, 0],
+    ["likes", 7, 2, [1, 1.75, 2, 2, 2], 7 / 12, 1 / 9, 2 / 7, 1, 19 / 24],
+    ["dislikes", 4, 0, [1, 1, 1, 1, 1], 1 / 3, 0, 0, 0, 11 / 18],
   ])(
     "reproduces %s group metrics and five-number summaries",
-    (type, edges, mutual, summary, density, centralization, reciprocity, transitivity) => {
+    (
+      type,
+      edges,
+      mutual,
+      summary,
+      density,
+      centralization,
+      reciprocity,
+      transitivity,
+      efficiency,
+    ) => {
       const result = getSnaGroupMetrics(createSnaNetwork(fourMembers, type));
       const values = Object.fromEntries(
         result.metrics.map((key, index) => [key, result.rawValuesById[0][index]]),
@@ -63,6 +73,7 @@ describe("report network examples: chapters 05/06", () => {
       expect(values.networkCentralization).toBeCloseTo(centralization, 10);
       expect(values.networkReciprocity).toBeCloseTo(reciprocity, 10);
       expect(values.networkTransitivity).toBe(transitivity);
+      expect(values.globalEfficiency).toBeCloseTo(efficiency, 10);
     },
   );
 
