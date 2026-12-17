@@ -76,6 +76,7 @@ const summary = computed(() =>
 function goNext() {
   const { isValid, errors } = validate({ members: toRaw(members.value) });
   if (!isValid) {
+    // Store validation errors and redirect to error page
     appStore.setNotifyData(errors);
     router.push({ name: "groupValidationError" });
     return;
