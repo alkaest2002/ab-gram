@@ -5,10 +5,8 @@
 
 <script setup>
 // --- Imports ------------
-import { useGroupStore } from "@/stores/group";
-
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
-
+import { useGroupStore } from "@/stores/group";
 import hogwartsDemo from "@/utils/group/hogwarts.json";
 
 // --- Constants ----------

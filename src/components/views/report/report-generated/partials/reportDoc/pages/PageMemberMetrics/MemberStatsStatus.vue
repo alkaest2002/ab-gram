@@ -5,15 +5,15 @@
 
 <script setup>
 // --- Imports ------------
-import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { computed } from "vue";
 
+import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import {
+  formatValue,
+  rawScoreById,
   readMemberIndex,
   readMetricIndex,
   readRawScore,
-  rawScoreById,
-  formatValue,
 } from "@/analysis/common/statsHelpers";
 import { STATUS_UI } from "@/utils/report/sociometricStatusUI";
 

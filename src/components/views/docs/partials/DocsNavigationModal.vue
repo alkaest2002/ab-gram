@@ -10,7 +10,6 @@ import { nextTick, onBeforeUnmount, onMounted, useTemplateRef, watch } from "vue
 import { useRoute } from "vue-router";
 
 import MenuIcon from "@/components/ui/icons/MenuIcon.vue";
-
 import { useDisclosure } from "@/composables/useDisclosure";
 
 import DocsNavigationSidebar from "./DocsNavigationSidebar.vue";

@@ -6,6 +6,7 @@
 <script setup>
 // --- Imports ------------
 import { computed } from "vue";
+
 import { RouterLink } from "vue-router";
 
 // --- Constants ----------

@@ -6,8 +6,9 @@
 <script setup>
 // --- Imports ------------
 import { nextTick, ref, useTemplateRef } from "vue";
-import MapPanelSections from "./MapPanelSections.vue";
+
 import MapPanelMembers from "./MapPanelMembers.vue";
+import MapPanelSections from "./MapPanelSections.vue";
 
 // --- Constants ----------
 

@@ -5,11 +5,11 @@
 
 <script setup>
 // --- Imports ------------
+import { useCopyLink } from "@/composables/useCopyLink";
+
 import BaseClickButton from "./BaseClickButton.vue";
 import CheckIcon from "./icons/CheckIcon.vue";
 import CopyIcon from "./icons/CopyIcon.vue";
-
-import { useCopyLink } from "@/composables/useCopyLink";
 
 // --- Constants ----------
 

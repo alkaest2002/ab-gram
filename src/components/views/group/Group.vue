@@ -9,6 +9,7 @@ import { computed, ref } from "vue";
 
 import { storeToRefs } from "pinia";
 
+import AppTransitionKeepAlive from "@/components/ui/AppTransitionKeepAlive.vue";
 import { useGroupStore } from "@/stores/group";
 
 import StepCreateProject from "./partials/steps/stepCreateProject/StepCreateProject.vue";
@@ -17,7 +18,6 @@ import StepLoadMembers from "./partials/steps/stepLoadMembers/StepLoadMembers.vu
 import StepManageMembers from "./partials/steps/stepManageMembers/StepManageMembers.vue";
 import StepSetPreferences from "./partials/steps/stepSetPreferences/StepSetPreferences.vue";
 import StepSummarizeData from "./partials/steps/stepSummarizeData/StepSummarizeData.vue";
-import AppTransitionKeepAlive from "@/components/ui/AppTransitionKeepAlive.vue";
 
 // --- Constants ----------
 const stateComponents = {

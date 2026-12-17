@@ -7,9 +7,9 @@
 // --- Imports ------------
 import { onBeforeUnmount, onMounted, useTemplateRef } from "vue";
 
-import MapPanel from "./MapPanel.vue";
-
 import { useDisclosure } from "@/composables/useDisclosure";
+
+import MapPanel from "./MapPanel.vue";
 
 // --- Constants ----------
 const commandButtonClass =

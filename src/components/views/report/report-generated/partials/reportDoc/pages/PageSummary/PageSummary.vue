@@ -5,20 +5,20 @@
 
 <script setup>
 // --- Imports ------------
-import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { computed, ref } from "vue";
 
+import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import {
+  rawScoreById,
   readMemberIndex,
   readMetricIndex,
-  rawScoreById,
   readRankScore,
 } from "@/analysis/common/statsHelpers";
+import { STATUS_UI } from "@/utils/report/sociometricStatusUI";
 
-import MemberSummary from "./MemberSummary.vue";
 import BasePage from "../BasePage.vue";
 
-import { STATUS_UI } from "@/utils/report/sociometricStatusUI";
+import MemberSummary from "./MemberSummary.vue";
 
 // --- Constants ----------
 // Define the sort fields for the summary table.

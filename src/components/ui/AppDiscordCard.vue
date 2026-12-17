@@ -5,9 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import DiscordIcon from "./icons/DiscordIcon.vue";
 import BaseCard from "./BaseCard.vue";
 import BaseLinkButton from "./BaseLinkButton.vue";
+import DiscordIcon from "./icons/DiscordIcon.vue";
 
 // --- Constants ----------
 const discordUrl = "https://discord.com/channels/1562511213198577874/1562511213961809953";

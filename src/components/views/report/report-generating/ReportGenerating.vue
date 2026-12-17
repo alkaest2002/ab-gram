@@ -9,12 +9,10 @@ import { onBeforeMount, onBeforeUnmount } from "vue";
 
 import { useRouter } from "vue-router";
 
-import { useReportStore } from "@/stores/report";
-import { useGroupStore } from "@/stores/group";
-
 import AppSpinner from "@/components/ui/AppSpinner.vue";
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
-
+import { useGroupStore } from "@/stores/group";
+import { useReportStore } from "@/stores/report";
 import { createReportWorker } from "@/workers/workerHelpers";
 
 // --- Constants ----------

@@ -6,7 +6,9 @@
 <script setup>
 // --- Imports ------------
 import { palette } from "@/utils/palette.js";
+
 import BasePage from "../BasePage.vue";
+
 import GroupPlot from "./GroupPlot.vue";
 import GroupStats from "./GroupStats.vue";
 

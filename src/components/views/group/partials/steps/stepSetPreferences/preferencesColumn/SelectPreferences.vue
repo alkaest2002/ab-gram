@@ -9,7 +9,6 @@ import { computed, onBeforeUnmount, onMounted, ref, useId, useTemplateRef, watch
 
 import FilterIcon from "@/components/ui/icons/FilterIcon.vue";
 import WarningIcon from "@/components/ui/icons/WarningIcon.vue";
-
 import { useGroupSearchMembers } from "@/composables/groups/useGroupSearchMembers";
 import { useGroupPreferencesSelection } from "@/composables/groups/useGroupSelectPreferences";
 

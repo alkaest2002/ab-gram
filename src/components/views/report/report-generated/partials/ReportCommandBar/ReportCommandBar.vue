@@ -6,9 +6,9 @@
 <script setup>
 // --- Imports ------------
 import ButtonBack from "./buttons/ButtonBack.vue";
-import ButtonMap from "./buttons/map/ButtonMap.vue";
-import ButtonPDF from "./buttons/ButtonPDF.vue";
 import ButtonJSON from "./buttons/ButtonJSON.vue";
+import ButtonPDF from "./buttons/ButtonPDF.vue";
+import ButtonMap from "./buttons/map/ButtonMap.vue";
 
 // --- Constants ----------
 

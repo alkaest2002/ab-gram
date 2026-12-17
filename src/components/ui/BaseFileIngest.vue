@@ -7,10 +7,10 @@
 // --- Imports ------------
 import { ref } from "vue";
 
+import { DEFAULT_MAX_FILE_SIZE } from "@/composables/groups/useGroupTextReader";
+
 import BaseFileIngestReader from "./BaseFileIngestReader.vue";
 import BaseFileIngestResult from "./BaseFileIngestResult.vue";
-
-import { DEFAULT_MAX_FILE_SIZE } from "@/composables/groups/useGroupTextReader";
 
 // --- Constants ----------
 const LOAD_FAILED = "Caricamento non riuscito.";

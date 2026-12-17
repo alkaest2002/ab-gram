@@ -6,6 +6,7 @@
 <script setup>
 // --- Imports ------------
 import { computed } from "vue";
+
 import GroupStatsTypeDistribution from "./GroupStatsTypeDistribution.vue";
 import GroupStatsTypeProgress from "./GroupStatsTypeProgress.vue";
 import GroupStatsTypeValue from "./GroupStatsTypeValue.vue";

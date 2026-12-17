@@ -7,9 +7,8 @@
 // --- Imports ------------
 import { computed, ref } from "vue";
 
-import { palette } from "@/utils/palette.js";
-
 import BaseToggle from "@/components/ui/BaseToggle.vue";
+import { palette } from "@/utils/palette.js";
 
 // --- Constants ----------
 

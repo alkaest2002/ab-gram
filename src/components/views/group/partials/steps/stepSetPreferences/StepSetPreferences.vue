@@ -7,25 +7,24 @@
 // --- Imports ------------
 import {
   computed,
-  ref,
   onActivated,
+  onBeforeUnmount,
   onDeactivated,
   onMounted,
-  onBeforeUnmount,
+  ref,
   useTemplateRef,
 } from "vue";
 
 import { storeToRefs } from "pinia";
 
-import { useGroupStore } from "@/stores/group";
-
 import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
 import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
+import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
+import { useGroupStore } from "@/stores/group";
+
 import MembersCarousel from "./MembersCarousel.vue";
 import PreferencesColumn from "./preferencesColumn/PreferencesColumn.vue";
 import PreferencesProgress from "./PreferencesProgress.vue";
-
-import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 
 // --- Constants ----------
 

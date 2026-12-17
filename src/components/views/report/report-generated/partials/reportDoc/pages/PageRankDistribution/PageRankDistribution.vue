@@ -6,12 +6,15 @@
 <script setup>
 // --- Imports ------------
 import { computed } from "vue";
-import { readMetricIndex, readRankScore } from "@/analysis/common/statsHelpers";
-import BasePage from "../BasePage.vue";
-import DotRank from "./DotRank.vue";
+
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
+import { readMetricIndex, readRankScore } from "@/analysis/common/statsHelpers";
 import { palette } from "@/utils/palette.js";
 import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
+
+import BasePage from "../BasePage.vue";
+
+import DotRank from "./DotRank.vue";
 
 // --- Constants ----------
 

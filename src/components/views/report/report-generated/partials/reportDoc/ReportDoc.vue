@@ -7,18 +7,19 @@
 // --- Imports ------------
 import { computed, provide, ref } from "vue";
 
-import PageCover from "./pages/PageCover/PageCover.vue";
-import PageListOfMembers from "./pages/PageListOfMembers/PageListOfMembers.vue";
-import PageListOfGivenPreferences from "./pages/PageListOfGivenPreferences/PageListOfGivenPreferences.vue";
-import PageOfReceivedPreferences from "./pages/PageOfReceivedPreferences/PageOfReceivedPreferences.vue";
-import PageGroupMetrics from "./pages/PageGroupMetrics/PageGroupMetrics.vue";
-import PageSnaStructures from "./pages/PageSnaStructures/PageSnaStructures.vue";
-import PageEdgeTypes from "./pages/PageEdgeTypes/PageEdgeTypes.vue";
-import PageMemberMetrics from "./pages/PageMemberMetrics/PageMemberMetrics.vue";
-import PageSummary from "./pages/PageSummary/PageSummary.vue";
-import PageRankDistribution from "./pages/PageRankDistribution/PageRankDistribution.vue";
-import PageGlossary from "./pages/PageGlossary/PageGlossary.vue";
 import { REPORT_PAGES_KEY } from "@/components/views/report/report-generated/partials/reportDoc/pages/reportPages.js";
+
+import PageCover from "./pages/PageCover/PageCover.vue";
+import PageEdgeTypes from "./pages/PageEdgeTypes/PageEdgeTypes.vue";
+import PageGlossary from "./pages/PageGlossary/PageGlossary.vue";
+import PageGroupMetrics from "./pages/PageGroupMetrics/PageGroupMetrics.vue";
+import PageListOfGivenPreferences from "./pages/PageListOfGivenPreferences/PageListOfGivenPreferences.vue";
+import PageListOfMembers from "./pages/PageListOfMembers/PageListOfMembers.vue";
+import PageMemberMetrics from "./pages/PageMemberMetrics/PageMemberMetrics.vue";
+import PageOfReceivedPreferences from "./pages/PageOfReceivedPreferences/PageOfReceivedPreferences.vue";
+import PageRankDistribution from "./pages/PageRankDistribution/PageRankDistribution.vue";
+import PageSnaStructures from "./pages/PageSnaStructures/PageSnaStructures.vue";
+import PageSummary from "./pages/PageSummary/PageSummary.vue";
 
 // --- Constants ----------
 

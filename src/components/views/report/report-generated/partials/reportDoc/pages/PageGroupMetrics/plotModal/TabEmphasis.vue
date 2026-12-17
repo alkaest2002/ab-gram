@@ -7,9 +7,8 @@
 // --- Imports ------------
 import { computed, reactive } from "vue";
 
-import { cloneEmphasisFilter, resolveDimmedNodes } from "@/composables/report/useNodeEmphasis";
-
 import BaseToggle from "@/components/ui/BaseToggle.vue";
+import { cloneEmphasisFilter, resolveDimmedNodes } from "@/composables/report/useNodeEmphasis";
 
 // --- Constants ----------
 

@@ -7,8 +7,8 @@
 // --- Imports ------------
 import { RouterLink } from "vue-router";
 
-import ShieldIcon from "./icons/ShieldIcon.vue";
 import GithubIcon from "./icons/GithubIcon.vue";
+import ShieldIcon from "./icons/ShieldIcon.vue";
 
 // --- Constants ----------
 const originYear = 2026;

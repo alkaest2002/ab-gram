@@ -7,9 +7,9 @@
 // --- Imports ------------
 import { ref, useId, useTemplateRef } from "vue";
 
-import BaseClickButton from "./BaseClickButton.vue";
+import { DEFAULT_MAX_FILE_SIZE, useGroupTextReader } from "@/composables/groups/useGroupTextReader";
 
-import { useGroupTextReader, DEFAULT_MAX_FILE_SIZE } from "@/composables/groups/useGroupTextReader";
+import BaseClickButton from "./BaseClickButton.vue";
 
 // --- Constants ----------
 

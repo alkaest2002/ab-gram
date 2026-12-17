@@ -7,9 +7,8 @@
 // --- Imports ------------
 import { ref, useTemplateRef, watch } from "vue";
 
-import { useDisclosure } from "@/composables/useDisclosure";
-
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
+import { useDisclosure } from "@/composables/useDisclosure";
 
 import TabColor from "./TabColor.vue";
 import TabEmphasis from "./TabEmphasis.vue";

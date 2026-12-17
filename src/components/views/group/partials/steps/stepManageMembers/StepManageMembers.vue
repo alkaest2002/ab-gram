@@ -9,13 +9,10 @@ import { computed } from "vue";
 
 import { storeToRefs } from "pinia";
 
-import { useGroupStore } from "@/stores/group";
-
 import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
 import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
-
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
-
+import { useGroupStore } from "@/stores/group";
 import { getMembersNameIssues } from "@/utils/group/memberHelpers";
 
 import ListEditor from "./ListEditor.vue";

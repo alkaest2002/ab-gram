@@ -7,14 +7,12 @@
 // --- Imports ------------
 import { computed, ref } from "vue";
 
-import { useGroupStore } from "@/stores/group";
-
+import BaseFileIngest from "@/components/ui/BaseFileIngest.vue";
 import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
 import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
-import BaseFileIngest from "@/components/ui/BaseFileIngest.vue";
-
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 import { useGroupValidateData } from "@/composables/groups/useGroupValidateData";
+import { useGroupStore } from "@/stores/group";
 
 // --- Constants ----------
 

@@ -5,13 +5,12 @@
 
 <script setup>
 // --- Imports ------------
+import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
+import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 import { useGroupStore } from "@/stores/group";
 
-import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
-import LoadMembers from "./LoadMembers.vue";
 import ImportProject from "./ImportProject.vue";
-
-import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
+import LoadMembers from "./LoadMembers.vue";
 
 // --- Constants ----------
 const browsers = [

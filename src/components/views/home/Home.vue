@@ -5,12 +5,13 @@
 
 <script setup>
 // --- Imports ------------
-import DiscordCard from "@/components/ui/AppDiscordCard.vue";
 import YoutubeCard from "@/components/ui/AppCardYoutube.vue";
-import Hero from "./partials/Hero.vue";
+import DiscordCard from "@/components/ui/AppDiscordCard.vue";
+
+import Featurettes from "./partials/Featurettes.vue";
 import GroupPreview from "./partials/GroupPreview.vue";
 import GroupSteps from "./partials/GroupSteps.vue";
-import Featurettes from "./partials/Featurettes.vue";
+import Hero from "./partials/Hero.vue";
 
 // --- Constants ----------
 

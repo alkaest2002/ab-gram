@@ -5,10 +5,10 @@
 
 <script setup>
 // --- Imports ------------
-import MemberStatsMetrics from "./MemberStatsMetrics.vue";
 import MemberStatsEdges from "./MemberStatsEdges.vue";
-import MemberStatsStructures from "./MemberStatsStructures.vue";
+import MemberStatsMetrics from "./MemberStatsMetrics.vue";
 import MemberStatsStatus from "./MemberStatsStatus.vue";
+import MemberStatsStructures from "./MemberStatsStructures.vue";
 
 // --- Constants ----------
 

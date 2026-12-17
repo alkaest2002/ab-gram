@@ -7,9 +7,9 @@
 // --- Imports ------------
 import { computed } from "vue";
 
-import BasePage from "../BasePage.vue";
-
 import { useColumns } from "@/composables/report/useColumns";
+
+import BasePage from "../BasePage.vue";
 
 // --- Constants ----------
 const CHIP_CLASS = {

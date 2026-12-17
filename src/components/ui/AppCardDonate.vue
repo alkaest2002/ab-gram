@@ -5,9 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import HeartIcon from "./icons/HeartIcon.vue";
 import BaseCard from "./BaseCard.vue";
 import BaseLinkButton from "./BaseLinkButton.vue";
+import HeartIcon from "./icons/HeartIcon.vue";
 
 // --- Constants ----------
 const donationUrl = "https://donate.stripe.com/4gM6oH21z5ov7Yq59pcV201";

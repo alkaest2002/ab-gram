@@ -7,7 +7,6 @@
 // --- Imports ------------
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 import BaseTooltip from "@/components/ui/BaseTooltip.vue";
-
 import { useDownload } from "@/composables/useDownload";
 import { useExport } from "@/composables/useExport";
 

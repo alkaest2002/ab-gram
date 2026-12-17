@@ -9,16 +9,14 @@ import { computed, ref } from "vue";
 
 import { storeToRefs } from "pinia";
 
-import { useGroupStore } from "@/stores/group";
-
+import BaseFileIngest from "@/components/ui/BaseFileIngest.vue";
 import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
 import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
-import BaseFileIngest from "@/components/ui/BaseFileIngest.vue";
-import SortMembers from "./SortMembers.vue";
-
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
-
+import { useGroupStore } from "@/stores/group";
 import { buildMembers, normalizeNames, orderNames } from "@/utils/group/memberHelpers";
+
+import SortMembers from "./SortMembers.vue";
 
 // --- Constants ----------
 

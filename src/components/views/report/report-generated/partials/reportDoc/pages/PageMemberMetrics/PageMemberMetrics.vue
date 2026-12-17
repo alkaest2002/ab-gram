@@ -6,6 +6,7 @@
 <script setup>
 // --- Imports ------------
 import BasePage from "../BasePage.vue";
+
 import MemberPlot from "./MemberPlot.vue";
 import MemberStats from "./MemberStats.vue";
 

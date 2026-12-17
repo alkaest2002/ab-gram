@@ -5,8 +5,10 @@
 
 <script setup>
 // --- Imports ------------
-import { getMetrics } from "@/analysis/common/metricsRegistry.js";
 import { computed } from "vue";
+
+import { getMetrics } from "@/analysis/common/metricsRegistry.js";
+
 import GroupStatsRow from "./GroupStatsRow.vue";
 
 // --- Constants ----------

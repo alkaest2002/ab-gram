@@ -5,9 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import BasePage from "../BasePage.vue";
-
 import { useColumns } from "@/composables/report/useColumns";
+
+import BasePage from "../BasePage.vue";
 
 // --- Constants ----------
 

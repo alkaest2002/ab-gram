@@ -5,9 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import YoutubeIcon from "./icons/YoutubeIcon.vue";
 import BaseCard from "./BaseCard.vue";
 import BaseLinkButton from "./BaseLinkButton.vue";
+import YoutubeIcon from "./icons/YoutubeIcon.vue";
 
 // --- Constants ----------
 const playlistUrl = "https://youtube.com/playlist?list=PLJ6XdTh7RVyk&si=Q1CSdF2KWAhI3x2S";

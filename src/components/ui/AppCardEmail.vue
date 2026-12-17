@@ -5,9 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import EmailIcon from "./icons/EmailIcon.vue";
 import BaseCard from "./BaseCard.vue";
 import BaseClickButton from "./BaseClickButton.vue";
+import EmailIcon from "./icons/EmailIcon.vue";
 
 // --- Constants ----------
 

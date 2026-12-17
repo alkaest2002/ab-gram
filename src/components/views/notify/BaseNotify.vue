@@ -9,7 +9,6 @@ import { onBeforeUnmount } from "vue";
 
 import BaseLinkButton from "@/components/ui/BaseLinkButton.vue";
 import WarningIcon from "@/components/ui/icons/WarningIcon.vue";
-
 import { useAppStore } from "@/stores/app";
 
 // --- Constants ----------

@@ -10,12 +10,12 @@ import { onBeforeUnmount, useTemplateRef, watch } from "vue";
 import { onBeforeRouteUpdate, RouterView, useRoute } from "vue-router";
 
 import AppTransitionContent from "@/components/ui/AppTransitionContent.vue";
-import DocsNavigationSidebar from "./partials/DocsNavigationSidebar.vue";
-import DocsNavigationModal from "./partials/DocsNavigationModal.vue";
-import DocsPager from "./partials/DocsPager.vue";
-
-import { usePrevNext } from "@/composables/docs/usePrevNext";
 import { useMathjax } from "@/composables/docs/useMathjax";
+import { usePrevNext } from "@/composables/docs/usePrevNext";
+
+import DocsNavigationModal from "./partials/DocsNavigationModal.vue";
+import DocsNavigationSidebar from "./partials/DocsNavigationSidebar.vue";
+import DocsPager from "./partials/DocsPager.vue";
 
 // --- Constants ----------
 

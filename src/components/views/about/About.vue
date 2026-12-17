@@ -7,9 +7,8 @@
 // --- Imports ------------
 import { storeToRefs } from "pinia";
 
-import AppCardEdu from "@/components/ui/AppCardEdu.vue";
 import AppCardDonate from "@/components/ui/AppCardDonate.vue";
-
+import AppCardEdu from "@/components/ui/AppCardEdu.vue";
 import { useAppStore } from "@/stores/app";
 
 import packageJson from "../../../../package.json";

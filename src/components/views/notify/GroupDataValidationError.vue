@@ -5,9 +5,9 @@
 
 <script setup>
 // --- Imports ------------
-import BaseNotify from "./BaseNotify.vue";
-
 import { useDownload } from "@/composables/useDownload";
+
+import BaseNotify from "./BaseNotify.vue";
 
 // --- Constants ----------
 

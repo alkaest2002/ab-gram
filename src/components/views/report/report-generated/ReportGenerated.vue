@@ -9,13 +9,13 @@ import { computed, onUnmounted, provide } from "vue";
 
 import { storeToRefs } from "pinia";
 
+import { APP_VERSION_KEY } from "@/components/views/report/report-generated/partials/reportDoc/pages/reportPages.js";
 import { useAppStore } from "@/stores/app";
-import { useReportStore } from "@/stores/report";
 import { useGroupStore } from "@/stores/group";
+import { useReportStore } from "@/stores/report";
 
 import ReportCommandBar from "./partials/ReportCommandBar/ReportCommandBar.vue";
 import ReportDoc from "./partials/reportDoc/ReportDoc.vue";
-import { APP_VERSION_KEY } from "@/components/views/report/report-generated/partials/reportDoc/pages/reportPages.js";
 
 // --- Constants ----------
 

@@ -9,14 +9,14 @@ import { watch } from "vue";
 
 import { RouterLink, useRoute } from "vue-router";
 
-import AppLogo from "./AppLogo.vue";
-import MenuIcon from "./icons/MenuIcon.vue";
-import NavAppIcon from "./icons/NavAppIcon.vue";
-import NavDocsIcon from "./icons/NavDocsIcon.vue";
-import NavAboutIcon from "./icons/NavAboutIcon.vue";
-
 import { useDisclosure } from "@/composables/useDisclosure";
 import { useNavItems } from "@/composables/useNavItems";
+
+import AppLogo from "./AppLogo.vue";
+import MenuIcon from "./icons/MenuIcon.vue";
+import NavAboutIcon from "./icons/NavAboutIcon.vue";
+import NavAppIcon from "./icons/NavAppIcon.vue";
+import NavDocsIcon from "./icons/NavDocsIcon.vue";
 
 // --- Constants ----------
 // Each menu entry maps to its icon (see src/components/ui/icons/).

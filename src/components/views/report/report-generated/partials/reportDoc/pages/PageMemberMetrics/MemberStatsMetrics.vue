@@ -6,15 +6,15 @@
 <script setup>
 // --- Imports ------------
 import { getMetrics } from "@/analysis/common/metricsRegistry.js";
-import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
 import {
+  formatValue,
+  readMaxRankScore,
   readMemberIndex,
   readMetricIndex,
-  readRawScore,
   readRankScore,
-  readMaxRankScore,
-  formatValue,
+  readRawScore,
 } from "@/analysis/common/statsHelpers";
+import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
 
 // --- Constants ----------
 

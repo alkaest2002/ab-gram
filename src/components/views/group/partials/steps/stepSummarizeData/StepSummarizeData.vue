@@ -7,19 +7,17 @@
 // --- Imports ------------
 import { computed, toRaw } from "vue";
 
-import { useRouter } from "vue-router";
-
 import { storeToRefs } from "pinia";
-
-import { useGroupStore } from "@/stores/group";
-import { useAppStore } from "@/stores/app";
+import { useRouter } from "vue-router";
 
 import StepHeader from "@/components/views/group/partials/common/StepHeader.vue";
 import StepNavigation from "@/components/views/group/partials/common/StepNavigation.vue";
-import MemberCard from "./MemberCard.vue";
-
 import { useGroupNavigation } from "@/composables/groups/useGroupNavigation";
 import { useGroupValidateData } from "@/composables/groups/useGroupValidateData";
+import { useAppStore } from "@/stores/app";
+import { useGroupStore } from "@/stores/group";
+
+import MemberCard from "./MemberCard.vue";
 
 // --- Constants ----------
 
