@@ -114,11 +114,11 @@ function scrollToHeading(id, event) {
             </svg>
           </summary>
 
-          <ul class="mt-1 ml-3 space-y-0.5 border-l border-line pl-3">
+          <ul class="mt-1 ml-3 space-y-1.5">
             <li v-for="child in section.children" :key="child.id" class="text-xs">
               <a
                 :href="`#${child.id}`"
-                class="block rounded-md px-3 py-1.5 transition-colors hover:text-ink"
+                class="block rounded-md transition-colors hover:text-ink"
                 @click="scrollToHeading(child.id, $event)"
               >
                 {{ child.label }}
