@@ -82,7 +82,7 @@ function scrollToHeading(id, event) {
 
 <template>
   <nav aria-label="Indice dell'informativa" class="text-sm text-muted select-none">
-    <ul class="space-y-1">
+    <ul class="space-y-2.5">
       <li v-for="section in sections" :key="section.id" class="leading-normal">
         <!-- Leaf article: a plain link styled like a section title. -->
         <a

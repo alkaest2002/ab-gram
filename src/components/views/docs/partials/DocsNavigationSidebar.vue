@@ -44,10 +44,10 @@ const route = useRoute();
 </script>
 
 <template>
-  <nav aria-label="Documentazione" class="space-y-1 text-sm text-muted select-none">
-    <details v-for="section in navigation" :key="section.folder" class="group" open>
+  <nav aria-label="Documentazione" class="space-y-6 text-sm text-muted select-none">
+    <details v-for="section in navigation" :key="section.folder" class="group leading-normal" open>
       <summary
-        class="flex cursor-pointer list-none items-center justify-between rounded-md font-semibold text-ink transition-colors hover:bg-ink/5 [&::-webkit-details-marker]:hidden"
+        class="flex cursor-pointer list-none items-center justify-between rounded-md px-3 py-2 font-semibold text-ink transition-colors hover:bg-ink/5 [&::-webkit-details-marker]:hidden"
       >
         <span>{{ section.title }}</span>
         <svg
@@ -64,11 +64,11 @@ const route = useRoute();
         </svg>
       </summary>
 
-      <ul class="mt-1 space-y-.5 mb-6">
-        <li v-for="item in section.items" :key="item.path" class="text-xs pl-0">
+      <ul class="mt-1 ml-3 space-y-2">
+        <li v-for="item in section.items" :key="item.path" class="text-xs">
           <RouterLink
             :to="item.path"
-            class="block rounded-md py-1.5 transition-colors hover:text-ink"
+            class="block rounded-md transition-colors hover:text-ink"
             active-class="font-medium text-accent"
             :aria-current="route.path === item.path ? 'page' : undefined"
           >

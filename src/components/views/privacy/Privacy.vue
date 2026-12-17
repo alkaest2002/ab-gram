@@ -41,7 +41,7 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
 </script>
 
 <template>
-  <div class="flex w-full flex-col gap-10 px-6 py-10 lg:flex-row lg:gap-14">
+  <div class="page flex w-full flex-col gap-10 lg:flex-row lg:gap-14">
     <aside class="hidden w-full shrink-0 lg:block lg:w-64">
       <PrivacySidebar />
     </aside>
