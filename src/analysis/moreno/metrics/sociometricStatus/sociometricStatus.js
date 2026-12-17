@@ -94,7 +94,8 @@ const assignStatus = (visibilityClassification, impactClassification, balanceCla
  * - Inverted head/tail (7..35 visible): the same split below the mean;
  *   votes only on the low cutoff (`high` is Infinity).
  * - Percentile (15..35 visible): nearest-rank 15th and 85th, mirrored so
- *   the two tails hold the same number of members, then tie-trimmed.
+ *   the two tails hold the same number of members. A tail with a tied
+ *   boundary is switched off, not trimmed.
  * - Tukey (15..35 visible): strict inner fences (Q1 - IQR, Q3 + IQR). A
  *   value on a fence is not an outlier. Abstains when IQR is zero.
  * - Robust z-score (15..35 visible): values beyond median ± 3.5 * 1.4826 *

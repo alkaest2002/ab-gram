@@ -95,7 +95,8 @@ function computeNodeInfo(graph, sources = {}) {
  * A short row leaves the missing columns `undefined` rather than shifting later ones.
  *
  * @param {string} prefix
- * @param {{ metrics?: string[], rawValuesById?: number[][] }} table
+ * @param {{ metrics: string[], rawValuesById?: number[][] }} table - `metrics`
+ *   is required; `computeNodeInfo` filters out tables without it.
  * @param {number} nodeIndex
  * @returns {Record<string, number>}
  */
@@ -170,7 +171,7 @@ export const getGroupAnalysis = (members) => {
   // Build the likes and dislikes adjacency matrices (rows/columns follow `members` order).
   const { adjLikes, adjDislikes } = createAdjacencyMatrices(members);
 
-  // Classify every directed preference edge into one of seven relationship types.
+  // Classify every directed preference edge into one or two of seven relationship types.
   const edgeTypes = getEdgeTypes(adjLikes, adjDislikes, memberIndices);
 
   // Build the likes and dislikes directed graphs once. SNA and MORENO consume them.

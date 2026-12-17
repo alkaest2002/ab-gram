@@ -62,7 +62,8 @@ const INDIVIDUAL_LEVEL_METRIC_KEYS = INDIVIDUAL_LEVEL_METRICS.map((metric) => me
  *   by `createSnaNetwork`.
  * @returns {import("numpy-ts").NDArray}
  *   A `1` x `GROUP_LEVEL_METRIC_KEYS.length` matrix holding, in column order, the
- *   group-level metrics.
+ *   group-level metrics. Entries can be `NaN` on degenerate graphs
+ *   (`globalEfficiency` is `NaN` for fewer than two nodes).
  */
 const computeGroupLevelMetrics = (graph) => {
   // A mutual pair is two directed edges, so the pair count is half of this.
@@ -111,7 +112,8 @@ const computeGroupLevelMetrics = (graph) => {
  * @returns {import("numpy-ts").NDArray}
  *   A `size` x `INDIVIDUAL_LEVEL_METRIC_KEYS.length` matrix. Rows are nodes
  *   (aligned with `graph.nodes()` order) and columns are the metrics in
- *   `INDIVIDUAL_LEVEL_METRIC_KEYS` order.
+ *   `INDIVIDUAL_LEVEL_METRIC_KEYS` order. Every entry is `NaN` when the graph
+ *   has fewer than two nodes: individuals are not scored in such a group.
  */
 const computeIndividualLevelMetrics = (graph) => {
   const nodes = graph.nodes();
@@ -231,7 +233,8 @@ export const getGroupLevelMetrics = (graph) => {
  *   `rawValuesById[i][j]` and `rankedValuesById[i][j]` hold the raw and ranked
  *   score of member `ids[i]` for metric `metrics[j]`. `rawValuesByMetric` and
  *   `rankedValuesByMetric` hold the same data transposed (rows indexed by
- *   `metrics`, columns by `ids`).
+ *   `metrics`, columns by `ids`). In a graph with fewer than two nodes every
+ *   raw score is `NaN`, and therefore so is every rank.
  */
 export const getIndividualLevelMetrics = (graph) => {
   const nodes = graph.nodes();

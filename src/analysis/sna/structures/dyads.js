@@ -11,9 +11,13 @@ import { forEachMutualEdge } from "./base.js";
  * `isMutual` when its reverse edge exists, so each non-mutual, non-loop edge
  * represents exactly one asymmetric dyad.
  *
+ * Unlike the symmetric dyads, the emitted pair is not sorted: it keeps the
+ * direction of its edge, and the list follows the graph's edge order.
+ *
  * @param {import("graphology").DirectedGraph} graph - A preference graph built by
  *   `createSnaNetwork` (likes or dislikes).
- * @returns {{ structures: string[][] }} The dyads, each an `[a, b]` pair.
+ * @returns {{ structures: string[][] }} The dyads, each a `[chooser, chosen]`
+ *   pair.
  */
 export const computeAsymmetricDyads = (graph) => {
   /** @type {string[][]} */

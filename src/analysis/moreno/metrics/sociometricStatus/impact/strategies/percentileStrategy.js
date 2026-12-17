@@ -15,7 +15,9 @@ const HIGH_PERCENTILE = 85;
 
 /**
  * Plain-percentile strategy for 15–35 visible members: cuts at the configured
- * low/high percentiles with tie-trimming.
+ * low/high nearest-rank percentiles, mirrored so both tails hold the same
+ * number of members. The rank boundary is never moved: a tail whose boundary
+ * value is tied with its neighbour is switched off (see `finalizeSplit`).
  *
  * @param {{ impactVisibleSorted: import("numpy-ts").NDArray }} context - Sorted visible impacts.
  * @returns {{ low: number, high: number }} Proposed cutoffs, or NO_SPLIT.

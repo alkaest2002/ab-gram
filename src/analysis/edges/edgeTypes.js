@@ -96,10 +96,13 @@ const computeMemberInEdges = (memberIds, edgeTypes) => {
  *   - `typeVI`  `A` dislikes `B`, `B` likes `A`
  *   - `typeVII` `A` both likes and dislikes `B`
  *
- *   The only overlaps occur when `B` both likes and dislikes `A`: a like-only
- *   `A -> B` matches `typeI` and `typeV`; a dislike-only `A -> B` matches
- *   `typeIV` and `typeVI`. If `A` both likes and dislikes `B`, `A -> B` matches
- *   only `typeVII`, regardless of `B`'s preference.
+ *   Overlaps occur around mixed feelings. When `B` both likes and dislikes
+ *   `A`, a like-only `A -> B` matches `typeI` and `typeV`, and a dislike-only
+ *   `A -> B` matches `typeIV` and `typeVI`. When `A` both likes and dislikes
+ *   `B`, the `A -> B` edge itself matches only `typeVII`, but because the
+ *   `typeI` and `typeIV` pairs are built from either direction, the same pair
+ *   also appears in `typeI` when `B` only likes `A`, and in `typeIV` when `B`
+ *   only dislikes `A`.
  */
 export const getEdgeTypes = (adjLikes, adjDislikes, memberIds) => {
   const and = np.logical_and;

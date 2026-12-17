@@ -14,10 +14,15 @@ import * as np from "numpy-ts";
  *
  *   $$ a_{ij} = \begin{cases} 1 & \text{if member } i \text{ chose member } j \\ 0 & \text{otherwise} \end{cases} $$
  *
- * @param {Member[]} members
+ * A missing preference list, an id that is not in `members` and a
+ * self-nomination are dropped (as in `createSnaNetwork`), so the diagonal is
+ * always `0`.
+ *
+ * @param {import("../sna/snaBase.js").Member[]} members
  * @param {"likes" | "dislikes"} preference
  * @returns {import("numpy-ts").NDArray} A `members.length` x `members.length`
  *   adjacency matrix.
+ * @throws {Error} When `preference` is neither `"likes"` nor `"dislikes"`.
  */
 export const createAdjacencyMatrix = (members, preference) => {
   if (preference !== "likes" && preference !== "dislikes") {
@@ -52,7 +57,7 @@ export const createAdjacencyMatrix = (members, preference) => {
  *
  * `adjLikes` captures who likes whom, while `adjDislikes` captures who dislikes whom.
  *
- * @param {Member[]} members
+ * @param {import("../sna/snaBase.js").Member[]} members
  * @returns {{ adjLikes: import("numpy-ts").NDArray, adjDislikes: import("numpy-ts").NDArray }}
  *   The likes matrix as `adjLikes` and the dislikes matrix as `adjDislikes`.
  */
@@ -70,7 +75,7 @@ export const createAdjacencyMatrices = (members) => {
  *
  * Row `i` belongs to the member whose id sits at position `i` in this array.
  *
- * @param {Member[]} members
+ * @param {import("../sna/snaBase.js").Member[]} members
  * @returns {string[]} Member ids aligned with the matrix row order.
  */
 export const getMemberIndices = (members) => members.map((member) => member.id);

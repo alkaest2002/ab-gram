@@ -179,6 +179,10 @@ const formatCoordinate = (value) => String(Math.round(value * 100) / 100);
  * of the source and target circles instead of running underneath them. The
  * arrowhead (when present) then sits exactly on the target circle's edge.
  *
+ * When the centers are no more than `2 * radius` apart (touching, overlapping
+ * or coincident circles) nothing is left to shorten, so the unshortened
+ * center-to-center segment is returned instead.
+ *
  * @param {{x: number, y: number}} from - Source node center.
  * @param {{x: number, y: number}} to - Target node center.
  * @param {number} radius - Node radius, in SVG user units.
@@ -289,8 +293,11 @@ const buildIsolatedNodesPlot = (isolatedNodes) => {
  * @param {import("graphology").DirectedGraph} graph - A preference graph built
  *   by `createSnaNetwork` (tagged with its `typeOfPreference`).
  * @param {string} accentColor - The accent color used for nodes and edges.
- * @param {object} [config] - Extra options merged over the ForceAtlas2 defaults
- *   below (e.g. `settings`); supplied values override the defaults.
+ * @param {object} [config] - Extra ForceAtlas2 options spread over the
+ *   defaults below, so a supplied key (including `iterations`) overrides its
+ *   default. The merge is shallow: a supplied `settings` object replaces the
+ *   module's `settings` as a whole, and any setting it omits falls back to the
+ *   library default, not to `SCALING_RATIO`/`GRAVITY`/`STRONG_GRAVITY_MODE`.
  * @returns {{typeOfPreference: string, accentColor: string, svg: string}}
  *   The plot's preference type, accent color, and serialized SVG markup.
  */
@@ -374,7 +381,7 @@ const buildPlot = (graph, accentColor, config = {}) => {
     parts.push(nodeMarkup(x, y, node, accentColor));
   });
 
-  // Isolated members: a black plot stacked below the connected graph, drawn
+  // Isolated members: an ink-colored plot stacked below the connected graph, drawn
   // into a group translated down by the connected graph's height.
   if (isolatedPlot.height > 0) {
     parts.push(`<g transform='translate(0, ${CANVAS_HEIGHT})'>`);
@@ -404,8 +411,8 @@ const buildPlot = (graph, accentColor, config = {}) => {
  * members become accent-colored circles (labelled with their member id) joined
  * by accent-colored edges, mutual edges drawn thicker and without arrowheads and
  * non-mutual edges thinner with a light chevron arrowhead pointing at their
- * target. Isolated members are drawn in black in a plot stacked vertically below
- * the connected graph. Every node carries a `data-node` attribute and every edge
+ * target. Isolated members are drawn in ink (`palette.ink`) in a plot stacked
+ * vertically below the connected graph. Every node carries a `data-node` attribute and every edge
  * a `data-source` attribute, so emphasis and coloring can be
  * driven by CSS class toggling without re-rendering the SVG.
  *
@@ -415,7 +422,9 @@ const buildPlot = (graph, accentColor, config = {}) => {
  * @param {import("graphology").DirectedGraph} graph - A preference graph built
  *   by `createSnaNetwork` (tagged with its `typeOfPreference`).
  * @param {string} accentColor - The accent color used for nodes and edges.
- * @param {object} [config] - Extra ForceAtlas2 options merged over the defaults.
+ * @param {object} [config] - Extra ForceAtlas2 options shallowly merged over
+ *   the defaults: a supplied `settings` object replaces the default `settings`
+ *   as a whole (see `buildPlot`).
  * @returns {Array<{typeOfPreference: string, accentColor: string, svg: string}>}
  *   An array containing the single plot, which exposes the preference type, the
  *   accent color used, and the serialized SVG markup.

@@ -6,7 +6,8 @@ import * as np from "numpy-ts";
 /**
  * Rank a single 1-D column.
  *
- * Undefined scores remain unranked and do not consume a dense rank.
+ * NaN scores remain unranked (NaN in the output) and do not consume a dense
+ * rank.
  *
  * @param {import("numpy-ts").NDArrayCore} column - 1-D array whose elements
  *   are ranked.

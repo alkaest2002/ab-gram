@@ -203,8 +203,20 @@ function nullEdges(edgesIn, n, target, cap, rng) {
  * @param {number} [options.alpha=0.05] - Significance level.
  * @param {number} [options.seed] - Seed for reproducible results.
  * @param {boolean} [options.validate=false] - Validate every null graph.
- * @returns {object} The significance result, including `q`, `threshold`, `p`,
- *   `significant`, and `communities`.
+ * @returns {{
+ *   q: number, threshold: number, p: number, significant: boolean,
+ *   communities: string[][], communityCount: number,
+ *   nodes: number, edges: number, mutualPairs: number, oneWayEdges: number,
+ *   mixed: boolean, minAcceptedSwaps: number, avgAcceptedSwaps: number,
+ *   targetSwaps: number, nulls: number, runs: number, swaps: number,
+ *   alpha: number, seed: number | undefined, validate: boolean,
+ * }} The significance result: the observed modularity `q`, the `(1 - alpha)`
+ *   quantile of the null modularities (`threshold`), the one-sided empirical
+ *   p-value, `significant` (`p <= alpha` with well-mixed nulls), the sorted
+ *   `communities` and their count, the graph counts (`nodes`, `edges`,
+ *   `mutualPairs`, `oneWayEdges`), the null-model diagnostics (`mixed`,
+ *   `minAcceptedSwaps`, `avgAcceptedSwaps`, `targetSwaps`) and the echoed
+ *   options.
  */
 export function gate(
   graph,

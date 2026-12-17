@@ -60,7 +60,11 @@ const wardMergeScore = (centerCount, centerMean, tailCount, tailMean) =>
  * check, merge average with one tail, minimizing total within-band squared
  * error among valid merges. Abstain if neither merge wins.
  *
- * Invalid indices or nonfinite or unsorted impacts yield NO_SPLIT.
+ * Inputs are not validated. `sorted` must be ascending and finite, and each
+ * index must be a valid position or the matching infinity: an out-of-range
+ * index throws, and unsorted or nonfinite impacts yield a meaningless cutoff
+ * rather than NO_SPLIT.
+ *
  * @param {import("numpy-ts").NDArray} sorted - Sorted (ascending) visible impacts.
  * @param {number} lowEnd - Index of the last low value, or -Infinity for no low tail.
  * @param {number} highStart - Index of the first high value, or Infinity for no high tail.

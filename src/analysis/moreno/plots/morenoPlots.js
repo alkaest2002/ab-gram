@@ -193,14 +193,13 @@ const CENTER_Y = CENTER_X;
 const CANVAS_WIDTH = CENTER_X * 2;
 const CANVAS_HEIGHT = CENTER_Y * 2;
 
-// Direction marker: a small filled triangle pointing back toward the ego.
+// Direction marker: a small filled triangle pointing toward or away from the ego.
 const TRIANGLE_SIZE = 8;
 
 // Stroke, fill, and label colors, per node kind. The ego at the center is a dark
 // gray stroke over a white fill, with a dark label; the remaining nodes use a
-// colored stroke — blue for like, red for dislike, gray for neutral — over a
-// white fill. Like and dislike labels inherit the stroke color, while the
-// neutral label is darkened for legibility.
+// colored stroke — blue for like, red for dislike, dark gray for neutral — over
+// a white fill. Every label uses the same color as its node's stroke.
 const EGO_STROKE_COLOR = palette.ink; // ink, not the canvas fill below
 const EGO_FILL_COLOR = palette.canvas;
 const EGO_LABEL_COLOR = palette.ink;
@@ -472,8 +471,9 @@ export const buildMorenoEgoPlot = (memberId, likesGraph, dislikesGraph, nodePath
   // nodes are drawn on top of them.
   ringBoundaries().forEach((radius) => parts.push(ringBoundaryMarkup(radius)));
 
-  // The ego itself, always at the center, drawn light gray. It has no self-edge,
-  // so it carries no direction marker.
+  // The ego itself, always at the center, drawn with a dark gray (ink) stroke
+  // and label over a white fill. It has no self-edge, so it carries no
+  // direction marker.
   parts.push(
     nodeMarkup(
       CENTER_X,

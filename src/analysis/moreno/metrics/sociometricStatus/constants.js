@@ -15,9 +15,12 @@ export const NO_SPLIT = Object.freeze({ low: -Infinity, high: Infinity });
 /**
  * Integer codes written into the sociometric-status (`ss`) column.
  *
- * Numeric order follows the first-match decision tree in `assignStatus`, not
- * a severity scale. `UNCLASSIFIED` is only the `np.select` default: valid
- * inputs always match one of the other nine codes.
+ * Codes 0-2 are the visibility and low-impact statuses, in the order
+ * `assignStatus` tests them. Codes 3-8 are grouped by balance (positive,
+ * negative, neutral) with average impact before high impact in each pair;
+ * `assignStatus` instead tests the three high-impact statuses first. The
+ * numeric order is not a severity scale. `UNCLASSIFIED` is only the
+ * `np.select` default: valid inputs always match one of the other nine codes.
  *
  * @type {Readonly<{
  *   UNCLASSIFIED: number,

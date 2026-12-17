@@ -8,7 +8,8 @@ import { IMPACT_STRATEGIES } from "@/analysis/moreno/metrics/sociometricStatus/i
 // IMPACT CLASSIFICATION
 // Each strategy votes for the members it flags on a finite side (and for the
 // middle band, when both bounds are finite). The class is the plurality:
-// average needs a strict majority, and low beats high on a tie.
+// average needs strictly more votes than both low and high, and low beats
+// high on a tie.
 // ============================================================================
 
 /**
@@ -86,10 +87,16 @@ const countVotes = (booleanArrays) =>
     .sum(0);
 
 /**
- * Classify impact by majority vote across the strategies that propose a split.
- * Each strategy votes only for the members it flags on a finite side and
- * abstains on the rest; if no strategy votes for a member, it is average.
+ * Classify impact by plurality vote across the strategies that propose a split.
+ * Each strategy votes only for the members it flags on a finite side (and for
+ * the middle band, when both of its bounds are finite) and abstains on the
+ * rest; if no strategy votes for a member, it is average. Average wins only
+ * with strictly more votes than both low and high, not a majority of all votes.
  * Tie-breaks: a non-average class beats average, and low beats high.
+ *
+ * There is no vote, and every member is average, when fewer than four visible
+ * impacts exist or when no strategy proposes a numeric cutoff. Every
+ * strategy's proposal is returned in `impactThresholds` either way.
  *
  * @param {import("numpy-ts").NDArray} impact - Opinions received (rp + rr).
  * @param {import("numpy-ts").NDArray} impactVisibleSorted - Sorted visible impacts.
@@ -136,8 +143,9 @@ export const classifyImpactByVote = (impact, impactVisibleSorted) => {
   // Members nobody voted on (every active strategy abstained) are average.
   const noVotes = lowVotes.add(averageVotes).add(highVotes).equal(0);
 
-  // Average wins with a strict majority (or when nobody voted); otherwise a
-  // non-average class beats average on ties, and low beats high on a low/high tie.
+  // Average wins with strictly more votes than both low and high (or when
+  // nobody voted); otherwise a non-average class beats average on ties, and
+  // low beats high on a low/high tie.
   const isAverageImpact = averageVotes
     .greater(lowVotes)
     .logical_and(averageVotes.greater(highVotes))

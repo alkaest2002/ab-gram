@@ -12,9 +12,11 @@ const MAD_FLOOR = 0.5; // floor on the median absolute deviation
 const MAD_SCALE = 1.4826; // MAD -> normal-distribution standard-deviation scale
 
 /**
- * Robust z-score strategy for 15–35 visible members: flags values whose scaled
- * distance from the median (median absolute deviation) exceeds Z_CUTOFF. More
- * resistant to outliers than Tukey's IQR fences.
+ * Robust z-score strategy for 15–35 visible members: flags values farther
+ * from the median than `Z_CUTOFF` (3.5) robust standard deviations, where the
+ * median absolute deviation is floored at `MAD_FLOOR` (0.5) and scaled by
+ * `MAD_SCALE` (1.4826) to the normal-distribution sigma. More resistant to
+ * outliers than Tukey's IQR fences.
  *
  * @param {{ impactVisibleSorted: import("numpy-ts").NDArray }} context - Sorted visible impacts.
  * @returns {{ low: number, high: number }} Proposed cutoffs, or NO_SPLIT.

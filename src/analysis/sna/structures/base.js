@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 
 /**
- * Helpers shared by the SNA structure modules (dyads, cliques and connected
- * components).
+ * Helpers shared by the SNA structure modules (dyads, cliques, connected
+ * components, Louvain and Leiden communities, and closed structures).
  */
 
 /**
