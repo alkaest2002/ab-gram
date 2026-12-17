@@ -13,13 +13,13 @@ import BaseFileIngestResult from "./BaseFileIngestResult.vue";
 import { DEFAULT_MAX_FILE_SIZE } from "@/composables/groups/useGroupTextReader";
 
 // --- Constants ----------
+const LOAD_FAILED = "Caricamento non riuscito.";
 
 // --- Props --------------
 const props = defineProps({
   /**
-   * Turn the lines just read into a result. Return the accepted count, or
-   * `{ error }` when the contents are not usable. A thrown error is shown
-   * as a failure too.
+   * Turn the lines just read into an accepted count. Throw when the contents
+   * are not usable; the error message is shown as the failure.
    */
   postProcessFunction: { type: Function, required: true },
   /** Maximum bytes read from the file (see `useGroupTextReader`). */
@@ -73,27 +73,19 @@ async function onFileRead({ lines }) {
   clearResult();
 
   try {
-    const result = await props.postProcessFunction(lines);
-
-    if (result && typeof result === "object") {
-      error.value = result.error || "Caricamento non riuscito.";
-      return;
+    const accepted = await props.postProcessFunction(lines);
+    if (typeof accepted !== "number" || !Number.isFinite(accepted)) {
+      throw new Error(LOAD_FAILED);
     }
-
-    if (typeof result !== "number") {
-      error.value = "Caricamento non riuscito.";
-      return;
-    }
-    // Update count with the result
-    count.value = result;
+    count.value = accepted;
   } catch (caught) {
-    error.value = caught instanceof Error ? caught.message : "Caricamento non riuscito.";
+    error.value = caught instanceof Error && caught.message ? caught.message : LOAD_FAILED;
   }
 }
 
-function onFileReadError({ message }) {
-  error.value = message;
+function onFileReadError(message) {
   count.value = null;
+  error.value = message || LOAD_FAILED;
 }
 
 // --- Expose -------------

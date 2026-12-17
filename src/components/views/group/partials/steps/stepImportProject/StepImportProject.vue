@@ -65,28 +65,30 @@ function decodeBase64(value) {
 }
 
 function ingestArchive(lines) {
+  const invalidArchive = "Il file non è un archivio sociogramma valido.";
+  let parsed;
   try {
-    const json = decodeBase64(lines.join("").trim());
-    const parsed = JSON.parse(json);
-
-    const result = validate(parsed);
-    if (!result.isValid) {
-      return { error: result.errors.join(" ") };
-    }
-
-    // Replace the store state with the validated snapshot: reset first, then
-    // copy each known state key out of the loaded json.
-    groupStore.resetStore();
-    for (const key of Object.keys(groupStore.$state)) {
-      if (key in result.data) {
-        groupStore.$state[key] = result.data[key];
-      }
-    }
-
-    return result.data.members.length;
+    parsed = JSON.parse(decodeBase64(lines.join("").trim()));
   } catch {
-    return { error: "Il file non è un archivio sociogramma valido." };
+    throw new Error(invalidArchive);
   }
+
+  const result = validate(parsed);
+  if (!result.isValid) {
+    const message = result.errors.map((e) => `&middot; ${e}`).join("\n") || invalidArchive;
+    throw new Error(message);
+  }
+
+  // Replace the store state with the validated snapshot: reset first, then
+  // copy each known state key out of the loaded json.
+  groupStore.resetStore();
+  for (const key of Object.keys(groupStore.$state)) {
+    if (key in result.data) {
+      groupStore.$state[key] = result.data[key];
+    }
+  }
+
+  return result.data.members.length;
 }
 
 // --- Expose -------------

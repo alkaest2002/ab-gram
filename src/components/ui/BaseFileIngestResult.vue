@@ -86,9 +86,7 @@ const hasResult = computed(() => props.count !== null && !props.error);
       </span>
       <div class="min-w-0 pt-0.5">
         <p class="text-sm font-medium text-ink">Caricamento non riuscito</p>
-        <p class="text-sm text-muted">
-          <slot name="error">{{ error }}</slot>
-        </p>
+        <p class="text-sm text-muted whitespace-pre-line" v-html="error"></p>
       </div>
     </div>
   </div>

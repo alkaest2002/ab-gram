@@ -70,6 +70,10 @@ const loadedSummary = computed(() => {
 // --- Methods ------------
 function ingestMembers(lines) {
   const normalizedNames = normalizeNames(lines);
+  if (normalizedNames.length === 0) {
+    throw new Error("Il file non contiene nominativi.");
+  }
+
   const orderedNames = orderNames(normalizedNames, orderMode.value);
   const loadedMembers = buildMembers(orderedNames);
   groupStore.initMembers(loadedMembers);

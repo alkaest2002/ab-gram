@@ -71,19 +71,16 @@ async function onFileChange(event) {
 
   emit("file-selected", { filename: file.name });
 
-  try {
-    await readFile(file);
+  await readFile(file);
+  // Reset the input so selecting the same file again fires `change` again.
+  if (fileInput.value) fileInput.value.value = "";
 
-    if (readError.value) {
-      emit("file-read-error", { message: readError.value.message });
-      return;
-    }
-
-    emit("file-read", { lines: lines.value });
-  } finally {
-    // Reset the input so selecting the same file again fires `change` again.
-    if (fileInput.value) fileInput.value.value = "";
+  if (readError.value) {
+    emit("file-read-error", readError.value.message);
+    return;
   }
+
+  emit("file-read", { lines: lines.value });
 }
 
 // --- Expose -------------
