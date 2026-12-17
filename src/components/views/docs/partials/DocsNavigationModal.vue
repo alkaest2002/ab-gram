@@ -88,7 +88,7 @@ function closeOnNavigate(event) {
   <button
     ref="trigger"
     type="button"
-    class="sticky top-(--header-h) z-10 flex w-full items-center gap-2 border-b border-line bg-canvas/95 px-6 py-2.5 text-sm font-semibold text-ink backdrop-blur-md lg:hidden"
+    class="sticky top-(--header-h) z-10 flex w-full items-center gap-2 border-b border-line bg-canvas/95 p-3 text-sm font-semibold text-ink backdrop-blur-md lg:hidden"
     :aria-expanded="docsNav.isOpen.value"
     aria-controls="docs-nav-dialog"
     aria-haspopup="dialog"
@@ -101,7 +101,7 @@ function closeOnNavigate(event) {
   <Teleport to="body">
     <div
       v-if="docsNav.isOpen.value"
-      class="fixed inset-0 z-50 flex items-end justify-center bg-ink/25 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+      class="fixed inset-0 z-50 flex items-end justify-center bg-ink/25 backdrop-blur-sm sm:items-center sm:p-6"
       @click.self="docsNav.close"
     >
       <div
@@ -111,23 +111,8 @@ function closeOnNavigate(event) {
         aria-modal="true"
         aria-labelledby="docs-nav-title"
       >
-        <div
-          class="flex shrink-0 items-center justify-between gap-4 border-b border-line px-4 py-3"
-        >
-          <h2 id="docs-nav-title" class="text-sm font-semibold text-ink">Indice</h2>
-          <button
-            ref="closeButton"
-            type="button"
-            class="rounded-md p-1.5 text-muted transition-colors hover:bg-ink/5 hover:text-ink"
-            aria-label="Chiudi l'indice"
-            @click="docsNav.close"
-          >
-            <MenuIcon open size="size-4" />
-          </button>
-        </div>
-
         <!-- `min-h-0` lets this flex child shrink, so the list scrolls instead of overflowing. -->
-        <div class="min-h-0 overflow-y-auto p-3" @click="closeOnNavigate">
+        <div class="min-h-0 overflow-y-auto p-6 scrollbar-none" @click="closeOnNavigate">
           <DocsNavigationSidebar />
         </div>
       </div>

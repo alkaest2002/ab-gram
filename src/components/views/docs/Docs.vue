@@ -63,28 +63,31 @@ onBeforeUnmount(clear);
 </script>
 
 <template>
-  <!-- Sidebar is hidden below `lg`; the modal covers that same range. -->
-  <div class="flex w-full flex-col lg:flex-row gap-6">
-    <aside class="hidden w-full shrink-0 lg:block lg:w-64 pt-8">
-      <DocsNavigationSidebar />
-    </aside>
+  <div>
+    <DocsNavigationModal />
+    <div class="page">
+      <!-- Sidebar is hidden below `lg`; the modal covers that same range. -->
+      <div class="flex w-full flex-col lg:flex-row gap-6">
+        <aside class="hidden w-full shrink-0 lg:block lg:w-64">
+          <DocsNavigationSidebar />
+        </aside>
 
-    <div class="min-w-0 flex-1">
-      <DocsNavigationModal />
+        <div class="min-w-0 flex-1">
+          <article
+            ref="articleRef"
+            class="prose prose-neutral max-w-none prose-headings:scroll-mt-32 lg:prose-headings:scroll-mt-20"
+          >
+            <h1>{{ route.meta.title }}</h1>
+            <RouterView v-slot="{ Component }">
+              <AppTransitionContent>
+                <component :is="Component" />
+              </AppTransitionContent>
+            </RouterView>
+          </article>
 
-      <article
-        ref="articleRef"
-        class="page prose prose-neutral max-w-none prose-headings:scroll-mt-32 lg:prose-headings:scroll-mt-20 lg:px-0"
-      >
-        <h1>{{ route.meta.title }}</h1>
-        <RouterView v-slot="{ Component }">
-          <AppTransitionContent>
-            <component :is="Component" />
-          </AppTransitionContent>
-        </RouterView>
-      </article>
-
-      <DocsPager :prev="prev" :next="next" />
+          <DocsPager :prev="prev" :next="next" />
+        </div>
+      </div>
     </div>
   </div>
 </template>
