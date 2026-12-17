@@ -1,5 +1,5 @@
 ---
-title: La sociometria di Moreno
+title: La Sociometria di Moreno
 order: 1
 ---
 
