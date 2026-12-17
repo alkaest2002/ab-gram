@@ -22,6 +22,6 @@ it("blocks report entry when a completed group drops below the minimum", () => {
   expect(reportRoute.beforeEnter()).toBe(true);
 
   group.removeMember("1");
-  expect(group.membersStatus).toBe("partially-loaded");
+  expect(group.membersStatus).toBe("partially-completed");
   expect(reportRoute.beforeEnter()).toEqual({ name: "reportIncompleteDataError" });
 });

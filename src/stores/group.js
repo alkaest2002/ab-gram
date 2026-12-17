@@ -48,13 +48,13 @@ export const useGroupStore = defineStore("group", () => {
 
   /**
    * `empty` with no members, `completed` when the minimum count is met and
-   * every member is complete, otherwise `partially-loaded`.
-   * @type {import("vue").ComputedRef<"empty" | "completed" | "partially-loaded">}
+   * every member is complete, otherwise `partially-completed`.
+   * @type {import("vue").ComputedRef<"empty" | "completed" | "partially-completed">}
    */
   const membersStatus = computed(() => {
     if (membersCount.value === 0) return "empty";
     if (hasEnoughMembers.value && members.value.every(isMemberComplete)) return "completed";
-    return "partially-loaded";
+    return "partially-completed";
   });
 
   /**
