@@ -181,7 +181,14 @@ export const computeInfluence = (rp, mp) => rp.add(mp);
  * Bonus (for likes) and malus (for dislikes) weight each received nomination
  * by how early it appears in the nominator's ordered preference list: a member
  * listed first weighs `maxMembersCount`, and each later position weighs one
- * less — the report's `M - p + 1` term with a 1-based position `p`.
+ * less — the report's `M - p + 1` term with a 1-based position `p`. Bonus and
+ * malus are the same score over the likes and dislikes lists respectively.
+ *
+ * Formula, where `S_i` (resp. `R_i`) is the set of members who listed `i` in
+ * their likes (resp. dislikes) and `p_j(i)` is the 1-based position of `i` in
+ * `j`'s list:
+ *
+ *   $$ bns_i = \sum_{j \in S_i} (M - p_j(i) + 1), \qquad mls_i = \sum_{j \in R_i} (M - p_j(i) + 1) $$
  *
  * @param {Array<{ id: string, likes?: string[], dislikes?: string[] }>} members - All members, in matrix row/column order.
  * @param {"likes" | "dislikes"} field - Which preference list to score.

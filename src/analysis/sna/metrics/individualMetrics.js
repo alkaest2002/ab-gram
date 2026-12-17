@@ -73,6 +73,12 @@ export const computeClosenessCentrality = (graph) => closeness(graph, { wasserma
  * Outbound (broadcast) closeness: how readily each node can reach others.
  * Incoming paths in the reversed graph are outgoing paths in the original,
  * so the same Wasserman–Faust correction applies without changing the input.
+ * `S_i` is the set of other nodes reachable from `i` and `d(i, j)` the shortest
+ * directed distance from `i` to `j`. An empty `S_i` yields zero.
+ *
+ * Formula:
+ *
+ *   $$ BD(i) = \frac{|S_i|}{n-1} \cdot \frac{|S_i|}{\sum_{j \in S_i} d(i,j)} $$
  *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {Record<string, number>} Node id -> outbound closeness centrality.
@@ -143,7 +149,12 @@ export const computeHits = (graph) => {
 
 /**
  * Highest k for which each node belongs to a subgraph with minimum total
- * degree k. Both directions of a reciprocal nomination count.
+ * degree k. Both directions of a reciprocal nomination count. `H_k` is the
+ * largest subgraph in which every node has total degree at least `k`.
+ *
+ * Formula:
+ *
+ *   $$ CN(i) = \max\{ k : i \in H_k \} $$
  *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {Record<string, number>} Core number by node.

@@ -54,6 +54,21 @@ export const computeNumberOfMutualEdges = (graph) => {
   return count;
 };
 
+/**
+ * Number of unordered pairs with an edge in both directions.
+ *
+ * A mutual pair contributes two mutual edges, one per direction, so the pair
+ * count is exactly half the mutual-edge count.
+ *
+ * Formula:
+ *
+ *   $$ P_{\leftrightarrow} = \frac{E_{\leftrightarrow}}{2} $$
+ *
+ * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
+ * @returns {number} The number of mutual pairs.
+ */
+export const computeNumberOfMutualPairs = (graph) => computeNumberOfMutualEdges(graph) / 2;
+
 //////////////////////////////////////////////////////////////////////////////////////////
 // DEGREE DISTRIBUTION SUMMARY STATISTICS
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -76,6 +91,10 @@ const nodeDegrees = (graph, direction) =>
 /**
  * Minimum out-degree across all nodes.
  *
+ * Formula:
+ *
+ *   $$ d_{\text{out}}^{\min} = \min_i \sum_j a_{ij} $$
+ *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The smallest out-degree.
  */
@@ -84,6 +103,10 @@ export const computeMinOutDegree = (graph) =>
 
 /**
  * Maximum out-degree across all nodes.
+ *
+ * Formula:
+ *
+ *   $$ d_{\text{out}}^{\max} = \max_i \sum_j a_{ij} $$
  *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The largest out-degree.
@@ -94,6 +117,10 @@ export const computeMaxOutDegree = (graph) =>
 /**
  * Median out-degree across all nodes.
  *
+ * Formula (linear interpolation between the two nearest ranks):
+ *
+ *   $$ d_{\text{out}}^{\mathrm{med}} = Q_{0.5}\!\left(\sum_j a_{ij}\right) $$
+ *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The median out-degree.
  */
@@ -102,6 +129,10 @@ export const computeMedianOutDegree = (graph) =>
 
 /**
  * First quartile (Q1, the 25th percentile) of the out-degree distribution.
+ *
+ * Formula (linear interpolation between the two nearest ranks):
+ *
+ *   $$ d_{\text{out}}^{Q1} = Q_{0.25}\!\left(\sum_j a_{ij}\right) $$
  *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The first quartile of out-degrees.
@@ -112,6 +143,10 @@ export const computeQ1OutDegree = (graph) =>
 /**
  * Third quartile (Q3, the 75th percentile) of the out-degree distribution.
  *
+ * Formula (linear interpolation between the two nearest ranks):
+ *
+ *   $$ d_{\text{out}}^{Q3} = Q_{0.75}\!\left(\sum_j a_{ij}\right) $$
+ *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The third quartile of out-degrees.
  */
@@ -120,6 +155,10 @@ export const computeQ3OutDegree = (graph) =>
 
 /**
  * Interquartile range (Q3 − Q1) of the out-degree distribution.
+ *
+ * Formula:
+ *
+ *   $$ \mathrm{IQR}_{\text{out}} = Q_{0.75}\!\left(\sum_j a_{ij}\right) - Q_{0.25}\!\left(\sum_j a_{ij}\right) $$
  *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The interquartile range of out-degrees.
@@ -133,6 +172,10 @@ export const computeIQROutDegree = (graph) => {
 /**
  * Minimum in-degree across all nodes.
  *
+ * Formula:
+ *
+ *   $$ d_{\text{in}}^{\min} = \min_i \sum_j a_{ji} $$
+ *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The smallest in-degree.
  */
@@ -141,6 +184,10 @@ export const computeMinInDegree = (graph) =>
 
 /**
  * Maximum in-degree across all nodes.
+ *
+ * Formula:
+ *
+ *   $$ d_{\text{in}}^{\max} = \max_i \sum_j a_{ji} $$
  *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The largest in-degree.
@@ -151,6 +198,10 @@ export const computeMaxInDegree = (graph) =>
 /**
  * Median in-degree across all nodes.
  *
+ * Formula (linear interpolation between the two nearest ranks):
+ *
+ *   $$ d_{\text{in}}^{\mathrm{med}} = Q_{0.5}\!\left(\sum_j a_{ji}\right) $$
+ *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The median in-degree.
  */
@@ -159,6 +210,10 @@ export const computeMedianInDegree = (graph) =>
 
 /**
  * First quartile (Q1, the 25th percentile) of the in-degree distribution.
+ *
+ * Formula (linear interpolation between the two nearest ranks):
+ *
+ *   $$ d_{\text{in}}^{Q1} = Q_{0.25}\!\left(\sum_j a_{ji}\right) $$
  *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The first quartile of in-degrees.
@@ -169,6 +224,10 @@ export const computeQ1InDegree = (graph) =>
 /**
  * Third quartile (Q3, the 75th percentile) of the in-degree distribution.
  *
+ * Formula (linear interpolation between the two nearest ranks):
+ *
+ *   $$ d_{\text{in}}^{Q3} = Q_{0.75}\!\left(\sum_j a_{ji}\right) $$
+ *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The third quartile of in-degrees.
  */
@@ -177,6 +236,10 @@ export const computeQ3InDegree = (graph) =>
 
 /**
  * Interquartile range (Q3 − Q1) of the in-degree distribution.
+ *
+ * Formula:
+ *
+ *   $$ \mathrm{IQR}_{\text{in}} = Q_{0.75}\!\left(\sum_j a_{ji}\right) - Q_{0.25}\!\left(\sum_j a_{ji}\right) $$
  *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {number} The interquartile range of in-degrees.

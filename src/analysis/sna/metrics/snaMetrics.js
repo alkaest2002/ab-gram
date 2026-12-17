@@ -66,16 +66,13 @@ const INDIVIDUAL_LEVEL_METRIC_KEYS = INDIVIDUAL_LEVEL_METRICS.map((metric) => me
  *   (`globalEfficiency` is `NaN` for fewer than two nodes).
  */
 const computeGroupLevelMetrics = (graph) => {
-  // A mutual pair is two directed edges, so the pair count is half of this.
-  const mutualEdges = groupMetrics.computeNumberOfMutualEdges(graph);
-
   // Assemble the row. Each helper walks the graph on its own; this is not a
   // single traversal.
   const values = {
     numberOfNodes: groupMetrics.computeNumberOfNodes(graph),
     numberOfEdges: groupMetrics.computeNumberOfEdges(graph),
-    numberOfMutualEdges: mutualEdges,
-    numberOfMutualPairs: mutualEdges / 2,
+    numberOfMutualEdges: groupMetrics.computeNumberOfMutualEdges(graph),
+    numberOfMutualPairs: groupMetrics.computeNumberOfMutualPairs(graph),
     minOutDegree: groupMetrics.computeMinOutDegree(graph),
     Q1OutDegree: groupMetrics.computeQ1OutDegree(graph),
     medianOutDegree: groupMetrics.computeMedianOutDegree(graph),

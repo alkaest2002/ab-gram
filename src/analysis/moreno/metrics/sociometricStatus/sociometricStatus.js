@@ -127,6 +127,14 @@ const assignStatus = (visibilityClassification, impactClassification, balanceCla
  * Note: low impact deliberately overrides balance. A member in the bottom
  * impact tier is "Marginal" even if their few opinions are mostly negative.
  *
+ * Formula. With `n_i` the opinions received, the balance threshold is
+ *
+ *   $$ t(n_i) = 2 - 0.5 \cdot \frac{\max\bigl(0,\ \min(n_i - 3,\ 12)\bigr)}{12} $$
+ *
+ * so balance is positive when `rp_i > t(n_i) \cdot rr_i`, negative when
+ * `rr_i > t(n_i) \cdot rp_i`, and neutral otherwise. The status itself has no
+ * closed form: it is the first matching row of the decision tree above.
+ *
  * @param {import("numpy-ts").NDArray} rp - Received positive nominations.
  * @param {import("numpy-ts").NDArray} rr - Received negative nominations.
  * @param {import("numpy-ts").NDArray} expressivity - Opinions given (gp + gr).

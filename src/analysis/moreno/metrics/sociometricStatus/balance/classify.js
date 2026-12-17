@@ -16,6 +16,13 @@ const MAX_OPINIONS = 15;
  * Classify each member's balance (positive / negative / neutral) using a
  * dynamic ratio threshold that becomes stricter with fewer opinions received.
  *
+ * Formula, with `n_i` the opinions received:
+ *
+ *   $$ t(n_i) = 2 - 0.5 \cdot \frac{\max\bigl(0,\ \min(n_i - 3,\ 12)\bigr)}{12} $$
+ *
+ * Positive when `rp_i > t(n_i) \cdot rr_i`, negative when
+ * `rr_i > t(n_i) \cdot rp_i`, neutral otherwise.
+ *
  * @param {import("numpy-ts").NDArray} rp - Received positive nominations.
  * @param {import("numpy-ts").NDArray} rr - Received negative nominations.
  * @param {import("numpy-ts").NDArray} impact - Opinions received (rp + rr).
