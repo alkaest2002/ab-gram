@@ -106,7 +106,7 @@ function closeOnNavigate(event) {
     >
       <div
         id="docs-nav-dialog"
-        class="animate-fade-in flex max-h-[min(32rem,calc(100dvh-1.5rem))] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-line bg-canvas shadow-xl"
+        class="animate-fade-in flex max-h-[min(32rem,calc(100dvh-1.5rem))] w-full max-w-md m-3 flex-col overflow-hidden rounded-2xl border border-line bg-canvas shadow-xl"
         role="dialog"
         aria-modal="true"
         aria-labelledby="docs-nav-title"
