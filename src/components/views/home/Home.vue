@@ -67,7 +67,7 @@ import Featurettes from "./partials/Featurettes.vue";
         <GroupSteps />
       </section>
 
-      <!-- featurettes -->
+      <!-- Featurettes -->
       <section class="w-full">
         <Featurettes />
       </section>

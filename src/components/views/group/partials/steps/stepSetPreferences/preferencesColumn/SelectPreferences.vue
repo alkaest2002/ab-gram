@@ -69,7 +69,9 @@ const memberListId = useId();
 // that are already checked.
 const showSelectedOnly = ref(false);
 
-// --- Computed -----------
+// --- Injections ---------
+
+// --- Composables --------
 // Members that can actually be chosen: everyone except the subject themselves.
 const selectableMembers = computed(() =>
   props.members.filter((member) => member.id !== props.selfId),
@@ -84,7 +86,6 @@ const filterablePool = computed(() => {
   return selectableMembers.value.filter((member) => checked.has(member.id));
 });
 
-// --- Composables --------
 // Search state and the ranked result list, shared via the search composable.
 const { query, filteredMembers } = useGroupSearchMembers(filterablePool);
 
@@ -96,11 +97,10 @@ const { selectedIds, toggle, toggleFiltered } = useGroupPreferencesSelection({
   modelValue,
 });
 
+// --- Computed -----------
 // Optimize: use a Set for faster lookups.
 const selected = computed(() => new Set(selectedIds.value));
 const opposing = computed(() => new Set(props.opposingIds));
-
-// --- Injections ---------
 
 // --- Watchers -----------
 // The two columns stay mounted while the carousel changes subject. Drop the

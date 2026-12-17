@@ -157,7 +157,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
           </svg>
         </button>
 
-        <!-- ── Header: title ─────────────────────────────────────── -->
+        <!-- ── Header: title ──────────────────────────────────────── -->
         <div class="pr-10">
           <h3 id="sna-customize-title" class="font-display text-lg font-bold text-ink">
             Personalizza il grafico
@@ -204,7 +204,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
           :sna-plot-emphasis-config="snaPlotConfig.emphasis"
         />
 
-        <!-- ── Color tab ─────────────────────────────────────────── -->
+        <!-- ── Color tab ──────────────────────────────────────────── -->
         <TabColor
           ref="colorTab"
           v-show="activeTab === 'color'"

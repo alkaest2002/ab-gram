@@ -121,7 +121,7 @@ defineExpose({ getDraft });
           </BaseToggle>
         </div>
 
-        <!-- (c) Clickable node circles ─────────────────────── -->
+        <!-- Clickable node circles. Off is dimmed; a click emphasizes that node. -->
         <div class="flex flex-wrap gap-2">
           <button
             v-for="node in snaPlotNodeInfo"
