@@ -57,7 +57,7 @@ defineProps({
 </script>
 
 <template>
-  <nav v-if="prev || next" class="-mt-6 px-6 lg:px-0 pb-2" aria-label="Pagine della documentazione">
+  <nav v-if="prev || next" class="-mt-6 lg:px-0 pb-2" aria-label="Pagine della documentazione">
     <ul class="grid grid-cols-1 gap-3 lg:grid-cols-2">
       <li v-if="prev" class="min-w-0 leading-normal">
         <RouterLink :to="prev.path" rel="prev" :class="linkClass">
