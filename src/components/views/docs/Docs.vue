@@ -13,9 +13,9 @@ import AppTransitionContent from "@/components/ui/AppTransitionContent.vue";
 import { useMathjax } from "@/composables/docs/useMathjax";
 import { usePrevNext } from "@/composables/docs/usePrevNext";
 
-import DocsNavigationModal from "./partials/DocsNavigationModal.vue";
-import DocsNavigationSidebar from "./partials/DocsNavigationSidebar.vue";
+import DocsModal from "./partials/DocsModal.vue";
 import DocsPager from "./partials/DocsPager.vue";
+import DocsSidebar from "./partials/DocsSidebar.vue";
 
 // --- Constants ----------
 
@@ -64,12 +64,12 @@ onBeforeUnmount(clear);
 
 <template>
   <div>
-    <DocsNavigationModal />
+    <DocsModal />
     <div class="page">
       <!-- Sidebar is hidden below `lg`; the modal covers that same range. -->
       <div class="flex w-full flex-col lg:flex-row gap-6">
         <aside class="hidden w-full shrink-0 lg:block lg:w-64">
-          <DocsNavigationSidebar />
+          <DocsSidebar />
         </aside>
 
         <div class="min-w-0 flex-1">

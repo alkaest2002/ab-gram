@@ -12,7 +12,7 @@ import { useRoute } from "vue-router";
 import MenuIcon from "@/components/ui/icons/MenuIcon.vue";
 import { useDisclosure } from "@/composables/useDisclosure";
 
-import DocsNavigationSidebar from "./DocsNavigationSidebar.vue";
+import DocsSidebar from "./DocsSidebar.vue";
 
 // --- Constants ----------
 // Matches Tailwind's `lg` breakpoint, where the inline sidebar takes over.
@@ -117,7 +117,7 @@ function closeOnNavigate(event) {
       >
         <!-- `min-h-0` lets this flex child shrink, so the list scrolls instead of overflowing. -->
         <div class="min-h-0 overflow-y-auto p-6 scrollbar-none" @click="closeOnNavigate">
-          <DocsNavigationSidebar />
+          <DocsSidebar />
         </div>
       </div>
     </div>
