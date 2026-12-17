@@ -173,6 +173,8 @@ export function useExport() {
    * shifted by an earlier one. The same store name cannot appear twice in one call.
    *
    * @param {StoreExportOptions[]} selections
+   * @throws {Error} On a duplicate or unknown store, or on a path that is not one
+   *   of the two supported forms.
    * @returns {Record<string, object>}
    */
   function exportStores(selections) {

@@ -44,7 +44,7 @@ import { createSnaPlotWorker } from "@/workers/workerHelpers";
  *     members: Array,
  *     accentColor: string,
  *     typeOfSna: string,
- *     settings: { scalingRatio: number, gravity: number },
+ *     settings: { scalingRatio: number, gravity: number, strongGravityMode?: boolean },
  *   }) => void,
  *   stopRegeneratingPlot: () => void,
  * }}

@@ -51,7 +51,7 @@ export const getTimeStamp = () => {
  * Map a MIME type to the file extension used for downloads.
  * @param {string} mimeType - The content type of the file.
  * @returns {string} The file extension (including the dot), or an empty string when unknown.
- *   `text/encoded` is a local token, not an IANA type: encoded group archives
+ *   `text/plain` and `text/encoded` share `.txt`; `text/encoded` is a local token, not an IANA type, so encoded group archives
  *   still download as `.txt`. An unknown type leaves the caller's filename as given.
  */
 export const computeFileExtension = (mimeType) => {

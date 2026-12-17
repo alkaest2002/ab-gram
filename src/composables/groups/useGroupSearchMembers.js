@@ -11,7 +11,8 @@
  * "Emma Sofia", penalized by gaps and mid-word starts), and order-free
  * character containment with repetition counts. A missing or substituted
  * character is never a match. Ties break by score, then shorter name, then
- * locale order, then original position (stable sort). Normalized names and
+ * locale order; equal names keep their original order (stable sort).
+ * Normalized names and
  * character counts are cached per member and recomputed only when the list
  * changes; an empty query returns the list untouched.
  *

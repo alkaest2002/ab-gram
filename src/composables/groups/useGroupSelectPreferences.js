@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 
 /**
- * @file useGroupSelectPreferences — toggle logic for one preference category.
+ * @file useGroupSelectPreferences — toggle logic for one preference category
+ * (`useGroupPreferencesSelection`).
  *
  * Scope: the selection rules for a single preference list (likes *or*
  * dislikes) during the "set preferences" wizard step. `toggle` adds or removes

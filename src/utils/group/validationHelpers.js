@@ -40,7 +40,7 @@
  * @property {boolean} noDislikes
  */
 
-/** @typedef {{ members: GroupMember[] }} GroupSnapshot */
+/** @typedef {{ members: GroupMember[], allMembersHaveNoDislikes: boolean }} GroupSnapshot
 /** @typedef {string | null} ValidationResult */
 /** @typedef {(value: any) => ValidationResult} ValidationCheck */
 

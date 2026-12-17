@@ -8,7 +8,7 @@
  * navigation actions shared by every step component: `goToStep`, which emits
  * `group-go-to-step` only for a known step (a typo is silently ignored rather
  * than navigating to a component the wizard does not render), and
- * `restartApp`, which emits `group-restart-app` and returns to the first step.
+ * `restartApp`, which emits `group-restart-app` and then requests the first step.
  * The caller passes its own `emit`, so events bubble from the component that
  * triggered them.
  *

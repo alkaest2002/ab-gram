@@ -9,6 +9,7 @@
  * @property {string} labelSoft - Softer wording suitable for member-facing reports.
  * @property {string} description - Short explanation completing the status label.
  * @property {"muted" | "accent" | "reject" | "warn"} tone - Semantic UI tone.
+ *   Not derived from `bar`/`text`: isolated uses a muted bar with warn text.
  * @property {string} bar - Utility class applied to status bars.
  * @property {string} text - Utility class applied to status text.
  */

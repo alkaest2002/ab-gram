@@ -23,7 +23,8 @@ const TIMEOUT = 2000;
 /**
  * Copy a link to the clipboard and track a short "copied" state.
  *
- * @param {string} [text=window.location.origin] - The text to copy.
+ * @param {string} [text=window.location.origin] - The text to copy. Evaluated
+ *   at the call site when omitted, so the default requires a browser global.
  * @returns {{ copied: import("vue").Ref<boolean>, copyLink: () => Promise<void> }}
  */
 export function useCopyLink(text = window.location.origin) {

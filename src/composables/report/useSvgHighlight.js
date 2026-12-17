@@ -32,9 +32,10 @@ import { watchEffect } from "vue";
  * set and flips `.is-dimmed` on matching elements. An edge is dimmed when its
  * source is dimmed, even if the target is not. Non-mutual edges also swap
  * `marker-end` between the accent and dimmed marker ids stored on the root
- * When any nodes are dimmed, the plot is restacked. Dimmed edges and the
- * isolated-node group stay where the plot put them; emphasized edges, then
- * dimmed connected nodes, then emphasized connected nodes are appended.
+ * When any nodes are dimmed or colored, the plot is restacked. SVG paints in
+ * document order, and the appends leave this back-to-front order: dimmed edges,
+ * the isolated-node group, emphasized edges, colored edges, dimmed connected
+ * circles with their labels, then the remaining connected circles and labels.
  * Dimmed circles are meant to cover the edges under them. The SVG is not rebuilt.
  *
  * The effect uses `flush: 'post'` so it runs *after* Vue has patched the DOM,

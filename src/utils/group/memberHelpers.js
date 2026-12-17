@@ -37,7 +37,11 @@ export function normalizeNames(rows) {
  *
  * `"as-is"` returns the names in their current order, `"alphabetical"` sorts
  * them lexicographically, and `"shuffle"` randomizes them with a Fisher–Yates
- * shuffle. The input array is never mutated.
+ * shuffle. Any other `mode`, including `"as-is"`, returns the input array
+ * itself. `"alphabetical"` uses `Array.prototype.sort`, so names that compare
+ * equal keep the order the engine gives them rather than a guaranteed one.
+ * Only `"alphabetical"` and `"shuffle"` copy the array; the input is never
+ * mutated.
  *
  * @param {string[]} names
  * @param {"as-is" | "alphabetical" | "shuffle"} mode
@@ -88,7 +92,9 @@ export function buildMembers(names) {
  * Order member ids according to their position in the shared id sequence.
  *
  * The input array is never mutated. Ids that are not part of `MEMBERS_INDICES`
- * are pushed to the end while preserving their original relative order.
+ * sort as if they shared one position past the sequence, so they all land at
+ * the end in the comparator's tie order rather than their original relative
+ * order.
  *
  * @param {string[]} ids
  * @returns {string[]}

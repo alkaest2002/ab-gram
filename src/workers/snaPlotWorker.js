@@ -18,9 +18,13 @@ import { getSnaPlot } from "@/analysis/sna/plots/snaPlots.js";
  *
  * @typedef {object} SnaPlotWorkerConfig
  * @property {Parameters<typeof createSnaNetwork>[1]} typeOfPreference - Preference graph to build.
- * @property {object} settings - ForceAtlas2 layout settings.
- * @property {number} settings.scalingRatio - Repulsion scaling factor.
- * @property {number} settings.gravity - Attraction toward the layout center.
+ * @property {object} [settings] - ForceAtlas2 layout settings. Replaces the
+ *   module's default settings object as a whole, so a setting left out falls
+ *   back to the library default rather than the module one.
+ * @property {number} [settings.scalingRatio] - Repulsion scaling factor.
+ * @property {number} [settings.gravity] - Attraction toward the layout center.
+ * @property {boolean} [settings.strongGravityMode] - Whether gravity grows with
+ *   distance from the center.
  *
  * @typedef {object} SnaPlotWorkerRequest
  * @property {Parameters<typeof createSnaNetwork>[0]} members - Members used to rebuild the graph.

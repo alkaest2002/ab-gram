@@ -74,7 +74,9 @@ function findMatchingOpenLink(tokens, idx) {
  * markdown-it core rule that adds an `id` to every heading, so
  * `#hash` links (and the docs table of contents) resolve. The first heading
  * with a slug keeps that slug; each later duplicate is suffixed with its
- * occurrence number (`slug`, then `slug-2`, `slug-3`, ...), not a zero-based index.
+ * occurrence number (`slug`, then `slug-2`, `slug-3`, ...), not a zero-based
+ * index. A heading whose text slugs to an empty string is id-less on its first
+ * use and `"-2"`, `"-3"`, ... afterwards.
  *
  * @param {any} md - The markdown-it instance.
  * @returns {void}
