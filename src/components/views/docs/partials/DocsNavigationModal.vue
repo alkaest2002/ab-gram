@@ -88,12 +88,17 @@ function closeOnNavigate(event) {
   <button
     ref="trigger"
     type="button"
-    class="sticky top-(--header-h) z-10 flex w-full items-center gap-2 border-b border-line bg-canvas/95 p-3 text-sm font-semibold text-ink backdrop-blur-md lg:hidden"
+    class="sticky top-(--header-h) z-10 flex w-full items-center gap-2 border-b border-line p-3 text-sm font-semibold text-ink lg:hidden"
     :aria-expanded="docsNav.isOpen.value"
     aria-controls="docs-nav-dialog"
     aria-haspopup="dialog"
     @click="docsNav.open"
   >
+    <!-- Blur lives on its own layer, same as the header, so sticky content scrolling underneath shows through. -->
+    <span
+      class="pointer-events-none absolute inset-0 -z-10 bg-canvas/85 backdrop-blur"
+      aria-hidden="true"
+    />
     <MenuIcon size="size-4" />
     Indice
   </button>
