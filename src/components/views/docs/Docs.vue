@@ -75,7 +75,7 @@ onBeforeUnmount(clear);
         <div class="min-w-0 flex-1">
           <article
             ref="articleRef"
-            class="prose prose-neutral max-w-none prose-headings:scroll-mt-32 lg:prose-headings:scroll-mt-20"
+            class="prose prose-neutral max-w-none prose-headings:scroll-mt-32 lg:prose-headings:scroll-mt-20 mb-18"
           >
             <h1>{{ route.meta.title }}</h1>
             <RouterView v-slot="{ Component }">
