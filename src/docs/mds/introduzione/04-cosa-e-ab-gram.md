@@ -15,13 +15,23 @@ cui cercare risposta.
 
 ## 1 Come funziona
 
-AB-Gram combina due approcci complementari:
+AB-Gram combina i due approcci presentati nelle pagine precedenti:
 
-- la **sociometria**, sviluppata da Jacob L. Moreno, che rileva le scelte e i
-  rifiuti tra i membri di un gruppo e li analizza attraverso specifici indici;
-- la **Social Network Analysis**, che studia la struttura dei legami: chi è
+- la **sociometria** di Jacob L. Moreno, da cui riprende il questionario, la
+  matrice delle scelte e dei rifiuti e gli indici sociometrici (pagina _La
+  Sociometria di Moreno_);
+- la **Social Network Analysis**, da cui riprende le misure di struttura: chi è
   collegato a chi, quali sottogruppi emergono e quali posizioni occupano le
-  persone nella rete.
+  persone nella rete (pagina _La Social Network Analysis (SNA)_).
+
+Le scelte e i rifiuti vengono rappresentati in **due reti orientate distinte**,
+la rete delle scelte e la rete dei rifiuti, perché i due tipi di legame non si
+leggono allo stesso modo. Su ciascuna AB-Gram calcola metriche individuali e di
+gruppo e le affianca alla visualizzazione del sociogramma.
+
+La definizione e il metodo di calcolo di ciascuna metrica sono illustrati nelle
+sezioni dedicate della documentazione. Il modo di usarle in un percorso con il
+gruppo è descritto nella pagina _Sociometria e SNA insieme_.
 
 ## 2 A chi si rivolge
 
@@ -37,9 +47,8 @@ L'applicazione si rivolge principalmente a:
 
 Il contesto può essere una classe scolastica, un gruppo educativo o un gruppo di
 lavoro: ciò che conta è definire **quale gruppo si sta osservando e quale tipo
-di relazione si vuole conoscere**. Chiedere «Con chi vorresti lavorare?» non
-equivale a chiedere «Con chi trascorri il tempo libero?»: le risposte descrivono
-aspetti diversi delle relazioni.
+di relazione si vuole conoscere**, cioè il criterio della rilevazione (pagina
+_La Sociometria di Moreno_, sezione 2.1).
 
 ## 3 Le tre caratteristiche principali
 
@@ -67,6 +76,8 @@ sociogramma al calcolo degli indici sociometrici e delle misure di rete. I dati
 del gruppo restano sul dispositivo e **non vengono inviati a un server per
 l'analisi**.
 
-Questo non sostituisce l'attenzione di chi usa l'app: è comunque importante
-tutelare la riservatezza dei partecipanti, soprattutto se sono minorenni, e
-custodire con cura gli eventuali file salvati o esportati.
+Questo protegge i dati durante l'elaborazione, ma non sostituisce l'attenzione
+di chi usa l'app. Resta necessario custodire con cura gli eventuali file salvati
+o esportati e decidere prima della raccolta chi potrà vedere risposte, mappe e
+risultati, soprattutto se i partecipanti sono minorenni (pagina _Sociometria e
+SNA insieme_, sezione 4.3).
