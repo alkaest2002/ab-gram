@@ -11,28 +11,28 @@ import GroupInterventionIcon from "@/components/ui/icons/GroupInterventionIcon.v
 import GroupReportIcon from "@/components/ui/icons/GroupReportIcon.vue";
 
 // --- Constants ----------
-const steps = [
-  {
+const STEPS = Object.freeze([
+  Object.freeze({
     title: "Gruppo",
     text: "Inserisci i membri del gruppo che intendi studiare.",
     icon: GroupGroupIcon,
-  },
-  {
+  }),
+  Object.freeze({
     title: "Scelte e rifiuti",
     text: "Indica le scelte e i rifiuti di tutti i membri del gruppo.",
     icon: GroupChoicesIcon,
-  },
-  {
+  }),
+  Object.freeze({
     title: "Report",
     text: "AB-Gram calcola, in automatico, indici numerici e grafici.",
     icon: GroupReportIcon,
-  },
-  {
+  }),
+  Object.freeze({
     title: "Intervento",
     text: "Usa il report per progettare attività educative mirate.",
     icon: GroupInterventionIcon,
-  },
-];
+  }),
+]);
 
 // --- Props --------------
 
@@ -85,7 +85,7 @@ const steps = [
 
     <ol class="mx-auto grid list-none grid-cols-1 gap-x-8 gap-y-8 p-0 pt-12 sm:grid-cols-2">
       <li
-        v-for="(step, i) in steps"
+        v-for="(step, i) in STEPS"
         :key="step.title"
         class="relative flex flex-col items-center border border-slate-200 rounded-lg bg-slate-100 px-6 pt-3 pb-6"
       >

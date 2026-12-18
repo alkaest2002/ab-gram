@@ -59,11 +59,11 @@ const colorTab = useTemplateRef("colorTab");
 // --- State --------------
 // Tabs shown inside the customization dialog: emphasis, node coloring, and
 // layout regeneration.
-const tabs = [
-  { id: "emphasize", label: "Evidenzia" },
-  { id: "color", label: "Colora" },
-  { id: "layout", label: "Rigenera" },
-];
+const TABS = Object.freeze([
+  Object.freeze({ id: "emphasize", label: "Evidenzia" }),
+  Object.freeze({ id: "color", label: "Colora" }),
+  Object.freeze({ id: "layout", label: "Rigenera" }),
+]);
 
 const activeTab = ref("emphasize");
 
@@ -173,7 +173,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
           class="mt-5 flex shrink-0 gap-2 border-b border-line"
         >
           <button
-            v-for="tab in tabs"
+            v-for="tab in TABS"
             :key="tab.id"
             :id="`sna-tab-button-${tab.id}`"
             type="button"

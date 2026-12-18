@@ -13,41 +13,41 @@ import BasePage from "../BasePage.vue";
 // Single source of truth for the page: per-type titles and the fixed reading
 // order of structure categories. The two preference types share the same
 // structure taxonomy, so only the page title changes.
-const SNA_STRUCTURE_CONFIG = {
-  titles: {
+const SNA_STRUCTURE_CONFIG = Object.freeze({
+  titles: Object.freeze({
     likes: "Strutture interne alla rete delle scelte",
     dislikes: "Strutture della rete dei rifiuti",
-  },
-  categories: [
-    { key: "cliques", label: "CLQ - Clique" },
-    { key: "weakComponents", label: "WCC - Componenti debolmente connesse" },
-    { key: "strongComponents", label: "SCC - Componenti fortemente connesse" },
-    {
+  }),
+  categories: Object.freeze([
+    Object.freeze({ key: "cliques", label: "CLQ - Clique" }),
+    Object.freeze({ key: "weakComponents", label: "WCC - Componenti debolmente connesse" }),
+    Object.freeze({ key: "strongComponents", label: "SCC - Componenti fortemente connesse" }),
+    Object.freeze({
       key: "strongComponentsWithReciprocalEdges",
       label: "SCM - Componenti fortemente connesse con legami reciproci",
-    },
-    {
+    }),
+    Object.freeze({
       key: "louvainCommunities",
       label: "LVN - Comunità di Louvain",
-    },
-    {
+    }),
+    Object.freeze({
       key: "leidenCommunities",
       label: "LDN - Comunità di Leiden",
-    },
-    {
+    }),
+    Object.freeze({
       key: "quasiClosedStructures",
       label: "QCS - Strutture quasi chiuse",
-    },
-    {
+    }),
+    Object.freeze({
       key: "closedStructures",
       label: "CS - Strutture chiuse",
-    },
-    {
+    }),
+    Object.freeze({
       key: "closedDyads",
       label: "CD - Diadi chiuse",
-    },
-  ],
-};
+    }),
+  ]),
+});
 
 // --- Props --------------
 const props = defineProps({

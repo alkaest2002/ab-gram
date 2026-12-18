@@ -9,11 +9,11 @@ import { computed } from "vue";
 
 // --- Constants ----------
 // Classes written out in full: Tailwind doesn't see ones built by interpolation.
-const variantClasses = {
+const VARIANT_CLASSES = Object.freeze({
   solid: "btn-solid",
   outline: "btn-outline",
   red: "btn-red",
-};
+});
 
 // --- Props --------------
 const props = defineProps({
@@ -46,7 +46,7 @@ const props = defineProps({
 // --- Composables --------
 
 // --- Computed -----------
-const classes = computed(() => ["btn", variantClasses[props.buttonVariant]]);
+const classes = computed(() => ["btn", VARIANT_CLASSES[props.buttonVariant]]);
 
 // --- Watchers -----------
 

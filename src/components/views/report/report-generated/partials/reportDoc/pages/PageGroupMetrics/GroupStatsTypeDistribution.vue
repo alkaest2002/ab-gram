@@ -8,7 +8,10 @@
 import GroupStatsRow from "./GroupStatsRow.vue";
 
 // --- Constants ----------
-const directions = { OutDegree: "Legami uscenti", InDegree: "Legami entranti" };
+const DIRECTIONS = Object.freeze({
+  OutDegree: "Legami uscenti",
+  InDegree: "Legami entranti",
+});
 
 // --- Props --------------
 defineProps({
@@ -46,7 +49,7 @@ defineProps({
 </script>
 <template>
   <tbody>
-    <GroupStatsRow v-for="(label, degree) in directions" :key="degree" :label="label">
+    <GroupStatsRow v-for="(label, degree) in DIRECTIONS" :key="degree" :label="label">
       <table class="boxplot">
         <thead>
           <tr>

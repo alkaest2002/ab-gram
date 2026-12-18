@@ -12,16 +12,16 @@ import { useColumns } from "@/composables/report/useColumns";
 import BasePage from "../BasePage.vue";
 
 // --- Constants ----------
-const CHIP_CLASS = {
-  like: {
+const CHIP_CLASS = Object.freeze({
+  like: Object.freeze({
     mutual: "border-accent bg-accent/70 text-canvas",
     oneSided: "border-accent text-accent",
-  },
-  dislike: {
+  }),
+  dislike: Object.freeze({
     mutual: "border-reject bg-reject/70 text-canvas",
     oneSided: "border-reject text-reject",
-  },
-};
+  }),
+});
 
 // --- Props --------------
 const props = defineProps({

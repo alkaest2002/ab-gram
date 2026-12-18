@@ -11,11 +11,11 @@ import { RouterLink } from "vue-router";
 
 // --- Constants ----------
 // Classes written out in full: Tailwind doesn't see ones built by interpolation.
-const variantClasses = {
+const VARIANT_CLASSES = Object.freeze({
   solid: "btn-solid",
   outline: "btn-outline",
   red: "btn-red",
-};
+});
 
 // --- Props --------------
 const props = defineProps({
@@ -56,7 +56,7 @@ const props = defineProps({
 // --- Composables --------
 
 // --- Computed -----------
-const classes = computed(() => ["btn", variantClasses[props.buttonVariant]]);
+const classes = computed(() => ["btn", VARIANT_CLASSES[props.buttonVariant]]);
 
 // An href is a real link. `to` stays a router link. Otherwise fall back to a
 // button so callers that omit both still get a clickable control.

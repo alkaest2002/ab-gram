@@ -10,19 +10,19 @@ import { computed } from "vue";
 import { RouterLink } from "vue-router";
 
 // --- Constants ----------
-const allSections = [
-  { label: "Nominativi", hash: "#listOfMembers" },
-  { label: "Scelte e rifiuti espressi", hash: "#listOfGivenPreferences" },
-  { label: "Scelte e rifiuti ricevuti", hash: "#listOfReceivedPreferences" },
-  { label: "Rete delle scelte", hash: "#likesNetwork" },
-  { label: "Rete dei rifiuti", hash: "#dislikesNetwork" },
-  { label: "Legami sociometrici", hash: "#edgeTypes" },
-  { label: "Strutture interne", hash: "#snaStructures" },
-  { label: "Membri", hash: null },
-  { label: "Sintesi", hash: "#summary" },
-  { label: "Distribuzione ranghi", hash: "#rankDistribution" },
-  { label: "Glossario", hash: "#glossary" },
-];
+const ALL_SECTIONS = Object.freeze([
+  Object.freeze({ label: "Nominativi", hash: "#listOfMembers" }),
+  Object.freeze({ label: "Scelte e rifiuti espressi", hash: "#listOfGivenPreferences" }),
+  Object.freeze({ label: "Scelte e rifiuti ricevuti", hash: "#listOfReceivedPreferences" }),
+  Object.freeze({ label: "Rete delle scelte", hash: "#likesNetwork" }),
+  Object.freeze({ label: "Rete dei rifiuti", hash: "#dislikesNetwork" }),
+  Object.freeze({ label: "Legami sociometrici", hash: "#edgeTypes" }),
+  Object.freeze({ label: "Strutture interne", hash: "#snaStructures" }),
+  Object.freeze({ label: "Membri", hash: null }),
+  Object.freeze({ label: "Sintesi", hash: "#summary" }),
+  Object.freeze({ label: "Distribuzione ranghi", hash: "#rankDistribution" }),
+  Object.freeze({ label: "Glossario", hash: "#glossary" }),
+]);
 
 // --- Props --------------
 const props = defineProps({
@@ -51,7 +51,7 @@ const emit = defineEmits(["select", "show-members"]);
 
 // --- Computed -----------
 const visibleSections = computed(() => {
-  return allSections.filter(
+  return ALL_SECTIONS.filter(
     (section) => section.hash !== "#dislikesNetwork" || !props.membersData.allMembersHaveNoDislikes,
   );
 });

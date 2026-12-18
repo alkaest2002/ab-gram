@@ -14,40 +14,40 @@ import BasePage from "../BasePage.vue";
 // the three severity tiers used in the analysis. Each edge is presented as the
 // directed `[A, B]` pair it is stored as. Mutual types are stored once, via the
 // upper triangle, so typeI and typeIV list one direction per pair.
-const EDGE_TYPES_CONFIG = [
-  {
+const EDGE_TYPES_CONFIG = Object.freeze([
+  Object.freeze({
     id: "healthy",
     label: "Legami sociometrici positivi",
     borderColor: "border-accent",
     labelColor: "text-accent",
     barColor: "bg-accent",
-    types: [
-      { id: "typeI", label: "T1 Scelte reciproche" },
-      { id: "typeII", label: "T2 Scelte non reciproche" },
-    ],
-  },
-  {
+    types: Object.freeze([
+      Object.freeze({ id: "typeI", label: "T1 Scelte reciproche" }),
+      Object.freeze({ id: "typeII", label: "T2 Scelte non reciproche" }),
+    ]),
+  }),
+  Object.freeze({
     id: "potentiallyProblematic",
     label: "Legami sociometrici potenzialmente problematici",
     borderColor: "border-orange-800",
     labelColor: "text-orange-800",
     barColor: "bg-orange-800",
-    types: [{ id: "typeIII", label: "T3 Rifiuti non reciproci" }],
-  },
-  {
+    types: Object.freeze([Object.freeze({ id: "typeIII", label: "T3 Rifiuti non reciproci" })]),
+  }),
+  Object.freeze({
     id: "problematic",
     label: "Legami sociometrici problematici",
     borderColor: "border-reject",
     labelColor: "text-reject",
     barColor: "bg-reject",
-    types: [
-      { id: "typeIV", label: "T4 Rifiuti reciproci" },
-      { id: "typeV", label: "T5 Scelte contraccambiate da rifiuti" },
-      { id: "typeVI", label: "T6 Rifiuti contraccambiati da scelte" },
-      { id: "typeVII", label: "T7 Scelte e rifiuti insieme" },
-    ],
-  },
-];
+    types: Object.freeze([
+      Object.freeze({ id: "typeIV", label: "T4 Rifiuti reciproci" }),
+      Object.freeze({ id: "typeV", label: "T5 Scelte contraccambiate da rifiuti" }),
+      Object.freeze({ id: "typeVI", label: "T6 Rifiuti contraccambiati da scelte" }),
+      Object.freeze({ id: "typeVII", label: "T7 Scelte e rifiuti insieme" }),
+    ]),
+  }),
+]);
 
 // --- Props --------------
 const props = defineProps({

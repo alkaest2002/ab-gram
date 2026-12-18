@@ -16,16 +16,16 @@ import PlotModal from "./plotModal/PlotModal.vue";
 
 // --- Constants ----------
 // Per-type legend text for the directed and mutual edge glyphs.
-const SNA_PLOT_CONFIG = {
-  likes: {
+const SNA_PLOT_CONFIG = Object.freeze({
+  likes: Object.freeze({
     directed: "Scelta non reciproca",
     mutual: "Scelta reciproca",
-  },
-  dislikes: {
+  }),
+  dislikes: Object.freeze({
     directed: "Rifiuto non reciproco",
     mutual: "Rifiuto reciproco",
-  },
-};
+  }),
+});
 
 // --- Props --------------
 const props = defineProps({

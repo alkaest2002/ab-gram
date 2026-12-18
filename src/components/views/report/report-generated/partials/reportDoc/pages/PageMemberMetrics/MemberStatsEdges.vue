@@ -10,14 +10,14 @@ import { formatShare } from "@/analysis/common/statsHelpers";
 // --- Constants ----------
 // Relationship edge types T1..T6 (typeVII is intentionally omitted), each paired
 // with the short label used on the page.
-const EDGE_TYPES_CONFIG = [
-  { id: "typeI", label: "T1" },
-  { id: "typeII", label: "T2" },
-  { id: "typeIII", label: "T3" },
-  { id: "typeIV", label: "T4" },
-  { id: "typeV", label: "T5" },
-  { id: "typeVI", label: "T6" },
-];
+const EDGE_TYPES_CONFIG = Object.freeze([
+  Object.freeze({ id: "typeI", label: "T1" }),
+  Object.freeze({ id: "typeII", label: "T2" }),
+  Object.freeze({ id: "typeIII", label: "T3" }),
+  Object.freeze({ id: "typeIV", label: "T4" }),
+  Object.freeze({ id: "typeV", label: "T5" }),
+  Object.freeze({ id: "typeVI", label: "T6" }),
+]);
 
 // --- Props --------------
 const props = defineProps({

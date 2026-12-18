@@ -20,14 +20,14 @@ import StepSetPreferences from "./partials/steps/stepSetPreferences/StepSetPrefe
 import StepSummarizeData from "./partials/steps/stepSummarizeData/StepSummarizeData.vue";
 
 // --- Constants ----------
-const stateComponents = {
+const STATE_COMPONENTS = Object.freeze({
   createProject: StepCreateProject,
   importProject: StepImportProject,
   loadMembers: StepLoadMembers,
   manageMembers: StepManageMembers,
   setPreferences: StepSetPreferences,
   summarizeData: StepSummarizeData,
-};
+});
 
 // --- Props --------------
 
@@ -100,7 +100,7 @@ function editMember(memberId) {
     <keep-alive>
       <AppTransitionKeepAlive :key="currentComponentName">
         <component
-          :is="stateComponents[currentComponentName]"
+          :is="STATE_COMPONENTS[currentComponentName]"
           v-bind="stepProps"
           v-on="stepListeners"
         />

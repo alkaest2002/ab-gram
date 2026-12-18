@@ -23,11 +23,11 @@ import MemberSummary from "./MemberSummary.vue";
 // --- Constants ----------
 // Define the sort fields for the summary table.
 // Each field has a key (used in the code) and a label (shown in the UI).
-const SORT_FIELDS = [
-  { key: "memberId", label: "Id" },
-  { key: "memberName", label: "Nome" },
-  { key: "memberStatus", label: "Status sociometrico" },
-];
+const SORT_FIELDS = Object.freeze([
+  Object.freeze({ key: "memberId", label: "Id" }),
+  Object.freeze({ key: "memberName", label: "Nome" }),
+  Object.freeze({ key: "memberStatus", label: "Status sociometrico" }),
+]);
 
 // --- Props --------------
 const props = defineProps({

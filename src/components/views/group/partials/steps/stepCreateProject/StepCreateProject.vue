@@ -13,12 +13,12 @@ import ImportProject from "./ImportProject.vue";
 import LoadMembers from "./LoadMembers.vue";
 
 // --- Constants ----------
-const browsers = [
-  { name: "Chrome (min ver. 111)", url: "https://www.google.com/chrome/" },
-  { name: "Firefox (min ver. 114)", url: "https://www.mozilla.org/firefox/" },
-  { name: "Edge (min ver. 111)", url: "https://www.microsoft.com/edge" },
-  { name: "Safari (min ver. 16.2)", url: "https://www.apple.com/safari/" },
-];
+const BROWSERS = Object.freeze([
+  Object.freeze({ name: "Chrome (min ver. 111)", url: "https://www.google.com/chrome/" }),
+  Object.freeze({ name: "Firefox (min ver. 114)", url: "https://www.mozilla.org/firefox/" }),
+  Object.freeze({ name: "Edge (min ver. 111)", url: "https://www.microsoft.com/edge" }),
+  Object.freeze({ name: "Safari (min ver. 16.2)", url: "https://www.apple.com/safari/" }),
+]);
 
 // --- Props --------------
 
@@ -100,7 +100,7 @@ function startFromScratch(step) {
         Tipo di browser e versioni minime:
 
         <a
-          v-for="browser in browsers"
+          v-for="browser in BROWSERS"
           :key="browser.name"
           :href="browser.url"
           target="_blank"

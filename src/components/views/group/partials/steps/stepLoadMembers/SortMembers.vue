@@ -8,11 +8,11 @@
 import { useId } from "vue";
 
 // --- Constants ----------
-const options = [
-  { value: "as-is", label: "Mantieni l'ordine del file" },
-  { value: "alphabetical", label: "Ordina alfabeticamente" },
-  { value: "shuffle", label: "Mescola in modo casuale" },
-];
+const OPTIONS = Object.freeze([
+  Object.freeze({ value: "as-is", label: "Mantieni l'ordine del file" }),
+  Object.freeze({ value: "alphabetical", label: "Ordina alfabeticamente" }),
+  Object.freeze({ value: "shuffle", label: "Mescola in modo casuale" }),
+]);
 
 // --- Props --------------
 
@@ -60,7 +60,7 @@ const groupName = useId();
   <fieldset class="space-y-2">
     <legend class="eyebrow">Ordinamento dei nominativi</legend>
     <div class="space-y-2">
-      <label v-for="option in options" :key="option.value" class="flex items-start gap-3">
+      <label v-for="option in OPTIONS" :key="option.value" class="flex items-start gap-3">
         <input
           type="radio"
           :name="groupName"

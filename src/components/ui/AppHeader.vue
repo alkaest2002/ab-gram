@@ -20,11 +20,11 @@ import NavDocsIcon from "./icons/NavDocsIcon.vue";
 
 // --- Constants ----------
 // Each menu entry maps to its icon (see src/components/ui/icons/).
-const navIcons = {
+const NAV_ICONS = Object.freeze({
   group: NavAppIcon,
   docs: NavDocsIcon,
   about: NavAboutIcon,
-};
+});
 
 // --- Props --------------
 
@@ -99,7 +99,7 @@ const isActive = (path) => route.path === path || route.path.startsWith(`${path}
               :class="isActive(item.path) ? 'text-accent' : 'text-muted'"
               :aria-current="isActive(item.path) ? 'page' : undefined"
             >
-              <component :is="navIcons[item.name]" size="size-4" />
+              <component :is="NAV_ICONS[item.name]" size="size-4" />
               <span>{{ item.meta.title }}</span>
             </RouterLink>
           </li>

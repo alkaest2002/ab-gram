@@ -10,23 +10,23 @@ import ShieldIcon from "@/components/ui/icons/ShieldIcon.vue";
 import SmileyIcon from "@/components/ui/icons/SmileyIcon.vue";
 
 // --- Constants ----------
-const features = [
-  {
+const FEATURES = Object.freeze([
+  Object.freeze({
     id: "free",
     title: "app gratuita",
     text: "Open source, licenza MIT, gratis per sempre",
-  },
-  {
+  }),
+  Object.freeze({
     id: "easy",
     title: "app semplice",
     text: "Nessun account, niente da installare o configurare",
-  },
-  {
+  }),
+  Object.freeze({
     id: "privacy",
     title: "app attenta alla privacy",
     text: "I dati restano memorizzati nel tuo dispositivo",
-  },
-];
+  }),
+]);
 
 // --- Props --------------
 
@@ -78,7 +78,7 @@ const features = [
     </header>
 
     <ul class="mx-auto w-full">
-      <li v-for="feature in features" :key="feature.id" class="flex flex-col items-center py-6">
+      <li v-for="feature in FEATURES" :key="feature.id" class="flex flex-col items-center py-6">
         <span class="text-ink" aria-hidden="true">
           <PiggyIcon
             v-if="feature.id === 'free'"

@@ -7,38 +7,38 @@
 // --- Imports ------------
 
 // --- Constants ----------
-const sections = [
-  { id: "titolare", label: "1 Chi gestisce il sito" },
-  { id: "dati-trattati", label: "2 Quali dati vengono utilizzati" },
-  { id: "base-giuridica", label: "3 Base giuridica" },
-  {
+const SECTIONS = Object.freeze([
+  Object.freeze({ id: "titolare", label: "1 Chi gestisce il sito" }),
+  Object.freeze({ id: "dati-trattati", label: "2 Quali dati vengono utilizzati" }),
+  Object.freeze({ id: "base-giuridica", label: "3 Base giuridica" }),
+  Object.freeze({
     id: "servizi-terze-parti",
     label: "4 Servizi esterni",
-    children: [
-      { id: "cloudflare", label: "4.1 Cloudflare: distribuzione e sicurezza" },
-      { id: "discord", label: "4.2 Discord: community" },
-      { id: "stripe", label: "4.3 Stripe: donazioni" },
-      { id: "jsdelivr", label: "4.4 jsDelivr: formule nella documentazione" },
-      { id: "youtube", label: "4.5 YouTube: tutorial video" },
-    ],
-  },
-  {
+    children: Object.freeze([
+      Object.freeze({ id: "cloudflare", label: "4.1 Cloudflare: distribuzione e sicurezza" }),
+      Object.freeze({ id: "discord", label: "4.2 Discord: community" }),
+      Object.freeze({ id: "stripe", label: "4.3 Stripe: donazioni" }),
+      Object.freeze({ id: "jsdelivr", label: "4.4 jsDelivr: formule nella documentazione" }),
+      Object.freeze({ id: "youtube", label: "4.5 YouTube: tutorial video" }),
+    ]),
+  }),
+  Object.freeze({
     id: "cookie",
     label: "5 Cookie",
-    children: [
-      { id: "cookie-ab-gram", label: "5.1 Sito AB-Gram" },
-      { id: "cookie-cloudflare", label: "5.2 Cloudflare" },
-      { id: "cookie-discord", label: "5.3 Discord" },
-      { id: "cookie-jsdelivr", label: "5.4 jsDelivr" },
-      { id: "cookie-stripe", label: "5.5 Stripe" },
-      { id: "cookie-youtube", label: "5.6 YouTube" },
-    ],
-  },
-  { id: "conservazione", label: "6 Per quanto tempo restano i dati" },
-  { id: "diritti-interessato", label: "7 I tuoi diritti" },
-  { id: "diritto-di-reclamo", label: "8 Come presentare un reclamo" },
-  { id: "modifiche", label: "9 Aggiornamenti dell'informativa" },
-];
+    children: Object.freeze([
+      Object.freeze({ id: "cookie-ab-gram", label: "5.1 Sito AB-Gram" }),
+      Object.freeze({ id: "cookie-cloudflare", label: "5.2 Cloudflare" }),
+      Object.freeze({ id: "cookie-discord", label: "5.3 Discord" }),
+      Object.freeze({ id: "cookie-jsdelivr", label: "5.4 jsDelivr" }),
+      Object.freeze({ id: "cookie-stripe", label: "5.5 Stripe" }),
+      Object.freeze({ id: "cookie-youtube", label: "5.6 YouTube" }),
+    ]),
+  }),
+  Object.freeze({ id: "conservazione", label: "6 Per quanto tempo restano i dati" }),
+  Object.freeze({ id: "diritti-interessato", label: "7 I tuoi diritti" }),
+  Object.freeze({ id: "diritto-di-reclamo", label: "8 Come presentare un reclamo" }),
+  Object.freeze({ id: "modifiche", label: "9 Aggiornamenti dell'informativa" }),
+]);
 
 // --- Props --------------
 
@@ -83,7 +83,7 @@ function scrollToHeading(id, event) {
 <template>
   <nav aria-label="Indice dell'informativa" class="text-sm text-muted select-none">
     <ul class="space-y-2.5">
-      <li v-for="section in sections" :key="section.id" class="leading-normal">
+      <li v-for="section in SECTIONS" :key="section.id" class="leading-normal">
         <!-- Leaf article: a plain link styled like a section title. -->
         <a
           v-if="!section.children"

@@ -15,16 +15,16 @@ import GroupStats from "./GroupStats.vue";
 // --- Constants ----------
 // Per-type page details. The plot carries its own accent; the fallback
 // below only kicks in when it does not.
-const SNA_CONFIG = {
-  likes: {
+const SNA_CONFIG = Object.freeze({
+  likes: Object.freeze({
     accentColor: palette.accent,
     pageTitle: "Rete delle scelte",
-  },
-  dislikes: {
+  }),
+  dislikes: Object.freeze({
     accentColor: palette.reject,
     pageTitle: "Rete dei rifiuti",
-  },
-};
+  }),
+});
 
 // --- Props --------------
 const props = defineProps({

@@ -14,18 +14,18 @@ import { useAppStore } from "@/stores/app";
 import packageJson from "../../../../package.json";
 
 // --- Constants ----------
-const repositories = {
-  vueRelated: {
+const REPOSITORIES = Object.freeze({
+  vueRelated: Object.freeze({
     vue: "https://github.com/vuejs/core",
     "vue-router": "https://github.com/vuejs/router",
     pinia: "https://github.com/vuejs/pinia",
     "unplugin-vue-markdown": "https://github.com/unplugin/unplugin-vue-markdown",
-  },
-  mathRelated: {
+  }),
+  mathRelated: Object.freeze({
     mathjax: "https://github.com/mathjax/MathJax",
     "numpy-ts": "https://github.com/dupontcyborg/numpy-ts",
-  },
-  graphologyRelated: {
+  }),
+  graphologyRelated: Object.freeze({
     graphology: "https://github.com/graphology/graphology",
     "@alessandro-afloarei/graphology-communities-leiden":
       "https://github.com/alessandro-afloarei/graphology-communities-leiden",
@@ -36,8 +36,8 @@ const repositories = {
     "graphology-layout-forceatlas2": "https://github.com/graphology/graphology",
     "graphology-metrics": "https://github.com/graphology/graphology",
     "graphology-operators": "https://github.com/graphology/graphology",
-  },
-};
+  }),
+});
 
 // --- Props --------------
 
@@ -61,7 +61,7 @@ const stripRange = (version) => version.replace(/^[\^~]/, "");
 
 // Public GitHub repositories for the runtime dependencies.
 
-const orderedRepositories = new Map(Object.values(repositories).flatMap(Object.entries));
+const orderedRepositories = new Map(Object.values(REPOSITORIES).flatMap(Object.entries));
 const names = new Set([
   ...orderedRepositories.keys(),
   ...Object.keys(packageJson.dependencies ?? {}),

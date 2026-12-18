@@ -9,19 +9,19 @@ import { formatShare } from "@/analysis/common/statsHelpers";
 
 // --- Constants ----------
 // SNA structure categories, each paired with the short label used on the page.
-const STRUCTURES_CONFIG = [
-  { id: "asymmetricDyads", label: "DYA" },
-  { id: "symmetricDyads", label: "DYS" },
-  { id: "cliques", label: "CLQ" },
-  { id: "weakComponents", label: "WCC" },
-  { id: "strongComponents", label: "SCC" },
-  { id: "strongComponentsWithReciprocalEdges", label: "SCM" },
-  { id: "louvainCommunities", label: "LVN" },
-  { id: "leidenCommunities", label: "LDN" },
-  { id: "quasiClosedStructures", label: "QCS" },
-  { id: "closedStructures", label: "CS" },
-  { id: "closedDyads", label: "CD" },
-];
+const STRUCTURES_CONFIG = Object.freeze([
+  Object.freeze({ id: "asymmetricDyads", label: "DYA" }),
+  Object.freeze({ id: "symmetricDyads", label: "DYS" }),
+  Object.freeze({ id: "cliques", label: "CLQ" }),
+  Object.freeze({ id: "weakComponents", label: "WCC" }),
+  Object.freeze({ id: "strongComponents", label: "SCC" }),
+  Object.freeze({ id: "strongComponentsWithReciprocalEdges", label: "SCM" }),
+  Object.freeze({ id: "louvainCommunities", label: "LVN" }),
+  Object.freeze({ id: "leidenCommunities", label: "LDN" }),
+  Object.freeze({ id: "quasiClosedStructures", label: "QCS" }),
+  Object.freeze({ id: "closedStructures", label: "CS" }),
+  Object.freeze({ id: "closedDyads", label: "CD" }),
+]);
 
 // --- Props --------------
 const props = defineProps({
