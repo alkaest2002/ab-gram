@@ -130,6 +130,7 @@ describe("getEdgeTypes", () => {
 
   it.each([0, 1])("preserves mixed nominations when member %i gives both responses", (mixed) => {
     const ids = ["a", "b"];
+    const other = 1 - mixed;
     const bothDirections = [
       [0, 1],
       [1, 0],
@@ -138,18 +139,42 @@ describe("getEdgeTypes", () => {
       [0, 0],
       [0, 0],
     ];
-    oneDirection[mixed][1 - mixed] = 1;
-    for (const [likes, dislikes, mutual, directed] of [
-      [bothDirections, oneDirection, "typeI", "typeV"],
-      [oneDirection, bothDirections, "typeIV", "typeVI"],
-    ]) {
-      const result = classify(likes, dislikes, ids);
-      expect(result[mutual]).toEqual([["a", "b"]]);
-      expect(result[directed]).toEqual([[ids[1 - mixed], ids[mixed]]]);
-      expect(result.typeVII).toEqual([[ids[mixed], ids[1 - mixed]]]);
-      for (const id of ids)
-        expect(result.memberInEdges[id][mutual]).toEqual({ count: 1, share: 0.5 });
-    }
+    oneDirection[mixed][other] = 1;
+    const third = { count: 1, share: 1 / 3 };
+
+    // The other member only likes. The pair is a mutual like and an opposed
+    // exchange, listed liker -> disliker. The mixed nomination is type VI.
+    const liked = classify(bothDirections, oneDirection, ids);
+    expect(liked.typeI).toEqual([["a", "b"]]);
+    expect(liked.typeV).toEqual([[ids[other], ids[mixed]]]);
+    expect(liked.typeVI).toEqual([[ids[mixed], ids[other]]]);
+    expect(liked.memberInEdges[ids[mixed]]).toMatchObject({
+      typeI: third,
+      typeV: third,
+      typeVI: third,
+    });
+    expect(liked.memberInEdges[ids[other]]).toMatchObject({
+      typeI: { count: 1, share: 0.5 },
+      typeV: { count: 1, share: 0.5 },
+      typeVI: { count: 0, share: 0 },
+    });
+
+    // The other member only dislikes. Same pair, now a mutual dislike; the
+    // opposed edge is still oriented toward the member who dislikes.
+    const disliked = classify(oneDirection, bothDirections, ids);
+    expect(disliked.typeIV).toEqual([["a", "b"]]);
+    expect(disliked.typeV).toEqual([[ids[mixed], ids[other]]]);
+    expect(disliked.typeVI).toEqual([[ids[mixed], ids[other]]]);
+    expect(disliked.memberInEdges[ids[mixed]]).toMatchObject({
+      typeIV: third,
+      typeV: third,
+      typeVI: third,
+    });
+    expect(disliked.memberInEdges[ids[other]]).toMatchObject({
+      typeIV: { count: 1, share: 0.5 },
+      typeV: { count: 1, share: 0.5 },
+      typeVI: { count: 0, share: 0 },
+    });
   });
 
   it("classifies a one-sided like as type II", () => {
@@ -171,7 +196,6 @@ describe("getEdgeTypes", () => {
     expect(result.typeIV).toEqual([]);
     expect(result.typeV).toEqual([]);
     expect(result.typeVI).toEqual([]);
-    expect(result.typeVII).toEqual([]);
   });
 
   it("classifies a one-sided dislike as type III", () => {
@@ -208,8 +232,8 @@ describe("getEdgeTypes", () => {
     expect(result.typeIV).toEqual([["a", "b"]]);
   });
 
-  it("classifies an asymmetric like/dislike pair as types V and VI", () => {
-    // a likes b; b dislikes a.
+  it("classifies an opposed exchange once, oriented from the liker to the disliker", () => {
+    // a likes b; b dislikes a. Both directions describe one exchange.
     const result = classify(
       [
         [0, 1],
@@ -223,10 +247,12 @@ describe("getEdgeTypes", () => {
     );
 
     expect(result.typeV).toEqual([["a", "b"]]);
-    expect(result.typeVI).toEqual([["b", "a"]]);
+    expect(result.typeVI).toEqual([]);
+    expect(result.memberInEdges.a.typeV).toEqual({ count: 1, share: 1 });
+    expect(result.memberInEdges.b.typeV).toEqual({ count: 1, share: 1 });
   });
 
-  it("classifies a both-like-and-dislike edge as type VII", () => {
+  it("classifies a both-like-and-dislike edge as type VI", () => {
     const result = classify(
       [
         [0, 1],
@@ -239,8 +265,9 @@ describe("getEdgeTypes", () => {
       ["a", "b"],
     );
 
-    expect(result.typeVII).toEqual([["a", "b"]]);
+    expect(result.typeVI).toEqual([["a", "b"]]);
     expect(result.typeI).toEqual([]);
+    expect(result.typeV).toEqual([]);
   });
 
   it("sorts each type's edges by the choosing member id", () => {
@@ -293,7 +320,6 @@ describe("getEdgeTypes", () => {
       typeIV: { count: 1, share: 0.5 },
       typeV: { count: 0, share: 0 },
       typeVI: { count: 0, share: 0 },
-      typeVII: { count: 0, share: 0 },
     });
     // `b` only receives a one-sided like; it never chooses anyone, so it has
     // no attributed edges of its own.
@@ -304,7 +330,6 @@ describe("getEdgeTypes", () => {
       typeIV: { count: 0, share: 0 },
       typeV: { count: 0, share: 0 },
       typeVI: { count: 0, share: 0 },
-      typeVII: { count: 0, share: 0 },
     });
     expect(result.memberInEdges.c).toEqual({
       typeI: { count: 0, share: 0 },
@@ -313,7 +338,6 @@ describe("getEdgeTypes", () => {
       typeIV: { count: 1, share: 1 },
       typeV: { count: 0, share: 0 },
       typeVI: { count: 0, share: 0 },
-      typeVII: { count: 0, share: 0 },
     });
     expect(result.memberInEdges.d).toEqual({
       typeI: { count: 0, share: 0 },
@@ -322,7 +346,6 @@ describe("getEdgeTypes", () => {
       typeIV: { count: 0, share: 0 },
       typeV: { count: 0, share: 0 },
       typeVI: { count: 0, share: 0 },
-      typeVII: { count: 0, share: 0 },
     });
   });
 
@@ -346,7 +369,6 @@ describe("getEdgeTypes", () => {
       typeIV: { count: 0, share: 0 },
       typeV: { count: 0, share: 0 },
       typeVI: { count: 0, share: 0 },
-      typeVII: { count: 0, share: 0 },
     };
 
     expect(result.memberInEdges.a).toEqual(zeroShares);

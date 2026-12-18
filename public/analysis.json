@@ -556,7 +556,7 @@
     "id": "edges.memberInEdges.count",
     "type": "metric",
     "scope": "member",
-    "measures": "Counts by relationship type (I:mutual like; II:like with no return nomination; III:dislike with no return nomination; IV:mutual dislike; V:like returned by a dislike; VI:dislike returned by a like; VII:both like and dislike sent to the same peer). Types I and IV credit both members once per unordered pair; other types credit only the sender. A sender making both nominations is classified only as VII; an ambivalent response can credit two types.",
+    "measures": "Counts by relationship type (I:mutual like; II:like with no return nomination; III:dislike with no return nomination; IV:mutual dislike; V:like returned by a dislike, stored once from liker to disliker; VI:both like and dislike sent to the same peer). Types I, IV, and V credit both members once per pair; other types credit only the sender. A sender making both nominations is classified only as VI; an ambivalent response can still credit another type.",
     "comparisonMetrics": ["edges.memberInEdges.share", "moreno.mp", "moreno.mr"],
     "tentativePsychologicalMeaning": "May suggest which relationship patterns recur for this member, such as mutual liking or mismatched preferences."
   },
@@ -564,7 +564,7 @@
     "id": "edges.memberInEdges.share",
     "type": "metric",
     "scope": "member",
-    "measures": "For each of the seven types, its credited count divided by the sum of this member’s credited counts, not distinct edges. Zero when there are no credits.",
+    "measures": "For each of the six types, its credited count divided by the sum of this member’s credited counts, not distinct edges. Zero when there are no credits.",
     "comparisonMetrics": ["edges.memberInEdges.count"],
     "tentativePsychologicalMeaning": "May suggest which patterns predominate among this member’s credited ties."
   },

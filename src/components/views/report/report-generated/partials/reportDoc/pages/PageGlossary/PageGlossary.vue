@@ -45,9 +45,8 @@ const GLOSSARY = Object.freeze([
   Object.freeze({ label: "T2", extendedLabel: "Scelte non reciproche" }),
   Object.freeze({ label: "T3", extendedLabel: "Rifiuti non reciproci" }),
   Object.freeze({ label: "T4", extendedLabel: "Rifiuti reciproci" }),
-  Object.freeze({ label: "T5", extendedLabel: "Scelte contraccambiate da rifiuti" }),
-  Object.freeze({ label: "T6", extendedLabel: "Rifiuti contraccambiati da scelte" }),
-  Object.freeze({ label: "T7", extendedLabel: "Scelte e rifiuti insieme" }),
+  Object.freeze({ label: "T5", extendedLabel: "Scelte ricambiate da rifiuti" }),
+  Object.freeze({ label: "T6", extendedLabel: "Preferenze intrapsichiche ambivalenti" }),
 ]);
 
 // --- Props --------------

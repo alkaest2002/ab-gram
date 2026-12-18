@@ -75,7 +75,7 @@ almeno un membro ha espresso un rifiuto.
 
 ### 1.7 Tipi di legami sociometrici
 
-Classifica ogni legame sociometrico in sette tipi, raggruppati in tre fasce:
+Classifica ogni legame sociometrico in sei tipi, raggruppati in tre fasce:
 legami sociometrici positivi, legami sociometrici potenzialmente problematici e
 legami sociometrici problematici. Si tratta di etichette operative, non di
 giudizi sulle persone.

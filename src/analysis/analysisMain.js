@@ -171,7 +171,7 @@ export const getGroupAnalysis = (members) => {
   // Build the likes and dislikes adjacency matrices (rows/columns follow `members` order).
   const { adjLikes, adjDislikes } = createAdjacencyMatrices(members);
 
-  // Classify every directed preference edge into one or two of seven relationship types.
+  // Classify every directed preference edge into one or two of six relationship types.
   const edgeTypes = getEdgeTypes(adjLikes, adjDislikes, memberIndices);
 
   // Build the likes and dislikes directed graphs once. SNA and MORENO consume them.

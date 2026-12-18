@@ -169,7 +169,7 @@ describe("getGroupAnalysis", () => {
     const { edgeTypes, morenoIndividualLevelMetrics } = getGroupAnalysis(members);
 
     expect(edgeTypes.typeI).toEqual([["a", "b"]]);
-    expect(edgeTypes.typeVII).toEqual([]);
+    expect(edgeTypes.typeVI).toEqual([]);
     expect(morenoIndividualLevelMetrics.ids).toEqual(["a", "b"]);
   });
 

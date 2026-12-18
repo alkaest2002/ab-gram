@@ -67,13 +67,13 @@ decimale):
 
 ## 6 Tipi di legami sociometrici
 
-Classifica i legami sociometrici in sette tipi, raggruppati in tre fasce (legami
+Classifica i legami sociometrici in sei tipi, raggruppati in tre fasce (legami
 sociometrici positivi, potenzialmente problematici e problematici). Per ogni
 tipo di legame e per ogni fascia mostra un **conteggio grezzo** delle voci
-elencate: una per coppia in T1 e T4, una per direzione negli altri tipi; una
-direzione può comparire in più tipi se sono presenti sia scelte sia rifiuti. Non
-si tratta quindi di un conteggio di coppie uniche. Non ci sono ranghi né
-percentuali.
+elencate: una per coppia in T1, T4 e T5 (T5 sempre dal membro che sceglie verso
+quello che rifiuta), una per direzione in T2, T3 e T6. Una coppia può comparire
+in più tipi se sono presenti sia scelte sia rifiuti. Non si tratta quindi di un
+conteggio di coppie uniche. Non ci sono ranghi né percentuali.
 
 ## 7 Strutture interne alla rete delle scelte
 
@@ -126,8 +126,8 @@ significato della metrica.
 
 ### 8.3 Legami sociometrici
 
-Mostra i tipi di legame T1–T6 (il tipo 7, "scelte e rifiuti insieme", non
-compare in questa sezione). Per ogni tipo ci sono due numeri:
+Mostra i sei tipi di legame T1–T6, compreso T6 (scelte ambivalenti). Per ogni
+tipo ci sono due numeri:
 
 - il **conteggio grezzo**: quanti legami sociometrici di quel tipo coinvolgono
   il membro;

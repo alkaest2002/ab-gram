@@ -8,8 +8,7 @@
 import { formatShare } from "@/analysis/common/statsHelpers";
 
 // --- Constants ----------
-// Relationship edge types T1..T6 (typeVII is intentionally omitted), each paired
-// with the short label used on the page.
+// Relationship edge types T1..T6, each paired with the short label used on the page.
 const EDGE_TYPES_CONFIG = Object.freeze([
   Object.freeze({ id: "typeI", label: "T1" }),
   Object.freeze({ id: "typeII", label: "T2" }),
