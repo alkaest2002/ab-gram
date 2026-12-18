@@ -174,8 +174,9 @@ E_{\mathrm{glob}} = \frac{1}{n(n-1)} \sum_{i \neq j} \frac{1}{d(i,j)}
 $$
 
 A differenza della frammentazione, questa misura tiene conto sia della direzione delle frecce sia
-della lunghezza dei percorsi. Inoltre, non coincide con la densità: una catena ha pochi legami,
-ma i suoi membri restano comunque raggiungibili, sia pure in più passi.
+della lunghezza dei percorsi. Inoltre, non coincide con la densità: in un anello, per esempio, i
+legami sono pochi (densità bassa), ma ogni nodo riesce comunque a raggiungere tutti gli altri,
+anche se con più passaggi (efficienza intermedia)
 
 ### 8 Centralizzazione
 

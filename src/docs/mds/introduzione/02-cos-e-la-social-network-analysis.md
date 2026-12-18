@@ -46,7 +46,8 @@ struttura. Per una prima lettura, possiamo distinguere due livelli.
 
 ### Le misure di gruppo
 
-Descrivono la rete nel suo insieme e aiutano a rispondere a domande come:
+Descrivono la rete nel suo insieme e, ad esempio, aiutano a rispondere
+a domande come:
 
 - **Quanti legami ci sono rispetto a quelli possibili?** È la domanda a cui
   risponde la densità.
