@@ -35,31 +35,19 @@ il membro 1: **non significa che lo abbia scelto**.
 
 ## 2 Come leggere le formule
 
-Le formule descrivono le matrici calcolate dal programma, non una direzione
-scritta a mano. $A$ è la matrice delle scelte, $B$ quella dei rifiuti. Ogni cella
-vale $1$ (vero) o $0$ (falso). Le operazioni sono cella per cella.
+Ogni formula dice quando una coppia di membri diversi, $i$ e $j$, rientra nel
+tipo. Usa solo le quattro celle già definite: $a_{ij}$ e $b_{ij}$ per ciò che $i$
+esprime verso $j$, $a_{ji}$ e $b_{ji}$ per la risposta inversa. $\land$ significa
+«e» e $\lor$ significa «oppure».
 
-| Simbolo                  | Significato                                                                   |
-| ------------------------ | ----------------------------------------------------------------------------- |
-| $X \odot Y$              | « e »: la cella vale $1$ solo se vale $1$ in entrambe le matrici              |
-| $X \lor Y$               | « o »: la cella vale $1$ se vale $1$ in almeno una delle due                  |
-| $\neg X$                 | « non »: $1$ diventa $0$ e $0$ diventa $1$                                    |
-| $X^{\mathsf T}$          | trasposta: la cella $(i,j)$ diventa la risposta di $j$ verso $i$              |
-| $\operatorname{triu}(X)$ | solo le celle sopra la diagonale: ogni coppia una volta, in ordine di matrice |
+Una **scelta senza rifiuto** è $a = 1 \land b = 0$; un **rifiuto senza scelta**
+è $b = 1 \land a = 0$. Se entrambe le celle valgono $1$, la nomina è ambivalente
+e non rientra in nessuno dei due casi. $a = 0 \land b = 0$ è solo l'assenza di
+una nomina, non un'indifferenza dimostrata.
 
-Prima dei tipi si isolano le nomine di un solo segno e l'assenza di risposta
-inversa:
-
-$$
-L = A \odot \neg B, \qquad
-D = B \odot \neg A, \qquad
-C = \neg A^{\mathsf T} \odot \neg B^{\mathsf T}
-$$
-
-$L$ è una scelta senza rifiuto, $D$ un rifiuto senza scelta, $C$ una risposta
-inversa che non è né scelta né rifiuto. Una nomina ambivalente resta in $A$ e in
-$B$, quindi non entra in $L$ né in $D$. Quando $j$ esprime sia una scelta sia un
-rifiuto verso $i$, la stessa coppia può comparire in più tipi.
+T1, T4 e T5 elencano la coppia una sola volta. T2, T3 e T6 elencano la direzione
+`i → j`. Quando $j$ esprime sia una scelta sia un rifiuto verso $i$, la stessa
+coppia può comparire in più tipi.
 
 ## 3 I sei tipi di legami sociometrici del report
 
@@ -69,7 +57,9 @@ $i$ sceglie $j$ senza rifiutarlo, e $j$ sceglie $i$. La risposta inversa può
 essere anche un rifiuto: conta la scelta, non l'assenza del rifiuto.
 
 $$
-\operatorname{triu}\big( (L \odot A^{\mathsf T}) \lor (L \odot A^{\mathsf T})^{\mathsf T} \big)
+a_{ij} = 1 \land b_{ij} = 0 \land a_{ji} = 1,
+\quad\text{oppure}\quad
+a_{ji} = 1 \land b_{ji} = 0 \land a_{ij} = 1
 $$
 
 Il report elenca la coppia una sola volta. Se $j$ rifiuta anche $i$, la coppia
@@ -81,7 +71,7 @@ $i$ sceglie $j$ senza rifiutarlo; $j$ non esprime né scelta né rifiuto verso
 $i$.
 
 $$
-L \odot C
+a_{ij} = 1 \land b_{ij} = 0 \land a_{ji} = 0 \land b_{ji} = 0
 $$
 
 ### 3.3 T3 — Rifiuti non reciproci
@@ -90,7 +80,7 @@ $i$ rifiuta $j$ senza sceglierlo; $j$ non esprime né scelta né rifiuto verso
 $i$.
 
 $$
-D \odot C
+b_{ij} = 1 \land a_{ij} = 0 \land a_{ji} = 0 \land b_{ji} = 0
 $$
 
 ### 3.4 T4 — Rifiuti reciproci
@@ -99,7 +89,9 @@ $i$ rifiuta $j$ senza sceglierlo, e $j$ rifiuta $i$. La risposta inversa può
 essere anche una scelta: conta il rifiuto.
 
 $$
-\operatorname{triu}\big( (D \odot B^{\mathsf T}) \lor (D \odot B^{\mathsf T})^{\mathsf T} \big)
+b_{ij} = 1 \land a_{ij} = 0 \land b_{ji} = 1,
+\quad\text{oppure}\quad
+b_{ji} = 1 \land a_{ji} = 0 \land b_{ij} = 1
 $$
 
 Il report elenca la coppia una sola volta. Se $j$ sceglie anche $i$, la coppia
@@ -107,19 +99,17 @@ appartiene anche a T5, elencata `j → i`.
 
 ### 3.5 T5 — Scelte ricambiate da rifiuti
 
-$i$ sceglie $j$ senza rifiutarlo, e $j$ rifiuta $i$. Il report elenca lo
-scambio una sola volta, sempre da chi sceglie verso chi rifiuta.
+$i$ sceglie $j$ e $j$ rifiuta $i$. Il report elenca lo scambio una sola volta,
+sempre da chi sceglie verso chi rifiuta.
 
 $$
-P = L \odot B^{\mathsf T}, \qquad
-Q = D \odot A^{\mathsf T}, \qquad
-P \lor (Q^{\mathsf T} \odot \neg P)
+a_{ij} = 1 \land b_{ji} = 1 \land (b_{ij} = 0 \lor a_{ji} = 0)
 $$
 
-$P$ è la scelta ricambiata da un rifiuto. $Q^{\mathsf T}$ è lo stesso scambio letto
-dal membro che rifiuta, tenuto solo dove $P$ non è già vero: se è $j$ a scegliere
-e $i$ a rifiutare, la voce è `j → i` e non `i → j`. Nelle pagine individuali
-lo scambio è attribuito a entrambi i membri.
+L'ultima condizione evita di elencare anche il verso opposto: se è $j$ a
+scegliere e $i$ a rifiutare, la voce è `j → i`. Se chi sceglie rifiuta anche,
+la voce resta in questa direzione solo quando l'altro non ricambia la scelta.
+Nelle pagine individuali lo scambio è attribuito a entrambi i membri.
 
 ### 3.6 T6 — Preferenze intrapsichiche ambivalenti
 
@@ -127,7 +117,7 @@ $i$ esprime sia una scelta sia un rifiuto verso $j$, indipendentemente da ciò
 che esprime $j$.
 
 $$
-A \odot B
+a_{ij} = 1 \land b_{ij} = 1
 $$
 
 È una compresenza di risposte da contestualizzare, non una diagnosi di
