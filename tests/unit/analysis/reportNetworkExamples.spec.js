@@ -137,7 +137,7 @@ describe("report network examples: chapters 05/06", () => {
   it("reproduces PageRank and HITS rounded to three decimal places", () => {
     const values = columns(getSnaIndividualMetrics(createSnaNetwork(fourMembers, "likes")));
     const expected = {
-      PageRank: [0.338, 0.261, 0.179, 0.222],
+      pageRank: [0.338, 0.261, 0.179, 0.222],
       hitsAuthority: [0.229, 0.311, 0.121, 0.339],
       hitsHub: [0.231, 0.301, 0.345, 0.123],
     };

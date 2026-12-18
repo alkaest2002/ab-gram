@@ -14,7 +14,7 @@ const categories = [
   [
     "sna",
     "individual",
-    `inDegreeCentrality outDegreeCentrality degreeCentrality PageRank hitsAuthority hitsHub
+    `inDegreeCentrality outDegreeCentrality degreeCentrality pageRank hitsAuthority hitsHub
     betweennessCentrality closenessCentrality closenessBroadcastCentrality bridgingCentrality
     localClustering coreNumber proximityToCentralNodes`,
   ],
@@ -50,7 +50,7 @@ describe("metric registry", () => {
   });
 
   it("preserves lookup order and repeated IDs", () => {
-    const ids = ["networkDensity", "gp", "PageRank", "gp"];
+    const ids = ["networkDensity", "gp", "pageRank", "gp"];
     expect(getMetrics(ids).map((metric) => metric.id)).toEqual(ids);
   });
 

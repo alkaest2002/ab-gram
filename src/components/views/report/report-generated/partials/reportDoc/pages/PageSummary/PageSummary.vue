@@ -62,7 +62,7 @@ const sortKey = ref("memberId");
 // metrics page.
 const centralityMetrics = getMetrics([
   "inDegreeCentrality",
-  "PageRank",
+  "pageRank",
   "hitsAuthority",
   "hitsHub",
   "betweennessCentrality",

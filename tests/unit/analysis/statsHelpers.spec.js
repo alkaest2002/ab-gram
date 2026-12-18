@@ -21,16 +21,16 @@ it.each([
 
 it.each([
   ["inDegreeCentrality", 0],
-  ["PageRank", 3],
+  ["pageRank", 3],
   ["proximityToCentralNodes", 12],
-  ["pageRank", -1],
+  ["PageRank", -1],
 ])("reads the metric column for %s", (id, expected) => {
   expect(readMetricIndex(snaMetrics, id)).toBe(expected);
 });
 
 it("reads a raw score by member and metric ID", () => {
-  expect(rawScoreById(snaMetrics, "F", "PageRank")).toBe(snaMetrics.rawValuesById[5][3]);
-  expect(rawScoreById(snaMetrics, "missing", "PageRank")).toBeNaN();
+  expect(rawScoreById(snaMetrics, "F", "pageRank")).toBe(snaMetrics.rawValuesById[5][3]);
+  expect(rawScoreById(snaMetrics, "missing", "pageRank")).toBeNaN();
   expect(rawScoreById(snaMetrics, "F", "missing")).toBeNaN();
 });
 

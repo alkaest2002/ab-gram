@@ -25,7 +25,7 @@ export const MEMBER_REPORT_METRIC_IDS = Object.freeze([
   "ai",
   "ii",
   "inDegreeCentrality",
-  "PageRank",
+  "pageRank",
   "hitsAuthority",
   "hitsHub",
   "betweennessCentrality",

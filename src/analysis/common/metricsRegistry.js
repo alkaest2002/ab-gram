@@ -16,7 +16,7 @@
  * keyed by the exact column ID.
  *
  * IDs are case-sensitive and must match the keys the Moreno and SNA modules
- * stack into (`PageRank` is not `pageRank`). `extendedLabel` is the Italian
+ * stack into. `extendedLabel` is the Italian
  * display name; `label` is the short report code, or `null` when the report
  * has none. `rankDirection` is how `rankColumns` orders the column:
  * `"desc"` means a higher raw score ranks first, `"asc"` the reverse, and
@@ -230,8 +230,8 @@ export const METRICS_BY_ID = Object.freeze({
     extendedLabel: "Centralità di grado totale",
     label: null,
   }),
-  PageRank: Object.freeze({
-    id: "PageRank",
+  pageRank: Object.freeze({
+    id: "pageRank",
     source: "sna",
     type: "individual",
     rankDirection: "desc",

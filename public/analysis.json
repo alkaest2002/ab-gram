@@ -370,7 +370,7 @@
     "type": "metric",
     "scope": "member",
     "measures": "Incoming nominations relative to the number of other members.",
-    "comparisonMetrics": ["sna.outDegreeCentrality", "sna.PageRank"],
+    "comparisonMetrics": ["sna.outDegreeCentrality", "sna.pageRank"],
     "tentativePsychologicalMeaning": "May indicate the breadth of acceptance or negative attention a member receives relative to the available peers."
   },
   {
@@ -390,7 +390,7 @@
     "tentativePsychologicalMeaning": "May indicate extensive involvement in reported preference ties."
   },
   {
-    "id": "sna.PageRank",
+    "id": "sna.pageRank",
     "type": "metric",
     "scope": "member",
     "measures": "Prominence from incoming nominations, accounting for how early each nominator listed this member and for the prominence and outgoing ties of each nominator.",

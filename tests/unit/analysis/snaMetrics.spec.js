@@ -82,7 +82,7 @@ const INDIVIDUAL_COLUMNS = [
   "inDegreeCentrality",
   "outDegreeCentrality",
   "degreeCentrality",
-  "PageRank",
+  "pageRank",
   "hitsAuthority",
   "hitsHub",
   "betweennessCentrality",
@@ -273,7 +273,7 @@ describe("getIndividualLevelMetrics", () => {
     );
 
     const result = getIndividualLevelMetrics(likesNetwork);
-    const pageRankColumn = INDIVIDUAL_COLUMNS.indexOf("PageRank");
+    const pageRankColumn = INDIVIDUAL_COLUMNS.indexOf("pageRank");
 
     expect(result.rawValuesById.map((row) => row[pageRankColumn])).toEqual([0.333, 0.333, 0.333]);
   });
@@ -286,7 +286,7 @@ describe("getIndividualLevelMetrics", () => {
     const result = getIndividualLevelMetrics(likesNetwork);
     const scores = (name) => result.rawValuesByMetric[result.metrics.indexOf(name)];
 
-    const [pageRankA, pageRankB, pageRankC] = scores("PageRank");
+    const [pageRankA, pageRankB, pageRankC] = scores("pageRank");
     expect(pageRankB).toBeGreaterThan(pageRankC);
     expect(pageRankC).toBeGreaterThan(pageRankA);
 
