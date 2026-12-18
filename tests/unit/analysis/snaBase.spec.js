@@ -5,6 +5,7 @@ import { describe, it, expect } from "vite-plus/test";
 import { DirectedGraph } from "graphology";
 
 import { createSnaNetwork } from "@/analysis/sna/snaBase.js";
+import { MAX_MEMBERS_COUNT } from "@/utils/group/validationHelpers.js";
 import { getHogwartsMembers } from "../../fixtures/hogwarts.js";
 
 describe("createSnaNetwork", () => {
@@ -48,6 +49,40 @@ describe("createSnaNetwork", () => {
     expect(likesNetwork.getEdgeAttribute("A", "B", "isMutual")).toBe(true);
     expect(likesNetwork.getEdgeAttribute("B", "A", "isMutual")).toBe(true);
     expect(likesNetwork.getEdgeAttribute("A", "E", "isMutual")).toBe(true);
+  });
+
+  it("weights each edge by how early the target appears in the source list", () => {
+    expect(MAX_MEMBERS_COUNT).toBe(35);
+
+    const members = [
+      { id: "a", name: "a", likes: ["b", "c"], dislikes: ["c", "b"] },
+      { id: "b", name: "b", likes: ["a"], dislikes: [] },
+      { id: "c", name: "c", likes: [], dislikes: ["a"] },
+    ];
+
+    const likesNetwork = createSnaNetwork(members, "likes");
+    const dislikesNetwork = createSnaNetwork(members, "dislikes");
+
+    // First place weighs the full member cap; each later place weighs one less.
+    expect(likesNetwork.getEdgeAttribute("a", "b", "weight")).toBe(MAX_MEMBERS_COUNT);
+    expect(likesNetwork.getEdgeAttribute("a", "c", "weight")).toBe(MAX_MEMBERS_COUNT - 1);
+    expect(likesNetwork.getEdgeAttribute("b", "a", "weight")).toBe(MAX_MEMBERS_COUNT);
+    expect(dislikesNetwork.getEdgeAttribute("a", "c", "weight")).toBe(MAX_MEMBERS_COUNT);
+    expect(dislikesNetwork.getEdgeAttribute("a", "b", "weight")).toBe(MAX_MEMBERS_COUNT - 1);
+    expect(dislikesNetwork.getEdgeAttribute("c", "a", "weight")).toBe(MAX_MEMBERS_COUNT);
+  });
+
+  it("keeps the first listing when the same id is named twice", () => {
+    const likesNetwork = createSnaNetwork(
+      [
+        { id: "a", name: "a", likes: ["b", "b"], dislikes: [] },
+        { id: "b", name: "b", likes: [], dislikes: [] },
+      ],
+      "likes",
+    );
+
+    expect(likesNetwork.size).toBe(1);
+    expect(likesNetwork.getEdgeAttribute("a", "b", "weight")).toBe(MAX_MEMBERS_COUNT);
   });
 
   it("builds an independent graph for the dislikes preference", () => {

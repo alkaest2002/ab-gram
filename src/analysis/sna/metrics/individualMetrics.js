@@ -89,6 +89,10 @@ export const computeBroadcastClosenessCentrality = (graph) =>
 /**
  * Betweenness centrality of every node.
  *
+ * A path's length is the sum of inverse nomination weights, not a hop count.
+ * graphology would otherwise read `weight` as a cost, which would make an
+ * earlier listing a longer step. A missing weight is one hop.
+ *
  * Formula:
  *
  *   $$ C_B(i) = \frac{\sum_{s,t \ne i,\;s \ne t,\;\sigma_{st}>0} \frac{\sigma_{st}(i)}{\sigma_{st}}}{(n-1)(n-2)} $$
@@ -96,14 +100,21 @@ export const computeBroadcastClosenessCentrality = (graph) =>
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {Record<string, number>} Node id -> normalized directed betweenness (zero for n < 3).
  */
-export const computeBetweennessCentrality = (graph) => betweenness(graph);
+export const computeBetweennessCentrality = (graph) =>
+  betweenness(graph, {
+    getEdgeWeight: (_edge, attributes) => 1 / (attributes.weight || 1),
+  });
 
 /**
  * PageRank score of every node.
  *
+ * `w_{ji}` is the rank weight of the nomination from `j` to `i` and
+ * `s_{\text{out}}(j)` is the sum of `j`'s outgoing weights, so an earlier listing
+ * carries more of the nominator's score than a later one.
+ *
  * Formula:
  *
- *   $$ PR(i) = \frac{1 - \alpha}{n} + \alpha \sum_{j \in \text{In}(i)} \frac{PR(j)}{d_{\text{out}}(j)} + \frac{\alpha}{n}\sum_{j:\,d_{\text{out}}(j)=0} PR(j),\quad \alpha = 0.85 $$
+ *   $$ PR(i) = \frac{1 - \alpha}{n} + \alpha \sum_{j \in \text{In}(i)} PR(j)\frac{w_{ji}}{s_{\text{out}}(j)} + \frac{\alpha}{n}\sum_{j:\,s_{\text{out}}(j)=0} PR(j),\quad \alpha = 0.85 $$
  *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {Record<string, number>} Node id -> PageRank score.
@@ -114,24 +125,27 @@ export const computePageRank = (graph) => pagerank(graph);
  * Compute HITS scores for every node, falling back to sentinel scores when the
  * power iteration cannot produce a result.
  *
+ * Each term is scaled by the nomination's rank weight `w`, so an earlier
+ * listing contributes more than a later one.
+ *
  * Formula:
  *
- *   $$ a(i) \propto \sum_{j \in \text{In}(i)} h(j),\qquad h(i) \propto \sum_{j \in \text{Out}(i)} a(j) $$
+ *   $$ a(i) \propto \sum_{j \in \text{In}(i)} w_{ji}\, h(j),\qquad h(i) \propto \sum_{j \in \text{Out}(i)} w_{ij}\, a(j) $$
  *
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {{ authorities: Record<string, number>, hubs: Record<string, number> }}
  *   Authority and hub scores each sum to one on convergence. For an edgeless
- *   graph every score is `0`; on non-convergence every score is `NaN`.
+ *   graph every score is `NaN`; on non-convergence every score is `NaN`.
  */
 export const computeHits = (graph) => {
   const nodes = graph.nodes();
 
   // HITS's power iteration does not converge on a graph without edges, so
-  // report zero authority/hub scores there instead of throwing.
+  // report NaN authority/hub scores there instead of throwing.
   if (graph.size === 0) {
     return {
-      authorities: Object.fromEntries(nodes.map((node) => [node, 0])),
-      hubs: Object.fromEntries(nodes.map((node) => [node, 0])),
+      authorities: Object.fromEntries(nodes.map((node) => [node, NaN])),
+      hubs: Object.fromEntries(nodes.map((node) => [node, NaN])),
     };
   }
 

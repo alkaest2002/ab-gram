@@ -392,11 +392,16 @@ Il problema è circolare: l'importanza di $i$ dipende da quella di chi lo
 sceglie, che a sua volta dipende da altri. Si risolve per approssimazioni
 successive, partendo da un valore uguale per tutti e correggendolo finché i
 valori si stabilizzano. Nella formula, $\text{In}(i)$ è l'insieme dei membri che
-scelgono $i$ e $d_{\text{out}}(j)$ è il numero di persone scelte da $j$:
-l'importanza di $j$ viene **divisa** tra tutti coloro che $j$ sceglie.
+scelgono $i$. Ogni freccia ha un **peso** che dipende dall'ordine della lista:
+la prima scelta pesa $M$, la seconda $M - 1$, e così via, dove $M = 35$ è il
+numero massimo di membri. $w_{ji}$ è il peso della freccia da $j$ a $i$ e
+$s_{\text{out}}(j)$ è la somma dei pesi delle frecce in uscita da $j$:
+l'importanza di $j$ viene **divisa** tra coloro che $j$ sceglie, in proporzione
+a questi pesi. Una scelta espressa per prima porta quindi più del suo PageRank
+di una scelta successiva.
 
 $$
-PR(i) = \frac{1 - \alpha}{n} + \alpha \sum_{j \in \text{In}(i)} \frac{PR(j)}{d_{\text{out}}(j)}
+PR(i) = \frac{1 - \alpha}{n} + \alpha \sum_{j \in \text{In}(i)} PR(j)\frac{w_{ji}}{s_{\text{out}}(j)}
 $$
 
 Il parametro $\alpha$ si può immaginare così: chi passa da un membro all'altro
@@ -406,7 +411,7 @@ tutti.
 
 Se un membro non sceglie nessuno, il suo valore non ha dove andare: viene
 redistribuito in parti uguali tra tutti. Alla formula si aggiunge allora
-$\frac{\alpha}{n}\sum_{j:\,d_{\text{out}}(j)=0} PR(j)$, e la somma del gruppo
+$\frac{\alpha}{n}\sum_{j:\,s_{\text{out}}(j)=0} PR(j)$, e la somma del gruppo
 resta $1$.
 
 ### 2.3 HA e HU (autorità e hub HITS)
@@ -429,12 +434,13 @@ Sono ruoli matematici complementari: non indicano che qualcuno sappia scegliere
 «bene», scelga le persone «giuste» o possieda autorità effettiva nel gruppo.
 
 Le due definizioni si richiamano a vicenda ($\text{Out}(i)$ è l'insieme dei
-membri scelti da $i$). Come per il PageRank, i punteggi si calcolano per
-approssimazioni successive e poi si normalizzano: autorità e hub hanno ciascuno
-somma $1$.
+membri scelti da $i$). Come per il PageRank, ogni freccia pesa $M - p + 1$,
+dove $p$ è la posizione nella lista e $M = 35$: una scelta espressa per prima
+conta più di una successiva. I punteggi si calcolano per approssimazioni
+successive e poi si normalizzano: autorità e hub hanno ciascuno somma $1$.
 
 $$
-a(i) \propto \sum_{j \in \text{In}(i)} h(j), \qquad h(i) \propto \sum_{j \in \text{Out}(i)} a(j)
+a(i) \propto \sum_{j \in \text{In}(i)} w_{ji}\, h(j), \qquad h(i) \propto \sum_{j \in \text{Out}(i)} w_{ij}\, a(j)
 $$
 
 Il simbolo $\propto$ indica **proporzionalità**, non uguaglianza tra i punteggi
@@ -457,11 +463,14 @@ ha un valore alto occupa una posizione di potenziale raccordo nella rete
 rilevata: non significa necessariamente che controlli le informazioni o che
 queste circolino seguendo le nomine.
 
-Per ogni coppia ordinata di altri membri $(s, t)$, si guarda quale frazione dei
-percorsi più brevi da $s$ a $t$ passa per $i$, e si sommano le frazioni di tutte
-le coppie. Nella formula, $\sigma_{st}$ è il numero di percorsi più brevi da $s$
-a $t$ e $\sigma_{st}(i)$ è il numero di quelli che passano per $i$. Si
-considerano solo le coppie per cui esiste almeno un percorso ($\sigma_{st}>0$).
+La lunghezza di un percorso non è il numero di frecce, ma la somma degli
+**inversi dei pesi**: una scelta espressa per prima è un passo più corto di una
+scelta successiva. Per ogni coppia ordinata di altri membri $(s, t)$, si guarda
+quale frazione dei percorsi più brevi da $s$ a $t$ passa per $i$, e si sommano
+le frazioni di tutte le coppie. Nella formula, $\sigma_{st}$ è il numero di
+percorsi più brevi da $s$ a $t$ e $\sigma_{st}(i)$ è il numero di quelli che
+passano per $i$. Si considerano solo le coppie per cui esiste almeno un
+percorso ($\sigma_{st}>0$).
 
 $$
 C_B(i) = \frac{\sum_{s,t \ne i,\;s \ne t,\;\sigma_{st}>0} \frac{\sigma_{st}(i)}{\sigma_{st}}}{(n-1)(n-2)}
@@ -670,11 +679,12 @@ alcun percorso verso un nodo centrale, PC e rango non sono disponibili.
 
 Un gruppo di quattro membri, con le matrici delle scelte ($A$) e dei rifiuti
 ($B$). Le frecce delle scelte sono $1 \to 2$, $1 \to 3$, $2 \to 1$, $2 \to 4$,
-$3 \to 2$, $3 \to 4$ e $4 \to 1$. Gli indici di Moreno usano entrambe le
-matrici; le metriche SNA usano solo $A$. Per semplicità si calcolano solo i
-membri $1$ e $4$; gli altri due restano nel gruppo e contano per le metriche che
-dipendono dall'insieme. Per PK, HA e HU i valori sono quelli dopo la
-convergenza, arrotondati a tre decimali.
+$3 \to 2$, $3 \to 4$ e $4 \to 1$, e l'ordine di scrittura è l'ordine della
+lista: la prima freccia di un membro pesa $35$, la seconda $34$. Gli indici di
+Moreno usano entrambe le matrici; le metriche SNA usano solo $A$. Per
+semplicità si calcolano solo i membri $1$ e $4$; gli altri due restano nel
+gruppo e contano per le metriche che dipendono dall'insieme. Per PK, HA e HU i
+valori sono quelli dopo la convergenza, arrotondati a tre decimali.
 
 $$
 A =
@@ -710,10 +720,10 @@ $$
 | II — Influenza                  |          3           |            2            |
 | SS — Status sociometrico        |          7           |            7            |
 | DG — Grado entrante             | $2/3 \approx 0{,}67$ |  $2/3 \approx 0{,}67$   |
-| PK — PageRank                   |        0,337         |          0,224          |
-| HA — Autorità HITS              |        0,227         |          0,347          |
-| HU — Hub HITS                   |        0,227         |          0,121          |
-| BT — Intermediazione            |    $3/6 = 0{,}50$    |  $1/12 \approx 0{,}08$  |
+| PK — PageRank                   |        0,338         |          0,222          |
+| HA — Autorità HITS              |        0,229         |          0,339          |
+| HU — Hub HITS                   |        0,231         |          0,123          |
+| BT — Intermediazione            |    $3/6 = 0{,}50$    |            0            |
 | CL — Vicinanza in entrata       |    $3/4 = 0{,}75$    |     $3/4 = 0{,}75$      |
 | BD — Vicinanza in uscita        |    $3/4 = 0{,}75$    |     $3/5 = 0{,}60$      |
 | BC — Centralità di ponte        | $1/9 \approx 0{,}11$ | $19/216 \approx 0{,}09$ |
@@ -739,22 +749,23 @@ Qualche esempio di come si arriva ai numeri:
 - **PageRank.** Il membro $1$ ha il PageRank più alto: lo scelgono il $2$ e il
   $4$, e il $4$ ha _come unica scelta_ proprio il $1$, quindi gli cede tutta la
   propria importanza. Come verifica, per il membro $1$ si ha
-  $PR(1) = \frac{0{,}15}{4} + 0{,}85\left(\frac{PR(2)}{2} + \frac{PR(4)}{1}\right) \approx 0{,}0375 + 0{,}85\,(0{,}128887 + 0{,}223934) \approx 0{,}337$,
-  dove il $2$ divide la propria importanza tra due scelte (il $1$ e il $4$),
-  mentre il $4$ la dà tutta al $1$. Il membro $4$ riceve anch'esso due scelte,
-  ma ciascuna è dimezzata: sia il $2$ sia il $3$ dividono la propria importanza
-  tra due persone. Il suo PageRank ($0{,}224$) resta quindi sotto quello del
-  $1$.
+  $PR(1) = \frac{0{,}15}{4} + 0{,}85\left(PR(2)\frac{35}{69} + PR(4)\right) \approx 0{,}0375 + 0{,}85\,(0{,}132221 + 0{,}221742) \approx 0{,}338$,
+  dove il $2$ divide la propria importanza tra due scelte: la prima (il $1$)
+  pesa $35$ e la seconda (il $4$) pesa $34$, per una somma in uscita di $69$. Il
+  membro $4$ riceve anch'esso due scelte, ma entrambe sono seconde in lista:
+  sia il $2$ sia il $3$ gli cedono solo $34/69$ della propria importanza. Il
+  suo PageRank ($0{,}222$) resta quindi sotto quello del $1$.
 
 - **HITS.** Il membro $4$ ha il **punteggio di autorità più alto** del gruppo
-  ($0{,}347$): è scelto da $2$ e $3$. Il suo punteggio hub è invece il più basso
-  ($0{,}121$), perché la sua unica scelta va al $1$. Il membro $1$ sta in
-  posizione intermedia in entrambi i ruoli ($0{,}227$).
+  ($0{,}339$): è scelto da $2$ e $3$. Il suo punteggio hub è invece il più basso
+  ($0{,}123$), perché la sua unica scelta va al $1$. Il membro $1$ sta in
+  posizione intermedia in entrambi i ruoli ($0{,}229$ e $0{,}231$).
 - **Intermediazione.** Il membro $1$ sta sull'unico percorso più breve tra $2$ e
   $3$, tra $4$ e $2$ e tra $4$ e $3$: contribuisce con $3$ al numeratore, che
-  diviso per $(n-1)(n-2) = 6$ dà $0{,}50$. Il membro $4$ sta su uno solo dei due
-  percorsi più brevi da $3$ a $1$ ($3 \to 4 \to 1$; l'altro è $3 \to 2 \to 1$).
-  Il numeratore vale $1/2$, e diviso per $6$ dà $1/12$.
+  diviso per $(n-1)(n-2) = 6$ dà $0{,}50$. Il membro $4$ non sta su nessun
+  percorso più breve: da $3$ a $1$ il percorso $3 \to 2 \to 1$ è fatto di due
+  prime scelte e quindi è più corto di $3 \to 4 \to 1$, che passa per una
+  seconda scelta. La sua intermediazione è $0$.
 - **Vicinanza del membro 4.** Il $2$ e il $3$ lo raggiungono in un passo; il $1$
   lo raggiunge in due, passando dal $2$ o dal $3$. Quindi $|R_4| = 3$ e la somma
   delle distanze entranti è $1 + 1 + 2 = 4$, da cui CL $= 3/4$. In uscita il $4$

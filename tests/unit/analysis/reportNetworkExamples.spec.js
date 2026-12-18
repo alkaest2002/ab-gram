@@ -123,7 +123,7 @@ describe("report network examples: chapters 05/06", () => {
       coreNumber: [3, 3, 3, 3],
       localClustering: [1, 1, 1, 1],
       closenessCentrality: [3 / 4, 3 / 4, 3 / 5, 3 / 4],
-      betweennessCentrality: [0.5, 0.167, 0.083, 0.083],
+      betweennessCentrality: [0.5, 0.333, 0, 0],
     });
   });
 
@@ -137,9 +137,9 @@ describe("report network examples: chapters 05/06", () => {
   it("reproduces PageRank and HITS rounded to three decimal places", () => {
     const values = columns(getSnaIndividualMetrics(createSnaNetwork(fourMembers, "likes")));
     const expected = {
-      PageRank: [0.337, 0.258, 0.181, 0.224],
-      hitsAuthority: [0.227, 0.305, 0.121, 0.347],
-      hitsHub: [0.227, 0.305, 0.347, 0.121],
+      PageRank: [0.338, 0.261, 0.179, 0.222],
+      hitsAuthority: [0.229, 0.311, 0.121, 0.339],
+      hitsHub: [0.231, 0.301, 0.345, 0.123],
     };
 
     for (const [key, scores] of Object.entries(expected)) {

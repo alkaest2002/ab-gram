@@ -393,7 +393,7 @@
     "id": "sna.PageRank",
     "type": "metric",
     "scope": "member",
-    "measures": "Prominence from incoming nominations, accounting for the prominence and outgoing ties of each nominator.",
+    "measures": "Prominence from incoming nominations, accounting for how early each nominator listed this member and for the prominence and outgoing ties of each nominator.",
     "comparisonMetrics": ["sna.inDegreeCentrality", "sna.hitsAuthority"],
     "tentativePsychologicalMeaning": "May indicate prominence among peers who are themselves prominent nomination targets."
   },
@@ -401,7 +401,7 @@
     "id": "sna.hitsAuthority",
     "type": "metric",
     "scope": "member",
-    "measures": "Strength as a recipient of nominations from high-scoring hubs.",
+    "measures": "Strength as a recipient of nominations from high-scoring hubs, weighted by how early each hub listed this member.",
     "comparisonMetrics": ["sna.hitsHub", "sna.inDegreeCentrality"],
     "tentativePsychologicalMeaning": "May indicate that a member draws attention from peers who also name other prominent targets."
   },
@@ -409,7 +409,7 @@
     "id": "sna.hitsHub",
     "type": "metric",
     "scope": "member",
-    "measures": "Strength as a nominator of high-scoring authorities.",
+    "measures": "Strength as a nominator of high-scoring authorities, weighted by how early this member listed each authority.",
     "comparisonMetrics": ["sna.hitsAuthority", "sna.outDegreeCentrality"],
     "tentativePsychologicalMeaning": "May indicate that a member names peers who are also frequent targets of other strong hubs."
   },
@@ -417,7 +417,7 @@
     "id": "sna.betweennessCentrality",
     "type": "metric",
     "scope": "member",
-    "measures": "Normalized share of directed shortest paths between other members that pass through this member.",
+    "measures": "Normalized share of directed shortest paths between other members that pass through this member. Path length is the sum of inverse nomination weights, so an earlier listing is a shorter step.",
     "comparisonMetrics": ["sna.closenessCentrality", "sna.degreeCentrality"],
     "tentativePsychologicalMeaning": "May flag a potential bridge between peer circles."
   },
@@ -526,14 +526,14 @@
     "id": "structures.louvainCommunities",
     "type": "structure",
     "scope": "structure",
-    "measures": "Reports groups of at least three from the Louvain run with the highest directed modularity. The modularity score describes the full partition, including groups omitted from the list. An edgeless graph returns singleton groups and modularity zero.",
+    "measures": "Reports groups of at least three from the Louvain run with the highest directed modularity. Modularity is weighted by nomination rank. The modularity score describes the full partition, including groups omitted from the list. An edgeless graph returns singleton groups and modularity zero.",
     "comparisonMetrics": ["structures.leidenCommunities"]
   },
   {
     "id": "structures.leidenCommunities",
     "type": "structure",
     "scope": "structure",
-    "measures": "Reports groups of at least three from the Leiden run with the highest modularity on the undirected projection. The modularity score describes the full partition, not just the listed groups. An edgeless graph returns singleton groups and modularity zero.",
+    "measures": "Reports groups of at least three from the Leiden run with the highest modularity on the undirected projection. An undirected edge weighs the sum of the directed nomination ranks. The modularity score describes the full partition, not just the listed groups. An edgeless graph returns singleton groups and modularity zero.",
     "comparisonMetrics": ["structures.louvainCommunities"]
   },
   {

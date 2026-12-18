@@ -96,8 +96,10 @@ const INDIVIDUAL_COLUMNS = [
 
 it("keeps non-convergent HITS scores unranked without affecting degree ranks", () => {
   const graph = createSnaNetwork([makeMember("A", ["B"]), makeMember("B", ["A"])], "likes");
-  // Nearly equal edge weights make HITS exceed its iteration budget.
+  // Nearly equal edge weights make HITS exceed its iteration budget. Both must
+  // be set: `createSnaNetwork` already writes the nomination-rank weight.
   graph.setEdgeAttribute("A", "B", "weight", 1.001);
+  graph.setEdgeAttribute("B", "A", "weight", 1);
   const result = getIndividualLevelMetrics(graph);
   for (const key of ["hitsAuthority", "hitsHub"]) {
     const column = result.metrics.indexOf(key);
@@ -263,8 +265,10 @@ describe("getIndividualLevelMetrics", () => {
   });
 
   it("rounds equal PageRank shares to three decimal places", () => {
+    // Cyclic lists give every member one first-place and one second-place
+    // incoming nomination, so the rank weights do not break the symmetry.
     const likesNetwork = createSnaNetwork(
-      [makeMember("a", ["b", "c"]), makeMember("b", ["a", "c"]), makeMember("c", ["a", "b"])],
+      [makeMember("a", ["b", "c"]), makeMember("b", ["c", "a"]), makeMember("c", ["a", "b"])],
       "likes",
     );
 
@@ -272,6 +276,23 @@ describe("getIndividualLevelMetrics", () => {
     const pageRankColumn = INDIVIDUAL_COLUMNS.indexOf("PageRank");
 
     expect(result.rawValuesById.map((row) => row[pageRankColumn])).toEqual([0.333, 0.333, 0.333]);
+  });
+
+  it("gives an earlier nomination more PageRank and HITS authority than a later one", () => {
+    const likesNetwork = createSnaNetwork(
+      [makeMember("a", ["b", "c"]), makeMember("b"), makeMember("c")],
+      "likes",
+    );
+    const result = getIndividualLevelMetrics(likesNetwork);
+    const scores = (name) => result.rawValuesByMetric[result.metrics.indexOf(name)];
+
+    const [pageRankA, pageRankB, pageRankC] = scores("PageRank");
+    expect(pageRankB).toBeGreaterThan(pageRankC);
+    expect(pageRankC).toBeGreaterThan(pageRankA);
+
+    const [authorityA, authorityB, authorityC] = scores("hitsAuthority");
+    expect(authorityB).toBeGreaterThan(authorityC);
+    expect(authorityC).toBeGreaterThan(authorityA);
   });
 });
 

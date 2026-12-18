@@ -8,13 +8,30 @@ import { mulberry32 } from "../../common/statsHelpers.js";
 import { RANDOM_SEED, filterBySize, sortStructures } from "./base.js";
 
 /**
+ * Sum the directed nomination weights of a pair into one undirected edge.
+ *
+ * `toUndirected` keeps the first direction it sees and drops the reverse
+ * attributes unless a merge is supplied. A missing weight is `1`, the same
+ * default graphology uses when the attribute is absent.
+ *
+ * @param {{ weight?: number }} kept - Attributes of the edge already copied.
+ * @param {{ weight?: number }} added - Attributes of the reverse nomination.
+ * @returns {{ weight: number }} The merged edge attributes.
+ */
+const mergePreferenceWeight = (kept, added) => ({
+  weight: (kept.weight ?? 1) + (added.weight ?? 1),
+});
+
+/**
  * Run Leiden several times and keep the best result, with its communities.
  *
  * The Leiden implementation used here only supports undirected graphs, so the
  * directed preference graph is first reduced to its undirected projection: a
  * single edge joins two members whenever at least one of them chooses the
- * other. Direction and reciprocity are therefore not part of the Leiden
- * modularity score (unlike the directed Louvain score reported alongside it).
+ * other. Its weight is the sum of the directed nomination weights, so a pair
+ * named early in both lists pulls harder than a late one-way nomination.
+ * Direction itself is not part of the Leiden modularity score (unlike the
+ * directed Louvain score reported alongside it).
  *
  * @param {import("graphology").DirectedGraph} graph - The graph.
  * @param {number} [runs=5] - Number of Leiden restarts.
@@ -25,11 +42,11 @@ import { RANDOM_SEED, filterBySize, sortStructures } from "./base.js";
  *   its communities.
  */
 function bestLeiden(graph, runs = 5, rng = Math.random, maxIterations = 0) {
-  const undirected = toUndirected(graph);
+  const undirected = toUndirected(graph, mergePreferenceWeight);
   let best = null;
 
   for (let i = 0; i < runs; i++) {
-    const result = leiden.detailed(undirected, { rng, maxIterations });
+    const result = leiden.detailed(undirected, { rng, maxIterations, weighted: true });
 
     if (best === null || result.modularity > best.modularity) {
       best = {

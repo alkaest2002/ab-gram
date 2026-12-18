@@ -315,10 +315,15 @@ const buildPlot = (graph, accentColor, config = {}) => {
     },
   };
 
+  // Edges carry a nomination-rank `weight` for the metrics. ForceAtlas2 would
+  // read it as attraction and as node mass, pulling an earlier nomination
+  // tighter and giving its endpoints more inertia. The layout stays unweighted:
+  // every edge weighs 1. Set after `config` so a caller cannot turn the rank on.
   forceAtlas2.assign(graph, {
     iterations: ITERATIONS,
     ...baseConfig,
     ...config,
+    getEdgeWeight: () => 1,
   });
 
   // Split members: isolated nodes have no edge at all and are drawn in a

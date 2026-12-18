@@ -4,6 +4,8 @@
 import { DirectedGraph } from "graphology";
 import { random } from "graphology-layout";
 
+import { MAX_MEMBERS_COUNT } from "@/utils/group/validationHelpers";
+
 //////////////////////////////////////////////////////////////////////////////////////////
 // BASE
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -45,7 +47,7 @@ function addMemberNodes(graph, members) {
  * @param {string} typeOfPreference - The type of relationship to build (e.g. "likes", "dislikes").
  * @returns {import("graphology").DirectedGraph} A directed graph whose nodes
  *   are the members and whose edges run from each chooser to the members they
- *   named. Every edge carries `isMutual`.
+ *   named. Every edge carries `isMutual` and `weight`.
  */
 export const createSnaNetwork = (members, typeOfPreference) => {
   // Self-loops are refused: a member cannot nominate themselves.
@@ -60,12 +62,20 @@ export const createSnaNetwork = (members, typeOfPreference) => {
 
   // One directed edge per nomination. Skip a missing list, a self-nomination
   // and an id that is not a node: those throw from `mergeDirectedEdge` and would
-  // abort the whole analysis. `mergeDirectedEdge` is idempotent, so a repeated
-  // id does not create a parallel edge.
+  // abort the whole analysis. A repeated id is skipped too: `mergeDirectedEdge`
+  // would keep the single edge but overwrite `weight` with the later, lower rank.
+  //
+  // `weight` is the same rank the Moreno bonus/malus uses: `MAX_MEMBERS_COUNT`
+  // for the first name in the list, one less for each later position. PageRank,
+  // HITS, Louvain and Leiden read this attribute as tie strength. ForceAtlas2
+  // is told to ignore it, so the layout stays an unweighted drawing.
   members.forEach((member) => {
-    (member[typeOfPreference] ?? []).forEach((typedId) => {
+    (member[typeOfPreference] ?? []).forEach((typedId, index) => {
       if (typedId === member.id || !network.hasNode(typedId)) return;
-      network.mergeDirectedEdge(member.id, typedId);
+      if (network.hasDirectedEdge(member.id, typedId)) return;
+      network.mergeDirectedEdge(member.id, typedId, {
+        weight: MAX_MEMBERS_COUNT - index,
+      });
     });
   });
 

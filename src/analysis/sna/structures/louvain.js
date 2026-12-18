@@ -38,6 +38,9 @@ function countMutualPairs(set, edges, n) {
 /**
  * Run Louvain several times and keep the best result, with its communities.
  *
+ * Louvain reads each edge's `weight`. A higher nomination rank pulls that pair
+ * into the same community more strongly than a later listing does.
+ *
  * @param {import("graphology").DirectedGraph} graph - The graph.
  * @param {number} [runs=5] - Number of Louvain restarts.
  * @param {() => number} [rng=Math.random] - Random number generator.

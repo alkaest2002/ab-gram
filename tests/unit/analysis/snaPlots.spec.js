@@ -7,8 +7,9 @@ import { describe, it, expect, vi } from "vite-plus/test";
 // inside a Web Worker alike. We only stub the force layout: `createSnaNetwork`
 // already assigns a random layout, so a no-op keeps the test fast and
 // deterministic while still leaving valid `x`/`y` coordinates in place.
+const forceAtlasAssign = vi.hoisted(() => vi.fn());
 vi.mock("graphology-layout-forceatlas2", () => ({
-  default: { assign: () => {} },
+  default: { assign: forceAtlasAssign },
 }));
 
 import { palette } from "@/utils/palette.js";
@@ -127,5 +128,18 @@ describe("getSnaPlot", () => {
     expect(svg).toContain(`stroke='${palette.accent}'`);
     expect(svg).toContain(`stroke='${palette.warn}'`);
     expect(svg).toContain("stroke='transparent'");
+  });
+
+  it("lays the graph out without the nomination-rank edge weight", () => {
+    const members = [makeMember("a", ["b", "c"]), makeMember("b"), makeMember("c")];
+    forceAtlasAssign.mockClear();
+
+    getSnaPlot(createSnaNetwork(members, "likes"), palette.accent, {
+      getEdgeWeight: () => 35,
+    });
+
+    const options = forceAtlasAssign.mock.calls.at(-1)[1];
+    expect(options.getEdgeWeight(null, { weight: 35 })).toBe(1);
+    expect(options.getEdgeWeight(null, { weight: 1 })).toBe(1);
   });
 });
