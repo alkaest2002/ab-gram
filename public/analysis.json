@@ -417,7 +417,7 @@
     "id": "sna.betweennessCentrality",
     "type": "metric",
     "scope": "member",
-    "measures": "Normalized share of directed shortest paths between other members that pass through this member. Path length is the sum of inverse nomination weights, so an earlier listing is a shorter step.",
+    "measures": "Normalized share of directed shortest paths between other members that pass through this member. A path's length is the number of nominations, so list order does not change it.",
     "comparisonMetrics": ["sna.closenessCentrality", "sna.degreeCentrality"],
     "tentativePsychologicalMeaning": "May flag a potential bridge between peer circles."
   },

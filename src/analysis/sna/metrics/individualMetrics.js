@@ -89,9 +89,9 @@ export const computeBroadcastClosenessCentrality = (graph) =>
 /**
  * Betweenness centrality of every node.
  *
- * A path's length is the sum of inverse nomination weights, not a hop count.
- * graphology would otherwise read `weight` as a cost, which would make an
- * earlier listing a longer step. A missing weight is one hop.
+ * A path's length is the number of nominations, not their rank. graphology
+ * would otherwise read the stored `weight` as a cost and treat an earlier
+ * listing as a longer step. A null getter selects the unweighted routine.
  *
  * Formula:
  *
@@ -100,10 +100,7 @@ export const computeBroadcastClosenessCentrality = (graph) =>
  * @param {import("graphology").DirectedGraph} graph - The graph to analyse.
  * @returns {Record<string, number>} Node id -> normalized directed betweenness (zero for n < 3).
  */
-export const computeBetweennessCentrality = (graph) =>
-  betweenness(graph, {
-    getEdgeWeight: (_edge, attributes) => 1 / (attributes.weight || 1),
-  });
+export const computeBetweennessCentrality = (graph) => betweenness(graph, { getEdgeWeight: null });
 
 /**
  * PageRank score of every node.

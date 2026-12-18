@@ -463,14 +463,13 @@ ha un valore alto occupa una posizione di potenziale raccordo nella rete
 rilevata: non significa necessariamente che controlli le informazioni o che
 queste circolino seguendo le nomine.
 
-La lunghezza di un percorso non è il numero di frecce, ma la somma degli
-**inversi dei pesi**: una scelta espressa per prima è un passo più corto di una
-scelta successiva. Per ogni coppia ordinata di altri membri $(s, t)$, si guarda
-quale frazione dei percorsi più brevi da $s$ a $t$ passa per $i$, e si sommano
-le frazioni di tutte le coppie. Nella formula, $\sigma_{st}$ è il numero di
-percorsi più brevi da $s$ a $t$ e $\sigma_{st}(i)$ è il numero di quelli che
-passano per $i$. Si considerano solo le coppie per cui esiste almeno un
-percorso ($\sigma_{st}>0$).
+La lunghezza di un percorso è il numero di frecce, non il peso delle scelte:
+l'ordine in lista non accorcia né allunga un passaggio. Per ogni coppia ordinata
+di altri membri $(s, t)$, si guarda quale frazione dei percorsi più brevi da
+$s$ a $t$ passa per $i$, e si sommano le frazioni di tutte le coppie. Nella
+formula, $\sigma_{st}$ è il numero di percorsi più brevi da $s$ a $t$ e
+$\sigma_{st}(i)$ è il numero di quelli che passano per $i$. Si considerano solo
+le coppie per cui esiste almeno un percorso ($\sigma_{st}>0$).
 
 $$
 C_B(i) = \frac{\sum_{s,t \ne i,\;s \ne t,\;\sigma_{st}>0} \frac{\sigma_{st}(i)}{\sigma_{st}}}{(n-1)(n-2)}
@@ -723,7 +722,7 @@ $$
 | PK — PageRank                   |        0,338         |          0,222          |
 | HA — Autorità HITS              |        0,229         |          0,339          |
 | HU — Hub HITS                   |        0,231         |          0,123          |
-| BT — Intermediazione            |    $3/6 = 0{,}50$    |            0            |
+| BT — Intermediazione            |    $3/6 = 0{,}50$    |  $1/12 \approx 0{,}08$  |
 | CL — Vicinanza in entrata       |    $3/4 = 0{,}75$    |     $3/4 = 0{,}75$      |
 | BD — Vicinanza in uscita        |    $3/4 = 0{,}75$    |     $3/5 = 0{,}60$      |
 | BC — Centralità di ponte        | $1/9 \approx 0{,}11$ | $19/216 \approx 0{,}09$ |
@@ -762,10 +761,10 @@ Qualche esempio di come si arriva ai numeri:
   posizione intermedia in entrambi i ruoli ($0{,}229$ e $0{,}231$).
 - **Intermediazione.** Il membro $1$ sta sull'unico percorso più breve tra $2$ e
   $3$, tra $4$ e $2$ e tra $4$ e $3$: contribuisce con $3$ al numeratore, che
-  diviso per $(n-1)(n-2) = 6$ dà $0{,}50$. Il membro $4$ non sta su nessun
-  percorso più breve: da $3$ a $1$ il percorso $3 \to 2 \to 1$ è fatto di due
-  prime scelte e quindi è più corto di $3 \to 4 \to 1$, che passa per una
-  seconda scelta. La sua intermediazione è $0$.
+  diviso per $(n-1)(n-2) = 6$ dà $0{,}50$. Il membro $4$ sta su uno solo dei due
+  percorsi più brevi da $3$ a $1$ ($3 \to 4 \to 1$; l'altro è $3 \to 2 \to 1$).
+  Il numeratore vale $1/2$, e diviso per $6$ dà $1/12$. L'ordine in lista non
+  entra nel conto: i due percorsi hanno entrambi due frecce.
 - **Vicinanza del membro 4.** Il $2$ e il $3$ lo raggiungono in un passo; il $1$
   lo raggiunge in due, passando dal $2$ o dal $3$. Quindi $|R_4| = 3$ e la somma
   delle distanze entranti è $1 + 1 + 2 = 4$, da cui CL $= 3/4$. In uscita il $4$
