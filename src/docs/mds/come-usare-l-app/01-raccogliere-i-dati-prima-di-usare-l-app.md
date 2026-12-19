@@ -24,6 +24,20 @@ I dati restano sotto il controllo di chi li raccoglie: li inserisci tu, solo
 quando sei pronto. In questo modo l'esposizione delle informazioni personali è
 ridotta al minimo.
 
+Inserire a mano scelte e rifiuti è faticoso, inutile negarlo. Altre applicazioni
+per l'analisi sociometrica rendono la raccolta molto più semplice: il gruppo
+compila un questionario online e i dati arrivano già pronti. È una comodità reale,
+finché non ci si accorge che quelle informazioni finiscono a qualcuno, da qualche
+parte, per qualche motivo.
+
+La fatica non è un difetto da aggirare. Raccogliere i dati, inserirli e
+custodirli presso di sé significa prendersi cura del gruppo, soprattutto quando
+è composto da minorenni.
+
+Certo, con molte classi AB-Gram diventa impegnativo, perché i dati di ciascuna
+vanno inseriti a mano. Ma questo è un problema secondario rispetto a uno più
+grande: avere troppe classi.
+
 ## 1 I passaggi per raccogliere i dati
 
 Ecco l'ordine in cui procedere. Ogni passaggio è approfondito nelle sezioni
