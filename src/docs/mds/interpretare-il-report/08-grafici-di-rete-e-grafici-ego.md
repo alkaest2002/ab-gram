@@ -125,9 +125,11 @@ al centro e dispone tutti gli altri intorno a lui.
 ### 2.1 Il centro e gli anelli
 
 - Il membro analizzato sta al centro.
-- Gli altri membri sono collocati su cinque anelli concentrici, in base ai
-  percorsi di scelta che partono dal membro centrale, con un trattamento
-  specifico per i membri da lui rifiutati:
+- Gli altri membri sono collocati su cinque anelli concentrici. La distanza è
+  misurata dal punto di vista del membro centrale: conta quanti passi di scelta
+  servono **a lui** per raggiungere gli altri, non quanti passi servono agli
+  altri per raggiungere lui. I membri da lui rifiutati hanno un trattamento
+  specifico:
 
 | Anello | Sigla  | Significato                                  |
 | ------ | ------ | -------------------------------------------- |
@@ -142,12 +144,18 @@ linea verticale superiore, dal centro verso l'esterno.
 
 La categoria `DTR` comprende anche i membri rifiutati direttamente dal membro
 centrale. Non è quindi una semplice distanza più lunga delle altre, né un
-giudizio sull'accessibilità o sulla disponibilità della persona. I percorsi
-seguono la direzione delle scelte: ricevere una scelta non equivale a poter
-raggiungere chi l'ha espressa.
+giudizio sull'accessibilità o sulla disponibilità della persona.
 
-Gli anelli rappresentano categorie, non distanze affettive. La posizione
-angolare dei nodi sullo stesso anello non ha un significato relazionale.
+I percorsi seguono la direzione delle scelte **in uscita dal membro centrale**.
+Un membro che il nodo ego non raggiunge, o raggiunge solo con due o più
+intermediari, resta sull'anello esterno anche se ha espresso una scelta verso
+il nodoe ego. Ricevere una scelta non equivale a poter raggiungere chi l'ha
+espressa. Il triangolo rivolto verso il centro (sezione 2.3) segnala proprio
+questa scelta in entrata, indipendentemente dall'anello.
+
+Gli anelli rappresentano categorie di raggiungibilità dal membro centrale, non
+distanze affettive. La posizione angolare dei nodi sullo stesso anello non ha un
+significato relazionale.
 
 ### 2.2 Colori dei nodi
 
