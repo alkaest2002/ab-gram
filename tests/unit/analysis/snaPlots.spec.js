@@ -81,10 +81,15 @@ describe("getSnaPlot", () => {
     expect(svg.match(/data-node='b'/g).length).toBeGreaterThanOrEqual(2);
     expect(svg.match(/data-node='c'/g).length).toBeGreaterThanOrEqual(2);
 
-    // Every edge carries data-source matching its source node.
+    // Every edge carries data-source matching its source node, and data-mutual
+    // so the Legami tab can tell reciprocal edges from one-way ones.
     expect(svg).toContain("data-source='a'");
     expect(svg).toContain("data-source='b'");
     expect(svg).toContain("data-source='c'");
+    // a ↔ b is mutual; c → a is not.
+    expect(svg).toContain("data-source='a' data-mutual='true'");
+    expect(svg).toContain("data-source='b' data-mutual='true'");
+    expect(svg).toContain("data-source='c' data-mutual='false'");
 
     // The SVG root carries marker ids so Vue can swap them.
     expect(svg).toMatch(/data-accent-marker='[^']+'/);

@@ -100,7 +100,7 @@ defineExpose({ getDraft });
   >
     <div class="min-h-0 flex-1 overflow-y-auto">
       <fieldset class="space-y-4" :disabled="snaPlotIsRegenerating">
-        <legend class="sr-only">Colora</legend>
+        <legend class="sr-only">Colora nodi</legend>
 
         <div class="mb-3">
           <BaseToggle

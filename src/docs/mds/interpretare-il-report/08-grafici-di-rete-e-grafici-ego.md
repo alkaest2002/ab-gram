@@ -56,17 +56,26 @@ alla conoscenza del contesto.
 ### 1.5 Personalizzare il grafico
 
 Un pulsante **+** in basso a destra del grafico (visibile a schermo, non in
-stampa) apre il pannello di personalizzazione, diviso in tre schede:
-**Evidenzia**, **Colora** e **Rigenera**. Le prime due condividono i pulsanti
-**Annulla** e **Mostra grafico**: **Mostra grafico** applica insieme le due
-bozze, **Annulla** le scarta entrambe. La scheda **Rigenera** ha i propri
-pulsanti, perché ricalcola il disegno.
+stampa) apre il pannello di personalizzazione, diviso in quattro schede:
+**Colora nodi**, **Mostra nodi**, **Mostra legami** e **Rigenera**. Le prime tre
+condividono i pulsanti **Annulla** e **Mostra grafico**: **Mostra grafico**
+applica insieme le tre bozze, **Annulla** le scarta tutte. La scheda
+**Rigenera** ha i propri pulsanti, perché ricalcola il disegno.
 
-Su nodi e linee vale lo stesso ordine: il colore prevale sull'evidenziazione, e
-l'evidenziazione prevale sull'attenuazione. Un nodo o una linea colorati non
-vengono attenuati, anche se il filtro di evidenziazione li escluderebbe.
+Su nodi e linee il colore prevale sull'attenuazione. Un nodo colorato resta
+ocra, e la linea che ne esce resta ocra, anche se **Mostra nodi** o **Mostra
+legami** lo escluderebbe.
 
-#### Evidenziare parti della rete
+#### Colorare nodi e linee
+
+La scheda **Colora nodi** aggiunge un colore ocra ai nodi scelti, senza cambiare
+gli altri. Cambia solo la linea in uscita: diventa ocra se parte da un nodo
+colorato. Le linee in entrata restano com'erano.
+
+L'interruttore **Tutti** colora o scolorisce ogni nodo. Il clic sul cerchietto
+di un nodo colora o scolorisce solo quel nodo.
+
+#### Mostrare parti della rete
 
 Nelle reti affollate è utile attenuare i nodi non coinvolti nell'analisi per
 mettere in risalto quelli su cui ci si vuole concentrare. Un nodo attenuato
@@ -74,18 +83,25 @@ diventa grigio chiaro, con l'identificativo scuro. Una linea si attenua, e
 scompare dal disegno, solo se parte da un nodo attenuato e quel nodo non è
 colorato. Le linee in entrata non cambiano.
 
-L'interruttore **Tutti** accende o spegne l'evidenziazione di ogni nodo. Da
-acceso nessun nodo è attenuato; da spento lo sono tutti. Il clic sul cerchietto
-di un nodo attenua o ripristina solo quel nodo.
+Nella scheda **Mostra nodi**, l'interruttore **Tutti** accende o spegne la
+visualizzazione di ogni nodo. Da acceso nessun nodo è attenuato; da spento lo
+sono tutti. Il clic sul cerchietto di un nodo attenua o ripristina solo quel
+nodo.
 
-#### Colorare nodi e linee
+#### Mostrare i legami
 
-La scheda **Colora** aggiunge un colore ocra ai nodi scelti, senza cambiare gli
-altri. Come per l'evidenziazione, cambia solo la linea in uscita: diventa ocra
-se parte da un nodo colorato. Le linee in entrata restano com'erano.
+La scheda **Mostra legami** agisce solo sulle linee, non sui nodi. Ha due
+interruttori indipendenti:
 
-L'interruttore **Tutti** colora o scolorisce ogni nodo. Il clic sul cerchietto
-di un nodo colora o scolorisce solo quel nodo.
+- **Evidenzia legami reciproci** lascia visibili le linee senza freccia e
+  attenua quelle con freccia.
+- **Evidenzia legami singoli** fa il contrario: lascia visibili le linee con
+  freccia e attenua quelle senza.
+
+I due interruttori si possono accendere insieme. Se sono entrambi accesi, o
+entrambi spenti, questa scheda non attenua nessuna linea: restano visibili sia
+i legami reciproci sia quelli singoli. Una linea che parte da un nodo colorato
+resta ocra anche se l'interruttore la escluderebbe.
 
 #### Rigenerare la disposizione
 

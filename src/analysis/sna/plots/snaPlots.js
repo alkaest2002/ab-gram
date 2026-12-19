@@ -371,12 +371,14 @@ const buildPlot = (graph, accentColor, config = {}) => {
     const { x1, y1, x2, y2 } = computeEdgeEndpoints(from, to, NODE_RADIUS);
 
     // Mutual edges are thicker and plain; non-mutual edges are thinner and
-    // carry a light arrowhead pointing at their target.
+    // carry a light arrowhead pointing at their target. `data-mutual` lets the
+    // Legami tab highlight one kind of edge without rebuilding the SVG.
     const width = attributes.isMutual ? MUTUAL_EDGE_WIDTH : NON_MUTUAL_EDGE_WIDTH;
     const markerEnd = attributes.isMutual ? "" : ` marker-end='url(#${accentMarkerId})'`;
+    const mutual = attributes.isMutual ? "true" : "false";
 
     parts.push(
-      `<line x1='${formatCoordinate(x1)}' y1='${formatCoordinate(y1)}' x2='${formatCoordinate(x2)}' y2='${formatCoordinate(y2)}' stroke='${accentColor}' stroke-width='${width}'${markerEnd} data-source='${escapeXml(source)}'></line>`,
+      `<line x1='${formatCoordinate(x1)}' y1='${formatCoordinate(y1)}' x2='${formatCoordinate(x2)}' y2='${formatCoordinate(y2)}' stroke='${accentColor}' stroke-width='${width}'${markerEnd} data-source='${escapeXml(source)}' data-mutual='${mutual}'></line>`,
     );
   });
 
@@ -418,8 +420,9 @@ const buildPlot = (graph, accentColor, config = {}) => {
  * non-mutual edges thinner with a light chevron arrowhead pointing at their
  * target. Isolated members are drawn in ink (`palette.ink`) in a plot stacked
  * vertically below the connected graph. Every node carries a `data-node` attribute and every edge
- * a `data-source` attribute, so emphasis and coloring can be
- * driven by CSS class toggling without re-rendering the SVG.
+ * a `data-source` attribute plus `data-mutual` (`true` when the reverse edge
+ * exists), so emphasis, coloring and edge highlighting can be driven by CSS
+ * class toggling without re-rendering the SVG.
  *
  * The SVG is built as a plain string (no DOM access), so it can run both in the
  * browser main thread and inside a Web Worker, where `document` is unavailable.

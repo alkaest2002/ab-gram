@@ -82,12 +82,19 @@ const layout = reactive({ scalingRatio: 0.6, gravity: 1.1 });
 // Node ids recolored warn. Empty means the plot keeps its generated colors.
 const color = reactive({ nodeIds: [] });
 const coloredNodes = computed(() => new Set(color.nodeIds));
-const config = reactive({ emphasis, layout, color });
+// Which kinds of edge stay visible. Both off leaves every edge as generated;
+// one on dims the other kind; both on highlights each kind, so nothing dims.
+const edges = reactive({ reciprocal: false, single: false });
+const edgeHighlight = computed(() => ({
+  reciprocal: edges.reciprocal,
+  single: edges.single,
+}));
+const config = reactive({ emphasis, layout, color, edges });
 
 // Drives `.is-dimmed` class toggling on the injected SVG elements. The `svg`
 // content is passed as a tracked dependency so the effect re-runs when
 // `v-html` replaces the DOM after a worker regeneration.
-useSvgHighlight(svgContainer, svg, coloredNodes, dimmedNodes);
+useSvgHighlight(svgContainer, svg, coloredNodes, dimmedNodes, edgeHighlight);
 
 // View-only rotation. Arrow keys turn whichever plot is on screen, and each
 // instance keeps its own angle, so likes and dislikes stay independent.
@@ -139,6 +146,13 @@ function applyEmphasis(changesToEmphasis) {
 // flips classes on the injected SVG; the worker is not involved.
 function applyColor(nodeIds) {
   color.nodeIds = [...nodeIds];
+}
+
+// Apply the edge-highlight snapshot from the modal. Like emphasis, this only
+// flips classes on the injected SVG; the worker is not involved.
+function applyEdges(highlight) {
+  edges.reciprocal = highlight?.reciprocal === true;
+  edges.single = highlight?.single === true;
 }
 
 // Apply the layout snapshot from the modal and rebuild the plot off the main
@@ -237,6 +251,7 @@ function regenerateLayout(changes) {
     :sna-plot-config="config"
     @sna-plot-close-modal="handleModalClose"
     @sna-plot-apply-emphasis="applyEmphasis"
+    @sna-plot-apply-edges="applyEdges"
     @sna-plot-apply-color="applyColor"
     @sna-plot-regenerate-layout="regenerateLayout"
   />

@@ -11,6 +11,7 @@ import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 import { useDisclosure } from "@/composables/useDisclosure";
 
 import TabColor from "./TabColor.vue";
+import TabEdges from "./TabEdges.vue";
 import TabEmphasis from "./TabEmphasis.vue";
 import TabLayout from "./TabLayout.vue";
 
@@ -32,6 +33,7 @@ const props = defineProps({
       emphasis: { typeOfFilter: "all-on", filterValue: null },
       layout: { scalingRatio: 0.6, gravity: 1.1 },
       color: { nodeIds: [] },
+      edges: { reciprocal: false, single: false },
     }),
   },
 });
@@ -42,6 +44,7 @@ const props = defineProps({
 const emit = defineEmits([
   "sna-plot-close-modal",
   "sna-plot-apply-color",
+  "sna-plot-apply-edges",
   "sna-plot-apply-emphasis",
   "sna-plot-regenerate-layout",
 ]);
@@ -55,17 +58,19 @@ const emit = defineEmits([
 // --- TemplateRefs -------
 const emphasisTab = useTemplateRef("emphasisTab");
 const colorTab = useTemplateRef("colorTab");
+const edgesTab = useTemplateRef("edgesTab");
 
 // --- State --------------
-// Tabs shown inside the customization dialog: emphasis, node coloring, and
-// layout regeneration.
+// Tabs shown inside the customization dialog, in display order: node coloring,
+// node emphasis, edge highlighting, and layout regeneration.
 const TABS = Object.freeze([
-  Object.freeze({ id: "emphasize", label: "Evidenzia" }),
-  Object.freeze({ id: "color", label: "Colora" }),
+  Object.freeze({ id: "color", label: "Colora nodi" }),
+  Object.freeze({ id: "emphasize", label: "Mostra nodi" }),
+  Object.freeze({ id: "edges", label: "Mostra legami" }),
   Object.freeze({ id: "layout", label: "Rigenera" }),
 ]);
 
-const activeTab = ref("emphasize");
+const activeTab = ref("color");
 
 // --- Injections ---------
 
@@ -88,7 +93,7 @@ const snaPlotModalForceClose = () => (plotModal.isOpen.value = false);
 // leaks into a new dialog. Both tab drafts reset when their tabs remount.
 watch(plotModal.isOpen, (isOpen) => {
   if (isOpen) {
-    activeTab.value = "emphasize";
+    activeTab.value = "color";
   }
 });
 
@@ -102,10 +107,12 @@ watch(plotModal.isOpen, (isOpen, wasOpen) => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
-// Commit both drafts and close. Annulla and the close button close without
-// this, so they discard the drafts. The parent applies color over emphasis.
+// Commit the emphasis, edge and color drafts and close. Annulla and the close
+// button close without this, so they discard the drafts. The parent applies
+// color over emphasis.
 const showPlot = () => {
   emit("sna-plot-apply-emphasis", emphasisTab.value?.getDraft());
+  emit("sna-plot-apply-edges", edgesTab.value?.getDraft() ?? { reciprocal: false, single: false });
   emit("sna-plot-apply-color", colorTab.value?.getDraft() ?? []);
   plotModal.close();
 };
@@ -162,7 +169,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
             Personalizza il grafico
           </h3>
           <p class="mt-1.5 text-xs leading-snug text-muted">
-            Metti in evidenza una parte della rete, colora dei nodi o rigenera la disposizione.
+            Colora i nodi, mostra una parte della rete o i suoi legami, oppure rigenera il grafico.
           </p>
         </div>
 
@@ -170,7 +177,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
         <div
           role="tablist"
           aria-label="Sezioni di personalizzazione"
-          class="mt-5 flex shrink-0 gap-2 border-b border-line"
+          class="mt-5 flex shrink-0 gap-1 overflow-x-auto border-b border-line"
         >
           <button
             v-for="tab in TABS"
@@ -180,7 +187,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
             role="tab"
             :aria-selected="activeTab === tab.id"
             :aria-controls="`sna-tab-panel-${tab.id}`"
-            class="-mb-px border-b-2 px-3 py-1 text-xs font-medium transition-colors"
+            class="-mb-px shrink-0 whitespace-nowrap border-b-2 px-2 py-1 text-xs font-medium transition-colors"
             :class="
               activeTab === tab.id
                 ? 'border-ink text-ink'
@@ -191,6 +198,16 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
             {{ tab.label }}
           </button>
         </div>
+
+        <!-- ── Color tab ──────────────────────────────────────────── -->
+        <TabColor
+          ref="colorTab"
+          v-show="activeTab === 'color'"
+          :tab-hidden="activeTab !== 'color'"
+          :sna-plot-is-regenerating="snaPlotIsRegenerating"
+          :sna-plot-node-info="snaPlotNodeInfo"
+          :sna-plot-color-config="snaPlotConfig.color"
+        />
 
         <!-- ── Emphasis tab ───────────────────────────────────────── -->
         <TabEmphasis
@@ -203,14 +220,13 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
           :sna-plot-emphasis-config="snaPlotConfig.emphasis"
         />
 
-        <!-- ── Color tab ──────────────────────────────────────────── -->
-        <TabColor
-          ref="colorTab"
-          v-show="activeTab === 'color'"
-          :tab-hidden="activeTab !== 'color'"
+        <!-- ── Edges tab ─────────────────────────────────────────── -->
+        <TabEdges
+          ref="edgesTab"
+          v-show="activeTab === 'edges'"
+          :tab-hidden="activeTab !== 'edges'"
           :sna-plot-is-regenerating="snaPlotIsRegenerating"
-          :sna-plot-node-info="snaPlotNodeInfo"
-          :sna-plot-color-config="snaPlotConfig.color"
+          :sna-plot-edges-config="snaPlotConfig.edges"
         />
 
         <!-- ── Layout tab ─────────────────────────────────────────── -->
@@ -224,8 +240,8 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
           @sna-plot-close-modal="plotModal.close"
         />
 
-        <!-- Shared by the emphasis and color tabs. Layout keeps its own submit,
-             since regenerating the layout is a different action. -->
+        <!-- Shared by the emphasis, edges and color tabs. Layout keeps its own
+             submit, since regenerating the layout is a different action. -->
         <div v-if="activeTab !== 'layout'" class="flex shrink-0 gap-3 pt-5">
           <BaseClickButton
             class="h-6 flex-1 px-2 py-0 text-xs leading-none"
