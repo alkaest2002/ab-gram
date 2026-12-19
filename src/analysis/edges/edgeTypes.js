@@ -132,7 +132,8 @@ export const getEdgeTypes = (adjLikes, adjDislikes, memberIds) => {
   // so a pair found either way is present on both sides. `triu(x, 1)` then
   // zeroes the diagonal and the lower triangle, leaving each pair once, in
   // matrix order (the smaller index first). Needed because an ambivalent edge
-  // fails `likesOnly` / `dislikesOnly`, so only the other direction may match.
+  // fails `likesOnly` / `dislikesOnly`, so only the other direction may match
+  // So it covers also edge scenarios like: A likes B and B likes and dislikes A.
   const mutualPairs = (mask) => np.triu(or(mask, mask.T), 1);
 
   // HEALTHY. A reciprocated like, or a like the other member did not answer.
