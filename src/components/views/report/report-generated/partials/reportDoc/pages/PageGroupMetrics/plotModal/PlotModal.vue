@@ -42,7 +42,7 @@ const props = defineProps({
       emphasis: { typeOfFilter: "all-on", filterValue: null },
       layout: { scalingRatio: 0.6, gravity: 1.1 },
       color: { nodeIds: [] },
-      edges: { reciprocal: false, single: false },
+      edges: { reciprocal: true, single: true },
     }),
   },
 });
@@ -124,8 +124,8 @@ function snapshot(config) {
   return {
     emphasis: cloneEmphasisFilter(emphasis),
     edges: {
-      reciprocal: edges.reciprocal === true,
-      single: edges.single === true,
+      reciprocal: edges.reciprocal !== false,
+      single: edges.single !== false,
     },
     color: [...(config?.color?.nodeIds ?? [])],
     layout: {

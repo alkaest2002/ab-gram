@@ -82,11 +82,11 @@ const layout = reactive({ scalingRatio: 0.6, gravity: 1.1 });
 // Node ids recolored warn. Empty means the plot keeps its generated colors.
 const color = reactive({ nodeIds: [] });
 const coloredNodes = computed(() => new Set(color.nodeIds));
-// Which kinds of edge stay visible. Both off leaves every edge as generated;
-// one on dims the other kind; both on highlights each kind, so nothing dims.
-// A ref, replaced on apply: `useSvgHighlight` reads `.value`, and mutating a
-// plain object in place would not retrigger that effect.
-const edges = ref({ reciprocal: false, single: false });
+// Which kinds of edge stay visible. Both start on: each kind is highlighted,
+// so nothing dims. Both off leaves every edge as generated; one on dims the
+// other kind. A ref, replaced on apply: `useSvgHighlight` reads `.value`, and
+// mutating a plain object in place would not retrigger that effect.
+const edges = ref({ reciprocal: true, single: true });
 const config = reactive({ emphasis, layout, color, edges });
 
 // Drives `.is-dimmed` class toggling on the injected SVG elements. The `svg`
@@ -139,8 +139,8 @@ function handleModalClose() {
 function applyDisplay({ emphasis: nextEmphasis, edges: nextEdges, color: nodeIds }) {
   setEmphasis(nextEmphasis);
   edges.value = {
-    reciprocal: nextEdges?.reciprocal === true,
-    single: nextEdges?.single === true,
+    reciprocal: nextEdges?.reciprocal !== false,
+    single: nextEdges?.single !== false,
   };
   color.nodeIds = [...(nodeIds ?? [])];
 }
