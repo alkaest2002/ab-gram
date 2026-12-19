@@ -5,12 +5,17 @@
 
 <script setup>
 // --- Imports ------------
-import { computed, ref } from "vue";
+import { computed } from "vue";
 
 import BaseToggle from "@/components/ui/BaseToggle.vue";
 import { palette } from "@/utils/palette.js";
 
+import NodeToggleGrid from "./NodeToggleGrid.vue";
+
 // --- Constants ----------
+// Warn fill is not a Tailwind class here: the plot uses the palette token, and
+// the circles should match that exact color.
+const COLORED_STYLE = Object.freeze({ backgroundColor: palette.warn });
 
 // --- Props --------------
 const props = defineProps({
@@ -18,17 +23,14 @@ const props = defineProps({
   // the inactive panel must also leave the accessibility tree.
   tabHidden: { type: Boolean, default: false },
   // Whether a regeneration is running: disables the coloring controls.
-  snaPlotIsRegenerating: { type: Boolean, default: false },
+  isRegenerating: { type: Boolean, default: false },
   // Per-node metadata for the clickable node circles.
-  snaPlotNodeInfo: { type: Array, default: () => [] },
-  // Current colored-node selection, owned by the parent.
-  snaPlotColorConfig: {
-    type: Object,
-    default: () => ({ nodeIds: [] }),
-  },
+  nodeInfo: { type: Array, default: () => [] },
 });
 
 // --- Model --------------
+// Colored-node draft, owned by the dialog. A list of node ids.
+const coloredIds = defineModel({ type: Array, required: true });
 
 // --- Emits --------------
 
@@ -41,9 +43,6 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-// Local draft staged while the dialog is open. Initialized from the committed
-// selection on mount (the modal remounts this tab on each open).
-const coloredIds = ref([...(props.snaPlotColorConfig.nodeIds ?? [])]);
 
 // --- Injections ---------
 
@@ -54,10 +53,9 @@ const colored = computed(() => new Set(coloredIds.value));
 
 // v-model: on when every node is colored. Toggling selects or clears them all.
 const allColored = computed({
-  get: () =>
-    props.snaPlotNodeInfo.length > 0 && coloredIds.value.length === props.snaPlotNodeInfo.length,
+  get: () => props.nodeInfo.length > 0 && coloredIds.value.length === props.nodeInfo.length,
   set: (value) => {
-    coloredIds.value = value ? props.snaPlotNodeInfo.map((node) => node.id) : [];
+    coloredIds.value = value ? props.nodeInfo.map((node) => node.id) : [];
   },
 });
 
@@ -66,6 +64,10 @@ const allColored = computed({
 // --- Lifecycle ----------
 
 // --- Methods ------------
+function isColored(id) {
+  return colored.value.has(id);
+}
+
 function toggleNode(id) {
   const next = new Set(colored.value);
   if (next.has(id)) {
@@ -76,17 +78,7 @@ function toggleNode(id) {
   coloredIds.value = [...next];
 }
 
-/**
- * Current draft, for the dialog's shared apply button.
- *
- * @returns {string[]} The node ids to color.
- */
-function getDraft() {
-  return [...coloredIds.value];
-}
-
 // --- Expose -------------
-defineExpose({ getDraft });
 </script>
 
 <template>
@@ -99,14 +91,14 @@ defineExpose({ getDraft });
     autocomplete="off"
   >
     <div class="min-h-0 flex-1 overflow-y-auto">
-      <fieldset class="space-y-4" :disabled="snaPlotIsRegenerating">
+      <fieldset class="space-y-4" :disabled="isRegenerating">
         <legend class="sr-only">Colora nodi</legend>
 
         <div class="mb-3">
           <BaseToggle
             v-model="allColored"
             label-position="right"
-            :disabled="snaPlotIsRegenerating"
+            :disabled="isRegenerating"
             size="sm"
           >
             <span class="text-xs">Tutti</span>
@@ -115,25 +107,14 @@ defineExpose({ getDraft });
 
         <!-- Clickable node circles. Off is the resting state; a click colors
              that node and its outgoing edges, as emphasis does. -->
-        <div class="flex flex-wrap gap-2">
-          <button
-            v-for="node in snaPlotNodeInfo"
-            :key="node.id"
-            type="button"
-            class="inline-flex size-6 items-center justify-center rounded-full border text-micro font-semibold leading-none transition-all hover:opacity-80"
-            :class="
-              colored.has(node.id)
-                ? 'border-transparent text-canvas'
-                : 'border-line bg-canvas text-muted'
-            "
-            :style="colored.has(node.id) ? { backgroundColor: palette.warn } : undefined"
-            :title="node.id"
-            :aria-pressed="colored.has(node.id)"
-            @click="toggleNode(node.id)"
-          >
-            {{ node.id }}
-          </button>
-        </div>
+        <NodeToggleGrid
+          :nodes="nodeInfo"
+          :is-on="isColored"
+          on-class="border-transparent text-canvas"
+          :on-style="COLORED_STYLE"
+          :disabled="isRegenerating"
+          @toggle="toggleNode"
+        />
       </fieldset>
     </div>
   </form>

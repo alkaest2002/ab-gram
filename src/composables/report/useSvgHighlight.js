@@ -64,8 +64,10 @@ import { watchEffect } from "vue";
  *   colored element is never also marked dimmed.
  * @param {import("vue").ComputedRef<Set<string>>} dimmedNodes
  *   The set of node ids that should currently appear dimmed.
- * @param {import("vue").ComputedRef<{ reciprocal: boolean, single: boolean }>} [edgeHighlight]
+ * @param {import("vue").Ref<{ reciprocal: boolean, single: boolean }>|import("vue").ComputedRef<{ reciprocal: boolean, single: boolean }>} [edgeHighlight]
  *   Which kinds of edge stay visible. Omitted, or both flags false, highlights nothing.
+ *   Read via `.value`; replacing the ref retriggers the effect, mutating the
+ *   object in place does not.
  * @returns {void}
  */
 export function useSvgHighlight(

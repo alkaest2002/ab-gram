@@ -5,10 +5,12 @@
 
 <script setup>
 // --- Imports ------------
-import { computed, reactive } from "vue";
+import { computed } from "vue";
 
 import BaseToggle from "@/components/ui/BaseToggle.vue";
-import { cloneEmphasisFilter, resolveDimmedNodes } from "@/composables/report/useNodeEmphasis";
+import { resolveDimmedNodes } from "@/composables/report/useNodeEmphasis";
+
+import NodeToggleGrid from "./NodeToggleGrid.vue";
 
 // --- Constants ----------
 
@@ -18,19 +20,15 @@ const props = defineProps({
   // the inactive panel must also leave the accessibility tree.
   tabHidden: { type: Boolean, default: false },
   // Whether a regeneration is running: disables the emphasis controls.
-  snaPlotIsRegenerating: { type: Boolean, default: false },
-  // Message shown when the last plot regeneration failed.
-  snaPlotRegenerationError: { type: String, default: "" },
+  isRegenerating: { type: Boolean, default: false },
   // Per-node metadata for the clickable node circles.
-  snaPlotNodeInfo: { type: Array, default: () => [] },
-  // Current emphasis filter, owned by the parent.
-  snaPlotEmphasisConfig: {
-    type: Object,
-    default: () => ({ typeOfFilter: "all-on", filterValue: null }),
-  },
+  nodeInfo: { type: Array, default: () => [] },
 });
 
 // --- Model --------------
+// Emphasis-filter draft, owned by the dialog. A node click switches it to
+// `"custom"` and stores the dimmed ids.
+const draftEmphasis = defineModel({ type: Object, required: true });
 
 // --- Emits --------------
 
@@ -43,10 +41,6 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-// Local draft staged while the dialog is open. It is initialized from the
-// committed config on mount (the modal remounts this tab on each open) and only
-// committed to the parent on submit.
-const draftEmphasis = reactive(cloneEmphasisFilter(props.snaPlotEmphasisConfig));
 
 // --- Injections ---------
 
@@ -54,15 +48,15 @@ const draftEmphasis = reactive(cloneEmphasisFilter(props.snaPlotEmphasisConfig))
 
 // --- Computed -----------
 // Nodes to dim, derived from the current draft and node metadata.
-const dimmedNodes = computed(() => resolveDimmedNodes(props.snaPlotNodeInfo, draftEmphasis));
+const dimmedNodes = computed(() => resolveDimmedNodes(props.nodeInfo, draftEmphasis.value));
 
 // v-model: true when every node is emphasized. Toggling applies the matching
 // all-on/all-off preset.
 const allVisible = computed({
-  get: () => props.snaPlotNodeInfo.length > 0 && dimmedNodes.value.size === 0,
+  get: () => props.nodeInfo.length > 0 && dimmedNodes.value.size === 0,
   set: (value) => {
-    draftEmphasis.typeOfFilter = value ? "all-on" : "all-off";
-    draftEmphasis.filterValue = null;
+    draftEmphasis.value.typeOfFilter = value ? "all-on" : "all-off";
+    draftEmphasis.value.filterValue = null;
   },
 });
 
@@ -71,6 +65,10 @@ const allVisible = computed({
 // --- Lifecycle ----------
 
 // --- Methods ------------
+function isEmphasized(id) {
+  return !dimmedNodes.value.has(id);
+}
+
 function toggleNode(id) {
   const nextDimmed = new Set(dimmedNodes.value);
   if (nextDimmed.has(id)) {
@@ -79,21 +77,11 @@ function toggleNode(id) {
     nextDimmed.add(id);
   }
 
-  draftEmphasis.typeOfFilter = "custom";
-  draftEmphasis.filterValue = [...nextDimmed];
-}
-
-/**
- * Current draft, for the dialog's shared apply button.
- *
- * @returns {import("@/composables/report/useNodeEmphasis").EmphasisFilterState}
- */
-function getDraft() {
-  return cloneEmphasisFilter(draftEmphasis);
+  draftEmphasis.value.typeOfFilter = "custom";
+  draftEmphasis.value.filterValue = [...nextDimmed];
 }
 
 // --- Expose -------------
-defineExpose({ getDraft });
 </script>
 
 <template>
@@ -106,14 +94,14 @@ defineExpose({ getDraft });
     autocomplete="off"
   >
     <div class="min-h-0 flex-1 overflow-y-auto">
-      <fieldset class="space-y-4" :disabled="snaPlotIsRegenerating">
+      <fieldset class="space-y-4" :disabled="isRegenerating">
         <legend class="sr-only">Mostra nodi</legend>
 
         <div class="mb-3">
           <BaseToggle
             v-model="allVisible"
             label-position="right"
-            :disabled="snaPlotIsRegenerating"
+            :disabled="isRegenerating"
             size="sm"
           >
             <span class="text-xs">Tutti</span>
@@ -121,28 +109,14 @@ defineExpose({ getDraft });
         </div>
 
         <!-- Clickable node circles. Off is dimmed; a click emphasizes that node. -->
-        <div class="flex flex-wrap gap-2">
-          <button
-            v-for="node in snaPlotNodeInfo"
-            :key="node.id"
-            type="button"
-            class="inline-flex size-6 items-center justify-center rounded-full border text-micro font-semibold leading-none transition-all hover:opacity-80"
-            :class="
-              !dimmedNodes.has(node.id)
-                ? 'border-transparent bg-ink text-canvas'
-                : 'border-line bg-canvas text-muted'
-            "
-            :title="node.id"
-            :aria-pressed="!dimmedNodes.has(node.id)"
-            @click="toggleNode(node.id)"
-          >
-            {{ node.id }}
-          </button>
-        </div>
+        <NodeToggleGrid
+          :nodes="nodeInfo"
+          :is-on="isEmphasized"
+          on-class="border-transparent bg-ink text-canvas"
+          :disabled="isRegenerating"
+          @toggle="toggleNode"
+        />
       </fieldset>
-      <p v-if="snaPlotRegenerationError" class="mt-2 text-xs text-reject">
-        {{ snaPlotRegenerationError }}
-      </p>
     </div>
   </form>
 </template>

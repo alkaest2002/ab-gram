@@ -5,9 +5,10 @@
 
 <script setup>
 // --- Imports ------------
-import { ref, useTemplateRef, watch } from "vue";
+import { reactive, ref, watch } from "vue";
 
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
+import { cloneEmphasisFilter } from "@/composables/report/useNodeEmphasis";
 import { useDisclosure } from "@/composables/useDisclosure";
 
 import TabColor from "./TabColor.vue";
@@ -16,18 +17,26 @@ import TabEmphasis from "./TabEmphasis.vue";
 import TabLayout from "./TabLayout.vue";
 
 // --- Constants ----------
+// Tabs shown inside the customization dialog, in display order: node coloring,
+// node emphasis, edge highlighting, and layout regeneration.
+const TABS = Object.freeze([
+  Object.freeze({ id: "color", label: "Colora nodi" }),
+  Object.freeze({ id: "emphasize", label: "Mostra nodi" }),
+  Object.freeze({ id: "edges", label: "Mostra legami" }),
+  Object.freeze({ id: "layout", label: "Rigenera" }),
+]);
 
 // --- Props --------------
 const props = defineProps({
   // Whether a regeneration is running: disables the form while the plot is
   // being rebuilt off the main thread.
-  snaPlotIsRegenerating: { type: Boolean, default: false },
+  isRegenerating: { type: Boolean, default: false },
   // Message shown when the last plot regeneration failed.
-  snaPlotRegenerationError: { type: String, default: "" },
-  // Per-node metadata for the emphasis controls.
-  snaPlotNodeInfo: { type: Array, default: () => [] },
+  regenerationError: { type: String, default: "" },
+  // Per-node metadata for the emphasis and color controls.
+  nodeInfo: { type: Array, default: () => [] },
   // Current SVG configuration snapshot, owned by GroupPlot.
-  snaPlotConfig: {
+  config: {
     type: Object,
     default: () => ({
       emphasis: { typeOfFilter: "all-on", filterValue: null },
@@ -41,13 +50,7 @@ const props = defineProps({
 // --- Model --------------
 
 // --- Emits --------------
-const emit = defineEmits([
-  "sna-plot-close-modal",
-  "sna-plot-apply-color",
-  "sna-plot-apply-edges",
-  "sna-plot-apply-emphasis",
-  "sna-plot-regenerate-layout",
-]);
+const emit = defineEmits(["close", "apply", "regenerate"]);
 
 // --- Slots --------------
 
@@ -56,76 +59,113 @@ const emit = defineEmits([
 // --- Stores -------------
 
 // --- TemplateRefs -------
-const emphasisTab = useTemplateRef("emphasisTab");
-const colorTab = useTemplateRef("colorTab");
-const edgesTab = useTemplateRef("edgesTab");
 
 // --- State --------------
-// Tabs shown inside the customization dialog, in display order: node coloring,
-// node emphasis, edge highlighting, and layout regeneration.
-const TABS = Object.freeze([
-  Object.freeze({ id: "color", label: "Colora nodi" }),
-  Object.freeze({ id: "emphasize", label: "Mostra nodi" }),
-  Object.freeze({ id: "edges", label: "Mostra legami" }),
-  Object.freeze({ id: "layout", label: "Rigenera" }),
-]);
-
 const activeTab = ref("color");
+
+// Uncommitted copy of the plot config. Tabs edit it in place. It is reseeded
+// from `config` on every open, so Annulla discards the previous session, and
+// only Mostra grafico / Rigenera copies it back to the parent.
+const draft = reactive(snapshot(props.config));
 
 // --- Injections ---------
 
 // --- Composables --------
 // Own the open/closed state locally. `canClose` blocks a normal close while a
-// regeneration is running; `snaPlotModalForceClose` bypasses that guard.
+// regeneration is running; `forceClose` bypasses that guard.
 const plotModal = useDisclosure(false, {
-  canClose: () => !props.snaPlotIsRegenerating,
+  canClose: () => !props.isRegenerating,
 });
 
 // Force-close bypasses the guard: the parent calls it after a successful
-// regeneration, where the `snaPlotIsRegenerating` prop may still read as `true` in the
+// regeneration, where the `isRegenerating` prop may still read as `true` in the
 // same tick the worker finishes.
-const snaPlotModalForceClose = () => (plotModal.isOpen.value = false);
+const forceClose = () => (plotModal.isOpen.value = false);
 
 // --- Computed -----------
 
 // --- Watchers -----------
-// Start each open on the first tab, so a previous session's selection never
-// leaks into a new dialog. Both tab drafts reset when their tabs remount.
-watch(plotModal.isOpen, (isOpen) => {
-  if (isOpen) {
-    activeTab.value = "color";
-  }
-});
-
-// Notify the parent when the dialog actually closes, so it can reset its
-// transient error state. `isOpen` only flips to false after `canClose` passes,
-// so this never fires for a blocked close.
+// Start each open on the first tab and from the committed config, so a previous
+// session never leaks into a new dialog. Closing notifies the parent so it can
+// clear its transient error. `isOpen` only flips to false after `canClose`
+// passes (or via `forceClose`), so this never fires for a blocked close.
 watch(plotModal.isOpen, (isOpen, wasOpen) => {
-  if (wasOpen && !isOpen) emit("sna-plot-close-modal");
+  if (isOpen) {
+    resetDraft();
+    activeTab.value = "color";
+    return;
+  }
+  if (wasOpen) emit("close");
 });
 
 // --- Lifecycle ----------
 
 // --- Methods ------------
+function finiteOr(value, fallback) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : fallback;
+}
+
+/**
+ * Plain copy of the committed config, safe for the dialog to keep mutating.
+ *
+ * @param {object} config
+ * @returns {{
+ *   emphasis: import("@/composables/report/useNodeEmphasis").EmphasisFilterState,
+ *   edges: { reciprocal: boolean, single: boolean },
+ *   color: string[],
+ *   layout: { scalingRatio: number, gravity: number },
+ * }}
+ */
+function snapshot(config) {
+  const emphasis = config?.emphasis ?? { typeOfFilter: "all-on", filterValue: null };
+  const edges = config?.edges ?? {};
+  const layout = config?.layout ?? {};
+  return {
+    emphasis: cloneEmphasisFilter(emphasis),
+    edges: {
+      reciprocal: edges.reciprocal === true,
+      single: edges.single === true,
+    },
+    color: [...(config?.color?.nodeIds ?? [])],
+    layout: {
+      scalingRatio: finiteOr(layout.scalingRatio, 0.6),
+      gravity: finiteOr(layout.gravity, 1.1),
+    },
+  };
+}
+
+// Replace the draft fields in place. The tabs hold these same objects through
+// `v-model`, so swapping the objects themselves would detach those bindings.
+function resetDraft() {
+  const next = snapshot(props.config);
+  Object.assign(draft.emphasis, next.emphasis);
+  Object.assign(draft.edges, next.edges);
+  draft.color = next.color;
+  Object.assign(draft.layout, next.layout);
+}
+
 // Commit the emphasis, edge and color drafts and close. Annulla and the close
-// button close without this, so they discard the drafts. The parent applies
-// color over emphasis.
-const showPlot = () => {
-  emit("sna-plot-apply-emphasis", emphasisTab.value?.getDraft());
-  emit("sna-plot-apply-edges", edgesTab.value?.getDraft() ?? { reciprocal: false, single: false });
-  emit("sna-plot-apply-color", colorTab.value?.getDraft() ?? []);
+// button close without this, so they discard the drafts. Layout is a separate
+// action and is not included.
+function showPlot() {
+  emit("apply", {
+    emphasis: cloneEmphasisFilter(draft.emphasis),
+    edges: { reciprocal: draft.edges.reciprocal === true, single: draft.edges.single === true },
+    color: [...draft.color],
+  });
   plotModal.close();
-};
+}
 
 // Ask the parent to regenerate with the submitted layout settings. The dialog
 // stays open while the worker runs, then is force-closed on success.
-const regenerateLayout = (layoutConfig) => {
-  emit("sna-plot-regenerate-layout", layoutConfig);
-};
+function regenerate() {
+  emit("regenerate", { scalingRatio: draft.layout.scalingRatio, gravity: draft.layout.gravity });
+}
 
 // --- Expose -------------
 // Expose the open/close methods to the parent.
-defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
+defineExpose({ open: plotModal.open, forceClose });
 </script>
 
 <template>
@@ -136,7 +176,6 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
       v-if="plotModal.isOpen.value"
       class="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4 print:hidden"
       @click.self="plotModal.close"
-      role="dialog"
     >
       <div
         class="relative flex h-90 w-full max-w-lg flex-col overflow-hidden rounded-xl border border-line bg-canvas p-6 shadow-xl"
@@ -150,7 +189,7 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
           class="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full text-muted transition-colors hover:bg-line hover:text-ink disabled:opacity-50"
           aria-label="Chiudi"
           title="Chiudi"
-          :disabled="snaPlotIsRegenerating"
+          :disabled="isRegenerating"
           @click="plotModal.close"
         >
           <svg class="size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -201,48 +240,45 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
 
         <!-- ── Color tab ──────────────────────────────────────────── -->
         <TabColor
-          ref="colorTab"
           v-show="activeTab === 'color'"
+          v-model="draft.color"
           :tab-hidden="activeTab !== 'color'"
-          :sna-plot-is-regenerating="snaPlotIsRegenerating"
-          :sna-plot-node-info="snaPlotNodeInfo"
-          :sna-plot-color-config="snaPlotConfig.color"
+          :is-regenerating="isRegenerating"
+          :node-info="nodeInfo"
         />
 
         <!-- ── Emphasis tab ───────────────────────────────────────── -->
         <TabEmphasis
-          ref="emphasisTab"
           v-show="activeTab === 'emphasize'"
+          v-model="draft.emphasis"
           :tab-hidden="activeTab !== 'emphasize'"
-          :sna-plot-is-regenerating="snaPlotIsRegenerating"
-          :sna-plot-regeneration-error="snaPlotRegenerationError"
-          :sna-plot-node-info="snaPlotNodeInfo"
-          :sna-plot-emphasis-config="snaPlotConfig.emphasis"
+          :is-regenerating="isRegenerating"
+          :node-info="nodeInfo"
         />
 
         <!-- ── Edges tab ─────────────────────────────────────────── -->
         <TabEdges
-          ref="edgesTab"
           v-show="activeTab === 'edges'"
+          v-model="draft.edges"
           :tab-hidden="activeTab !== 'edges'"
-          :sna-plot-is-regenerating="snaPlotIsRegenerating"
-          :sna-plot-edges-config="snaPlotConfig.edges"
+          :is-regenerating="isRegenerating"
         />
 
         <!-- ── Layout tab ─────────────────────────────────────────── -->
         <TabLayout
           v-show="activeTab === 'layout'"
+          v-model="draft.layout"
           :tab-hidden="activeTab !== 'layout'"
-          :sna-plot-is-regenerating="snaPlotIsRegenerating"
-          :sna-plot-regeneration-error="snaPlotRegenerationError"
-          :sna-plot-layout-config="snaPlotConfig.layout"
-          @sna-plot-regenerate-layout="regenerateLayout"
-          @sna-plot-close-modal="plotModal.close"
+          :is-regenerating="isRegenerating"
+          @regenerate="regenerate"
         />
 
-        <!-- Shared by the emphasis, edges and color tabs. Layout keeps its own
-             submit, since regenerating the layout is a different action. -->
-        <div v-if="activeTab !== 'layout'" class="flex shrink-0 gap-3 pt-5">
+        <!-- Shared by every tab. Layout submits its own form (so Enter in an
+             input still regenerates); the other tabs commit the display drafts. -->
+        <p v-if="regenerationError" class="mt-2 shrink-0 text-xs text-reject">
+          {{ regenerationError }}
+        </p>
+        <div class="flex shrink-0 gap-3 pt-5">
           <BaseClickButton
             class="h-6 flex-1 px-2 py-0 text-xs leading-none"
             button-variant="outline"
@@ -251,11 +287,21 @@ defineExpose({ snaPlotModalOpen: plotModal.open, snaPlotModalForceClose });
             Annulla
           </BaseClickButton>
           <BaseClickButton
+            v-if="activeTab !== 'layout'"
             class="h-6 flex-1 px-2 py-0 text-xs leading-none"
             button-variant="solid"
             @click="showPlot"
           >
             Mostra grafico
+          </BaseClickButton>
+          <BaseClickButton
+            v-else
+            class="h-6 flex-1 px-2 py-0 text-xs leading-none"
+            type="submit"
+            form="sna-tab-panel-layout"
+            button-variant="solid"
+          >
+            Rigenera grafico
           </BaseClickButton>
         </div>
       </div>
