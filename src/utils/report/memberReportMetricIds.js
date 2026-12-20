@@ -11,7 +11,7 @@
  *
  * @type {readonly string[]}
  */
-export const MEMBER_REPORT_METRIC_IDS = Object.freeze([
+export const MEMBER_METRICS_IN_REPORT = Object.freeze([
   "gp",
   "gr",
   "rp",

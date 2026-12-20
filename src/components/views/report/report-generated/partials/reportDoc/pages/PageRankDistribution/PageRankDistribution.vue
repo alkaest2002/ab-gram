@@ -10,7 +10,7 @@ import { computed } from "vue";
 import { getMetrics } from "@/analysis/metricsRegistry.js";
 import { readMetricIndex, readRankScore } from "@/analysis/common/statsHelpers";
 import { palette } from "@/utils/palette.js";
-import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
+import { MEMBER_METRICS_IN_REPORT } from "@/utils/report/memberReportMetricIds.js";
 
 import BasePage from "../BasePage.vue";
 
@@ -46,7 +46,7 @@ const props = defineProps({
 
 // --- Computed -----------
 const rankDistributions = computed(() => {
-  const metrics = getMetrics(MEMBER_REPORT_METRIC_IDS).map(buildMetricRow);
+  const metrics = getMetrics(MEMBER_METRICS_IN_REPORT).map(buildMetricRow);
   return { metrics, rankShades: buildRankShades(metrics) };
 });
 

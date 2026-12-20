@@ -14,7 +14,7 @@ import {
   readRankScore,
   readRawScore,
 } from "@/analysis/common/statsHelpers";
-import { MEMBER_REPORT_METRIC_IDS } from "@/utils/report/memberReportMetricIds.js";
+import { MEMBER_METRICS_IN_REPORT } from "@/utils/report/memberReportMetricIds.js";
 
 // --- Constants ----------
 
@@ -44,7 +44,7 @@ const props = defineProps({
 // --- State --------------
 // Metric chips grouped by row (Moreno indices then SNA centralities). Each row
 // holds six chips so the page lays out exactly six metrics per line.
-const metricChips = chunk(getMetrics(MEMBER_REPORT_METRIC_IDS), 6).map((row) => row.map(buildChip));
+const metricChips = chunk(getMetrics(MEMBER_METRICS_IN_REPORT), 6).map((row) => row.map(buildChip));
 
 // --- Injections ---------
 
