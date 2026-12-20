@@ -3,10 +3,40 @@ title: Tipi di legami
 order: 3
 ---
 
-AB-Gram classifica i legami sociometrici a partire dalle **scelte e dai rifiuti
-registrati** per ciascuna coppia di membri. Queste risposte si riferiscono alla
-domanda e al momento della rilevazione: non descrivono necessariamente
-un'amicizia, un conflitto stabile o tutti i sentimenti delle persone coinvolte.
+La rete di un gruppo è fatta, prima di tutto, di **legami tra due persone**.
+Ogni coppia di membri forma una diade: è l'unità più piccola della vita di un
+gruppo e la base su cui si costruiscono tutte le strutture più ampie.
+
+Un legame a due è spesso una **risorsa**. Quando la scelta è ricambiata offre
+fiducia, sostegno e sicurezza, e rende più facile collaborare. Per un membro
+poco integrato anche un solo legame reciproco può bastare per sentirsi parte del
+gruppo, e può fargli da ponte verso altri compagni.
+
+Un legame a due può anche essere **un problema**. Una scelta non ricambiata può
+lasciare delusione o un senso di esclusione. Un rifiuto, soprattutto se
+reciproco, può segnalare una tensione che pesa sull'intero gruppo. Anche un
+legame positivo può diventare un limite quando è esclusivo: la coppia si chiude,
+dipende solo da sé stessa e si allontana dagli altri. Infine, un rapporto può
+essere ambiguo: una persona può scegliere e insieme rifiutare lo stesso
+compagno, oppure scegliere qualcuno che invece la rifiuta. In questi casi è
+difficile capire che cosa leghi davvero i due, sia per chi vive il rapporto sia
+per chi lo osserva.
+
+Per distinguere questi casi, AB-Gram legge ogni coppia secondo due aspetti:
+
+- **il segno** di ciò che ciascun membro esprime: scelta, rifiuto, entrambi o
+  nessuna nomina;
+- **la reciprocità**, cioè il confronto tra ciò che $i$ esprime verso $j$ e ciò
+  che $j$ esprime verso $i$.
+
+Dalla combinazione di questi due aspetti nascono sei tipi di legame: scelte
+ricambiate o non ricambiate, rifiuti unilaterali o reciproci, scelte ricambiate
+da rifiuti, e scelte e rifiuti espressi insieme verso la stessa persona.
+
+Questi tipi si basano sulle **scelte e sui rifiuti registrati** per ciascuna
+coppia. Le risposte si riferiscono alla domanda e al momento della rilevazione:
+non descrivono necessariamente un'amicizia, un conflitto stabile o tutti i
+sentimenti delle persone coinvolte.
 
 La direzione conta: `i → j` indica ciò che il membro $i$ esprime verso il membro
 $j$. Per interpretarla, l'app AB-Gram considera anche la risposta nella
