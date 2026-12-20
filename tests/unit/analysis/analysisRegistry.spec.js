@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT
 
 import { describe, expect, it } from "vite-plus/test";
-import { formatMetricHeading, getMetrics } from "@/analysis/metricsRegistry.js";
+import { formatMetricHeading, getMetrics } from "@/analysis/analysisRegistry.js";
 
 const FIELDS = ["id", "label", "extendedLabel", "source", "type", "shouldRank", "rankDirection"];
 

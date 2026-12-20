@@ -7,7 +7,7 @@
 // --- Imports ------------
 import { computed } from "vue";
 
-import { formatMetricHeading, getMetrics } from "@/analysis/metricsRegistry.js";
+import { formatMetricHeading, getMetrics } from "@/analysis/analysisRegistry.js";
 
 import BasePage from "../BasePage.vue";
 

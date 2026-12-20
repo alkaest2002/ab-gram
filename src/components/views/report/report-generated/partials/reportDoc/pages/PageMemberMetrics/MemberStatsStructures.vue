@@ -6,7 +6,7 @@
 <script setup>
 // --- Imports ------------
 import { formatShare } from "@/analysis/common/statsHelpers";
-import { getMetrics } from "@/analysis/metricsRegistry.js";
+import { getMetrics } from "@/analysis/analysisRegistry.js";
 
 // --- Constants ----------
 // Structure categories in the page's reading order. Asymmetric and symmetric

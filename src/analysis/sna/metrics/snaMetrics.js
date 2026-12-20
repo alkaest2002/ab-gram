@@ -4,7 +4,7 @@
 import * as np from "numpy-ts";
 import { DECIMAL_PLACES } from "@/analysis/common/statsHelpers";
 import { rankColumns } from "@/analysis/common/rankedScores.js";
-import { getMetrics } from "@/analysis/metricsRegistry.js";
+import { getMetrics } from "@/analysis/analysisRegistry.js";
 import * as groupMetrics from "./groupMetrics.js";
 import * as individualMetrics from "./individualMetrics.js";
 

@@ -6,7 +6,7 @@
 <script setup>
 // --- Imports ------------
 import { formatShare } from "@/analysis/common/statsHelpers";
-import { getMetrics } from "@/analysis/metricsRegistry.js";
+import { getMetrics } from "@/analysis/analysisRegistry.js";
 
 // --- Constants ----------
 // Relationship edge types T1..T6, in the page's reading order.

@@ -5,7 +5,7 @@
 
 <script setup>
 // --- Imports ------------
-import { getMetrics } from "@/analysis/metricsRegistry.js";
+import { getMetrics } from "@/analysis/analysisRegistry.js";
 import {
   formatValue,
   readMaxRankScore,

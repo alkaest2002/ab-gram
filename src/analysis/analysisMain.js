@@ -32,7 +32,7 @@
  *     SNA individuals    -> sna_*          (empty when that graph was skipped)
  *     memberInStructures -> structures_*   (empty when that graph was skipped)
  *
- *   metricsRegistry.js          catalog only; this file does not import it
+ *   analysisRegistry.js         catalog only; this file does not import it
  *   id, source, rankDirection --+-- SNA / Moreno facades: column order, then rankColumns
  *                               +-- report pages: labels and page order via getMetrics
  *

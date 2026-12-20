@@ -108,7 +108,7 @@ src/
 │   ├── moreno/      # Moreno metrics (group, individual, sociometric status) and ego plots
 │   ├── sna/         # SNA metrics, ForceAtlas2 plots, and graph base
 │   ├── structures/  # Dyads, cliques, components, and community detection
-│   └── metricsRegistry.js  # Catalog of metrics, edge types, and structures
+│   └── analysisRegistry.js  # Catalog of metrics, edge types, and structures
 ├── assets/styles/   # Global CSS and IBM Plex fonts
 ├── components/      # Layouts, views, and UI components
 │   ├── layouts/     # Default, empty, and report layouts
