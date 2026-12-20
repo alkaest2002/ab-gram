@@ -18,12 +18,14 @@ import BasePage from "../BasePage.vue";
 // directed `[A, B]` pair it is stored as. Types I, IV, and V are stored once
 // per pair: I and IV via the upper triangle, V oriented from the member who
 // likes to the member who dislikes.
-const edgeHeading = Object.fromEntries(
-  getMetrics(["typeI", "typeII", "typeIII", "typeIV", "typeV", "typeVI"]).map((metric) => [
-    metric.id,
-    formatMetricHeading(metric),
-  ]),
-);
+const [typeI, typeII, typeIII, typeIV, typeV, typeVI] = getMetrics([
+  "typeI",
+  "typeII",
+  "typeIII",
+  "typeIV",
+  "typeV",
+  "typeVI",
+]);
 const EDGE_TYPES_CONFIG = Object.freeze([
   Object.freeze({
     id: "healthy",
@@ -31,7 +33,7 @@ const EDGE_TYPES_CONFIG = Object.freeze([
     borderColor: "border-accent",
     labelColor: "text-accent",
     barColor: "bg-accent",
-    types: Object.freeze(["typeI", "typeII"]),
+    types: Object.freeze([typeI, typeII]),
   }),
   Object.freeze({
     id: "potentiallyProblematic",
@@ -39,7 +41,7 @@ const EDGE_TYPES_CONFIG = Object.freeze([
     borderColor: "border-orange-800",
     labelColor: "text-orange-800",
     barColor: "bg-orange-800",
-    types: Object.freeze(["typeIII"]),
+    types: Object.freeze([typeIII]),
   }),
   Object.freeze({
     id: "problematic",
@@ -47,7 +49,7 @@ const EDGE_TYPES_CONFIG = Object.freeze([
     borderColor: "border-reject",
     labelColor: "text-reject",
     barColor: "bg-reject",
-    types: Object.freeze(["typeIV", "typeV", "typeVI"]),
+    types: Object.freeze([typeIV, typeV, typeVI]),
   }),
 ]);
 
@@ -78,28 +80,30 @@ const props = defineProps({
 // --- Computed -----------
 // `edgeTypes` maps each type ID to the list of its `[aId, bId]` pairs. A
 // missing/empty prop degrades to empty lists, so every type still renders.
-const categories = computed(() => {
-  const withEdges = (id) => ({
-    id,
-    label: edgeHeading[id],
-    edges: toDisplayEdges(props.edgeTypes?.[id] ?? []),
-  });
-
-  const toCategory = (category) => {
-    const types = category.types.map(withEdges);
-    const total = types.reduce((sum, { edges }) => sum + edges.length, 0);
-
-    return { ...category, types, total };
-  };
-
-  return EDGE_TYPES_CONFIG.map(toCategory);
-});
+const categories = computed(() => EDGE_TYPES_CONFIG.map(toCategory));
 
 // --- Watchers -----------
 
 // --- Lifecycle ----------
 
 // --- Methods ------------
+// Convert a category config into a category object with types and total edges.
+function toCategory(category) {
+  const types = category.types.map(withEdges);
+  const total = types.reduce((sum, { edges }) => sum + edges.length, 0);
+
+  return { ...category, types, total };
+}
+
+// Wrap a type metric with its heading and edges, for use in `toCategory`.
+function withEdges(metric) {
+  return {
+    id: metric.id,
+    label: formatMetricHeading(metric),
+    edges: toDisplayEdges(props.edgeTypes?.[metric.id] ?? []),
+  };
+}
+
 // Convert raw `[aId, bId]` pairs into display chips.
 function toDisplayEdges(edges) {
   return edges.map(([a, b]) => ({ id: `${a}→${b}`, text: `${a} → ${b}` }));
