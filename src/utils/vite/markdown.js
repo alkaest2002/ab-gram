@@ -55,7 +55,7 @@ function isInternal(href) {
  *
  * @param {any[]} tokens - Token stream being rendered.
  * @param {number} idx - Index of the closing link token.
- * @returns {any} The paired opening token, or `null` when none is present.
+ * @returns {object | null} The paired opening token, or `null` when none is present.
  */
 function findMatchingOpenLink(tokens, idx) {
   let depth = 0;
@@ -71,12 +71,12 @@ function findMatchingOpenLink(tokens, idx) {
 }
 
 /**
- * markdown-it core rule that adds an `id` to every heading, so
- * `#hash` links (and the docs table of contents) resolve. The first heading
- * with a slug keeps that slug; each later duplicate is suffixed with its
- * occurrence number (`slug`, then `slug-2`, `slug-3`, ...), not a zero-based
- * index. A heading whose text slugs to an empty string is id-less on its first
- * use and `"-2"`, `"-3"`, ... afterwards.
+ * markdown-it core rule that adds an `id` to every heading, so `#hash`
+ * links resolve. The first heading with a slug keeps that slug; each later
+ * duplicate is suffixed with its occurrence number (`slug`, then `slug-2`,
+ * `slug-3`, ...), not a zero-based index. A heading whose text slugs to an
+ * empty string gets `id=""` on its first use and `"-2"`, `"-3"`, ...
+ * afterwards.
  *
  * @param {any} md - The markdown-it instance.
  * @returns {void}
@@ -103,13 +103,15 @@ export function headingAnchor(md) {
 }
 
 /**
- * Register markdown-it renderer rules that route internal doc links through
- * Vue Router.
+ * Register markdown-it renderer rules that route root-relative doc links
+ * through Vue Router.
  *
- * markdown-it emits a plain `<a href>` by default. Links that point to an app
- * route become `<RouterLink>` (which Vue's SFC compiler resolves to the
- * globally-registered vue-router component). External links get new-tab safety
- * attributes; `#hash` and relative links stay native anchors.
+ * markdown-it emits a plain `<a href>` by default. A path that starts with `/`
+ * but not `//` becomes `<RouterLink to="...">`, keeping only an optional
+ * `title`. Vue resolves that tag at runtime from the `RouterLink` registered by
+ * `app.use(router)`; it is not checked against the route table. `http(s)`,
+ * protocol-relative, `mailto:` and `tel:` links get `target="_blank"` and
+ * `rel="noopener noreferrer"`. `#hash` and relative links stay native anchors.
  *
  * @param {any} md - The markdown-it instance.
  * @returns {void}

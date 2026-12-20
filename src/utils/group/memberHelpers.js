@@ -5,20 +5,20 @@ import { MEMBERS_INDICES } from "@/utils/group/validationHelpers";
 
 /**
  * @fileoverview Pure helpers for group members, shared by the load-members
- * step, the preferences step, and the report's member pages.
+ * step, the manage-members step, the preferences step, and the group store.
  *
- * Kept free of component and store dependencies so the file reader, the views,
- * and the report can normalise names, build members, and derive preference
- * checks without duplicating logic.
+ * Kept free of component and store dependencies so those callers can normalise
+ * names, build members, and derive preference checks without duplicating logic.
  */
 
 /**
  * Convert raw text rows into a clean list of member names.
  *
- * Each row is trimmed and empty rows are dropped. Duplicates are preserved on
- * purpose: a group may legitimately contain two members with the same name.
+ * Each entry is stringified, trimmed, and dropped when empty. Duplicates are
+ * preserved on purpose: a group may legitimately contain two members with the
+ * same name.
  *
- * @param {Iterable<string>} rows
+ * @param {Iterable<unknown>} rows
  * @returns {string[]}
  */
 export function normalizeNames(rows) {
@@ -35,16 +35,13 @@ export function normalizeNames(rows) {
 /**
  * Order a list of names according to the requested mode.
  *
- * `"as-is"` returns the names in their current order, `"alphabetical"` sorts
- * them lexicographically, and `"shuffle"` randomizes them with a Fisher–Yates
- * shuffle. Any other `mode`, including `"as-is"`, returns the input array
- * itself. `"alphabetical"` uses `Array.prototype.sort`, so names that compare
- * equal keep the order the engine gives them rather than a guaranteed one.
- * Only `"alphabetical"` and `"shuffle"` copy the array; the input is never
- * mutated.
+ * `"alphabetical"` copies the array and sorts it by UTF-16 code unit, which is
+ * stable, so equal names keep their relative order. `"shuffle"` returns a
+ * Fisher–Yates shuffle. `"as-is"` and any other mode return the input array
+ * itself. Only the first two modes copy the array; the input is never mutated.
  *
  * @param {string[]} names
- * @param {"as-is" | "alphabetical" | "shuffle"} mode
+ * @param {string} mode - `"as-is"`, `"alphabetical"`, or `"shuffle"`.
  * @returns {string[]}
  */
 export function orderNames(names, mode) {
@@ -69,13 +66,15 @@ export function shuffleNames(names) {
 }
 
 /**
- * Build parsed group members from a list of names.
+ * Build group members from a list of names.
  *
- * Ids are position-based for now; preferences are not collected until a later
- * step, so there is nothing to preserve across rebuilds yet.
+ * Each id is the character at the same index in `MEMBERS_INDICES`, and is
+ * `undefined` once that sequence is exhausted. Preference lists start empty and
+ * both no-preference flags are false; nothing is carried over from a previous
+ * member list.
  *
  * @param {string[]} names
- * @returns {Array<{ id: string, name: string, likes: string[], dislikes: string[], noLikes: boolean, noDislikes: boolean }>}
+ * @returns {Array<{ id: string | undefined, name: string, likes: string[], dislikes: string[], noLikes: boolean, noDislikes: boolean }>}
  */
 export function buildMembers(names) {
   return names.map((name, index) => ({
@@ -89,12 +88,11 @@ export function buildMembers(names) {
 }
 
 /**
- * Order member ids according to their position in the shared id sequence.
+ * Order member ids according to their position in `MEMBERS_INDICES`.
  *
- * The input array is never mutated. Ids that are not part of `MEMBERS_INDICES`
- * sort as if they shared one position past the sequence, so they all land at
- * the end in the comparator's tie order rather than their original relative
- * order.
+ * The input array is never mutated. Ids missing from the sequence compare as
+ * equal, so a stable sort keeps their original relative order at the end.
+ * Duplicate known ids keep their relative order for the same reason.
  *
  * @param {string[]} ids
  * @returns {string[]}
@@ -113,10 +111,10 @@ export function orderMemberId(ids) {
 /**
  * Determine whether a member has completed both preference categories.
  *
- * Each category is resolved by selecting at least one member or explicitly
- * declaring that no preference or rejection was expressed.
+ * A category is resolved by a non-empty list or a truthy no-preference flag.
+ * The listed ids are not checked. A missing member is not complete.
  *
- * @param {{ likes?: string[], dislikes?: string[], noLikes?: boolean, noDislikes?: boolean } | null} member
+ * @param {{ likes?: string[], dislikes?: string[], noLikes?: boolean, noDislikes?: boolean } | null | undefined} member
  * @returns {boolean} `true` when both preference categories are resolved.
  */
 export function isMemberComplete(member) {
@@ -131,8 +129,9 @@ export function isMemberComplete(member) {
 /**
  * Count blank and duplicate names across the loaded members.
  *
- * Names are trimmed before comparison. Duplicate counts represent occurrences
- * beyond the first, while blank names are counted separately.
+ * Names are trimmed before a case-sensitive comparison. Duplicate counts
+ * represent occurrences beyond the first, while blank names are counted
+ * separately and are not themselves duplicates.
  *
  * @param {Array<{ name?: string }>} members - Members whose names are inspected.
  * @returns {{ emptyNamesCount: number, duplicateNamesCount: number }} The detected issue counts.

@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: MIT
 
 /**
- * The only colors in the app. `main.css` re-exports them as Tailwind theme
- * tokens (`--color-*`); plots and workers import the hex values directly
- * because generated SVG cannot see those custom properties.
+ * Canonical app colors. `main.css` copies the same hex values into Tailwind
+ * theme tokens (`--color-*`) and must stay in step with this object. Plots and
+ * the report worker import the hex values directly because generated SVG cannot
+ * see those custom properties.
  */
 export const palette = {
   canvas: "#ffffff",

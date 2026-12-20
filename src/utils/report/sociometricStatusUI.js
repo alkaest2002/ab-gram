@@ -19,11 +19,11 @@
  *
  * Codes `0`–`8` are the integer codes in `SOCIOMETRIC_STATUS`
  * (`moreno/metrics/sociometricStatus/constants.js`), in that same order, not a
- * severity scale. The unclassified entry is stored under the string key
- * `"NaN"`: an object key cannot preserve a numeric NaN, so a caller holding
- * an actual NaN must look up `STATUS_UI["NaN"]` itself. Reports display
- * `labelSoft` so the result reads as an indicator rather than a definitive,
- * potentially stigmatizing judgment about a member.
+ * severity scale. `UNCLASSIFIED` (`NaN`) is stored under the string key
+ * `"NaN"`. Property access stringifies a numeric NaN, so `STATUS_UI[NaN]` and
+ * `STATUS_UI["NaN"]` are the same entry; other missing codes are not. Reports
+ * display `labelSoft` so the result reads as an indicator rather than a
+ * definitive, potentially stigmatizing judgment about a member.
  *
  * @type {Readonly<Record<number | "NaN", SociometricStatusUI>>}
  */

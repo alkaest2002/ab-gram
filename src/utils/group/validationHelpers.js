@@ -16,16 +16,18 @@
  *     allMembersHaveNoDislikes
  *   }
  *
- * These rules only inspect `members`. They are grouped so new rules can be
- * added without touching `validate` in `useGroupValidateData`:
+ * These rules only inspect `members`. `allMembersHaveNoDislikes` is part of
+ * the export and is not checked. Rules are grouped so new ones can be added
+ * without touching `validate` in `useGroupValidateData`:
  *
  *   - SNAPSHOT_CHECKS: run once against the whole snapshot.
  *   - MEMBER_CHECKS: run against every member.
  *   - CROSS_MEMBER_CHECKS: run once after every member has passed, for rules
  *     that compare members with each other.
  *
- * `COMPLETE_SNAPSHOT_CHECKS` and `COMPLETE_MEMBER_CHECKS` are extra rules for
- * imports declared to be finished sociograms. Structural imports skip them.
+ * `COMPLETE_SNAPSHOT_CHECKS` and `COMPLETE_MEMBER_CHECKS` are extra rules for a
+ * group declared complete (`useGroupValidateData(true)`, the summarize step).
+ * Structural validation, including an archived-file import, skips them.
  */
 
 /**
@@ -40,7 +42,11 @@
  * @property {boolean} noDislikes
  */
 
-/** @typedef {{ members: GroupMember[], allMembersHaveNoDislikes: boolean }} GroupSnapshot
+/**
+ * Decoded group export. Validation does not require `allMembersHaveNoDislikes`.
+ * @typedef {{ members: GroupMember[], allMembersHaveNoDislikes?: boolean }} GroupSnapshot
+ */
+
 /** @typedef {string | null} ValidationResult */
 /** @typedef {(value: any) => ValidationResult} ValidationCheck */
 
@@ -53,7 +59,7 @@ export const MEMBER_ID_PATTERN = /^[A-Z2468#@%$&]$/;
 /** Minimum number of members required for a complete group. @type {number} */
 export const MIN_MEMBERS_COUNT = 8;
 
-/** Maximum number of members (mirrors `maxMembersCount` in the store). @type {number} */
+/** Maximum number of members. The group store exposes this as `maxMembersCount`. @type {number} */
 export const MAX_MEMBERS_COUNT = MEMBERS_INDICES.length;
 
 /** Maximum permitted length of a member name. @type {number} */
@@ -62,8 +68,8 @@ export const MAX_NAME_LENGTH = 150;
 /**
  * Test whether a value is a non-null object.
  *
- * Despite its historical name, this predicate also accepts arrays; callers
- * that require a specific collection shape perform that check separately.
+ * Despite its historical name, arrays, dates, and other object values pass
+ * too. Callers that require a specific collection shape check that separately.
  *
  * @param {unknown} value
  * @returns {boolean}
