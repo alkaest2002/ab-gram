@@ -16,7 +16,7 @@ const categories = [
     "individual",
     `inDegreeCentrality outDegreeCentrality degreeCentrality pageRank hitsAuthority hitsHub
     betweennessCentrality closenessCentrality closenessBroadcastCentrality bridgingCentrality
-    localClustering coreNumber proximityToCentralNodes`,
+    localClustering burtConstraint coreNumber proximityToCentralNodes`,
   ],
   [
     "sna",
@@ -38,9 +38,9 @@ describe("metric registry", () => {
     }
   });
 
-  it("contains exactly the 56 expected IDs in their respective categories", () => {
+  it("contains exactly the 57 expected IDs in their respective categories", () => {
     const metrics = getMetrics();
-    expect(metrics).toHaveLength(56);
+    expect(metrics).toHaveLength(57);
     for (const [source, type, ids] of categories) {
       const matches = metrics.filter((metric) => metric.source === source && metric.type === type);
       expect(new Set(matches.map(({ id }) => id)), `${source}/${type}`).toEqual(

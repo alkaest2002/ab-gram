@@ -204,6 +204,78 @@ export const computeLocalClustering = (graph) => {
 };
 
 /**
+ * Burt's (1992) constraint of every node. A contact is anyone joined by an
+ * edge in either direction; a reciprocal nomination is one contact, and its
+ * strength is the sum of the rank weights on those edges. A missing `weight`
+ * counts as 1. Self-loops are ignored.
+ *
+ * `p(i, j)` is the share of `i`'s contact strength invested in `j`. For each
+ * contact the local term adds the indirect shares that arrive through `i`'s
+ * other contacts. That inner sum does not include nodes outside `i`'s
+ * neighborhood, but `p(q, j)` is still taken over all of `q`'s contacts.
+ *
+ * Formula:
+ *
+ *   $$ c(i) = \sum_{j \in N(i)} \left( p_{ij} + \sum_{q \in N(i),\, q \ne j} p_{iq}\, p_{qj} \right)^2 $$
+ *
+ * No contacts yields NaN: there is no investment to constrain. A lower score
+ * means less redundant investment, so the column is ranked ascending.
+ *
+ * @param {import("graphology").DirectedGraph} graph - A preference graph.
+ * @returns {Record<string, number>} Node id -> Burt constraint, or NaN if the node has no contacts.
+ */
+export const computeBurtConstraint = (graph) => {
+  const contactsByNode = new Map();
+
+  const contactsOf = (node) => {
+    const cached = contactsByNode.get(node);
+    if (cached) return cached;
+
+    const strengthByContact = new Map();
+    let totalStrength = 0;
+    graph.forEachEdge(node, (_edge, attributes, source, target) => {
+      const contact = source === node ? target : source;
+      if (contact === node) return;
+      const strength = attributes.weight ?? 1;
+      strengthByContact.set(contact, (strengthByContact.get(contact) || 0) + strength);
+      totalStrength += strength;
+    });
+
+    const contacts = { strengthByContact, totalStrength };
+    contactsByNode.set(node, contacts);
+    return contacts;
+  };
+
+  const proportionalInvestment = (node, contact) => {
+    const { strengthByContact, totalStrength } = contactsOf(node);
+    const strength = strengthByContact.get(contact);
+    return strength ? strength / totalStrength : 0;
+  };
+
+  const scores = Object.create(null);
+  graph.forEachNode((node) => {
+    const { strengthByContact } = contactsOf(node);
+    if (strengthByContact.size === 0) {
+      scores[node] = NaN;
+      return;
+    }
+
+    let constraint = 0;
+    for (const contact of strengthByContact.keys()) {
+      let invested = proportionalInvestment(node, contact);
+      for (const other of strengthByContact.keys()) {
+        if (other !== contact) {
+          invested += proportionalInvestment(node, other) * proportionalInvestment(other, contact);
+        }
+      }
+      constraint += invested * invested;
+    }
+    scores[node] = constraint;
+  });
+  return scores;
+};
+
+/**
  * Valente & Fujimoto (2010) bridging score, using unweighted directed paths.
  * Cohesion is the mean reciprocal distance over all ordered pairs of distinct
  * nodes; unreachable pairs contribute zero. Each score is the average loss

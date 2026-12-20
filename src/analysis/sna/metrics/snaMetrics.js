@@ -50,6 +50,7 @@ const INDIVIDUAL_LEVEL_METRICS = getMetrics([
   "closenessBroadcastCentrality",
   "bridgingCentrality",
   "localClustering",
+  "burtConstraint",
   "coreNumber",
   "proximityToCentralNodes",
 ]);
@@ -132,6 +133,7 @@ const computeIndividualLevelMetrics = (graph) => {
   const closenessBroadcastCentrality = individualMetrics.computeBroadcastClosenessCentrality(graph);
   const bridgingCentrality = individualMetrics.computeValenteFujimotoBridging(graph);
   const localClustering = individualMetrics.computeLocalClustering(graph);
+  const burtConstraint = individualMetrics.computeBurtConstraint(graph);
   const coreNumber = individualMetrics.computeCoreNumber(graph);
   const proximityToCentralNodes = individualMetrics.computeProximityToCentralNodes(graph, [
     inDegreeCentrality,
@@ -152,6 +154,7 @@ const computeIndividualLevelMetrics = (graph) => {
     closenessBroadcastCentrality,
     bridgingCentrality,
     localClustering,
+    burtConstraint,
     coreNumber,
     proximityToCentralNodes,
   };

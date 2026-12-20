@@ -33,6 +33,7 @@ export const MEMBER_REPORT_METRIC_IDS = Object.freeze([
   "closenessBroadcastCentrality",
   "bridgingCentrality",
   "localClustering",
+  "burtConstraint",
   "coreNumber",
   "proximityToCentralNodes",
 ]);

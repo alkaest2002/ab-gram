@@ -6,6 +6,7 @@ import { describe, it, expect } from "vite-plus/test";
 
 import {
   computeBroadcastClosenessCentrality,
+  computeBurtConstraint,
   computeProximityToCentralNodes,
   computeValenteFujimotoBridging,
 } from "@/analysis/sna/metrics/individualMetrics.js";
@@ -90,6 +91,7 @@ const INDIVIDUAL_COLUMNS = [
   "closenessBroadcastCentrality",
   "bridgingCentrality",
   "localClustering",
+  "burtConstraint",
   "coreNumber",
   "proximityToCentralNodes",
 ];
@@ -294,6 +296,69 @@ describe("getIndividualLevelMetrics", () => {
     expect(authorityB).toBeGreaterThan(authorityC);
     expect(authorityC).toBeGreaterThan(authorityA);
   });
+});
+
+it("sums squared redundant investments and leaves an isolated node undefined", () => {
+  const graph = new DirectedGraph({ allowSelfLoops: true });
+  graph.mergeDirectedEdge("ego", "left");
+  graph.mergeDirectedEdge("ego", "right");
+  graph.addNode("alone");
+  graph.addDirectedEdge("ego", "ego");
+
+  const open = computeBurtConstraint(graph);
+  expect(open.ego).toBe(0.5);
+  expect(open.left).toBe(1);
+  expect(open.right).toBe(1);
+  expect(open.alone).toBeNaN();
+
+  // The self-loop is ignored. A link between the two contacts adds redundancy.
+  graph.mergeDirectedEdge("left", "right");
+  expect(computeBurtConstraint(graph).ego).toBeCloseTo(1.125, 12);
+});
+
+it("uses an intermediate node's other contacts, not only the ego neighborhood", () => {
+  const graph = new DirectedGraph();
+  graph.mergeDirectedEdge("ego", "q");
+  graph.mergeDirectedEdge("ego", "w");
+  graph.mergeDirectedEdge("q", "w");
+  graph.mergeDirectedEdge("q", "x");
+  // p(q, w) is 1/3 because q also invests in x. Omitting x would score 1.125.
+  expect(computeBurtConstraint(graph).ego).toBeCloseTo(145 / 144, 12);
+});
+
+it("adds both directions of a nomination and weights an earlier listing more", () => {
+  const graph = createSnaNetwork(
+    [makeMember("a", ["b", "c"]), makeMember("b", ["a"]), makeMember("c")],
+    "likes",
+  );
+  // a→b is 35 and b→a is 35, so that contact is 70; a→c is the later 34.
+  expect(computeBurtConstraint(graph).a).toBeCloseTo((70 / 104) ** 2 + (34 / 104) ** 2, 12);
+  expect(computeBurtConstraint(graph).b).toBe(1);
+});
+
+it("ranks a lower Burt constraint ahead of a redundant neighborhood", () => {
+  const graph = createSnaNetwork(
+    [
+      makeMember("broker", ["left", "right"]),
+      makeMember("left"),
+      makeMember("right"),
+      makeMember("a", ["b", "c"]),
+      makeMember("b", ["a", "c"]),
+      makeMember("c", ["a", "b"]),
+      makeMember("alone"),
+    ],
+    "likes",
+  );
+  const result = getIndividualLevelMetrics(graph);
+  const column = result.metrics.indexOf("burtConstraint");
+  expect(result.metrics[column - 1]).toBe("localClustering");
+  const raw = result.rawValuesByMetric[column];
+  const ranks = result.rankedValuesByMetric[column];
+  expect(raw[0]).toBeLessThan(raw[3]);
+  expect(raw[6]).toBeNaN();
+  expect(ranks[0]).toBe(1);
+  expect(ranks[3]).toBeGreaterThan(ranks[0]);
+  expect(ranks[6]).toBeNaN();
 });
 
 it("ranks local clustering by the fraction of connected neighbor pairs", () => {

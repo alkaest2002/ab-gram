@@ -122,6 +122,7 @@ describe("report network examples: chapters 05/06", () => {
       degreeCentrality: [1.333, 1.333, 1, 1],
       coreNumber: [3, 3, 3, 3],
       localClustering: [1, 1, 1, 1],
+      burtConstraint: [0.863, 0.863, 1.001, 1.001],
       closenessCentrality: [3 / 4, 3 / 4, 3 / 5, 3 / 4],
       betweennessCentrality: [0.5, 0.167, 0.083, 0.083],
     });

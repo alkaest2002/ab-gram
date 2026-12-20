@@ -25,11 +25,12 @@ metriche allo stesso gruppo. Per semplicità i calcoli sono mostrati solo per i
 membri $1$ e $4$.
 
 **Valori e ranghi.** Per ogni metrica il report mostra il **valore** e il
-**rango** del membro. Il rango $1$ spetta al valore più alto (fa eccezione PC,
-dove vince la distanza minore). I membri con lo stesso valore condividono lo
-stesso rango e il rango successivo non salta numeri: tre membri a pari merito al
-rango $1$ sono seguiti dal rango $2$. Quando una metrica non è calcolabile, il
-report mostra **—** al posto di valore e rango.
+**rango** del membro. Il rango $1$ spetta al valore più alto (fanno eccezione
+PC e CT, dove vincono la distanza minore e il vincolo minore). I membri con lo
+stesso valore condividono lo stesso rango e il rango successivo non salta
+numeri: tre membri a pari merito al rango $1$ sono seguiti dal rango $2$. Quando
+una metrica non è calcolabile, il report mostra **—** al posto di valore e
+rango.
 
 ## 1 Indici di Moreno
 
@@ -335,7 +336,11 @@ Le metriche si possono raggruppare per la domanda a cui rispondono:
 - **quanto scelgo persone importanti?** HU;
 - **quanto sono vicino agli altri?** CL, BD, PC;
 - **faccio da ponte?** BT, BC;
-- **sono nel cuore del gruppo, o in una zona coesa?** CN, LC.
+- **sono nel cuore del gruppo, o in una zona coesa?** LC, CN;
+- **i miei contatti sono ridondanti?** CT.
+
+Non sono tutte centralità. CT non misura quanto un membro è importante: misura
+quanto i suoi contatti si ripetono. Un valore basso è meno vincolato.
 
 Sotto ogni titolo una tabella riassume il grafo usato, se le frecce vengono
 seguite e l'intervallo dei valori.
@@ -588,7 +593,77 @@ vicino, quindi BC = 0. Il report mostra il **punteggio grezzo**: è utile per
 confrontare i membri dello stesso gruppo, non come valore normalizzato tra reti
 di dimensione o densità diversa.
 
-### 2.8 CN (coreness)
+### 2.8 LC (clustering locale)
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Non orientato</td></tr>
+    <tr><th scope="row">Frecce</th><td>Non seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$</td></tr>
+  </tbody>
+</table>
+
+Il **clustering locale** indica quanto sono collegati tra loro i vicini di un
+membro nella rete delle scelte: vale $1$ se i suoi vicini si conoscono tutti tra
+loro, $0$ se nessuno è collegato a un altro. Sono vicini sia i membri che lo
+scelgono sia quelli che lui sceglie. Sia $k_i$ il numero di vicini distinti di
+$i$ e $T_i$ il numero di coppie non ordinate di quei vicini unite da almeno una
+scelta, in qualunque direzione. Una scelta reciproca conta una sola volta.
+
+$$
+LC(i) = \frac{T_i}{\binom{k_i}{2}} = \frac{2 T_i}{k_i(k_i - 1)}
+$$
+
+Per esempio, con tre vicini e una sola coppia collegata, LC vale $1/3$. Se
+nessuna coppia è collegata, vale $0$. Con meno di due vicini non ci sono coppie
+da confrontare: il report mostra **—** per il valore e per il rango, non uno
+zero.
+
+### 2.9 CT (vincolo di Burt)
+
+<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
+  <tbody>
+    <tr><th scope="row">Grafo</th><td>Orientato, senza seguire la direzione</td></tr>
+    <tr><th scope="row">Frecce</th><td>Non seguite</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>più di $0$ … può superare $1$</td></tr>
+  </tbody>
+</table>
+
+Il **vincolo di Burt** (Burt, 1992) misura quanto gli investimenti di un membro
+restano chiusi tra persone già collegate tra loro. Non dice quanto il membro è
+importante: dice quanto le sue relazioni sono ridondanti. Un valore basso segnala
+contatti che non si conoscono, un _buco strutturale_; un valore alto segnala
+relazioni che tornano sulle stesse persone.
+
+Si considerano i contatti in entrambe le direzioni: chi sceglie il membro e chi
+il membro sceglie. La forza di un contatto è la somma dei pesi di nomina sulle
+frecce nei due versi. Come per PageRank, la prima nomina in lista pesa di più
+della successiva. Una scelta reciproca somma i due pesi. Un peso assente vale
+$1$. Un'autoscelta non conta.
+
+Sia $p_{ij}$ la quota dell'investimento di $i$ che va al contatto $j$: la forza
+di quel contatto divisa per la somma delle forze di tutti i contatti di $i$. Per
+ogni contatto $j$, il contributo locale è la quota diretta più le quote che
+passano dagli altri contatti di $i$, ciascuna moltiplicata per la quota che quel
+contatto investe a sua volta in $j$. **CT** è la somma dei quadrati di questi
+contributi. $N(i)$ è l'insieme dei contatti distinti di $i$.
+
+$$
+CT(i) = \sum_{j \in N(i)} \left( p_{ij} + \sum_{q \in N(i),\, q \ne j} p_{iq}\, p_{qj} \right)^2
+$$
+
+La somma su $q$ comprende solo gli altri contatti di $i$. $p_{qj}$, invece, si
+calcola su tutti i contatti di $q$, anche quelli che $i$ non tocca: se $q$ non è
+collegato a $j$, quel termine vale $0$.
+
+Con un solo contatto il vincolo vale $1$: tutto l'investimento va a lui e non ci
+sono altri contatti da cui possa arrivare ridondanza. Con due contatti di forza
+uguale e nessun legame tra loro, CT vale $1/2$. Se quei due contatti sono a loro
+volta collegati con la stessa forza, ogni quota indiretta vale $1/4$ e CT sale a
+$1{,}125$. Senza contatti il report mostra **—**, non zero. **Un vincolo minore
+precede uno maggiore**: il rango 1 spetta a chi ha i contatti meno ridondanti.
+
+### 2.10 CN (coreness)
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -617,33 +692,7 @@ $$
 La coreness di un membro è il massimo $k$ per cui resta nel nucleo. Un membro
 isolato ha CN pari a $0$: non entra in alcun insieme con $k \ge 1$.
 
-### 2.9 LC (clustering locale)
-
-<table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
-  <tbody>
-    <tr><th scope="row">Grafo</th><td>Non orientato</td></tr>
-    <tr><th scope="row">Frecce</th><td>Non seguite</td></tr>
-    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$</td></tr>
-  </tbody>
-</table>
-
-Il **clustering locale** indica quanto sono collegati tra loro i vicini di un
-membro nella rete delle scelte: vale $1$ se i suoi vicini si conoscono tutti tra
-loro, $0$ se nessuno è collegato a un altro. Sono vicini sia i membri che lo
-scelgono sia quelli che lui sceglie. Sia $k_i$ il numero di vicini distinti di
-$i$ e $T_i$ il numero di coppie non ordinate di quei vicini unite da almeno una
-scelta, in qualunque direzione. Una scelta reciproca conta una sola volta.
-
-$$
-LC(i) = \frac{T_i}{\binom{k_i}{2}} = \frac{2 T_i}{k_i(k_i - 1)}
-$$
-
-Per esempio, con tre vicini e una sola coppia collegata, LC vale $1/3$. Se
-nessuna coppia è collegata, vale $0$. Con meno di due vicini non ci sono coppie
-da confrontare: il report mostra **—** per il valore e per il rango, non uno
-zero.
-
-### 2.10 PC (distanza dai nodi centrali)
+### 2.11 PC (distanza dai nodi centrali)
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -727,6 +776,7 @@ $$
 | BD — Vicinanza in uscita        |    $3/4 = 0{,}75$    |     $3/5 = 0{,}60$      |
 | BC — Centralità di ponte        | $1/9 \approx 0{,}11$ | $19/216 \approx 0{,}09$ |
 | LC — Clustering locale          |          1           |            1            |
+| CT — Vincolo di Burt            |        0,863         |          1,001          |
 | CN — Coreness                   |          3           |            3            |
 | PC — Distanza dai nodi centrali |          0           |            0            |
 
@@ -770,6 +820,13 @@ Qualche esempio di come si arriva ai numeri:
   delle distanze entranti è $1 + 1 + 2 = 4$, da cui CL $= 3/4$. In uscita il $4$
   raggiunge il $1$ in un passo e gli altri due in due: la somma è $5$ e BD vale
   $3/5$.
+- **Vincolo di Burt.** Il membro $1$ ha tre contatti ($2$, $3$ e $4$): la scelta
+  reciproca con il $2$ vale $35 + 35 = 70$, le altre due forze valgono $34$. Il
+  membro $4$ ha anch'esso tre contatti, con forze $35$, $34$ e $34$. I contatti
+  del $4$ reinvestono di più l'uno nell'altro, quindi il vincolo sale.
+  Arrotondato a tre decimali, come nel report, CT vale $0{,}863$ per il $1$ e
+  $1{,}001$ per il $4$. **Un vincolo minore precede**: i membri $1$ e $2$
+  condividono il rango $1$, i membri $3$ e $4$ il rango $2$.
 - **CN.** Sommando scelte date e ricevute, i quattro membri hanno
   rispettivamente $4, 4, 3, 3$ legami: per $k = 3$ nessuno viene eliminato,
   quindi l'intero gruppo è un nucleo di ordine $3$. Per $k = 4$ bisogna

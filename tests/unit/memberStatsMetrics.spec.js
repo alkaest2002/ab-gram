@@ -34,3 +34,22 @@ it.each([
   );
   expect(html.replace(/<[^>]+>/g, " ")).toMatch(expected);
 });
+
+it.each([
+  ["a", /\bCT\s+\.5\s+1\s+2\b/],
+  ["c", /\bCT\s+—\s+—\s+2\b/],
+])("displays Burt constraint and its rank for member %s", async (memberId, expected) => {
+  const html = await renderToString(
+    h(MemberStatsMetrics, {
+      memberId,
+      snaMetrics: {
+        ids: ["a", "b", "c"],
+        metrics: ["burtConstraint"],
+        rawValuesById: [[0.5], [1], [NaN]],
+        rankedValuesById: [[1], [2], [NaN]],
+        rankedValuesByMetric: [[1, 2, NaN]],
+      },
+    }),
+  );
+  expect(html.replace(/<[^>]+>/g, " ")).toMatch(expected);
+});

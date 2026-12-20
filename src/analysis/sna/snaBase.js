@@ -67,7 +67,7 @@ export const createSnaNetwork = (members, typeOfPreference) => {
   //
   // `weight` is the same rank the Moreno bonus/malus uses: `MAX_MEMBERS_COUNT`
   // for the first name in the list, one less for each later position. PageRank,
-  // HITS, Louvain and Leiden read this attribute as tie strength. ForceAtlas2
+  // HITS, Burt constraint, Louvain and Leiden read this attribute as tie strength. ForceAtlas2
   // is told to ignore it, so the layout stays an unweighted drawing.
   members.forEach((member) => {
     (member[typeOfPreference] ?? []).forEach((typedId, index) => {

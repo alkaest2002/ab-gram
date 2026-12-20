@@ -20,8 +20,9 @@
  * display name; `label` is the short report code, or `null` when the report
  * has none. `rankDirection` is how `rankColumns` orders the column:
  * `"desc"` means a higher raw score ranks first, `"asc"` the reverse, and
- * `null` leaves the column unranked. `proximityToCentralNodes` is the only
- * ascending metric — a shorter hop count is better.
+ * `null` leaves the column unranked. `proximityToCentralNodes` and
+ * `burtConstraint` are the ascending metrics — a shorter hop count, and a lower
+ * Burt constraint, rank first.
  *
  * @type {Readonly<Record<string, Readonly<MetricDefinition>>>}
  */
@@ -293,6 +294,14 @@ export const METRICS_BY_ID = Object.freeze({
     rankDirection: "desc",
     extendedLabel: "Coefficiente di clustering locale (rete delle scelte)",
     label: "LC",
+  }),
+  burtConstraint: Object.freeze({
+    id: "burtConstraint",
+    source: "sna",
+    type: "individual",
+    rankDirection: "asc",
+    extendedLabel: "Vincolo di Burt (rete delle scelte)",
+    label: "CT",
   }),
   coreNumber: Object.freeze({
     id: "coreNumber",

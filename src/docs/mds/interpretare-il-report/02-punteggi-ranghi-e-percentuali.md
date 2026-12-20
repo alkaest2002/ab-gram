@@ -14,8 +14,8 @@ confrontano tra loro.
 - **Rango** — la posizione del membro nella classifica del gruppo per quella
   metrica. Nel riquadro il rango sta accanto al rango massimo: si legge «1 su
   10», non come una frazione del punteggio. Di norma il valore più alto riceve
-  il rango 1. Fa eccezione la distanza dai nodi centrali (PC): lì il rango 1
-  spetta al valore più basso. A pari merito i membri condividono il rango e la
+  il rango 1. Fanno eccezione la distanza dai nodi centrali (PC) e il vincolo
+  di Burt (CT): lì il rango 1 spetta al valore più basso. A pari merito i membri condividono il rango e la
   posizione successiva non salta: dopo due primi arriva il secondo, non il
   terzo. Il **rango massimo** è il numero di valori distinti e definiti nel
   gruppo, non il numero di membri.
@@ -129,8 +129,8 @@ punteggi: la lettura del grafico è nella pagina dedicata ai grafici.
 
 Le prime due righe sono i dodici **indici di Moreno**: GP, GR, RP, RR, MP, MR,
 poi IM, BL, EI, OR, AI, II. Seguono le **metriche SNA** della rete delle
-scelte: DG, PK, HA, HU, BT e CL nella terza riga; BD, BC, LC, CN e PC nella
-quarta. In ogni riquadro:
+scelte: DG, PK, HA, HU, BT e CL nella terza riga; BD, BC, LC, CT, CN e PC
+nella quarta. In ogni riquadro:
 
 - il **punteggio grezzo** è intero per gli indici di Moreno e per CN; per le
   altre metriche SNA è un decimale arrotondato;
@@ -142,13 +142,15 @@ tutti avessero lo stesso punteggio, rango e rango massimo sarebbero entrambi 1.
 
 Un rango basso non significa «valore migliore». Per i rifiuti ricevuti (RR) il
 rango 1 spetta a chi ne ha ricevuti di più. Lo stesso vale per ogni metrica
-tranne PC: anche un indice negativo si ordina dal valore algebricamente più
-alto. Un bilancio di −1 precede un bilancio di −4.
+tranne PC e CT: anche un indice negativo si ordina dal valore algebricamente
+più alto. Un bilancio di −1 precede un bilancio di −4. Per PC e CT vale il
+contrario: una distanza minore, e un vincolo minore, precedono.
 
 Il trattino al posto del valore e del rango non è zero e non occupa una
 posizione in classifica. Succede quando la metrica non è definita:
 
 - LC, se il membro ha meno di due vicini distinti;
+- CT, se il membro non ha alcun vicino distinto;
 - HA e HU, se la rete delle scelte non ha legami o se l’algoritmo HITS non
   converge;
 - PC, se dal membro non si raggiunge nessun nodo centrale seguendo le scelte;
@@ -217,7 +219,7 @@ sociometrico e segnalazioni di centralità.
 barra non è un rango e i due numeri non vanno sommati.
 
 I puntini riguardano solo otto metriche della rete delle scelte: DG, PK, HA,
-HU, BT, CL, BD e BC. Non compaiono gli indici di Moreno, né LC, CN e PC. Il
+HU, BT, CL, BD e BC. Non compaiono gli indici di Moreno, né LC, CT, CN e PC. Il
 puntino colorato con anello è il rango 1; quello colorato senza anello è il
 rango 2 o 3; quello grigio indica che il membro non è fra i primi tre. Se più
 membri condividono il rango 1, l’anello compare per ciascuno.
