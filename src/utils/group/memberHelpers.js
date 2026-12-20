@@ -14,11 +14,11 @@ import { MEMBERS_INDICES } from "@/utils/group/validationHelpers";
 /**
  * Convert raw text rows into a clean list of member names.
  *
- * Each entry is stringified, trimmed, and dropped when empty. Duplicates are
- * preserved on purpose: a group may legitimately contain two members with the
- * same name.
+ * Each entry is coerced with `String`, trimmed, and dropped when empty.
+ * Duplicates are preserved on purpose: a group may legitimately contain two
+ * members with the same name.
  *
- * @param {Iterable<unknown>} rows
+ * @param {Iterable<string>} rows
  * @returns {string[]}
  */
 export function normalizeNames(rows) {
