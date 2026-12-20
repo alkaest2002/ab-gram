@@ -5,7 +5,7 @@ import Graph from "graphology";
 import louvain from "graphology-communities-louvain";
 import * as np from "numpy-ts";
 
-import { mulberry32 } from "../../common/statsHelpers.js";
+import { mulberry32 } from "../common/statsHelpers.js";
 import { RANDOM_SEED, filterBySize, sortStructures } from "./base.js";
 
 /**

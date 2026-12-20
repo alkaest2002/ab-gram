@@ -4,8 +4,8 @@
 import { describe, it, expect, vi } from "vite-plus/test";
 
 import { createSnaNetwork } from "@/analysis/sna/snaBase.js";
-import { computeClosedStructures } from "@/analysis/sna/structures/closedStructures.js";
-import { getSnaStructures } from "@/analysis/sna/structures/snaStructures.js";
+import { computeClosedStructures } from "@/analysis/structures/closedStructures.js";
+import { getSnaStructures } from "@/analysis/structures/snaStructures.js";
 
 const makeMember = (id, likes = []) => ({ id, name: id, likes, dislikes: [] });
 

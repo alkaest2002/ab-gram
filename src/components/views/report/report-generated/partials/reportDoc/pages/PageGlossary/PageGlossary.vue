@@ -5,49 +5,22 @@
 
 <script setup>
 // --- Imports ------------
-import { getMetrics } from "@/analysis/common/metricsRegistry.js";
+import { getMetrics } from "@/analysis/metricsRegistry.js";
 
 import BasePage from "../BasePage.vue";
 
 // --- Constants ----------
-// Static glossary of the compact labels shown across the report, each mapped to
-// its expanded name. Only entries that have a distinct short code are listed;
-// labels that are already spelled out in the report are omitted. Entries are
-// sorted alphabetically by code below.
-const GLOSSARY = Object.freeze([
-  // Get metrics with labels. Those objects are already frozen in the registry.
-  ...getMetrics().filter(({ label }) => label),
-
-  // SNA structures. Closed categories use the same codes as the member page.
-  Object.freeze({ label: "CD", extendedLabel: "Diadi chiuse (rete delle scelte)" }),
-  Object.freeze({ label: "CLQ", extendedLabel: "Clique (rete delle scelte)" }),
-  Object.freeze({ label: "CS", extendedLabel: "Strutture chiuse (rete delle scelte)" }),
-  Object.freeze({ label: "DYA", extendedLabel: "Diadi asimmetriche (rete delle scelte)" }),
-  Object.freeze({ label: "DYS", extendedLabel: "Diadi simmetriche (rete delle scelte)" }),
-  Object.freeze({ label: "LDN", extendedLabel: "Comunità di Leiden (rete delle scelte)" }),
-  Object.freeze({ label: "LVN", extendedLabel: "Comunità di Louvain (rete delle scelte)" }),
-  Object.freeze({ label: "QCS", extendedLabel: "Strutture quasi chiuse (rete delle scelte)" }),
-  Object.freeze({
-    label: "SCC",
-    extendedLabel: "Componenti fortemente connesse (rete delle scelte)",
-  }),
-  Object.freeze({
-    label: "SCM",
-    extendedLabel: "Componenti fortemente connesse e reciproche (rete delle scelte)",
-  }),
-  Object.freeze({
-    label: "WCC",
-    extendedLabel: "Componenti debolmente connesse (rete delle scelte)",
-  }),
-
-  // Edge types.
-  Object.freeze({ label: "T1", extendedLabel: "Scelte reciproche" }),
-  Object.freeze({ label: "T2", extendedLabel: "Scelte non reciproche" }),
-  Object.freeze({ label: "T3", extendedLabel: "Rifiuti non reciproci" }),
-  Object.freeze({ label: "T4", extendedLabel: "Rifiuti reciproci" }),
-  Object.freeze({ label: "T5", extendedLabel: "Scelte ricambiate da rifiuti" }),
-  Object.freeze({ label: "T6", extendedLabel: "Preferenze intrapsichiche ambivalenti" }),
-]);
+// Compact labels shown across the report, each mapped to its expanded name.
+// Only entries that have a distinct short code are listed; labels that are
+// already spelled out in the report are omitted. Structure codes are computed
+// for both networks, so the likes reading is appended here rather than stored
+// on the definition.
+const GLOSSARY = getMetrics()
+  .filter(({ label }) => label)
+  .map(({ label, extendedLabel, source }) => ({
+    label,
+    extendedLabel: source === "structures" ? `${extendedLabel} (rete delle scelte)` : extendedLabel,
+  }));
 
 // --- Props --------------
 

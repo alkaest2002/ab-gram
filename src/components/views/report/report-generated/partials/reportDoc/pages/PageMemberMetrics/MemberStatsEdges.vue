@@ -6,17 +6,11 @@
 <script setup>
 // --- Imports ------------
 import { formatShare } from "@/analysis/common/statsHelpers";
+import { getMetrics } from "@/analysis/metricsRegistry.js";
 
 // --- Constants ----------
-// Relationship edge types T1..T6, each paired with the short label used on the page.
-const EDGE_TYPES_CONFIG = Object.freeze([
-  Object.freeze({ id: "typeI", label: "T1" }),
-  Object.freeze({ id: "typeII", label: "T2" }),
-  Object.freeze({ id: "typeIII", label: "T3" }),
-  Object.freeze({ id: "typeIV", label: "T4" }),
-  Object.freeze({ id: "typeV", label: "T5" }),
-  Object.freeze({ id: "typeVI", label: "T6" }),
-]);
+// Relationship edge types T1..T6, in the page's reading order.
+const EDGE_TYPES_CONFIG = getMetrics(["typeI", "typeII", "typeIII", "typeIV", "typeV", "typeVI"]);
 
 // --- Props --------------
 const props = defineProps({

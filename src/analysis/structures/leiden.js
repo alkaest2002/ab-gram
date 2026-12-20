@@ -4,7 +4,7 @@
 import leiden from "@alessandro-afloarei/graphology-communities-leiden";
 import { toUndirected } from "graphology-operators";
 
-import { mulberry32 } from "../../common/statsHelpers.js";
+import { mulberry32 } from "../common/statsHelpers.js";
 import { RANDOM_SEED, filterBySize, sortStructures } from "./base.js";
 
 /**

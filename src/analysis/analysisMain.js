@@ -11,7 +11,7 @@ import {
   getGroupLevelMetrics as snaGroupLevel,
   getIndividualLevelMetrics as snaIndividualLevel,
 } from "./sna/metrics/snaMetrics.js";
-import { getSnaStructures } from "./sna/structures/snaStructures.js";
+import { getSnaStructures } from "./structures/snaStructures.js";
 import { getSnaPlot } from "./sna/plots/snaPlots.js";
 import { palette } from "@/utils/palette.js";
 import { createSnaNetwork } from "./sna/snaBase.js";

@@ -7,14 +7,23 @@
 // --- Imports ------------
 import { computed } from "vue";
 
+import { formatMetricHeading, getMetrics } from "@/analysis/metricsRegistry.js";
+
 import BasePage from "../BasePage.vue";
 
 // --- Constants ----------
 // The six relationship types are shown in a fixed reading order, grouped by
-// the three severity tiers used in the analysis. Each edge is presented as the
+// the three severity tiers used in the analysis. Names come from the registry;
+// the tiers, colors, and order stay on the page. Each edge is presented as the
 // directed `[A, B]` pair it is stored as. Types I, IV, and V are stored once
 // per pair: I and IV via the upper triangle, V oriented from the member who
 // likes to the member who dislikes.
+const edgeHeading = Object.fromEntries(
+  getMetrics(["typeI", "typeII", "typeIII", "typeIV", "typeV", "typeVI"]).map((metric) => [
+    metric.id,
+    formatMetricHeading(metric),
+  ]),
+);
 const EDGE_TYPES_CONFIG = Object.freeze([
   Object.freeze({
     id: "healthy",
@@ -22,10 +31,7 @@ const EDGE_TYPES_CONFIG = Object.freeze([
     borderColor: "border-accent",
     labelColor: "text-accent",
     barColor: "bg-accent",
-    types: Object.freeze([
-      Object.freeze({ id: "typeI", label: "T1 - Scelte reciproche" }),
-      Object.freeze({ id: "typeII", label: "T2 - Scelte non reciproche" }),
-    ]),
+    types: Object.freeze(["typeI", "typeII"]),
   }),
   Object.freeze({
     id: "potentiallyProblematic",
@@ -33,7 +39,7 @@ const EDGE_TYPES_CONFIG = Object.freeze([
     borderColor: "border-orange-800",
     labelColor: "text-orange-800",
     barColor: "bg-orange-800",
-    types: Object.freeze([Object.freeze({ id: "typeIII", label: "T3 - Rifiuti non reciproci" })]),
+    types: Object.freeze(["typeIII"]),
   }),
   Object.freeze({
     id: "problematic",
@@ -41,11 +47,7 @@ const EDGE_TYPES_CONFIG = Object.freeze([
     borderColor: "border-reject",
     labelColor: "text-reject",
     barColor: "bg-reject",
-    types: Object.freeze([
-      Object.freeze({ id: "typeIV", label: "T4 - Rifiuti reciproci" }),
-      Object.freeze({ id: "typeV", label: "T5 - Scelte ricambiate da rifiuti" }),
-      Object.freeze({ id: "typeVI", label: "T6 - Preferenze intrapsichiche ambivalenti" }),
-    ]),
+    types: Object.freeze(["typeIV", "typeV", "typeVI"]),
   }),
 ]);
 
@@ -77,9 +79,10 @@ const props = defineProps({
 // `edgeTypes` maps each type ID to the list of its `[aId, bId]` pairs. A
 // missing/empty prop degrades to empty lists, so every type still renders.
 const categories = computed(() => {
-  const withEdges = (type) => ({
-    ...type,
-    edges: toDisplayEdges(props.edgeTypes?.[type.id] ?? []),
+  const withEdges = (id) => ({
+    id,
+    label: edgeHeading[id],
+    edges: toDisplayEdges(props.edgeTypes?.[id] ?? []),
   });
 
   const toCategory = (category) => {

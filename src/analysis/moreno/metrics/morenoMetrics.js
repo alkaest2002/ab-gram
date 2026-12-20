@@ -3,7 +3,7 @@
 
 import * as np from "numpy-ts";
 import { MAX_MEMBERS_COUNT } from "@/utils/group/validationHelpers.js";
-import { getMetrics } from "@/analysis/common/metricsRegistry.js";
+import { getMetrics } from "@/analysis/metricsRegistry.js";
 import * as groupMetrics from "./groupMetrics.js";
 import * as individualMetrics from "./individualMetrics.js";
 import { computeSociometricStatus } from "./sociometricStatus/sociometricStatus.js";

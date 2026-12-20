@@ -6,21 +6,23 @@
 <script setup>
 // --- Imports ------------
 import { formatShare } from "@/analysis/common/statsHelpers";
+import { getMetrics } from "@/analysis/metricsRegistry.js";
 
 // --- Constants ----------
-// SNA structure categories, each paired with the short label used on the page.
-const STRUCTURES_CONFIG = Object.freeze([
-  Object.freeze({ id: "asymmetricDyads", label: "DYA" }),
-  Object.freeze({ id: "symmetricDyads", label: "DYS" }),
-  Object.freeze({ id: "cliques", label: "CLQ" }),
-  Object.freeze({ id: "weakComponents", label: "WCC" }),
-  Object.freeze({ id: "strongComponents", label: "SCC" }),
-  Object.freeze({ id: "strongComponentsWithReciprocalEdges", label: "SCM" }),
-  Object.freeze({ id: "louvainCommunities", label: "LVN" }),
-  Object.freeze({ id: "leidenCommunities", label: "LDN" }),
-  Object.freeze({ id: "quasiClosedStructures", label: "QCS" }),
-  Object.freeze({ id: "closedStructures", label: "CS" }),
-  Object.freeze({ id: "closedDyads", label: "CD" }),
+// Structure categories in the page's reading order. Asymmetric and symmetric
+// dyads lead; the structures page omits those two and lists closed dyads last.
+const STRUCTURES_CONFIG = getMetrics([
+  "asymmetricDyads",
+  "symmetricDyads",
+  "cliques",
+  "weakComponents",
+  "strongComponents",
+  "strongComponentsWithReciprocalEdges",
+  "louvainCommunities",
+  "leidenCommunities",
+  "quasiClosedStructures",
+  "closedStructures",
+  "closedDyads",
 ]);
 
 // --- Props --------------

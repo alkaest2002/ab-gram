@@ -7,47 +7,29 @@
 // --- Imports ------------
 import { computed } from "vue";
 
+import { formatMetricHeading, getMetrics } from "@/analysis/metricsRegistry.js";
+
 import BasePage from "../BasePage.vue";
 
 // --- Constants ----------
-// Single source of truth for the page: per-type titles and the fixed reading
-// order of structure categories. The two preference types share the same
-// structure taxonomy, so only the page title changes.
-const SNA_STRUCTURE_CONFIG = Object.freeze({
-  titles: Object.freeze({
-    likes: "Strutture interne alla rete delle scelte",
-    dislikes: "Strutture della rete dei rifiuti",
-  }),
-  categories: Object.freeze([
-    Object.freeze({ key: "cliques", label: "CLQ - Clique" }),
-    Object.freeze({ key: "weakComponents", label: "WCC - Componenti debolmente connesse" }),
-    Object.freeze({ key: "strongComponents", label: "SCC - Componenti fortemente connesse" }),
-    Object.freeze({
-      key: "strongComponentsWithReciprocalEdges",
-      label: "SCM - Componenti fortemente connesse con legami reciproci",
-    }),
-    Object.freeze({
-      key: "louvainCommunities",
-      label: "LVN - Comunità di Louvain",
-    }),
-    Object.freeze({
-      key: "leidenCommunities",
-      label: "LDN - Comunità di Leiden",
-    }),
-    Object.freeze({
-      key: "quasiClosedStructures",
-      label: "QCS - Strutture quasi chiuse",
-    }),
-    Object.freeze({
-      key: "closedStructures",
-      label: "CS - Strutture chiuse",
-    }),
-    Object.freeze({
-      key: "closedDyads",
-      label: "CD - Diadi chiuse",
-    }),
-  ]),
+// Page titles stay here: likes and dislikes share the taxonomy and differ only
+// in the heading. Category names come from the registry, in this page's order.
+// Asymmetric and symmetric dyads are omitted; closed dyads are listed last.
+const SNA_STRUCTURE_TITLES = Object.freeze({
+  likes: "Strutture interne alla rete delle scelte",
+  dislikes: "Strutture della rete dei rifiuti",
 });
+const STRUCTURE_CATEGORIES = getMetrics([
+  "cliques",
+  "weakComponents",
+  "strongComponents",
+  "strongComponentsWithReciprocalEdges",
+  "louvainCommunities",
+  "leidenCommunities",
+  "quasiClosedStructures",
+  "closedStructures",
+  "closedDyads",
+]);
 
 // --- Props --------------
 const props = defineProps({
@@ -74,7 +56,7 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-const pageTitle = SNA_STRUCTURE_CONFIG.titles[props.typeOfSna] ?? SNA_STRUCTURE_CONFIG.titles.likes;
+const pageTitle = SNA_STRUCTURE_TITLES[props.typeOfSna] ?? SNA_STRUCTURE_TITLES.likes;
 
 const formatQ = (value) => {
   if (value === null || value === undefined || !Number.isFinite(value)) return "—";
@@ -91,11 +73,12 @@ const isCommunityCategory = (key) => key === "louvainCommunities" || key === "le
 
 // --- Computed -----------
 const categories = computed(() => {
-  return SNA_STRUCTURE_CONFIG.categories.map(({ key, label }) => {
-    const result = props.structures?.[key];
+  return STRUCTURE_CATEGORIES.map((metric) => {
+    const result = props.structures?.[metric.id];
+    const label = formatMetricHeading(metric);
     return {
-      key,
-      title: isCommunityCategory(key) ? `${label} (${formatQ(result?.modularity)})` : label,
+      key: metric.id,
+      title: isCommunityCategory(metric.id) ? `${label} (${formatQ(result?.modularity)})` : label,
       entries: (result?.structures ?? []).map((group) => group.join(" · ")),
     };
   });

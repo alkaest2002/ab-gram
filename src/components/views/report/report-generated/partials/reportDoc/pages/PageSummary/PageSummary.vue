@@ -7,7 +7,7 @@
 // --- Imports ------------
 import { computed, ref } from "vue";
 
-import { getMetrics } from "@/analysis/common/metricsRegistry.js";
+import { getMetrics } from "@/analysis/metricsRegistry.js";
 import {
   rawScoreById,
   readMemberIndex,
