@@ -259,12 +259,13 @@ export const METRICS_BY_ID = Object.freeze({
   }),
   // ---------------------------------------------------------------------------
   // SNA individual centralities. A likes and a dislikes graph each produce
-  // the same columns; the report labels below name the likes reading.
+  // the same columns. A page that shows only the likes reading adds that
+  // network to the name; it is not stored here.
   // ---------------------------------------------------------------------------
   inDegreeCentrality: defineMetric({
     id: "inDegreeCentrality",
     label: "DG",
-    extendedLabel: "Centralità di grado in entrata (rete delle scelte)",
+    extendedLabel: "Centralità di grado in entrata",
     source: "sna",
     type: "individual",
     shouldRank: true,
@@ -291,7 +292,7 @@ export const METRICS_BY_ID = Object.freeze({
   pageRank: defineMetric({
     id: "pageRank",
     label: "PK",
-    extendedLabel: "Centralità di PageRank (rete delle scelte)",
+    extendedLabel: "Centralità di PageRank",
     source: "sna",
     type: "individual",
     shouldRank: true,
@@ -300,7 +301,7 @@ export const METRICS_BY_ID = Object.freeze({
   hitsAuthority: defineMetric({
     id: "hitsAuthority",
     label: "HA",
-    extendedLabel: "HITS autorità (rete delle scelte)",
+    extendedLabel: "HITS autorità",
     source: "sna",
     type: "individual",
     shouldRank: true,
@@ -309,7 +310,7 @@ export const METRICS_BY_ID = Object.freeze({
   hitsHub: defineMetric({
     id: "hitsHub",
     label: "HU",
-    extendedLabel: "HITS hub (rete delle scelte)",
+    extendedLabel: "HITS hub",
     source: "sna",
     type: "individual",
     shouldRank: true,
@@ -318,7 +319,7 @@ export const METRICS_BY_ID = Object.freeze({
   betweennessCentrality: defineMetric({
     id: "betweennessCentrality",
     label: "BT",
-    extendedLabel: "Centralità di intermediazione (rete delle scelte)",
+    extendedLabel: "Centralità di intermediazione",
     source: "sna",
     type: "individual",
     shouldRank: true,
@@ -327,7 +328,7 @@ export const METRICS_BY_ID = Object.freeze({
   closenessCentrality: defineMetric({
     id: "closenessCentrality",
     label: "CL",
-    extendedLabel: "Centralità di vicinanza in entrata (rete delle scelte)",
+    extendedLabel: "Centralità di vicinanza in entrata",
     source: "sna",
     type: "individual",
     shouldRank: true,
@@ -336,7 +337,7 @@ export const METRICS_BY_ID = Object.freeze({
   closenessBroadcastCentrality: defineMetric({
     id: "closenessBroadcastCentrality",
     label: "BD",
-    extendedLabel: "Centralità di vicinanza in uscita (rete delle scelte)",
+    extendedLabel: "Centralità di vicinanza in uscita",
     source: "sna",
     type: "individual",
     shouldRank: true,
@@ -354,7 +355,7 @@ export const METRICS_BY_ID = Object.freeze({
   localClustering: defineMetric({
     id: "localClustering",
     label: "LC",
-    extendedLabel: "Coefficiente di clustering locale (rete delle scelte)",
+    extendedLabel: "Coefficiente di clustering locale",
     source: "sna",
     type: "individual",
     shouldRank: true,
@@ -363,7 +364,7 @@ export const METRICS_BY_ID = Object.freeze({
   burtConstraint: defineMetric({
     id: "burtConstraint",
     label: "CT",
-    extendedLabel: "Vincolo di Burt (rete delle scelte)",
+    extendedLabel: "Vincolo di Burt",
     source: "sna",
     type: "individual",
     shouldRank: true,
@@ -372,7 +373,7 @@ export const METRICS_BY_ID = Object.freeze({
   coreNumber: defineMetric({
     id: "coreNumber",
     label: "CN",
-    extendedLabel: "Numero di coreness (rete delle scelte)",
+    extendedLabel: "Numero di coreness",
     source: "sna",
     type: "individual",
     shouldRank: true,
