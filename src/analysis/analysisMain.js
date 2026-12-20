@@ -1,6 +1,60 @@
 // Copyright (c) 2026 Pierpaolo Calanna
 // SPDX-License-Identifier: MIT
 
+/**
+ * Group analysis entry point, called from `src/workers/reportWorker.js`.
+ *
+ * One roster becomes two parallel representations, built independently from the
+ * same preference lists (self-nominations and unknown ids dropped in both).
+ * Moreno indices read the matrices. Ego plots and every SNA step read the
+ * graphs. The graphs stay inside `getGroupAnalysis`: a graphology instance does
+ * not survive `postMessage`, so the worker returns plots, metric tables and flat
+ * node records instead.
+ *
+ *   members
+ *     |
+ *     +-- adjacency matrices (adjLikes, adjDislikes)
+ *     |     +-- edge types (six relationship types)
+ *     |     +-- Moreno group metrics
+ *     |     +-- Moreno individual metrics
+ *     |
+ *     +-- directed graphs (likes, dislikes; stay local)
+ *           +-- ego plots (both graphs; reachability map cached once)
+ *           +-- SNA group metrics
+ *           +-- SNA structures
+ *           +-- SNA individual metrics
+ *           +-- SNA plots (ForceAtlas2 rewrites each node's x/y in place)
+ *
+ *   into computeNodeInfo, run once per graph:
+ *     graph              -> id, inDegree, outDegree, hasMutualEdge
+ *     memberInEdges      -> edges_*        (shared; not per graph)
+ *     Moreno individuals -> moreno_*
+ *     SNA individuals    -> sna_*          (empty when that graph was skipped)
+ *     memberInStructures -> structures_*   (empty when that graph was skipped)
+ *
+ *   metricsRegistry.js          catalog only; this file does not import it
+ *   id, source, rankDirection --+-- SNA / Moreno facades: column order, then rankColumns
+ *                               +-- report pages: labels and page order via getMetrics
+ *
+ * Likes SNA always runs, even on a graph of isolates. Dislikes SNA (metrics,
+ * structures, plots) is skipped when that graph has no edges; its node info is
+ * still returned, with empty SNA and structure fields and the shared edge counts.
+ *
+ * The registry does not run a computation. Every metric, edge type and structure
+ * this module exports is frozen there under the id its producing module emits
+ * (`source`: moreno | sna | edges | structures). The SNA and Moreno facades ask
+ * `getMetrics` for their column list, stack values in that id order, and hand the
+ * same records to `rankColumns`, which reads `rankDirection`. Edge types and
+ * structures do not consult it; their category keys are those same ids, so a
+ * report page can name and order them without this module knowing the page exists.
+ * Catalog order is neither computation order nor page order: a page that needs
+ * its own sequence passes ids.
+ *
+ * The prefixes on each node (`sna_inDegreeCentrality`, `edges_typeICount`,
+ * `structures_cliquesShare`, …) are that `source` plus the catalogued id.
+ * `{ count, share }` is a projection of a catalogued category, not a row of its own.
+ */
+
 import { createAdjacencyMatrices, getMemberIndices } from "./common/adjacencyMatrices.js";
 import { getEdgeTypes } from "./edges/edgeTypes.js";
 import {
@@ -21,23 +75,25 @@ import { getMorenoEgoPlots } from "./moreno/plots/morenoPlots.js";
  * Extract per-node metadata needed by the emphasis UI.
  *
  * Returns a plain array (structured-clone safe) so it survives the worker
- * boundary. Each entry carries the node id, whether it participates in at
- * least one mutual edge, and its in- and out-degree, read from the graph and
- * left unprefixed. Metric scores and member counts are flattened onto the same
- * object, prefixed by source so the keys cannot collide: `sna_`, `moreno_`,
- * `edges_`, `structures_`.
+ * boundary. Each entry carries the node id, its in- and out-degree, and whether
+ * any of its outgoing edges is reciprocated. Those four are read from the graph
+ * and left unprefixed; the emphasis UI reads them directly. Metric scores and
+ * member counts are flattened onto the same object, prefixed by source so the
+ * keys cannot collide: `sna_`, `moreno_`, `edges_`, `structures_`.
  *
  * Tables share keys (`metrics`, `rawValuesById`), so they must not be spread
- * into one object. Columns are zipped onto the node by row index
- * (`graph.nodes()` order, which matches member order). A table without a
- * `metrics` array is skipped: an edgeless dislikes graph still gets Moreno
- * scores, and degree fields still come from the graph.
+ * into one object. Columns are zipped onto the node by row index.
+ * `createSnaNetwork` inserts nodes in `members` order and the metric tables use
+ * the same order, so `graph.nodes()[i]` is row `i`. A table without a `metrics`
+ * array is skipped: the empty dislikes metric object adds no SNA columns, and
+ * the degree fields still come from the graph.
  *
  * Edge and structure counts are already keyed by member id. Each category
  * becomes two numbers (`edges_typeICount` / `edges_typeIShare`,
  * `structures_asymmetricDyadsCount` / `structures_asymmetricDyadsShare`, …).
- * A missing row spreads nothing, so an edgeless dislikes graph still gets edge
- * counts and no structure categories.
+ * A missing row spreads nothing. Edge counts are not per graph, so an edgeless
+ * dislikes graph still gets them; with no structure map it gets no structure
+ * categories.
  *
  * @param {import("graphology").DirectedGraph} graph
  * @param {{
@@ -49,9 +105,8 @@ import { getMorenoEgoPlots } from "./moreno/plots/morenoPlots.js";
  * @returns {Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number} & Record<string, number>>}
  */
 function computeNodeInfo(graph, sources = {}) {
-  // Metric tables, labeled by source. A table with no `metrics` array is
-  // skipped, so an edgeless dislikes graph still receives Moreno scores without
-  // inventing SNA columns.
+  // Only tables that actually have columns. The empty dislikes metric object
+  // is dropped here, so it cannot invent SNA fields or crowd out Moreno.
   const metricSources = [
     ["sna", sources.sna],
     ["moreno", sources.moreno],
@@ -68,14 +123,14 @@ function computeNodeInfo(graph, sources = {}) {
       ...metricSources.map(([prefix, table]) => prefixMetricRow(prefix, table, nodeIndex)),
     );
 
-    // Mutual when any outgoing edge is reciprocated.
+    // Outgoing only. `isMutual` is set on both directions, so this is every
+    // reciprocated nomination this node made.
     let hasMutualEdge = false;
     graph.forEachOutEdge(node, (_edge, attrs) => {
       if (attrs.isMutual) hasMutualEdge = true;
     });
 
     return {
-      // Graph fields stay unprefixed: the emphasis UI reads these directly.
       id: node,
       inDegree: graph.inDegree(node),
       outDegree: graph.outDegree(node),
@@ -127,13 +182,11 @@ function flattenMemberCounts(prefix, counts = {}) {
 /**
  * Run the full group analysis over a set of members.
  *
- * Worker entry point (`src/workers/reportWorker.js`). The likes and dislikes
- * matrices and directed graphs are built once and reused for edge
- * classification, Moreno indices and ego plots, and SNA metrics, structures
- * and plots. The graphs stay local: a graphology instance does not survive
- * `postMessage`, and every consumer already receives plots, metrics or node
- * info instead. Likes SNA always runs. Dislikes SNA is skipped when that
- * graph has no edges, but its per-node info is still returned.
+ * Pipeline and the registry contract are documented at the top of this file.
+ * Likes and dislikes are analysed separately and returned side by side. Dislikes
+ * metrics, structures and plots are empty objects or an empty plot list when that
+ * graph has no edges; its node info is still present. `research` is included only
+ * when `import.meta.env.DEV` is true.
  *
  * @param {import("./sna/snaBase.js").Member[]} members - The members of the
  *   group being analysed.
@@ -142,23 +195,23 @@ function flattenMemberCounts(prefix, counts = {}) {
  *   morenoGroupLevelMetrics: object,
  *   morenoIndividualLevelMetrics: object,
  *   morenoEgoGraphs: object[],
- *   snaLikesGroupLevelMetrics: object,
- *   snaDislikesGroupLevelMetrics: object,
  *   snaLikesStructures: object,
- *   snaDislikesStructures: object,
+ *   snaLikesGroupLevelMetrics: object,
  *   snaLikesIndividualLevelMetrics: object,
- *   snaDislikesIndividualLevelMetrics: object,
  *   snaLikesPlots: object[],
- *   snaDislikesPlots: object[],
  *   snaLikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number} & Record<string, number>>,
+ *   snaDislikesStructures: object,
+ *   snaDislikesGroupLevelMetrics: object,
+ *   snaDislikesIndividualLevelMetrics: object,
+ *   snaDislikesPlots: object[],
  *   snaDislikesNodeInfo: Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number} & Record<string, number>>,
  *   research?: {
  *     sociometricStatus: {
  *       impactThresholds: Array<{ strategy: string, thresholds: { low: number, high: number } }>,
  *     },
  *   },
- * }} The combined group analysis results. `research` is included only when
- *   `import.meta.env.DEV` is true; production results omit the field.
+ * }} Combined group analysis, in the order the object is built. Production
+ *   results omit `research`.
  */
 export const getGroupAnalysis = (members) => {
   // Member ids in matrix row/column order, not a map of positions.
@@ -174,7 +227,7 @@ export const getGroupAnalysis = (members) => {
   // Classify every directed preference edge into one or two of six relationship types.
   const edgeTypes = getEdgeTypes(adjLikes, adjDislikes, memberIndices);
 
-  // Build the likes and dislikes directed graphs once. SNA and MORENO consume them.
+  // Built once. Ego plots and every SNA step below read these; Moreno indices do not.
   const snaLikesNetwork = createSnaNetwork(members, "likes");
   const snaDislikesNetwork = createSnaNetwork(members, "dislikes");
 
@@ -185,8 +238,8 @@ export const getGroupAnalysis = (members) => {
   // Cohesion, conflict and reciprocity of the two preference matrices.
   const morenoGroupLevelMetrics = morGroupLevel(adjLikes, adjDislikes);
 
-  // One row per member, aligned with `memberIndices`. Includes sociometric
-  // status and the impact thresholds that produced it.
+  // One row per member, aligned with `memberIndices`, including sociometric
+  // status. `impactThresholds` is a sibling of that table, not a column.
   const morenoIndividualLevelMetrics = morIndividualLevel(
     adjLikes,
     adjDislikes,
@@ -194,24 +247,24 @@ export const getGroupAnalysis = (members) => {
     members,
   );
 
-  // Build one ego plot per member. The likes directed-paths map is computed
-  // once inside `getMorenoEgoPlots` and reused across members (caching).
+  // One ego plot per member. `getMorenoEgoPlots` computes the likes/dislikes
+  // reachability map once and reuses it across members.
   const morenoEgoGraphs = getMorenoEgoPlots(members, snaLikesNetwork, snaDislikesNetwork);
 
   /////////////////////////////////////////////////////////////////////////////////////////
   // SNA
   /////////////////////////////////////////////////////////////////////////////////////////
 
-  // Likes SNA always runs, even when nobody likes anyone. An edgeless graph
-  // still has nodes, a plot and per-node info.
+  // Likes SNA always runs, even when nobody likes anyone. An edgeless likes
+  // graph still has nodes, a plot and per-node info. Dislikes does not: see below.
   const snaLikesGroupLevelMetrics = snaGroupLevel(snaLikesNetwork);
   const snaLikesStructures = getSnaStructures(snaLikesNetwork);
   const snaLikesIndividualLevelMetrics = snaIndividualLevel(snaLikesNetwork);
-  // Rewrites each node's `x`/`y` on `snaLikesNetwork` (ForceAtlas2, in place)
-  // before the plot and node info are read from it. The graph itself is not returned.
+  // ForceAtlas2 rewrites each node's `x`/`y` in place, then the plot is read off
+  // those coordinates. Node info does not use them. The graph itself is not returned.
   const snaLikesPlots = getSnaPlot(snaLikesNetwork, palette.accent);
 
-  // Initialize SNA metrics for the dislikes network.
+  // Empty until the edge check below. No dislike edges must not look analysed.
   /** @type {ReturnType<typeof snaGroupLevel> | Record<string, never>} */
   let snaDislikesGroupLevelMetrics = {};
   /** @type {ReturnType<typeof getSnaStructures> | Record<string, never>} */
@@ -221,15 +274,15 @@ export const getGroupAnalysis = (members) => {
   /** @type {ReturnType<typeof getSnaPlot>} */
   let snaDislikesPlots = [];
 
-  // `size` is the directed-edge count. With no dislike edges the metric,
-  // structure and plot fields stay empty rather than describing a graph of
-  // isolates. Node info is still collected so the emphasis UI can read every
-  // member's in-degree, out-degree and mutual-edge flag.
+  // `size` is the directed-edge count. Unlike likes, a dislikes graph with no
+  // edges keeps the metric, structure and plot fields empty rather than
+  // describing a graph of isolates. Node info is still collected so the emphasis
+  // UI can read every member's in-degree, out-degree and mutual-edge flag.
   if (snaDislikesNetwork.size !== 0) {
     snaDislikesGroupLevelMetrics = snaGroupLevel(snaDislikesNetwork);
     snaDislikesStructures = getSnaStructures(snaDislikesNetwork);
     snaDislikesIndividualLevelMetrics = snaIndividualLevel(snaDislikesNetwork);
-    // Same in-place layout rewrite as the likes plot above.
+    // Same in-place `x`/`y` rewrite as the likes plot above.
     snaDislikesPlots = getSnaPlot(snaDislikesNetwork, palette.reject);
   }
 
