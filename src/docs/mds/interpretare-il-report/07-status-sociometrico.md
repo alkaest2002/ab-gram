@@ -17,6 +17,37 @@ Per interpretare lo status è utile distinguere due aspetti: l’**impatto** ind
 quante opinioni il membro ha ricevuto, contando insieme scelte e rifiuti; il
 **bilancio** indica se prevalgono le scelte, i rifiuti o nessuno dei due.
 
+> **Un calcolo in parte diverso da quello classico.** L'idea di fondo, cioè
+> leggere lo status lungo le due dimensioni di impatto e bilancio, riprende la
+> classificazione sociometrica classica di Coie, Dodge e Coppotelli (1982). Il
+> modo di calcolarlo, però, se ne discosta in alcuni punti. Nel metodo classico
+> scelte e rifiuti ricevuti vengono standardizzati all'interno del gruppo
+> (punteggi $z$), si calcolano un indice di preferenza e uno di impatto, e i
+> membri vengono assegnati a cinque categorie con soglie fisse espresse in
+> deviazioni standard. AB-Gram invece:
+>
+> - lavora sui **conteggi** di scelte e rifiuti ricevuti, senza standardizzarli;
+> - individua le fasce di impatto con **più metodi che votano**, scelti in base
+>   al numero di membri visibili, anziché con una soglia fissa (§4.2);
+> - valuta il bilancio con un **rapporto di soglia variabile**, più severo
+>   quando le opinioni ricevute sono poche (§4.3);
+> - distingue **nove categorie** anziché cinque (§4.4).
+>
+> Delle cinque categorie classiche, tre hanno un corrispondente diretto:
+> _popolare_, _rifiutato_ e _controverso_. La categoria classica dei
+> _trascurati_ (chi riceve poche nomine) viene suddivisa in tre: _isolato_ (non
+> riceve né esprime opinioni), _ignorato_ (non riceve opinioni ma ne esprime) e
+> _marginale_ (ne riceve poche rispetto agli altri). La categoria classica _nella
+> media_ viene suddivisa in base al bilancio: _apprezzato_ se prevalgono le
+> scelte, _malvisto_ se prevalgono i rifiuti, _ambivalente_ se nessuno dei due
+> prevale. Le categorie aggiunte sono quindi _isolato_, _ignorato_, _apprezzato_
+> e _malvisto_, mentre _marginale_ e _ambivalente_ restano vicine, ma non
+> identiche, a _trascurato_ e _nella media_.
+>
+> Per questo le categorie di AB-Gram non vanno confrontate una per una con
+> quelle degli studi che usano il metodo classico, anche quando hanno lo stesso
+> nome.
+
 ## 1 Dalle risposte allo status
 
 Facciamo un esempio: una persona riceve quattro opinioni. Sono tante o poche? Se
