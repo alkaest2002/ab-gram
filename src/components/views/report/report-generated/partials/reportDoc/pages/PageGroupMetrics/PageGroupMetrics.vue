@@ -5,26 +5,12 @@
 
 <script setup>
 // --- Imports ------------
-import { palette } from "@/utils/palette.js";
-
 import BasePage from "../BasePage.vue";
 
 import GroupPlot from "./GroupPlot.vue";
 import GroupStats from "./GroupStats.vue";
 
 // --- Constants ----------
-// Per-type page details. The plot carries its own accent; the fallback
-// below only kicks in when it does not.
-const SNA_CONFIG = Object.freeze({
-  likes: Object.freeze({
-    accentColor: palette.accent,
-    pageTitle: "Rete delle scelte",
-  }),
-  dislikes: Object.freeze({
-    accentColor: palette.reject,
-    pageTitle: "Rete dei rifiuti",
-  }),
-});
 
 // --- Props --------------
 const props = defineProps({
@@ -58,11 +44,6 @@ const emit = defineEmits(["regenerate-sna-plot"]);
 // --- TemplateRefs -------
 
 // --- State --------------
-const config = SNA_CONFIG[props.typeOfSna] ?? SNA_CONFIG.likes;
-
-// Reuse the plot's own accent so the metric bars and legend stay in the same
-// hue as the graph, falling back to the type-specific color otherwise.
-const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
 
 // --- Injections ---------
 
@@ -70,7 +51,7 @@ const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
 
 // --- Computed -----------
 
-// --- Watchers -----------
+// --- Watchers -----------§
 
 // --- Lifecycle ----------
 
@@ -82,24 +63,21 @@ const accentColor = props.snaPlot?.accentColor ?? config.accentColor;
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 :id="`${props.typeOfSna}Network`" class="text-report-title">{{ config.pageTitle }}</h2>
+      <h2 :id="`${props.typeOfSna}Network`" class="text-report-title">
+        <slot> Rete delle scelte </slot>
+      </h2>
     </template>
 
     <template #default>
       <div class="sna-layout">
         <GroupPlot
-          :initial-svg="snaPlot.svg ?? ''"
-          :accent-color="accentColor"
+          :initial-svg="snaPlot.svg"
           :type-of-sna="typeOfSna"
           :members="members"
           :node-info="nodeInfo"
           @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
         />
-        <GroupStats
-          :sna-metrics="snaMetrics"
-          :type-of-sna="typeOfSna"
-          :accent-color="accentColor"
-        />
+        <GroupStats :sna-metrics="snaMetrics" :type-of-sna="typeOfSna" />
       </div>
     </template>
   </BasePage>

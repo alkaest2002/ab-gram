@@ -116,7 +116,9 @@ const membersHaveNoPreferences = computed(
         :sna-metrics="reportData.analysisData?.snaLikesGroupLevelMetrics ?? {}"
         :node-info="reportData.analysisData?.snaLikesNodeInfo ?? []"
         @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
-      />
+      >
+        <template #default> Rete delle scelte </template>
+      </PageGroupMetrics>
 
       <!-- ── Dislikes network ─────────────────────────────────────── -->
       <PageGroupMetrics
@@ -127,7 +129,9 @@ const membersHaveNoPreferences = computed(
         :sna-metrics="reportData.analysisData?.snaDislikesGroupLevelMetrics ?? {}"
         :node-info="reportData.analysisData?.snaDislikesNodeInfo ?? []"
         @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
-      />
+      >
+        <template #default> Rete dei rifiuti </template>
+      </PageGroupMetrics>
 
       <!-- ── Edge types ───────────────────────────────────────────── -->
       <PageEdgeTypes :edge-types="reportData.analysisData?.edgeTypes ?? {}" />

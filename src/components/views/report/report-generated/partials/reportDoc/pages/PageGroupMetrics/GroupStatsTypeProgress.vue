@@ -8,6 +8,7 @@
 import { computed } from "vue";
 
 import { getMetrics } from "@/analysis/analysisRegistry.js";
+import { palette } from "@/utils/palette.js";
 
 import GroupStatsRow from "./GroupStatsRow.vue";
 
@@ -15,10 +16,11 @@ import GroupStatsRow from "./GroupStatsRow.vue";
 
 // --- Props --------------
 const props = defineProps({
-  // Flattened group-level SNA metrics drawn as progress bars.
-  snaMetrics: { type: Object, required: true },
-  // Accent color for the progress bars.
-  accentColor: String,
+  // Raw group-level metrics, shaped like `getGroupLevelMetrics` (metrics and
+  // `rawValuesById`). Only the first row is read: a group has one graph.
+  snaFlattenedMetrics: { type: Object, default: () => ({}) },
+  // Preference type, selects the per-type labels and bar color below.
+  typeOfSna: { type: String, default: "likes" },
 });
 
 // --- Model --------------
@@ -48,9 +50,11 @@ const networkMetrics = getMetrics([
 // --- Composables --------
 
 // --- Computed -----------
+const accentColor = computed(() => (props.typeOfSna === "likes" ? palette.accent : palette.reject));
+
 const rows = computed(() =>
   networkMetrics.map(({ id, extendedLabel }) => {
-    const value = Number(props.snaMetrics[id]);
+    const value = Number(props.snaFlattenedMetrics[id]);
     return {
       label: extendedLabel,
       // Fewer than two nodes leaves global efficiency undefined. The bar shows 0%.

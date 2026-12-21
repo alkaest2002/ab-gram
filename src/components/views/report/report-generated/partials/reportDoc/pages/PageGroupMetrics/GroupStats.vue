@@ -20,8 +20,6 @@ const props = defineProps({
   snaMetrics: { type: Object, default: () => ({}) },
   // Preference type, selects the per-type labels below.
   typeOfSna: { type: String, default: "likes" },
-  // Accent color for the progress bars.
-  accentColor: { type: String, default: "" },
 });
 
 // --- Model --------------
@@ -65,9 +63,15 @@ const snaFlattenedMetrics = computed(() => {
          evenly, leaving a little room at the bottom. A 1px base makes the
          leftover height shared, instead of going to the tallest rows. -->
     <table class="h-[92%] w-full border-collapse text-left">
-      <GroupStatsTypeValue :sna-metrics="snaFlattenedMetrics" :type-of-sna="typeOfSna" />
-      <GroupStatsTypeDistribution :sna-metrics="snaFlattenedMetrics" />
-      <GroupStatsTypeProgress :sna-metrics="snaFlattenedMetrics" :accent-color="accentColor" />
+      <GroupStatsTypeValue :sna-flattened-metrics="snaFlattenedMetrics" :type-of-sna="typeOfSna" />
+      <GroupStatsTypeDistribution
+        :sna-flattened-metrics="snaFlattenedMetrics"
+        :type-of-sna="typeOfSna"
+      />
+      <GroupStatsTypeProgress
+        :sna-flattened-metrics="snaFlattenedMetrics"
+        :type-of-sna="typeOfSna"
+      />
     </table>
   </div>
 </template>

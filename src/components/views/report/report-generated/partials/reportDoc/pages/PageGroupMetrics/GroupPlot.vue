@@ -11,21 +11,11 @@ import { useNodeEmphasis } from "@/composables/report/useNodeEmphasis";
 import { usePlotRotation } from "@/composables/report/usePlotRotation";
 import { useSnaPlotWorker } from "@/composables/report/useSnaPlotWorker";
 import { useSvgHighlight } from "@/composables/report/useSvgHighlight";
+import { palette } from "@/utils/palette.js";
 
 import PlotModal from "./plotModal/PlotModal.vue";
 
 // --- Constants ----------
-// Per-type legend text for the directed and mutual edge glyphs.
-const SNA_PLOT_CONFIG = Object.freeze({
-  likes: Object.freeze({
-    directed: "Scelta non reciproca",
-    mutual: "Scelta reciproca",
-  }),
-  dislikes: Object.freeze({
-    directed: "Rifiuto non reciproco",
-    mutual: "Rifiuto reciproco",
-  }),
-});
 
 // --- Props --------------
 const props = defineProps({
@@ -33,9 +23,7 @@ const props = defineProps({
   // worker can swap it in place after a regeneration without writing straight
   // back to the report store.
   initialSvg: { type: String, default: "" },
-  // Accent hue shared by the plot, legend swatches and arrow glyphs.
-  accentColor: { type: String, default: "" },
-  // Preference type, selects the per-type legend text below.
+  // Preference type, selects the per-type legend text and accent below.
   typeOfSna: { type: String, default: "likes" },
   // Group members (`id`, `name`, `likes`, `dislikes`).
   members: { type: Array, default: () => [] },
@@ -72,6 +60,7 @@ const error = ref("");
 
 // --- Composables --------
 const nodeInfo = computed(() => props.nodeInfo);
+const accentColor = computed(() => (props.typeOfSna === "likes" ? palette.accent : palette.reject));
 
 // Single source of truth for the SVG configuration. The emphasis slice is
 // owned by `useNodeEmphasis` (which also derives `dimmedNodes`); layout is a
@@ -107,7 +96,7 @@ const { isPlotRegenerating, regeneratePlot } = useSnaPlotWorker({
     // in the report store so it survives re-renders and print/export.
     emit("regenerate-sna-plot", {
       typeOfPreference: props.typeOfSna,
-      accentColor: props.accentColor,
+      accentColor: accentColor.value,
       svg: nextSvg,
     });
     customizeModal.value?.forceClose();
@@ -118,7 +107,6 @@ const { isPlotRegenerating, regeneratePlot } = useSnaPlotWorker({
 });
 
 // --- Computed -----------
-const legend = computed(() => SNA_PLOT_CONFIG[props.typeOfSna] ?? SNA_PLOT_CONFIG.likes);
 
 // --- Watchers -----------
 
@@ -164,7 +152,7 @@ function regenerateLayout(changes) {
 
   regeneratePlot({
     members: props.members,
-    accentColor: props.accentColor,
+    accentColor: accentColor.value,
     typeOfSna: props.typeOfSna,
     settings,
   });
@@ -214,14 +202,18 @@ function regenerateLayout(changes) {
               stroke-width="1"
             />
           </svg>
-          <span class="font-mono text-report-caption text-muted">{{ legend.directed }}</span>
+          <span class="font-mono text-report-caption text-muted">{{
+            typeOfSna === "likes" ? "Scelta non reciproca" : "Rifiuto non reciproco"
+          }}</span>
         </span>
         <span class="inline-flex items-center gap-[1.5mm]">
           <span
             class="inline-block h-[1mm] w-[4.5mm] rounded-full"
             :style="{ backgroundColor: accentColor }"
           ></span>
-          <span class="font-mono text-report-caption text-muted">{{ legend.mutual }}</span>
+          <span class="font-mono text-report-caption text-muted">{{
+            typeOfSna === "likes" ? "Scelta reciproca" : "Rifiuto reciproco"
+          }}</span>
         </span>
         <span class="inline-flex items-center gap-[1.5mm]">
           <span class="inline-block h-[2.5mm] w-[2.5mm] rounded-full bg-ink"></span>

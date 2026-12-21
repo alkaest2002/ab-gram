@@ -8,15 +8,18 @@
 import GroupStatsRow from "./GroupStatsRow.vue";
 
 // --- Constants ----------
-const DIRECTIONS = Object.freeze({
+const EDGE_DIRECTION = Object.freeze({
   OutDegree: "Legami uscenti",
   InDegree: "Legami entranti",
 });
 
 // --- Props --------------
 defineProps({
-  // Flattened group-level SNA metrics used for the degree distribution.
-  snaMetrics: { type: Object, required: true },
+  // Raw group-level metrics, shaped like `getGroupLevelMetrics` (metrics and
+  // `rawValuesById`). Only the first row is read: a group has one graph.
+  snaFlattenedMetrics: { type: Object, default: () => ({}) },
+  // Preference type, selects the per-type labels below.
+  typeOfSna: { type: String, default: "likes" },
 });
 
 // --- Model --------------
@@ -49,7 +52,7 @@ defineProps({
 </script>
 <template>
   <tbody>
-    <GroupStatsRow v-for="(label, degree) in DIRECTIONS" :key="degree" :label="label">
+    <GroupStatsRow v-for="(label, degree) in EDGE_DIRECTION" :key="degree" :label="label">
       <table class="boxplot">
         <thead>
           <tr>
@@ -62,11 +65,11 @@ defineProps({
         </thead>
         <tbody>
           <tr>
-            <td>{{ snaMetrics["min" + degree] ?? 0 }}</td>
-            <td>{{ Math.round(snaMetrics["Q1" + degree] ?? 0) }}</td>
-            <td>{{ Math.round(snaMetrics["median" + degree] ?? 0) }}</td>
-            <td>{{ Math.round(snaMetrics["Q3" + degree] ?? 0) }}</td>
-            <td>{{ snaMetrics["max" + degree] ?? 0 }}</td>
+            <td>{{ snaFlattenedMetrics["min" + degree] ?? 0 }}</td>
+            <td>{{ Math.round(snaFlattenedMetrics["Q1" + degree] ?? 0) }}</td>
+            <td>{{ Math.round(snaFlattenedMetrics["median" + degree] ?? 0) }}</td>
+            <td>{{ Math.round(snaFlattenedMetrics["Q3" + degree] ?? 0) }}</td>
+            <td>{{ snaFlattenedMetrics["max" + degree] ?? 0 }}</td>
           </tr>
         </tbody>
       </table>
