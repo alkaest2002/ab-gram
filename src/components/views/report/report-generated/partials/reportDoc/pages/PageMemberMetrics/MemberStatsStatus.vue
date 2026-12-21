@@ -52,17 +52,8 @@ const sociometricStatus = computed(() => {
   const metrics = props.morenoMetrics;
   const memberIndex = readMemberIndex(metrics, props.memberId);
   const metricIndex = readMetricIndex(metrics, statusMetric.id);
-  if (memberIndex < 0 || metricIndex < 0) return null;
-
-  const code = Number(readRawScore(metrics, memberIndex, metricIndex));
-  const config = STATUS_UI[code];
-  if (!config) return null;
-
-  return {
-    code,
-    ...config,
-    tone: { bar: config.bar, text: config.text },
-  };
+  const statusId = readRawScore(metrics, memberIndex, metricIndex);
+  return STATUS_UI[statusId] ?? null;
 });
 
 const receivedLikesScore = computed(() =>
@@ -93,7 +84,7 @@ const receivedDislikesScore = computed(() =>
     <div class="flex items-center justify-between gap-[2.5mm]">
       <div class="min-w-0">
         <p class="font-display leading-none">
-          <span class="font-medium text-report-label" :class="sociometricStatus.tone.text">{{
+          <span class="font-medium text-report-label" :class="sociometricStatus.text">{{
             sociometricStatus.labelSoft
           }}</span>
           <span class="text-report-body text-muted mx-2">&rarr;</span>
