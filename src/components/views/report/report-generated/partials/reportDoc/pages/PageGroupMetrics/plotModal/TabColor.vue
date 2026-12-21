@@ -14,9 +14,6 @@ import { palette } from "@/utils/palette.js";
 import NodeToggleGrid from "./NodeToggleGrid.vue";
 
 // --- Constants ----------
-// Warn fill is not a Tailwind class here: the plot uses the palette token, and
-// the circles should match that exact color.
-const COLORED_STYLE = Object.freeze({ backgroundColor: palette.warn });
 
 // --- Props --------------
 const props = defineProps({
@@ -118,7 +115,7 @@ function toggleNode(id) {
           :nodes="nodeInfo"
           :is-on="isColored"
           on-class="border-transparent text-canvas"
-          :on-style="COLORED_STYLE"
+          :on-style="{ backgroundColor: palette.warn }"
           :disabled="isRegenerating"
           @toggle="toggleNode"
         />
