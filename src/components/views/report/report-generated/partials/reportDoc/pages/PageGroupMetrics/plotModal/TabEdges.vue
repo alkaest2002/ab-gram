@@ -8,7 +8,7 @@
 import { computed } from "vue";
 
 import BaseToggle from "@/components/ui/BaseToggle.vue";
-import { EDGE_KINDS, resolveSelectedEdges } from "@/composables/report/useEdgeSelector";
+import { EDGE_TYPES, resolveSelectedEdges } from "@/composables/report/useEdgeSelector";
 
 // --- Constants ----------
 
@@ -69,7 +69,7 @@ function setEdgeType(kind, on) {
   if (on) next.add(kind);
   else next.delete(kind);
 
-  if (next.size === EDGE_KINDS.length) {
+  if (next.size === EDGE_TYPES.length) {
     draftEdges.value.typeOfFilter = "all-on";
     draftEdges.value.filterValue = null;
   } else if (next.size === 0) {
