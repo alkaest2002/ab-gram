@@ -8,7 +8,7 @@
 import { computed } from "vue";
 
 import BaseToggle from "@/components/ui/BaseToggle.vue";
-import { resolveColoredNodes } from "@/composables/report/useNodeColorize";
+import { resolveColorizedNodes } from "@/composables/report/useNodeColorize";
 import { palette } from "@/utils/palette.js";
 
 import NodeToggleGrid from "./NodeToggleGrid.vue";
@@ -52,12 +52,12 @@ const draftColor = defineModel({ type: Object, required: true });
 
 // --- Computed -----------
 // Nodes to recolor, derived from the current draft and node metadata.
-const coloredNodes = computed(() => resolveColoredNodes(props.nodeInfo, draftColor.value));
+const colorizedNodes = computed(() => resolveColorizedNodes(props.nodeInfo, draftColor.value));
 
 // v-model: on when every node is colored. Toggling applies the matching
 // all-on/all-off preset.
 const allColored = computed({
-  get: () => props.nodeInfo.length > 0 && coloredNodes.value.size === props.nodeInfo.length,
+  get: () => props.nodeInfo.length > 0 && colorizedNodes.value.size === props.nodeInfo.length,
   set: (value) => {
     draftColor.value.typeOfFilter = value ? "all-on" : "all-off";
     draftColor.value.filterValue = null;
@@ -70,11 +70,11 @@ const allColored = computed({
 
 // --- Methods ------------
 function isColored(id) {
-  return coloredNodes.value.has(id);
+  return colorizedNodes.value.has(id);
 }
 
 function toggleNode(id) {
-  const next = new Set(coloredNodes.value);
+  const next = new Set(colorizedNodes.value);
   if (next.has(id)) {
     next.delete(id);
   } else {

@@ -8,7 +8,7 @@
 import { computed } from "vue";
 
 import BaseToggle from "@/components/ui/BaseToggle.vue";
-import { resolveDimmedNodes } from "@/composables/report/useNodeEmphasis";
+import { resolveEmphasizedNodes } from "@/composables/report/useNodeEmphasize";
 
 import NodeToggleGrid from "./NodeToggleGrid.vue";
 
@@ -26,9 +26,9 @@ const props = defineProps({
 });
 
 // --- Model --------------
-// Emphasis-filter draft, owned by the dialog. A node click switches it to
-// `"custom"` and stores the dimmed ids.
-const draftEmphasis = defineModel({ type: Object, required: true });
+// Emphasize-filter draft, owned by the dialog. A node click switches it to
+// `"custom"` and stores the emphasized ids.
+const draftEmphasize = defineModel({ type: Object, required: true });
 
 // --- Emits --------------
 
@@ -47,16 +47,18 @@ const draftEmphasis = defineModel({ type: Object, required: true });
 // --- Composables --------
 
 // --- Computed -----------
-// Nodes to dim, derived from the current draft and node metadata.
-const dimmedNodes = computed(() => resolveDimmedNodes(props.nodeInfo, draftEmphasis.value));
+// Nodes to keep emphasized, derived from the current draft and node metadata.
+const emphasizedNodes = computed(() =>
+  resolveEmphasizedNodes(props.nodeInfo, draftEmphasize.value),
+);
 
 // v-model: true when every node is emphasized. Toggling applies the matching
 // all-on/all-off preset.
 const allVisible = computed({
-  get: () => props.nodeInfo.length > 0 && dimmedNodes.value.size === 0,
+  get: () => props.nodeInfo.length > 0 && emphasizedNodes.value.size === props.nodeInfo.length,
   set: (value) => {
-    draftEmphasis.value.typeOfFilter = value ? "all-on" : "all-off";
-    draftEmphasis.value.filterValue = null;
+    draftEmphasize.value.typeOfFilter = value ? "all-on" : "all-off";
+    draftEmphasize.value.filterValue = null;
   },
 });
 
@@ -66,19 +68,19 @@ const allVisible = computed({
 
 // --- Methods ------------
 function isEmphasized(id) {
-  return !dimmedNodes.value.has(id);
+  return emphasizedNodes.value.has(id);
 }
 
 function toggleNode(id) {
-  const nextDimmed = new Set(dimmedNodes.value);
-  if (nextDimmed.has(id)) {
-    nextDimmed.delete(id);
+  const next = new Set(emphasizedNodes.value);
+  if (next.has(id)) {
+    next.delete(id);
   } else {
-    nextDimmed.add(id);
+    next.add(id);
   }
 
-  draftEmphasis.value.typeOfFilter = "custom";
-  draftEmphasis.value.filterValue = [...nextDimmed];
+  draftEmphasize.value.typeOfFilter = "custom";
+  draftEmphasize.value.filterValue = [...next];
 }
 
 // --- Expose -------------

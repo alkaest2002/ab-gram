@@ -7,10 +7,10 @@
  * Scope: owning the committed edge-selector *intent* for a plot — `"all-on"`
  * (show both kinds), `"all-off"` (show neither), or `"custom"` (show the listed
  * kinds) — and deriving `selectedEdges`, the concrete `Set` of kinds to keep
- * visible, in one place from that intent. `setEdgeSelector` replaces the intent
- * with a snapshot (assigned by reference; pass `cloneEdgeSelectorFilter` output
+ * visible, in one place from that intent. `setEdgeSelect` replaces the intent
+ * with a snapshot (assigned by reference; pass `cloneEdgeSelectFilter` output
  * if the caller keeps mutating its copy). The pure helpers
- * `resolveSelectedEdges` and `cloneEdgeSelectorFilter` are exported separately
+ * `resolveSelectedEdges` and `cloneEdgeSelectFilter` are exported separately
  * for use without the reactive state.
  *
  * Out of scope: applying the selection to the DOM (see `useSvgHighlight`), the
@@ -25,9 +25,9 @@ export const EDGE_KINDS = Object.freeze(["reciprocal", "single"]);
 
 /**
  * @typedef {"reciprocal"|"single"} EdgeKind
- * @typedef {"all-on"|"all-off"|"custom"} EdgeSelectorFilter
+ * @typedef {"all-on"|"all-off"|"custom"} EdgeSelectFilter
  * @typedef {{ typeOfFilter: "all-on" | "all-off", filterValue: null }
- *   | { typeOfFilter: "custom", filterValue: EdgeKind[] }} EdgeSelectorFilterState
+ *   | { typeOfFilter: "custom", filterValue: EdgeKind[] }} EdgeSelectFilterState
  */
 
 /**
@@ -37,7 +37,7 @@ export const EDGE_KINDS = Object.freeze(["reciprocal", "single"]);
  * - `"all-off"`: show neither.
  * - `"custom"`: show the explicitly listed kinds.
  *
- * @param {EdgeSelectorFilterState} filter
+ * @param {EdgeSelectFilterState} filter
  * @returns {Set<EdgeKind>}
  */
 export function resolveSelectedEdges(filter) {
@@ -56,10 +56,10 @@ export function resolveSelectedEdges(filter) {
  * Return a plain copy of a filter intent (fresh array for `"custom"`), safe to
  * pass across component boundaries.
  *
- * @param {EdgeSelectorFilterState} filter
- * @returns {EdgeSelectorFilterState}
+ * @param {EdgeSelectFilterState} filter
+ * @returns {EdgeSelectFilterState}
  */
-export function cloneEdgeSelectorFilter(filter) {
+export function cloneEdgeSelectFilter(filter) {
   return {
     typeOfFilter: filter.typeOfFilter,
     filterValue: Array.isArray(filter.filterValue) ? [...filter.filterValue] : filter.filterValue,
@@ -75,33 +75,33 @@ export function cloneEdgeSelectorFilter(filter) {
  * visible) in a single place.
  *
  * @returns {{
- *   edgeSelectorFilter: EdgeSelectorFilterState,
+ *   edgeSelectFilter: EdgeSelectFilterState,
  *   selectedEdges: import("vue").ComputedRef<Set<EdgeKind>>,
- *   setEdgeSelector: (state: EdgeSelectorFilterState) => void,
+ *   setEdgeSelect: (state: EdgeSelectFilterState) => void,
  * }}
  */
 export function useEdgeSelector() {
-  /** @type {EdgeSelectorFilterState} The edge-selector intent of the plot configuration. */
-  const edgeSelectorFilter = reactive({
+  /** @type {EdgeSelectFilterState} The edge-selector intent of the plot configuration. */
+  const edgeSelectFilter = reactive({
     typeOfFilter: "all-on",
     filterValue: null,
   });
 
   /** Edge kinds to keep visible — derived from the filter intent. */
-  const selectedEdges = computed(() => resolveSelectedEdges(edgeSelectorFilter));
+  const selectedEdges = computed(() => resolveSelectedEdges(edgeSelectFilter));
 
   /**
    * Replace the edge-selector intent with a snapshot.
    *
-   * Assigned by reference. Pass a clone (see `cloneEdgeSelectorFilter`) if the
+   * Assigned by reference. Pass a clone (see `cloneEdgeSelectFilter`) if the
    * caller will keep mutating `filterValue`.
    *
-   * @param {EdgeSelectorFilterState} state
+   * @param {EdgeSelectFilterState} state
    * @returns {void}
    */
-  function setEdgeSelector(state) {
-    Object.assign(edgeSelectorFilter, state);
+  function setEdgeSelect(state) {
+    Object.assign(edgeSelectFilter, state);
   }
 
-  return { edgeSelectorFilter, selectedEdges, setEdgeSelector };
+  return { edgeSelectFilter, selectedEdges, setEdgeSelect };
 }

@@ -9,7 +9,7 @@ import { computed, reactive, ref, useTemplateRef } from "vue";
 
 import { useEdgeSelector } from "@/composables/report/useEdgeSelector";
 import { useNodeColorize } from "@/composables/report/useNodeColorize";
-import { useNodeEmphasis } from "@/composables/report/useNodeEmphasis";
+import { useNodeEmphasize } from "@/composables/report/useNodeEmphasize";
 import { usePlotRotation } from "@/composables/report/usePlotRotation";
 import { useSnaPlotWorker } from "@/composables/report/useSnaPlotWorker";
 import { useSvgHighlight } from "@/composables/report/useSvgHighlight";
@@ -68,18 +68,18 @@ const layout = reactive({ scalingRatio: 0.6, gravity: 1.1 });
 // Emphasis and color each own their filter intent and derive the node sets the
 // highlight effect reads. Passed inline: both want a ref, and the template
 // reads `props.nodeInfo` directly.
-const { emphasisFilter, dimmedNodes, setEmphasis } = useNodeEmphasis(
+const { emphasizeFilter, emphasizedNodes, setEmphasize } = useNodeEmphasize(
   computed(() => props.nodeInfo),
 );
-const { colorizeFilter, coloredNodes, setColorize } = useNodeColorize(
+const { colorizeFilter, colorizedNodes, setColorize } = useNodeColorize(
   computed(() => props.nodeInfo),
 );
-const { edgeSelectorFilter, selectedEdges, setEdgeSelector } = useEdgeSelector();
+const { edgeSelectFilter, selectedEdges, setEdgeSelect } = useEdgeSelector();
 
 // Drives `.is-dimmed` class toggling on the injected SVG elements. The `svg`
 // content is passed as a tracked dependency so the effect re-runs when
 // `v-html` replaces the DOM after a worker regeneration.
-useSvgHighlight(svgContainer, svg, coloredNodes, dimmedNodes, selectedEdges);
+useSvgHighlight(svgContainer, svg, emphasizedNodes, colorizedNodes, selectedEdges);
 
 // View-only rotation. Arrow keys turn whichever plot is on screen, and each
 // instance keeps its own angle, so likes and dislikes stay independent.
@@ -107,10 +107,10 @@ const { isPlotRegenerating, regeneratePlot } = useSnaPlotWorker({
 // Single source of truth for the SVG configuration, assembled from the
 // composable-owned emphasis and color filters plus the layout and edge slices.
 const config = reactive({
-  emphasis: emphasisFilter,
+  emphasize: emphasizeFilter,
   layout,
-  color: colorizeFilter,
-  edges: edgeSelectorFilter,
+  colorize: colorizeFilter,
+  edges: edgeSelectFilter,
 });
 
 // --- Computed -----------
@@ -132,10 +132,10 @@ function handleModalClose() {
 
 // Apply the display drafts from the modal. No worker is involved: emphasis,
 // edges and color only flip classes on the injected SVG via `useSvgHighlight`.
-function applyDisplay({ emphasis: nextEmphasis, edges: nextEdges, color: nextColor }) {
-  setEmphasis(nextEmphasis);
-  setColorize(nextColor);
-  setEdgeSelector(nextEdges);
+function applyDisplay({ emphasize: nextEmphasize, edges: nextEdges, colorize: nextColorize }) {
+  setEmphasize(nextEmphasize);
+  setColorize(nextColorize);
+  setEdgeSelect(nextEdges);
 }
 
 // Apply the layout snapshot from the modal and rebuild the plot off the main

@@ -8,9 +8,9 @@
 import { reactive, ref, watch } from "vue";
 
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
-import { cloneEdgeSelectorFilter } from "@/composables/report/useEdgeSelector";
+import { cloneEdgeSelectFilter } from "@/composables/report/useEdgeSelector";
 import { cloneColorizeFilter } from "@/composables/report/useNodeColorize";
-import { cloneEmphasisFilter } from "@/composables/report/useNodeEmphasis";
+import { cloneEmphasizeFilter } from "@/composables/report/useNodeEmphasize";
 import { useDisclosure } from "@/composables/useDisclosure";
 
 import TabColor from "./TabColor.vue";
@@ -41,9 +41,9 @@ const props = defineProps({
   config: {
     type: Object,
     default: () => ({
-      emphasis: { typeOfFilter: "all-on", filterValue: null },
+      emphasize: { typeOfFilter: "all-on", filterValue: null },
       layout: { scalingRatio: 0.6, gravity: 1.1 },
-      color: { typeOfFilter: "all-off", filterValue: null },
+      colorize: { typeOfFilter: "all-off", filterValue: null },
       edges: { typeOfFilter: "all-on", filterValue: null },
     }),
   },
@@ -113,21 +113,21 @@ function finiteOr(value, fallback) {
  *
  * @param {object} config
  * @returns {{
- *   emphasis: import("@/composables/report/useNodeEmphasis").EmphasisFilterState,
- *   edges: import("@/composables/report/useEdgeSelector").EdgeSelectorFilterState,
- *   color: import("@/composables/report/useNodeColorize").ColorizeFilterState,
+ *   emphasize: import("@/composables/report/useNodeEmphasize").EmphasizeFilterState,
+ *   edges: import("@/composables/report/useEdgeSelector").EdgeSelectFilterState,
+ *   colorize: import("@/composables/report/useNodeColorize").ColorizeFilterState,
  *   layout: { scalingRatio: number, gravity: number },
  * }}
  */
 function snapshot(config) {
-  const emphasis = config?.emphasis ?? { typeOfFilter: "all-on", filterValue: null };
-  const color = config?.color ?? { typeOfFilter: "all-off", filterValue: null };
+  const emphasize = config?.emphasize ?? { typeOfFilter: "all-on", filterValue: null };
+  const colorize = config?.colorize ?? { typeOfFilter: "all-off", filterValue: null };
   const edges = config?.edges ?? { typeOfFilter: "all-on", filterValue: null };
   const layout = config?.layout ?? {};
   return {
-    emphasis: cloneEmphasisFilter(emphasis),
-    edges: cloneEdgeSelectorFilter(edges),
-    color: cloneColorizeFilter(color),
+    emphasize: cloneEmphasizeFilter(emphasize),
+    colorize: cloneColorizeFilter(colorize),
+    edges: cloneEdgeSelectFilter(edges),
     layout: {
       scalingRatio: finiteOr(layout.scalingRatio, 0.6),
       gravity: finiteOr(layout.gravity, 1.1),
@@ -139,9 +139,9 @@ function snapshot(config) {
 // `v-model`, so swapping the objects themselves would detach those bindings.
 function resetDraft() {
   const next = snapshot(props.config);
-  Object.assign(draft.emphasis, next.emphasis);
+  Object.assign(draft.emphasize, next.emphasize);
   Object.assign(draft.edges, next.edges);
-  Object.assign(draft.color, next.color);
+  Object.assign(draft.colorize, next.colorize);
   Object.assign(draft.layout, next.layout);
 }
 
@@ -150,9 +150,9 @@ function resetDraft() {
 // action and is not included.
 function showPlot() {
   emit("apply", {
-    emphasis: cloneEmphasisFilter(draft.emphasis),
-    edges: cloneEdgeSelectorFilter(draft.edges),
-    color: cloneColorizeFilter(draft.color),
+    emphasize: cloneEmphasizeFilter(draft.emphasize),
+    edges: cloneEdgeSelectFilter(draft.edges),
+    colorize: cloneColorizeFilter(draft.colorize),
   });
   plotModal.close();
 }
@@ -241,7 +241,7 @@ defineExpose({ open: plotModal.open, forceClose });
         <!-- ── Color tab ──────────────────────────────────────────── -->
         <TabColor
           v-show="activeTab === 'color'"
-          v-model="draft.color"
+          v-model="draft.colorize"
           :tab-hidden="activeTab !== 'color'"
           :is-regenerating="isRegenerating"
           :node-info="nodeInfo"
@@ -250,7 +250,7 @@ defineExpose({ open: plotModal.open, forceClose });
         <!-- ── Emphasis tab ───────────────────────────────────────── -->
         <TabEmphasis
           v-show="activeTab === 'emphasize'"
-          v-model="draft.emphasis"
+          v-model="draft.emphasize"
           :tab-hidden="activeTab !== 'emphasize'"
           :is-regenerating="isRegenerating"
           :node-info="nodeInfo"

@@ -7,11 +7,12 @@
  * Scope: decorating the SNA plot SVG that a component injects with `v-html`,
  * without ever rebuilding it. A post-flush `watchEffect` tracks the SVG markup
  * (so it re-runs after every `v-html` replacement) and the reactive
- * `coloredNodes`/`dimmedNodes`/`selectedEdges` sets, then:
- * toggles `.is-colored`/`.is-dimmed` on elements stamped with
- * `data-node`/`data-source` (edges follow their *source* node, and an edge
- * kind missing from `selectedEdges` is dimmed even when that source is colored
- * or emphasized; on nodes, color still wins over dim), swaps each
+ * `emphasizedNodes`/`colorizedNodes`/`selectedEdges` sets, then computes
+ * which nodes to emphasize, colorize or dim and which edges to show: a node is
+ * dimmed when it is neither emphasized nor colorized, and an edge is shown
+ * only when its kind is selected and its source is emphasized or colorized (an
+ * unselected kind is hidden even when that source is colorized; on nodes,
+ * color still wins over dim), swaps each
  * edge's `marker-end` between the accent, dimmed and warn arrowhead markers
  * recorded on the SVG root, and
  * restacks elements — SVG paints in document order — so the back-to-front
@@ -19,9 +20,10 @@
  * edges, dimmed circles (covering edges beneath them), then the remaining
  * circles and labels on top.
  *
- * Out of scope: generating the SVG (`snaPlots.js` in the worker), deciding
- * which nodes are dimmed or colored (see `useNodeEmphasis` and the report
- * store), and the CSS that defines what the toggled classes look like.
+ * Out of scope: generating the SVG (`snaPlots.js` in the worker), owning the
+ * filter intents (see `useNodeEmphasize`, `useNodeColorize` and
+ * `useEdgeSelector`), and the CSS that defines what the toggled classes look
+ * like.
  */
 
 import { watchEffect } from "vue";
@@ -31,17 +33,18 @@ import { watchEffect } from "vue";
  *
  * The SVG produced by `snaPlots.js` stamps every node element with
  * `data-node="<id>"` and every edge with `data-source="<id>"` (the edge's
- * source, not its target). This composable watches a reactive `dimmedNodes`
- * set and flips `.is-dimmed` on matching elements. An edge is dimmed when its
- * source is dimmed, even if the target is not. Non-mutual edges also swap
- * `marker-end` between the accent and dimmed marker ids stored on the root.
- * An optional edge selection dims kinds of edge without touching nodes. A
- * kind absent from `selectedEdges` is hidden, even when its source is colored
- * or emphasized; both kinds present hides nothing by kind. Mutual edges are the
- * ones stamped `data-mutual="true"`. Older plots omit that attribute, so a
- * missing one is treated as mutual when the edge has no arrowhead (mutual edges
- * are drawn plain) and as one-way otherwise.
- * When any nodes are dimmed or colored, or an edge kind is hidden, the plot is
+ * source, not its target). From the three positive sets this composable decides
+ * the rest: a node is colorized when it is in `colorizedNodes`, emphasized when
+ * it is in `emphasizedNodes` and not colorized, and dimmed otherwise — color
+ * wins over dim. An edge follows its source, but an unselected kind wins over
+ * both: it is hidden even when that source is colorized or emphasized. An edge
+ * is shown only when its kind is selected and its source is emphasized or
+ * colorized. Non-mutual edges also swap `marker-end` between the accent,
+ * dimmed and warn marker ids stored on the root. Mutual edges are the ones
+ * stamped `data-mutual="true"`. Older plots omit that attribute, so a missing
+ * one is treated as mutual when the edge has no arrowhead (mutual edges are
+ * drawn plain) and as one-way otherwise.
+ * When any node is dimmed or colorized, or an edge kind is hidden, the plot is
  * restacked. SVG paints in document order, and the appends leave this
  * back-to-front order: dimmed edges, the isolated-node group, emphasized edges,
  * colored edges, dimmed connected circles with their labels, then the remaining
@@ -58,23 +61,23 @@ import { watchEffect } from "vue";
  *   it as a dependency, so the effect re-runs whenever `v-html` replaces the
  *   DOM (e.g. after a worker regeneration) and classes need to be re-applied
  *   to the fresh elements.
- * @param {import("vue").ComputedRef<Set<string>>} coloredNodes
- *   Node ids to recolor warn. Like emphasis, only an edge leaving a colored
- *   node is colored; incoming edges stay as generated. On nodes, color wins
- *   over dim. On edges, a Legami switch wins over both: the kind it is not
- *   highlighting is dimmed even when its source is colored or emphasized.
- * @param {import("vue").ComputedRef<Set<string>>} dimmedNodes
- *   The set of node ids that should currently appear dimmed.
+ * @param {import("vue").ComputedRef<Set<string>>} emphasizedNodes
+ *   Node ids to keep emphasized. A node in neither this set nor `colorizedNodes`
+ *   is dimmed, and so is an edge leaving it unless that edge is colorized.
+ * @param {import("vue").ComputedRef<Set<string>>} colorizedNodes
+ *   Node ids to recolor warn. Only an edge leaving a colorized node is colored;
+ *   incoming edges stay as generated. On nodes, color wins over dim.
  * @param {import("vue").ComputedRef<Set<"reciprocal"|"single">>} [selectedEdges]
- *   Edge kinds to keep visible. A kind absent from the set is dimmed. Omitted,
- *   or both kinds present, hides nothing by kind. Read via `.value`.
+ *   Edge kinds to keep visible. A kind absent from the set is hidden, even when
+ *   its source is colorized or emphasized. Omitted, or both kinds present,
+ *   hides nothing by kind. Read via `.value`.
  * @returns {void}
  */
 export function useSvgHighlight(
   containerRef,
   svgContent,
-  coloredNodes,
-  dimmedNodes,
+  emphasizedNodes,
+  colorizedNodes,
   selectedEdges,
 ) {
   watchEffect(
@@ -88,10 +91,10 @@ export function useSvgHighlight(
       // eslint-disable-next-line no-unused-expressions
       svgContent.value;
 
-      // Snapshot the two sets and the edge switches. Reading them registers each
-      // as an effect dependency.
-      const dimmedNodeIds = dimmedNodes.value;
-      const coloredNodeIds = coloredNodes.value;
+      // Snapshot the three positive sets. Reading them registers each as an
+      // effect dependency. Dimming and hidden edges are derived from these.
+      const emphasizedNodeIds = emphasizedNodes.value;
+      const colorizedNodeIds = colorizedNodes.value;
       const selectedEdgeKinds = selectedEdges?.value ?? new Set(["reciprocal", "single"]);
       // The plot root. Missing until the first v-html patch has landed.
       const svg = container.querySelector("svg");
@@ -102,24 +105,31 @@ export function useSvgHighlight(
       const dimmedMarkerId = svg.dataset.dimmedMarker;
       const warnMarkerId = svg.dataset.warnMarker;
 
-      // Toggle classes on node circles and labels. Color wins, so a colored
-      // node keeps its warn fill even when the emphasis filter would dim it.
+      // Toggle classes on node circles and labels. A node is dimmed only when it
+      // is neither emphasized nor colorized: color wins, so a colorized node
+      // keeps its warn fill.
+      let nodeIsDimmed = false;
       container.querySelectorAll("[data-node]").forEach((nodeElement) => {
         const nodeId = nodeElement.dataset.node;
-        const nodeIsColored = coloredNodeIds.has(nodeId);
-        nodeElement.classList.toggle("is-colored", nodeIsColored);
-        nodeElement.classList.toggle("is-dimmed", !nodeIsColored && dimmedNodeIds.has(nodeId));
+        const nodeIsColorized = colorizedNodeIds.has(nodeId);
+        const nodeIsEmphasized = emphasizedNodeIds.has(nodeId);
+        const dimThisNode = !nodeIsColorized && !nodeIsEmphasized;
+        nodeIsDimmed ||= dimThisNode;
+        nodeElement.classList.toggle("is-colored", nodeIsColorized);
+        nodeElement.classList.toggle("is-dimmed", dimThisNode);
       });
 
-      // Edges follow their source, except a Legami switch, which wins over both
-      // color and emphasis: the kind it is not highlighting is dimmed regardless
-      // of the source node. Incoming edges are otherwise unchanged.
+      // An edge is shown when its kind is selected and its source is emphasized
+      // or colorized. An unselected kind wins over both color and emphasize, so
+      // it is hidden even when that source is colorized. Incoming edges are
+      // otherwise unchanged.
       container.querySelectorAll("[data-source]").forEach((edgeElement) => {
-        const hiddenByEdgeSwitch = isEdgeKindHidden(edgeElement, selectedEdgeKinds);
+        const kindIsHidden = isEdgeKindHidden(edgeElement, selectedEdgeKinds);
         const sourceNodeId = edgeElement.dataset.source;
-        const edgeIsColored = !hiddenByEdgeSwitch && coloredNodeIds.has(sourceNodeId);
-        const edgeIsDimmed =
-          hiddenByEdgeSwitch || (!edgeIsColored && dimmedNodeIds.has(sourceNodeId));
+        const sourceIsColorized = colorizedNodeIds.has(sourceNodeId);
+        const sourceIsEmphasized = emphasizedNodeIds.has(sourceNodeId);
+        const edgeIsColored = !kindIsHidden && sourceIsColorized;
+        const edgeIsDimmed = kindIsHidden || (!sourceIsColorized && !sourceIsEmphasized);
         edgeElement.classList.toggle("is-colored", edgeIsColored);
         edgeElement.classList.toggle("is-dimmed", edgeIsDimmed);
 
@@ -146,7 +156,7 @@ export function useSvgHighlight(
       // edges, colored edges, dimmed connected nodes, other connected nodes.
       // Dimmed circles cover the edges under them. Other circles paint last.
       const edgeKindIsHidden = selectedEdgeKinds.size < 2;
-      if (dimmedNodeIds.size > 0 || coloredNodeIds.size > 0 || edgeKindIsHidden) {
+      if (nodeIsDimmed || colorizedNodeIds.size > 0 || edgeKindIsHidden) {
         // Snapshot before moving nodes, so later appends do not change the lists.
         const edgeElements = [...svg.querySelectorAll("[data-source]")];
         // Connected nodes only. Isolated circles live in the translated group

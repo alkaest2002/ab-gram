@@ -6,11 +6,11 @@
  *
  * Scope: owning the committed colorize *intent* for a plot — `"all-off"`
  * (color nothing), `"all-on"` (color every node), or `"custom"` (color the
- * listed node ids) — and deriving `coloredNodes`, the concrete `Set` of ids to
+ * listed node ids) — and deriving `colorizedNodes`, the concrete `Set` of ids to
  * recolor, in one place from that intent plus the report store's node
  * metadata. `setColorize` replaces the intent with a snapshot (assigned by
  * reference; pass `cloneColorizeFilter` output if the caller keeps mutating
- * its copy). The pure helpers `resolveColoredNodes` and `cloneColorizeFilter`
+ * its copy). The pure helpers `resolveColorizedNodes` and `cloneColorizeFilter`
  * are exported separately for use without the reactive state.
  *
  * Out of scope: applying the coloring to the DOM (see `useSvgHighlight`), the
@@ -37,7 +37,7 @@ import { computed, reactive } from "vue";
  * @param {ColorizeFilterState} filter
  * @returns {Set<string>}
  */
-export function resolveColoredNodes(nodeInfo, filter) {
+export function resolveColorizedNodes(nodeInfo, filter) {
   switch (filter.typeOfFilter) {
     case "all-on":
       return new Set(nodeInfo.map((n) => n.id));
@@ -68,14 +68,14 @@ export function cloneColorizeFilter(filter) {
 /**
  * Reactive colorize state for the committed SNA plot configuration.
  *
- * Owns the colorize filter intent and derives `coloredNodes` (the nodes to
+ * Owns the colorize filter intent and derives `colorizedNodes` (the nodes to
  * recolor) in a single place.
  *
  * @param {import("vue").Ref<Array<{id: string}>>} nodeInfo
  *   Reactive array of per-node metadata (from the report store).
  * @returns {{
  *   colorizeFilter: ColorizeFilterState,
- *   coloredNodes: import("vue").ComputedRef<Set<string>>,
+ *   colorizedNodes: import("vue").ComputedRef<Set<string>>,
  *   setColorize: (state: ColorizeFilterState) => void,
  * }}
  */
@@ -87,7 +87,7 @@ export function useNodeColorize(nodeInfo) {
   });
 
   /** Nodes to recolor — derived from the filter intent and node metadata. */
-  const coloredNodes = computed(() => resolveColoredNodes(nodeInfo.value, colorizeFilter));
+  const colorizedNodes = computed(() => resolveColorizedNodes(nodeInfo.value, colorizeFilter));
 
   /**
    * Replace the colorize filter intent with a snapshot.
@@ -102,5 +102,5 @@ export function useNodeColorize(nodeInfo) {
     Object.assign(colorizeFilter, state);
   }
 
-  return { colorizeFilter, coloredNodes, setColorize };
+  return { colorizeFilter, colorizedNodes, setColorize };
 }

@@ -5,7 +5,7 @@ import { describe, it, expect } from "vite-plus/test";
 import { ref } from "vue";
 import {
   cloneColorizeFilter,
-  resolveColoredNodes,
+  resolveColorizedNodes,
   useNodeColorize,
 } from "@/composables/report/useNodeColorize";
 
@@ -24,7 +24,7 @@ describe("useNodeColorize", () => {
     const c = useNodeColorize(makeNodeInfo());
     expect(c.colorizeFilter.typeOfFilter).toBe("all-off");
     expect(c.colorizeFilter.filterValue).toBe(null);
-    expect(c.coloredNodes.value.size).toBe(0);
+    expect(c.colorizedNodes.value.size).toBe(0);
   });
 
   it("setColorize replaces the filter and derives the colored nodes", () => {
@@ -33,25 +33,25 @@ describe("useNodeColorize", () => {
 
     expect(c.colorizeFilter.typeOfFilter).toBe("custom");
     expect(c.colorizeFilter.filterValue).toEqual(["b", "c"]);
-    expect(c.coloredNodes.value).toEqual(new Set(["b", "c"]));
+    expect(c.colorizedNodes.value).toEqual(new Set(["b", "c"]));
   });
 });
 
-describe("resolveColoredNodes", () => {
+describe("resolveColorizedNodes", () => {
   it("all-off colors no nodes", () => {
-    expect(resolveColoredNodes(NODES, makeFilter())).toEqual(new Set());
+    expect(resolveColorizedNodes(NODES, makeFilter())).toEqual(new Set());
   });
 
   it("all-on colors every node", () => {
-    expect(resolveColoredNodes(NODES, { typeOfFilter: "all-on", filterValue: null })).toEqual(
+    expect(resolveColorizedNodes(NODES, { typeOfFilter: "all-on", filterValue: null })).toEqual(
       new Set(["a", "b", "c", "d"]),
     );
   });
 
   it("custom colors the explicitly listed nodes", () => {
-    expect(resolveColoredNodes(NODES, { typeOfFilter: "custom", filterValue: ["a", "d"] })).toEqual(
-      new Set(["a", "d"]),
-    );
+    expect(
+      resolveColorizedNodes(NODES, { typeOfFilter: "custom", filterValue: ["a", "d"] }),
+    ).toEqual(new Set(["a", "d"]));
   });
 });
 
