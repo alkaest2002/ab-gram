@@ -135,14 +135,10 @@ function snapshot(config) {
   };
 }
 
-// Replace the draft fields in place. The tabs hold these same objects through
-// `v-model`, so swapping the objects themselves would detach those bindings.
+// Replace the draft slices. The tabs read them through `v-model`, so they
+// follow the new objects.
 function resetDraft() {
-  const next = snapshot(props.config);
-  Object.assign(draft.emphasize, next.emphasize);
-  Object.assign(draft.edges, next.edges);
-  Object.assign(draft.colorize, next.colorize);
-  Object.assign(draft.layout, next.layout);
+  Object.assign(draft, snapshot(props.config));
 }
 
 // Commit the emphasis, edge and color drafts and close. Annulla and the close
