@@ -90,14 +90,25 @@ const membersHaveNoPreferences = computed(
           Add pages here — repeating a component renders the page again, and
           numbering stays correct via the registry provided above.
         -->
+
+    <!-- ── Cover ──────────────────────────────────────────────────── -->
     <PageCover />
+
+    <!-- ── Members ────────────────────────────────────────────────── -->
     <PageListOfMembers :members="members" />
+
+    <!-- ── Given preferences ─────────────────────────────────────── -->
     <PageListOfGivenPreferences
       :members="members"
       :edge-types="reportData.analysisData?.edgeTypes ?? {}"
     />
+
+    <!-- ── Received preferences ─────────────────────────────────── -->
     <PageOfReceivedPreferences :members="members" />
+
+    <!-- Analysis pages are omitted when nobody expressed a preference. -->
     <template v-if="!membersHaveNoPreferences">
+      <!-- ── Likes network ────────────────────────────────────────── -->
       <PageGroupMetrics
         type-of-sna="likes"
         :members="members"
@@ -106,6 +117,8 @@ const membersHaveNoPreferences = computed(
         :node-info="reportData.analysisData?.snaLikesNodeInfo ?? []"
         @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
       />
+
+      <!-- ── Dislikes network ─────────────────────────────────────── -->
       <PageGroupMetrics
         v-if="!reportData.membersData.allMembersHaveNoDislikes"
         type-of-sna="dislikes"
@@ -115,10 +128,16 @@ const membersHaveNoPreferences = computed(
         :node-info="reportData.analysisData?.snaDislikesNodeInfo ?? []"
         @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
       />
+
+      <!-- ── Edge types ───────────────────────────────────────────── -->
       <PageEdgeTypes :edge-types="reportData.analysisData?.edgeTypes ?? {}" />
+
+      <!-- ── SNA structures ───────────────────────────────────────── -->
       <PageSnaStructures :structures="reportData.analysisData?.snaLikesStructures ?? {}">
         <template #default> Strutture interne alla rete delle scelte </template>
       </PageSnaStructures>
+
+      <!-- ── Member metrics ───────────────────────────────────────── -->
       <PageMemberMetrics
         v-for="member in members"
         :key="member.id"
@@ -129,15 +148,21 @@ const membersHaveNoPreferences = computed(
         :edge-types="reportData.analysisData?.edgeTypes ?? {}"
         :likes-structures="reportData.analysisData?.snaLikesStructures ?? {}"
       />
+
+      <!-- ── Summary ──────────────────────────────────────────────── -->
       <PageSummary
         :members="members"
         :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
         :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
       />
+
+      <!-- ── Rank distribution ───────────────────────────────────── -->
       <PageRankDistribution
         :moreno-metrics="reportData.analysisData?.morenoIndividualLevelMetrics ?? {}"
         :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
       />
+
+      <!-- ── Glossary ─────────────────────────────────────────────── -->
       <PageGlossary />
     </template>
   </article>
