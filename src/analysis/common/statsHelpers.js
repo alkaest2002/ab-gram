@@ -109,6 +109,7 @@ export function readMaxRankScore(metrics, metricIndex) {
  */
 export function formatValue(value) {
   const num = Number(value);
+  if (Number.isNaN(num)) return "—";
   if (!Number.isFinite(num)) return "—";
   if (Number.isInteger(num)) return String(num);
   return String(
@@ -124,7 +125,10 @@ export function formatValue(value) {
  * @returns {string}
  */
 export function formatShare(value) {
-  return `${Math.round(Number(value) * 100)}%`;
+  const num = Number(value);
+  if (Number.isNaN(num)) return "—";
+  if (!Number.isFinite(num)) return "—";
+  return `${Math.round(num * 100)}%`;
 }
 
 /**
