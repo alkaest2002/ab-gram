@@ -8,7 +8,7 @@
 import { computed } from "vue";
 
 import { getMetrics } from "@/analysis/analysisRegistry.js";
-import { readMetricIndex, readRankScore } from "@/analysis/common/statsHelpers";
+import { readMetricIndex, readMemberIndex, readRankScore } from "@/analysis/common/statsHelpers";
 import { palette } from "@/utils/palette.js";
 import { MEMBER_METRICS_IN_REPORT } from "@/utils/report/memberReportMetricIds.js";
 
@@ -55,12 +55,14 @@ const rankDistributions = computed(() => {
 // --- Lifecycle ----------
 
 // --- Methods ------------
-function buildMetricRow({ id, label, source }) {
+function buildMetricRow({ id: metricId, label, source }) {
   const metrics = source === "moreno" ? props.morenoMetrics : props.snaMetrics;
-  const metricIndex = readMetricIndex(metrics, id);
+  const metricIndex = readMetricIndex(metrics, metricId);
   const memberCountsByRank = new Map();
 
-  (metrics.ids ?? []).forEach((_, memberIndex) => {
+  // Loop through members
+  (metrics.ids ?? []).forEach((memberId) => {
+    const memberIndex = readMemberIndex(metrics, memberId);
     const rank = readRankScore(metrics, memberIndex, metricIndex);
     const rankLabel = Number.isFinite(rank) ? String(rank) : "-";
     memberCountsByRank.set(rankLabel, (memberCountsByRank.get(rankLabel) ?? 0) + 1);
