@@ -21,7 +21,7 @@
 import { computed, reactive } from "vue";
 
 /** The two edge kinds a plot can show or hide. */
-export const EDGE_KINDS = Object.freeze(["reciprocal", "single"]);
+export const EDGE_TYPES = Object.freeze(["reciprocal", "single"]);
 
 /**
  * Edge-selector intent for a plot.
@@ -59,7 +59,7 @@ export function resolveSelectedEdges(filter) {
       return new Set(filter.filterValue ?? []);
     case "all-on":
     default:
-      return new Set(EDGE_KINDS);
+      return new Set(EDGE_TYPES);
   }
 }
 

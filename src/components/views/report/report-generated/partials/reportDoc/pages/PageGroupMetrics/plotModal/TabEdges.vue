@@ -49,13 +49,13 @@ const selectedEdges = computed(() => resolveSelectedEdges(draftEdges.value));
 // v-model for the reciprocal switch.
 const reciprocal = computed({
   get: () => selectedEdges.value.has("reciprocal"),
-  set: (on) => setKind("reciprocal", on),
+  set: (on) => setEdgeType("reciprocal", on),
 });
 
 // v-model for the single switch.
 const single = computed({
   get: () => selectedEdges.value.has("single"),
-  set: (on) => setKind("single", on),
+  set: (on) => setEdgeType("single", on),
 });
 
 // --- Watchers -----------
@@ -64,7 +64,7 @@ const single = computed({
 
 // --- Methods ------------
 // Rewrite the draft as the preset that matches the resulting selection.
-function setKind(kind, on) {
+function setEdgeType(kind, on) {
   const next = new Set(selectedEdges.value);
   if (on) next.add(kind);
   else next.delete(kind);
