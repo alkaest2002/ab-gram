@@ -7,7 +7,7 @@
 // --- Imports ------------
 import { computed } from "vue";
 
-import { formatMetricHeading, getMetrics } from "@/analysis/analysisRegistry.js";
+import { getMetrics } from "@/analysis/analysisRegistry.js";
 
 import BasePage from "../BasePage.vue";
 
@@ -26,7 +26,7 @@ const [typeI, typeII, typeIII, typeIV, typeV, typeVI] = getMetrics([
   "typeV",
   "typeVI",
 ]);
-const EDGE_TYPES_CONFIG = Object.freeze([
+const EDGE_TYPE_GROUPS = Object.freeze([
   Object.freeze({
     id: "healthy",
     label: "Legami sociometrici positivi",
@@ -80,7 +80,7 @@ const props = defineProps({
 // --- Computed -----------
 // `edgeTypes` maps each type ID to the list of its `[aId, bId]` pairs. A
 // missing/empty prop degrades to empty lists, so every type still renders.
-const categories = computed(() => EDGE_TYPES_CONFIG.map(toCategory));
+const edgeTypeGroups = computed(() => EDGE_TYPE_GROUPS.map(augmentEdgeTypeGroupData));
 
 // --- Watchers -----------
 
@@ -88,25 +88,19 @@ const categories = computed(() => EDGE_TYPES_CONFIG.map(toCategory));
 
 // --- Methods ------------
 // Convert a category config into a category object with types and total edges.
-function toCategory(category) {
-  const types = category.types.map(withEdges);
+function augmentEdgeTypeGroupData(category) {
+  const types = category.types.map(addEdges);
   const total = types.reduce((sum, { edges }) => sum + edges.length, 0);
-
   return { ...category, types, total };
 }
 
-// Wrap a type metric with its heading and edges, for use in `toCategory`.
-function withEdges(metric) {
+// Wrap a type metric with its heading and edges, for use in `augmentGroupData`.
+function addEdges(edgeType) {
   return {
-    id: metric.id,
-    label: formatMetricHeading(metric),
-    edges: toDisplayEdges(props.edgeTypes?.[metric.id] ?? []),
+    id: edgeType.id,
+    label: `${edgeType.label} - ${edgeType.extendedLabel}`,
+    edges: props.edgeTypes?.[edgeType.id] ?? [],
   };
-}
-
-// Convert raw `[aId, bId]` pairs into display chips.
-function toDisplayEdges(edges) {
-  return edges.map(([a, b]) => ({ id: `${a}→${b}`, text: `${a} → ${b}` }));
 }
 
 // --- Expose -------------
@@ -120,45 +114,45 @@ function toDisplayEdges(edges) {
 
     <template #default>
       <div class="flex h-full flex-col gap-[2.5mm] overflow-hidden">
-        <section v-for="category in categories" :key="category.id" class="shrink-0 pl-[1mm]">
+        <section v-for="group in edgeTypeGroups" :key="group.id" class="shrink-0 pl-[1mm]">
           <header class="flex items-baseline justify-between border-b border-line">
             <h3
               class="inline-flex items-center gap-[1.5mm] font-mono text-report-body font-semibold tracking-widest uppercase"
-              :class="category.labelColor"
+              :class="group.labelColor"
             >
               <span
                 class="inline-block h-[2.5mm] w-[2.5mm] rounded-full"
-                :class="category.barColor"
+                :class="group.barColor"
               ></span>
-              {{ category.label }}
+              {{ group.label }}
             </h3>
             <span class="font-mono text-report-body font-semibold text-ink">
-              {{ category.total }}
+              {{ group.total }}
             </span>
           </header>
 
           <div class="pt-[1.5mm]">
-            <div v-for="type in category.types" :key="type.id" class="first:pt-0 mb-[1.5mm]">
-              <div v-if="type.edges.length">
+            <div v-for="edgeType in group.types" :key="edgeType.id" class="first:pt-0 mb-[1.5mm]">
+              <div v-if="edgeType.edges.length">
                 <div class="flex items-baseline justify-between">
                   <p class="font-mono text-report-caption font-medium text-muted">
-                    {{ type.label }}: {{ type.edges.length }}
+                    {{ edgeType.label }}: {{ edgeType.edges.length }}
                   </p>
                 </div>
 
                 <div class="mt-[1.5mm] flex flex-wrap gap-[1.5mm] pb-3">
                   <span
-                    v-for="edge in type.edges"
-                    :key="edge.id"
+                    v-for="(edge, idx) in edgeType.edges"
+                    :key="idx"
                     class="inline-flex items-center rounded-lg border-line bg-line px-[2.5mm] font-mono text-report-body font-semibold text-muted"
                   >
-                    {{ edge.text }}
+                    {{ `${edge[0]} → ${edge[1]}` }}
                   </span>
                 </div>
               </div>
               <div v-else>
                 <p class="font-mono text-report-caption font-medium text-muted">
-                  {{ type.label }}: 0
+                  {{ edgeType.label }}: 0
                 </p>
               </div>
             </div>
