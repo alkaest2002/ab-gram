@@ -27,9 +27,6 @@ const props = defineProps({
   // `getSnaStructures` result for the choice ("likes") network, exposing
   // `memberInStructures`.
   likesStructures: { type: Object, default: () => ({}) },
-  // `getSnaStructures` result for the rejection ("dislikes") network, exposing
-  // `memberInStructures`.
-  dislikesStructures: { type: Object, default: () => ({}) },
 });
 
 // --- Model --------------
@@ -82,7 +79,6 @@ const props = defineProps({
           :sna-metrics="snaMetrics"
           :edge-types="edgeTypes"
           :likes-structures="likesStructures"
-          :dislikes-structures="dislikesStructures"
         />
       </div>
 

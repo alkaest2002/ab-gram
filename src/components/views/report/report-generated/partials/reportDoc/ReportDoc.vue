@@ -129,7 +129,6 @@ const membersHaveNoPreferences = computed(
         :sna-metrics="reportData.analysisData?.snaLikesIndividualLevelMetrics ?? {}"
         :edge-types="reportData.analysisData?.edgeTypes ?? {}"
         :likes-structures="reportData.analysisData?.snaLikesStructures ?? {}"
-        :dislikes-structures="reportData.analysisData?.snaDislikesStructures ?? {}"
       />
       <PageSummary
         :members="members"
