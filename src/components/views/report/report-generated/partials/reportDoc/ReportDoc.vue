@@ -116,10 +116,9 @@ const membersHaveNoPreferences = computed(
         @regenerate-sna-plot="emit('regenerate-sna-plot', $event)"
       />
       <PageEdgeTypes :edge-types="reportData.analysisData?.edgeTypes ?? {}" />
-      <PageSnaStructures
-        type-of-sna="likes"
-        :structures="reportData.analysisData?.snaLikesStructures ?? {}"
-      />
+      <PageSnaStructures :structures="reportData.analysisData?.snaLikesStructures ?? {}">
+        <template #default> Strutture interne alla rete delle scelte </template>
+      </PageSnaStructures>
       <PageMemberMetrics
         v-for="member in members"
         :key="member.id"

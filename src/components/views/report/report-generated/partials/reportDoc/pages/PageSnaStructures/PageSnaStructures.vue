@@ -15,10 +15,6 @@ import BasePage from "../BasePage.vue";
 // Page titles stay here: likes and dislikes share the taxonomy and differ only
 // in the heading. Category names come from the registry, in this page's order.
 // Asymmetric and symmetric dyads are omitted; closed dyads are listed last.
-const SNA_STRUCTURE_TITLES = Object.freeze({
-  likes: "Strutture interne alla rete delle scelte",
-  dislikes: "Strutture della rete dei rifiuti",
-});
 const STRUCTURE_CATEGORIES = getMetrics([
   "cliques",
   "weakComponents",
@@ -33,12 +29,6 @@ const STRUCTURE_CATEGORIES = getMetrics([
 
 // --- Props --------------
 const props = defineProps({
-  // Preference network these structures belong to (`"likes"` or `"dislikes"`).
-  typeOfSna: {
-    type: String,
-    required: true,
-    validator: (value) => ["likes", "dislikes"].includes(value),
-  },
   // `getSnaStructures` result for this preference network.
   structures: { type: Object, default: () => ({}) },
 });
@@ -56,8 +46,6 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-const pageTitle = SNA_STRUCTURE_TITLES[props.typeOfSna] ?? SNA_STRUCTURE_TITLES.likes;
-
 const formatQ = (value) => {
   if (value === null || value === undefined || !Number.isFinite(value)) return "—";
   return `Q = ${Number(value).toFixed(3)}`;
@@ -96,7 +84,9 @@ const categories = computed(() => {
 <template>
   <BasePage>
     <template #pageTitle>
-      <h2 id="snaStructures" class="text-report-title">{{ pageTitle }}</h2>
+      <h2 id="snaStructures" class="text-report-title">
+        <slot> Strutture interne alla rete delle scelte </slot>
+      </h2>
     </template>
 
     <template #default>
