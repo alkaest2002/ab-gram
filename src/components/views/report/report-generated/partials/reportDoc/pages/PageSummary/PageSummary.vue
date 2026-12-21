@@ -92,12 +92,31 @@ const sortedCards = computed(() =>
 // --- Lifecycle ----------
 
 // --- Methods ------------
+function buildCard({ id: memberId, name: memberName }) {
+  // Moreno metrics are used only to read the sociometric status code, bonus, and malus.
+  const statusCode = rawScoreById(props.morenoMetrics, memberId, statusMetric.id);
+  const { labelSoft: statusLabel, text: statusClass } = STATUS_UI[statusCode] ?? STATUS_UI["NaN"];
+  const bonus = rawScoreById(props.morenoMetrics, memberId, bonusMetric.id);
+  const malus = rawScoreById(props.morenoMetrics, memberId, malusMetric.id);
+
+  // SNA metrics are used only to read the centrality ranks shown as dots.
+  const snaMemberIndex = readMemberIndex(props.snaMetrics, memberId);
+  const metrics = centralityMetrics.map(({ label, id: metricId }) => {
+    const metricIndex = readMetricIndex(props.snaMetrics, metricId);
+    const rank = readRankScore(props.snaMetrics, snaMemberIndex, metricIndex);
+    return { label, active: rank === 1 || rank === 2 || rank === 3, isFirst: rank === 1 };
+  });
+
+  return { memberId, memberName, statusLabel, statusClass, bonus, malus, metrics };
+}
+
+// Sorting
 function selectSort(key) {
   sortKey.value = key;
 }
 
-function compareCards(a, b, key) {
-  switch (key) {
+function compareCards(a, b, sortKey) {
+  switch (sortKey) {
     case "memberId":
       return String(a.memberId).localeCompare(String(b.memberId), "it", {
         numeric: true,
@@ -126,24 +145,6 @@ function compareStatus(a, b) {
   if (byBonus !== 0) return byBonus;
   // On the same bonus, lower malus comes first.
   return a.malus - b.malus;
-}
-
-function buildCard({ id: memberId, name: memberName }) {
-  // Moreno metrics are used only to read the sociometric status code, bonus, and malus.
-  const statusCode = rawScoreById(props.morenoMetrics, memberId, statusMetric.id);
-  const { labelSoft: statusLabel, text: statusClass } = STATUS_UI[statusCode] ?? STATUS_UI["NaN"];
-  const bonus = rawScoreById(props.morenoMetrics, memberId, bonusMetric.id);
-  const malus = rawScoreById(props.morenoMetrics, memberId, malusMetric.id);
-
-  // SNA metrics are used only to read the centrality ranks shown as dots.
-  const snaMemberIndex = readMemberIndex(props.snaMetrics, memberId);
-  const metrics = centralityMetrics.map(({ label, id }) => {
-    const metricIndex = readMetricIndex(props.snaMetrics, id);
-    const rank = readRankScore(props.snaMetrics, snaMemberIndex, metricIndex);
-    return { label, active: rank === 1 || rank === 2 || rank === 3, isFirst: rank === 1 };
-  });
-
-  return { memberId, memberName, statusLabel, statusClass, bonus, malus, metrics };
 }
 
 // --- Expose -------------
