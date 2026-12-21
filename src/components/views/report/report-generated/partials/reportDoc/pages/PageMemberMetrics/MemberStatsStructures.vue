@@ -5,6 +5,8 @@
 
 <script setup>
 // --- Imports ------------
+import { computed } from "vue";
+
 import { formatShare } from "@/analysis/common/statsHelpers";
 import { getMetrics } from "@/analysis/analysisRegistry.js";
 
@@ -48,27 +50,22 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-// `memberInStructures` is keyed by member id and holds a `{ count, share }` per
-// category: how many of that category's structures list the member (`count`)
-// and that count's 0-1 share of the category (`share`).
-const structureShares = (() => {
-  const shares = props.likesStructures?.memberInStructures?.[props.memberId] ?? {};
-  return STRUCTURES_CONFIG.map(({ id, label }) => {
-    const value = shares[id] ?? {};
-    return {
-      id,
-      label,
-      count: Number(value.count ?? 0),
-      share: Number(value.share ?? 0),
-    };
-  });
-})();
 
 // --- Injections ---------
 
 // --- Composables --------
 
 // --- Computed -----------
+// `memberInStructures` is keyed by member id and holds a `{ count, share }` per
+// category: how many of that category's structures list the member (`count`)
+// and that count's 0-1 share of the category (`share`).
+const structureShares = computed(() => {
+  const shares = props.likesStructures?.memberInStructures?.[props.memberId] ?? {};
+  return STRUCTURES_CONFIG.map(({ id, label }) => {
+    const { count = NaN, share = NaN } = shares[id] ?? {};
+    return { id, label, count, share };
+  });
+});
 
 // --- Watchers -----------
 
