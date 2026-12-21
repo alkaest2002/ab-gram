@@ -7,7 +7,8 @@
 // --- Imports ------------
 import { computed } from "vue";
 
-import { formatMetricHeading, getMetrics } from "@/analysis/analysisRegistry.js";
+import { getMetrics } from "@/analysis/analysisRegistry.js";
+import { formatValue } from "@/analysis/common/statsHelpers.js";
 
 import BasePage from "../BasePage.vue";
 
@@ -15,7 +16,7 @@ import BasePage from "../BasePage.vue";
 // Page titles stay here: likes and dislikes share the taxonomy and differ only
 // in the heading. Category names come from the registry, in this page's order.
 // Asymmetric and symmetric dyads are omitted; closed dyads are listed last.
-const STRUCTURE_CATEGORIES = getMetrics([
+const STRUCTURES = getMetrics([
   "cliques",
   "weakComponents",
   "strongComponents",
@@ -46,10 +47,6 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
-const formatQ = (value) => {
-  if (value === null || value === undefined || !Number.isFinite(value)) return "—";
-  return `Q = ${Number(value).toFixed(3)}`;
-};
 
 // The two community-detection categories report their modularity next to the
 // label; every other category only shows the category name.
@@ -61,13 +58,15 @@ const isCommunityCategory = (key) => key === "louvainCommunities" || key === "le
 
 // --- Computed -----------
 const categories = computed(() => {
-  return STRUCTURE_CATEGORIES.map((metric) => {
-    const result = props.structures?.[metric.id];
-    const label = formatMetricHeading(metric);
+  return STRUCTURES.map((structure) => {
+    const result = props.structures?.[structure.id];
+    const label = `${structure.label} - ${structure.extendedLabel}`;
     return {
-      key: metric.id,
-      title: isCommunityCategory(metric.id) ? `${label} (${formatQ(result?.modularity)})` : label,
-      entries: (result?.structures ?? []).map((group) => group.join(" · ")),
+      key: structure.id,
+      title: isCommunityCategory(structure.id)
+        ? `${label} (${formatValue(result?.modularity)})`
+        : label,
+      entries: (result?.structures ?? []).map((structure) => structure.join(" · ")),
     };
   });
 });
