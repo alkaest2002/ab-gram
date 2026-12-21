@@ -10,8 +10,8 @@
  * `emphasizedNodes`/`colorizedNodes`/`selectedEdges` sets, then computes
  * which nodes to emphasize, colorize or dim and which edges to show: a node is
  * dimmed when it is neither emphasized nor colorized, and an edge is shown
- * only when its kind is selected and its source is emphasized or colorized (an
- * unselected kind is hidden even when that source is colorized; on nodes,
+ * only when its type is selected and its source is emphasized or colorized (an
+ * unselected type is hidden even when that source is colorized; on nodes,
  * color still wins over dim), swaps each
  * edge's `marker-end` between the accent, dimmed and warn arrowhead markers
  * recorded on the SVG root, and
@@ -36,15 +36,15 @@ import { watchEffect } from "vue";
  * source, not its target). From the three positive sets this composable decides
  * the rest: a node is colorized when it is in `colorizedNodes`, emphasized when
  * it is in `emphasizedNodes` and not colorized, and dimmed otherwise — color
- * wins over dim. An edge follows its source, but an unselected kind wins over
+ * wins over dim. An edge follows its source, but an unselected type wins over
  * both: it is hidden even when that source is colorized or emphasized. An edge
- * is shown only when its kind is selected and its source is emphasized or
+ * is shown only when its type is selected and its source is emphasized or
  * colorized. Non-mutual edges also swap `marker-end` between the accent,
  * dimmed and warn marker ids stored on the root. Mutual edges are the ones
  * stamped `data-mutual="true"`. Older plots omit that attribute, so a missing
  * one is treated as mutual when the edge has no arrowhead (mutual edges are
  * drawn plain) and as one-way otherwise.
- * When any node is dimmed or colorized, or an edge kind is hidden, the plot is
+ * When any node is dimmed or colorized, or an edge type is hidden, the plot is
  * restacked. SVG paints in document order, and the appends leave this
  * back-to-front order: dimmed edges, the isolated-node group, emphasized edges,
  * colored edges, dimmed connected circles with their labels, then the remaining
@@ -68,9 +68,9 @@ import { watchEffect } from "vue";
  *   Node ids to recolor warn. Only an edge leaving a colorized node is colored;
  *   incoming edges stay as generated. On nodes, color wins over dim.
  * @param {import("vue").ComputedRef<Set<"reciprocal"|"single">>} [selectedEdges]
- *   Edge kinds to keep visible. A kind absent from the set is hidden, even when
- *   its source is colorized or emphasized. Omitted, or both kinds present,
- *   hides nothing by kind. Read via `.value`.
+ *   Edge types to keep visible. A type absent from the set is hidden, even when
+ *   its source is colorized or emphasized. Omitted, or both types present,
+ *   hides nothing by types. Read via `.value`.
  * @returns {void}
  */
 export function useSvgHighlight(
@@ -95,7 +95,7 @@ export function useSvgHighlight(
       // effect dependency. Dimming and hidden edges are derived from these.
       const emphasizedNodeIds = emphasizedNodes.value;
       const colorizedNodeIds = colorizedNodes.value;
-      const selectedEdgeKinds = selectedEdges?.value ?? new Set(["reciprocal", "single"]);
+      const selectedEdgeTypes = selectedEdges?.value ?? new Set(["reciprocal", "single"]);
       // The plot root. Missing until the first v-html patch has landed.
       const svg = container.querySelector("svg");
       if (!svg) return;
@@ -119,23 +119,23 @@ export function useSvgHighlight(
         nodeElement.classList.toggle("is-dimmed", dimThisNode);
       });
 
-      // An edge is shown when its kind is selected and its source is emphasized
-      // or colorized. An unselected kind wins over both color and emphasize, so
+      // An edge is shown when its type is selected and its source is emphasized
+      // or colorized. An unselected type wins over both color and emphasize, so
       // it is hidden even when that source is colorized. Incoming edges are
       // otherwise unchanged.
       container.querySelectorAll("[data-source]").forEach((edgeElement) => {
-        const kindIsHidden = isEdgeKindHidden(edgeElement, selectedEdgeKinds);
+        const edgeTypeIsHidden = isEdgeTypeHidden(edgeElement, selectedEdgeTypes);
         const sourceNodeId = edgeElement.dataset.source;
         const sourceIsColorized = colorizedNodeIds.has(sourceNodeId);
         const sourceIsEmphasized = emphasizedNodeIds.has(sourceNodeId);
-        const edgeIsColored = !kindIsHidden && sourceIsColorized;
-        const edgeIsDimmed = kindIsHidden || (!sourceIsColorized && !sourceIsEmphasized);
+        const edgeIsColored = !edgeTypeIsHidden && sourceIsColorized;
+        const edgeIsDimmed = edgeTypeIsHidden || (!sourceIsColorized && !sourceIsEmphasized);
         edgeElement.classList.toggle("is-colored", edgeIsColored);
         edgeElement.classList.toggle("is-dimmed", edgeIsDimmed);
 
         // Swap the marker-end reference so the arrowhead color matches.
         if (edgeElement.hasAttribute("marker-end")) {
-          // Same priority for the arrowhead: switched-off kinds go transparent
+          // Same priority for the arrowhead: switched-off types go transparent
           // first, then warn, otherwise accent.
           const markerId = edgeIsDimmed
             ? dimmedMarkerId
@@ -155,8 +155,8 @@ export function useSvgHighlight(
       // back-to-front order: dimmed edges, isolated-node group, emphasized
       // edges, colored edges, dimmed connected nodes, other connected nodes.
       // Dimmed circles cover the edges under them. Other circles paint last.
-      const edgeKindIsHidden = selectedEdgeKinds.size < 2;
-      if (nodeIsDimmed || colorizedNodeIds.size > 0 || edgeKindIsHidden) {
+      const edgeTypeIsHidden = selectedEdgeTypes.size < 2;
+      if (nodeIsDimmed || colorizedNodeIds.size > 0 || edgeTypeIsHidden) {
         // Snapshot before moving nodes, so later appends do not change the lists.
         const edgeElements = [...svg.querySelectorAll("[data-source]")];
         // Connected nodes only. Isolated circles live in the translated group
@@ -201,23 +201,23 @@ export function useSvgHighlight(
 }
 
 /**
- * Whether an edge's kind is absent from the kinds the selector is keeping visible.
+ * Whether an edge's type is absent from the type the selector is keeping visible.
  *
- * Both kinds selected hides nothing. Otherwise a mutual edge is hidden unless
+ * Both types selected hides nothing. Otherwise a mutual edge is hidden unless
  * `"reciprocal"` is selected, and a one-way edge unless `"single"` is.
  *
  * @param {Element} edgeElement - An SVG edge stamped with `data-source`.
- * @param {Set<"reciprocal"|"single">} selectedEdgeKinds
+ * @param {Set<"reciprocal"|"single">} selectedEdgeTypes
  * @returns {boolean}
  */
-function isEdgeKindHidden(edgeElement, selectedEdgeKinds) {
-  // Both kinds selected: the selector is not filtering.
-  if (selectedEdgeKinds.has("reciprocal") && selectedEdgeKinds.has("single")) return false;
+function isEdgeTypeHidden(edgeElement, selectedEdgeTypes) {
+  // Both types selected: the selector is not filtering.
+  if (selectedEdgeTypes.has("reciprocal") && selectedEdgeTypes.has("single")) return false;
   // Plots generated before `data-mutual` existed: mutual edges are the plain
   // ones, one-way edges are the ones that carry an arrowhead.
   const isMutualEdge =
     edgeElement.dataset.mutual === "true" ||
     (edgeElement.dataset.mutual == null && !edgeElement.hasAttribute("marker-end"));
-  const edgeKind = isMutualEdge ? "reciprocal" : "single";
-  return !selectedEdgeKinds.has(edgeKind);
+  const edgeType = isMutualEdge ? "reciprocal" : "single";
+  return !selectedEdgeTypes.has(edgeType);
 }
