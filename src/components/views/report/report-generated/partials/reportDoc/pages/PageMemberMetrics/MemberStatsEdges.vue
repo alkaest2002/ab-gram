@@ -5,6 +5,8 @@
 
 <script setup>
 // --- Imports ------------
+import { computed } from "vue";
+
 import { formatShare } from "@/analysis/common/statsHelpers";
 import { getMetrics } from "@/analysis/analysisRegistry.js";
 
@@ -34,10 +36,16 @@ const props = defineProps({
 // --- TemplateRefs -------
 
 // --- State --------------
+
+// --- Injections ---------
+
+// --- Composables --------
+
+// --- Computed -----------
 // `memberInEdges` is keyed by member id and holds a `{ count, share }` per edge
 // type: the count credited in that type (`count`) and its 0-1 share of the
 // member's counts across all types (`share`).
-const edgeShares = (() => {
+const edgeShares = computed(() => {
   const shares = props.edgeTypes?.memberInEdges?.[props.memberId] ?? {};
   return EDGE_TYPES_CONFIG.map(({ id, label }) => {
     const value = shares[id] ?? {};
@@ -48,13 +56,7 @@ const edgeShares = (() => {
       share: Number(value.share ?? 0),
     };
   });
-})();
-
-// --- Injections ---------
-
-// --- Composables --------
-
-// --- Computed -----------
+});
 
 // --- Watchers -----------
 
