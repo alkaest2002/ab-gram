@@ -10,9 +10,10 @@
  * `coloredNodes`/`dimmedNodes` sets and the `edgeHighlight` switches, then:
  * toggles `.is-colored`/`.is-dimmed` on elements stamped with
  * `data-node`/`data-source` (edges follow their *source* node, and a Legami
- * switch also dims the kind of edge it is not highlighting; color always wins
- * over dim), swaps each edge's `marker-end` between
- * the accent, dimmed and warn arrowhead markers recorded on the SVG root, and
+ * switch dims the kind of edge it is not highlighting even when that source is
+ * colored or emphasized; on nodes, color still wins over dim), swaps each
+ * edge's `marker-end` between the accent, dimmed and warn arrowhead markers
+ * recorded on the SVG root, and
  * restacks elements — SVG paints in document order — so the back-to-front
  * result is: dimmed edges, isolated-node group, emphasized edges, colored
  * edges, dimmed circles (covering edges beneath them), then the remaining
@@ -60,8 +61,9 @@ import { watchEffect } from "vue";
  *   to the fresh elements.
  * @param {import("vue").ComputedRef<Set<string>>} coloredNodes
  *   Node ids to recolor warn. Like emphasis, only an edge leaving a colored
- *   node is colored; incoming edges stay as generated. Color wins over dim: a
- *   colored element is never also marked dimmed.
+ *   node is colored; incoming edges stay as generated. On nodes, color wins
+ *   over dim. On edges, a Legami switch wins over both: the kind it is not
+ *   highlighting is dimmed even when its source is colored or emphasized.
  * @param {import("vue").ComputedRef<Set<string>>} dimmedNodes
  *   The set of node ids that should currently appear dimmed.
  * @param {import("vue").Ref<{ reciprocal: boolean, single: boolean }>|import("vue").ComputedRef<{ reciprocal: boolean, single: boolean }>} [edgeHighlight]
@@ -90,41 +92,49 @@ export function useSvgHighlight(
 
       // Snapshot the two sets and the edge switches. Reading them registers each
       // as an effect dependency.
-      const dimmed = dimmedNodes.value;
-      const colored = coloredNodes.value;
-      const highlight = edgeHighlight?.value ?? { reciprocal: false, single: false };
+      const dimmedNodeIds = dimmedNodes.value;
+      const coloredNodeIds = coloredNodes.value;
+      const edgeSwitches = edgeHighlight?.value ?? { reciprocal: false, single: false };
       // The plot root. Missing until the first v-html patch has landed.
       const svg = container.querySelector("svg");
       if (!svg) return;
 
-      // Get marker IDs from the SVG dataset.
-      const accentMarker = svg.dataset.accentMarker;
-      const dimmedMarker = svg.dataset.dimmedMarker;
-      const warnMarker = svg.dataset.warnMarker;
+      // Arrowhead marker ids recorded on the SVG root by the plot generator.
+      const accentMarkerId = svg.dataset.accentMarker;
+      const dimmedMarkerId = svg.dataset.dimmedMarker;
+      const warnMarkerId = svg.dataset.warnMarker;
 
       // Toggle classes on node circles and labels. Color wins, so a colored
       // node keeps its warn fill even when the emphasis filter would dim it.
-      container.querySelectorAll("[data-node]").forEach((el) => {
-        const isColored = colored.has(el.dataset.node);
-        el.classList.toggle("is-colored", isColored);
-        el.classList.toggle("is-dimmed", !isColored && dimmed.has(el.dataset.node));
+      container.querySelectorAll("[data-node]").forEach((nodeElement) => {
+        const nodeId = nodeElement.dataset.node;
+        const nodeIsColored = coloredNodeIds.has(nodeId);
+        nodeElement.classList.toggle("is-colored", nodeIsColored);
+        nodeElement.classList.toggle("is-dimmed", !nodeIsColored && dimmedNodeIds.has(nodeId));
       });
 
-      // Same priority on edges, and the same direction as emphasis: only an edge
-      // leaving a colored node is colored. Incoming edges are unchanged. A Legami
-      // mode also dims the kind of edge it is not highlighting.
-      container.querySelectorAll("[data-source]").forEach((el) => {
-        // Color wins: a colored source is not dimmed, so the two classes stay exclusive.
-        const isColored = colored.has(el.dataset.source);
-        const isDimmed = !isColored && (dimmed.has(el.dataset.source) || edgeDimmed(el, highlight));
-        el.classList.toggle("is-colored", isColored);
-        el.classList.toggle("is-dimmed", isDimmed);
+      // Edges follow their source, except a Legami switch, which wins over both
+      // color and emphasis: the kind it is not highlighting is dimmed regardless
+      // of the source node. Incoming edges are otherwise unchanged.
+      container.querySelectorAll("[data-source]").forEach((edgeElement) => {
+        const hiddenByEdgeSwitch = isEdgeKindHidden(edgeElement, edgeSwitches);
+        const sourceNodeId = edgeElement.dataset.source;
+        const edgeIsColored = !hiddenByEdgeSwitch && coloredNodeIds.has(sourceNodeId);
+        const edgeIsDimmed =
+          hiddenByEdgeSwitch || (!edgeIsColored && dimmedNodeIds.has(sourceNodeId));
+        edgeElement.classList.toggle("is-colored", edgeIsColored);
+        edgeElement.classList.toggle("is-dimmed", edgeIsDimmed);
 
         // Swap the marker-end reference so the arrowhead color matches.
-        if (el.hasAttribute("marker-end")) {
-          // Same priority for the arrowhead: warn, then transparent, otherwise accent.
-          const markerId = isColored ? warnMarker : isDimmed ? dimmedMarker : accentMarker;
-          el.setAttribute("marker-end", `url(#${markerId})`);
+        if (edgeElement.hasAttribute("marker-end")) {
+          // Same priority for the arrowhead: switched-off kinds go transparent
+          // first, then warn, otherwise accent.
+          const markerId = edgeIsDimmed
+            ? dimmedMarkerId
+            : edgeIsColored
+              ? warnMarkerId
+              : accentMarkerId;
+          edgeElement.setAttribute("marker-end", `url(#${markerId})`);
         }
       });
 
@@ -137,41 +147,43 @@ export function useSvgHighlight(
       // back-to-front order: dimmed edges, isolated-node group, emphasized
       // edges, colored edges, dimmed connected nodes, other connected nodes.
       // Dimmed circles cover the edges under them. Other circles paint last.
-      if (dimmed.size > 0 || colored.size > 0 || highlight.reciprocal || highlight.single) {
+      const edgeSwitchIsOn = edgeSwitches.reciprocal || edgeSwitches.single;
+      if (dimmedNodeIds.size > 0 || coloredNodeIds.size > 0 || edgeSwitchIsOn) {
         // Snapshot before moving nodes, so later appends do not change the lists.
-        const edges = [...svg.querySelectorAll("[data-source]")];
+        const edgeElements = [...svg.querySelectorAll("[data-source]")];
         // Connected nodes only. Isolated circles live in the translated group
         // below the graph and must stay there.
-        const nodes = [...svg.querySelectorAll("circle[data-node]")].filter(
+        const connectedCircles = [...svg.querySelectorAll("circle[data-node]")].filter(
           (circle) => circle.parentNode === svg,
         );
 
         // Emphasized edges: neither colored nor dimmed. Above the dimmed edges
         // that were left in place.
-        for (const edge of edges) {
-          if (!edge.classList.contains("is-dimmed") && !edge.classList.contains("is-colored")) {
-            svg.appendChild(edge);
-          }
+        for (const edgeElement of edgeElements) {
+          const isPlainEdge =
+            !edgeElement.classList.contains("is-dimmed") &&
+            !edgeElement.classList.contains("is-colored");
+          if (isPlainEdge) svg.appendChild(edgeElement);
         }
         // Colored edges last, so a mutual pair does not cover the ochre stroke.
-        for (const edge of edges) {
-          if (edge.classList.contains("is-colored")) svg.appendChild(edge);
+        for (const edgeElement of edgeElements) {
+          if (edgeElement.classList.contains("is-colored")) svg.appendChild(edgeElement);
         }
         // Dimmed circles next, covering the edges under them. The following text
         // is that circle's label; moving it keeps the pair together.
-        for (const circle of nodes) {
-          const text = circle.nextElementSibling;
+        for (const circle of connectedCircles) {
+          const label = circle.nextElementSibling;
           if (circle.classList.contains("is-dimmed")) {
             svg.appendChild(circle);
-            if (text) svg.appendChild(text);
+            if (label) svg.appendChild(label);
           }
         }
         // Emphasized and colored circles paint last, above every edge.
-        for (const circle of nodes) {
-          const text = circle.nextElementSibling;
+        for (const circle of connectedCircles) {
+          const label = circle.nextElementSibling;
           if (!circle.classList.contains("is-dimmed")) {
             svg.appendChild(circle);
-            if (text) svg.appendChild(text);
+            if (label) svg.appendChild(label);
           }
         }
       }
@@ -181,19 +193,22 @@ export function useSvgHighlight(
 }
 
 /**
- * Whether an edge should be hidden by the current Legami highlight.
+ * Whether an edge's kind is the one the Legami switches are currently hiding.
  *
- * @param {Element} edge - An SVG edge stamped with `data-source`.
- * @param {{ reciprocal: boolean, single: boolean }} highlight
+ * Reciprocal on (and single off) hides one-way edges. Single on (and reciprocal
+ * off) hides mutual edges. Both on, or both off, hides nothing.
+ *
+ * @param {Element} edgeElement - An SVG edge stamped with `data-source`.
+ * @param {{ reciprocal: boolean, single: boolean }} edgeSwitches
  * @returns {boolean}
  */
-function edgeDimmed(edge, highlight) {
-  // Neither switch is a filter. Both on highlights each kind, so neither dims.
-  if (highlight.reciprocal === highlight.single) return false;
+function isEdgeKindHidden(edgeElement, edgeSwitches) {
+  // Neither switch is a filter. Both on highlights each kind, so neither hides.
+  if (edgeSwitches.reciprocal === edgeSwitches.single) return false;
   // Plots generated before `data-mutual` existed: mutual edges are the plain
   // ones, one-way edges are the ones that carry an arrowhead.
-  const mutual =
-    edge.dataset.mutual === "true" ||
-    (edge.dataset.mutual == null && !edge.hasAttribute("marker-end"));
-  return highlight.reciprocal ? !mutual : mutual;
+  const isMutualEdge =
+    edgeElement.dataset.mutual === "true" ||
+    (edgeElement.dataset.mutual == null && !edgeElement.hasAttribute("marker-end"));
+  return edgeSwitches.reciprocal ? !isMutualEdge : isMutualEdge;
 }
