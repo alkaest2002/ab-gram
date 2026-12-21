@@ -58,9 +58,8 @@ const rankDistributions = computed(() => {
 function buildMetricRow({ id, label, source }) {
   const metrics = source === "moreno" ? props.morenoMetrics : props.snaMetrics;
   const metricIndex = readMetricIndex(metrics, id);
-
-  // Count members per rank; missing ranks are grouped under a dash.
   const memberCountsByRank = new Map();
+
   (metrics.ids ?? []).forEach((_, memberIndex) => {
     const rank = readRankScore(metrics, memberIndex, metricIndex);
     const rankLabel = Number.isFinite(rank) ? String(rank) : "-";
