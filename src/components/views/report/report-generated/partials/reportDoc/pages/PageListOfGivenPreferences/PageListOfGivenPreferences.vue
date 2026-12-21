@@ -63,14 +63,6 @@ const columns = useColumns(() => props.members ?? []);
 // --- Lifecycle ----------
 
 // --- Methods ------------
-function chipClass(preferenceType, memberSourceId, memberTargetId) {
-  // Mutual likes are type I; mutual dislikes are type IV.
-  const mutualPairs = preferenceType === "like" ? mutualLikes.value : mutualDislikes.value;
-  // Either direction of the pair counts as mutual.
-  const mutual = mutualPairs.has(unorderedPairKey(memberSourceId, memberTargetId));
-  return PREFERENCE_TYPES[preferenceType][mutual ? "mutual" : "oneSided"];
-}
-
 function pairKeysFromEdges(edges) {
   // Index each edge once so lookup does not depend on listed order.
   return new Set(
@@ -85,6 +77,14 @@ function unorderedPairKey(memberId, otherId) {
   const left = String(memberId);
   const right = String(otherId);
   return left < right ? `${left}\0${right}` : `${right}\0${left}`;
+}
+
+function chipClass(preferenceType, memberSourceId, memberTargetId) {
+  // Mutual likes are type I; mutual dislikes are type IV.
+  const mutualPairs = preferenceType === "like" ? mutualLikes.value : mutualDislikes.value;
+  // Either direction of the pair counts as mutual.
+  const mutual = mutualPairs.has(unorderedPairKey(memberSourceId, memberTargetId));
+  return PREFERENCE_TYPES[preferenceType][mutual ? "mutual" : "oneSided"];
 }
 
 // --- Expose -------------
