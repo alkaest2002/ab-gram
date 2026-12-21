@@ -68,7 +68,7 @@ const props = defineProps({
     </template>
 
     <template #default>
-      <div v-if="egoPlot?.svg" class="member-layout">
+      <div class="member-layout">
         <!-- TOP: the ego graph. -->
         <MemberPlot :svg="egoPlot.svg" />
 
@@ -81,10 +81,6 @@ const props = defineProps({
           :likes-structures="likesStructures"
         />
       </div>
-
-      <p v-else class="font-mono text-report-body text-muted italic">
-        nessun grafico ego disponibile
-      </p>
     </template>
   </BasePage>
 </template>

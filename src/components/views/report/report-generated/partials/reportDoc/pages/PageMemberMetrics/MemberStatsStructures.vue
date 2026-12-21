@@ -13,7 +13,7 @@ import { getMetrics } from "@/analysis/analysisRegistry.js";
 // --- Constants ----------
 // Structure categories in the page's reading order. Asymmetric and symmetric
 // dyads lead; the structures page omits those two and lists closed dyads last.
-const STRUCTURES_CONFIG = getMetrics([
+const STRUCTURES = getMetrics([
   "asymmetricDyads",
   "symmetricDyads",
   "cliques",
@@ -61,7 +61,7 @@ const props = defineProps({
 // and that count's 0-1 share of the category (`share`).
 const structureShares = computed(() => {
   const shares = props.likesStructures?.memberInStructures?.[props.memberId] ?? {};
-  return STRUCTURES_CONFIG.map(({ id, label }) => {
+  return STRUCTURES.map(({ id, label }) => {
     const { count = NaN, share = NaN } = shares[id] ?? {};
     return { id, label, count, share };
   });
