@@ -44,8 +44,11 @@ const props = defineProps({
 // --- State --------------
 // Metric chips grouped by row (Moreno indices then SNA centralities). Each row
 // holds six chips so the page lays out exactly six metrics per line.
-const metricChips = chunk(getMetrics(MEMBER_METRICS_IN_REPORT), 6).map((row) => row.map(buildChip));
-
+const metrics = getMetrics(MEMBER_METRICS_IN_REPORT).map(augmentMetricData);
+const metricChips = [];
+while (metrics.length > 0) {
+  metricChips.push(metrics.splice(0, 6));
+}
 // --- Injections ---------
 
 // --- Composables --------
@@ -57,18 +60,10 @@ const metricChips = chunk(getMetrics(MEMBER_METRICS_IN_REPORT), 6).map((row) => 
 // --- Lifecycle ----------
 
 // --- Methods ------------
-function chunk(items, size) {
-  const chunks = [];
-  for (let i = 0; i < items.length; i += size) {
-    chunks.push(items.slice(i, i + size));
-  }
-  return chunks;
-}
-
-function buildChip({ id, label, source }) {
+function augmentMetricData({ id: metricId, label, source }) {
   const metrics = source === "moreno" ? props.morenoMetrics : props.snaMetrics;
   const memberIndex = readMemberIndex(metrics, props.memberId);
-  const metricIndex = readMetricIndex(metrics, id);
+  const metricIndex = readMetricIndex(metrics, metricId);
 
   return {
     label,
