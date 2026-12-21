@@ -7,11 +7,11 @@
  * Scope: decorating the SNA plot SVG that a component injects with `v-html`,
  * without ever rebuilding it. A post-flush `watchEffect` tracks the SVG markup
  * (so it re-runs after every `v-html` replacement) and the reactive
- * `coloredNodes`/`dimmedNodes` sets and the `edgeHighlight` switches, then:
+ * `coloredNodes`/`dimmedNodes`/`selectedEdges` sets, then:
  * toggles `.is-colored`/`.is-dimmed` on elements stamped with
- * `data-node`/`data-source` (edges follow their *source* node, and a Legami
- * switch dims the kind of edge it is not highlighting even when that source is
- * colored or emphasized; on nodes, color still wins over dim), swaps each
+ * `data-node`/`data-source` (edges follow their *source* node, and an edge
+ * kind missing from `selectedEdges` is dimmed even when that source is colored
+ * or emphasized; on nodes, color still wins over dim), swaps each
  * edge's `marker-end` between the accent, dimmed and warn arrowhead markers
  * recorded on the SVG root, and
  * restacks elements — SVG paints in document order — so the back-to-front
@@ -35,14 +35,13 @@ import { watchEffect } from "vue";
  * set and flips `.is-dimmed` on matching elements. An edge is dimmed when its
  * source is dimmed, even if the target is not. Non-mutual edges also swap
  * `marker-end` between the accent and dimmed marker ids stored on the root.
- * An optional edge highlight dims kinds of edge without touching nodes. The
- * reciprocal switch keeps mutual edges and dims one-way ones; the single switch
- * does the opposite. The two are independent: both off leaves every edge as
- * generated, and both on highlights each kind, so nothing is dimmed by them.
- * Mutual edges are the ones stamped `data-mutual="true"`. Older plots omit that
- * attribute, so a missing one is treated as mutual when the edge has no
- * arrowhead (mutual edges are drawn plain) and as one-way otherwise.
- * When any nodes are dimmed or colored, or an edge switch is on, the plot is
+ * An optional edge selection dims kinds of edge without touching nodes. A
+ * kind absent from `selectedEdges` is hidden, even when its source is colored
+ * or emphasized; both kinds present hides nothing by kind. Mutual edges are the
+ * ones stamped `data-mutual="true"`. Older plots omit that attribute, so a
+ * missing one is treated as mutual when the edge has no arrowhead (mutual edges
+ * are drawn plain) and as one-way otherwise.
+ * When any nodes are dimmed or colored, or an edge kind is hidden, the plot is
  * restacked. SVG paints in document order, and the appends leave this
  * back-to-front order: dimmed edges, the isolated-node group, emphasized edges,
  * colored edges, dimmed connected circles with their labels, then the remaining
@@ -66,10 +65,9 @@ import { watchEffect } from "vue";
  *   highlighting is dimmed even when its source is colored or emphasized.
  * @param {import("vue").ComputedRef<Set<string>>} dimmedNodes
  *   The set of node ids that should currently appear dimmed.
- * @param {import("vue").Ref<{ reciprocal: boolean, single: boolean }>|import("vue").ComputedRef<{ reciprocal: boolean, single: boolean }>} [edgeHighlight]
- *   Which kinds of edge stay visible. Omitted, or both flags false, highlights nothing.
- *   Read via `.value`; replacing the ref retriggers the effect, mutating the
- *   object in place does not.
+ * @param {import("vue").ComputedRef<Set<"reciprocal"|"single">>} [selectedEdges]
+ *   Edge kinds to keep visible. A kind absent from the set is dimmed. Omitted,
+ *   or both kinds present, hides nothing by kind. Read via `.value`.
  * @returns {void}
  */
 export function useSvgHighlight(
@@ -77,7 +75,7 @@ export function useSvgHighlight(
   svgContent,
   coloredNodes,
   dimmedNodes,
-  edgeHighlight,
+  selectedEdges,
 ) {
   watchEffect(
     () => {
@@ -94,7 +92,7 @@ export function useSvgHighlight(
       // as an effect dependency.
       const dimmedNodeIds = dimmedNodes.value;
       const coloredNodeIds = coloredNodes.value;
-      const edgeSwitches = edgeHighlight?.value ?? { reciprocal: false, single: false };
+      const selectedEdgeKinds = selectedEdges?.value ?? new Set(["reciprocal", "single"]);
       // The plot root. Missing until the first v-html patch has landed.
       const svg = container.querySelector("svg");
       if (!svg) return;
@@ -117,7 +115,7 @@ export function useSvgHighlight(
       // color and emphasis: the kind it is not highlighting is dimmed regardless
       // of the source node. Incoming edges are otherwise unchanged.
       container.querySelectorAll("[data-source]").forEach((edgeElement) => {
-        const hiddenByEdgeSwitch = isEdgeKindHidden(edgeElement, edgeSwitches);
+        const hiddenByEdgeSwitch = isEdgeKindHidden(edgeElement, selectedEdgeKinds);
         const sourceNodeId = edgeElement.dataset.source;
         const edgeIsColored = !hiddenByEdgeSwitch && coloredNodeIds.has(sourceNodeId);
         const edgeIsDimmed =
@@ -147,8 +145,8 @@ export function useSvgHighlight(
       // back-to-front order: dimmed edges, isolated-node group, emphasized
       // edges, colored edges, dimmed connected nodes, other connected nodes.
       // Dimmed circles cover the edges under them. Other circles paint last.
-      const edgeSwitchIsOn = edgeSwitches.reciprocal || edgeSwitches.single;
-      if (dimmedNodeIds.size > 0 || coloredNodeIds.size > 0 || edgeSwitchIsOn) {
+      const edgeKindIsHidden = selectedEdgeKinds.size < 2;
+      if (dimmedNodeIds.size > 0 || coloredNodeIds.size > 0 || edgeKindIsHidden) {
         // Snapshot before moving nodes, so later appends do not change the lists.
         const edgeElements = [...svg.querySelectorAll("[data-source]")];
         // Connected nodes only. Isolated circles live in the translated group
@@ -193,22 +191,23 @@ export function useSvgHighlight(
 }
 
 /**
- * Whether an edge's kind is the one the Legami switches are currently hiding.
+ * Whether an edge's kind is absent from the kinds the selector is keeping visible.
  *
- * Reciprocal on (and single off) hides one-way edges. Single on (and reciprocal
- * off) hides mutual edges. Both on, or both off, hides nothing.
+ * Both kinds selected hides nothing. Otherwise a mutual edge is hidden unless
+ * `"reciprocal"` is selected, and a one-way edge unless `"single"` is.
  *
  * @param {Element} edgeElement - An SVG edge stamped with `data-source`.
- * @param {{ reciprocal: boolean, single: boolean }} edgeSwitches
+ * @param {Set<"reciprocal"|"single">} selectedEdgeKinds
  * @returns {boolean}
  */
-function isEdgeKindHidden(edgeElement, edgeSwitches) {
-  // Neither switch is a filter. Both on highlights each kind, so neither hides.
-  if (edgeSwitches.reciprocal === edgeSwitches.single) return false;
+function isEdgeKindHidden(edgeElement, selectedEdgeKinds) {
+  // Both kinds selected: the selector is not filtering.
+  if (selectedEdgeKinds.has("reciprocal") && selectedEdgeKinds.has("single")) return false;
   // Plots generated before `data-mutual` existed: mutual edges are the plain
   // ones, one-way edges are the ones that carry an arrowhead.
   const isMutualEdge =
     edgeElement.dataset.mutual === "true" ||
     (edgeElement.dataset.mutual == null && !edgeElement.hasAttribute("marker-end"));
-  return edgeSwitches.reciprocal ? !isMutualEdge : isMutualEdge;
+  const edgeKind = isMutualEdge ? "reciprocal" : "single";
+  return !selectedEdgeKinds.has(edgeKind);
 }

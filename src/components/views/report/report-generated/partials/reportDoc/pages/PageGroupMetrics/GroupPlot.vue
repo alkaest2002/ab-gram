@@ -7,6 +7,7 @@
 // --- Imports ------------
 import { computed, reactive, ref, useTemplateRef } from "vue";
 
+import { useEdgeSelector } from "@/composables/report/useEdgeSelector";
 import { useNodeColorize } from "@/composables/report/useNodeColorize";
 import { useNodeEmphasis } from "@/composables/report/useNodeEmphasis";
 import { usePlotRotation } from "@/composables/report/usePlotRotation";
@@ -61,12 +62,6 @@ const error = ref("");
 // defaults in `snaPlots.js` (SCALING_RATIO / GRAVITY).
 const layout = reactive({ scalingRatio: 0.6, gravity: 1.1 });
 
-// Which kinds of edge stay visible. Both start on: each kind is highlighted,
-// so nothing dims. Both off leaves every edge as generated; one on dims the
-// other kind. A ref, replaced on apply: `useSvgHighlight` reads `.value`, and
-// mutating a plain object in place would not retrigger that effect.
-const edges = ref({ reciprocal: true, single: true });
-
 // --- Injections ---------
 
 // --- Composables --------
@@ -79,11 +74,12 @@ const { emphasisFilter, dimmedNodes, setEmphasis } = useNodeEmphasis(
 const { colorizeFilter, coloredNodes, setColorize } = useNodeColorize(
   computed(() => props.nodeInfo),
 );
+const { edgeSelectorFilter, selectedEdges, setEdgeSelector } = useEdgeSelector();
 
 // Drives `.is-dimmed` class toggling on the injected SVG elements. The `svg`
 // content is passed as a tracked dependency so the effect re-runs when
 // `v-html` replaces the DOM after a worker regeneration.
-useSvgHighlight(svgContainer, svg, coloredNodes, dimmedNodes, edges);
+useSvgHighlight(svgContainer, svg, coloredNodes, dimmedNodes, selectedEdges);
 
 // View-only rotation. Arrow keys turn whichever plot is on screen, and each
 // instance keeps its own angle, so likes and dislikes stay independent.
@@ -110,7 +106,12 @@ const { isPlotRegenerating, regeneratePlot } = useSnaPlotWorker({
 
 // Single source of truth for the SVG configuration, assembled from the
 // composable-owned emphasis and color filters plus the layout and edge slices.
-const config = reactive({ emphasis: emphasisFilter, layout, color: colorizeFilter, edges });
+const config = reactive({
+  emphasis: emphasisFilter,
+  layout,
+  color: colorizeFilter,
+  edges: edgeSelectorFilter,
+});
 
 // --- Computed -----------
 const accentColor = computed(() => (props.typeOfSna === "likes" ? palette.accent : palette.reject));
@@ -134,10 +135,7 @@ function handleModalClose() {
 function applyDisplay({ emphasis: nextEmphasis, edges: nextEdges, color: nextColor }) {
   setEmphasis(nextEmphasis);
   setColorize(nextColor);
-  edges.value = {
-    reciprocal: nextEdges?.reciprocal !== false,
-    single: nextEdges?.single !== false,
-  };
+  setEdgeSelector(nextEdges);
 }
 
 // Apply the layout snapshot from the modal and rebuild the plot off the main

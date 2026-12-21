@@ -8,6 +8,7 @@
 import { reactive, ref, watch } from "vue";
 
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
+import { cloneEdgeSelectorFilter } from "@/composables/report/useEdgeSelector";
 import { cloneColorizeFilter } from "@/composables/report/useNodeColorize";
 import { cloneEmphasisFilter } from "@/composables/report/useNodeEmphasis";
 import { useDisclosure } from "@/composables/useDisclosure";
@@ -43,7 +44,7 @@ const props = defineProps({
       emphasis: { typeOfFilter: "all-on", filterValue: null },
       layout: { scalingRatio: 0.6, gravity: 1.1 },
       color: { typeOfFilter: "all-off", filterValue: null },
-      edges: { reciprocal: true, single: true },
+      edges: { typeOfFilter: "all-on", filterValue: null },
     }),
   },
 });
@@ -113,7 +114,7 @@ function finiteOr(value, fallback) {
  * @param {object} config
  * @returns {{
  *   emphasis: import("@/composables/report/useNodeEmphasis").EmphasisFilterState,
- *   edges: { reciprocal: boolean, single: boolean },
+ *   edges: import("@/composables/report/useEdgeSelector").EdgeSelectorFilterState,
  *   color: import("@/composables/report/useNodeColorize").ColorizeFilterState,
  *   layout: { scalingRatio: number, gravity: number },
  * }}
@@ -121,14 +122,11 @@ function finiteOr(value, fallback) {
 function snapshot(config) {
   const emphasis = config?.emphasis ?? { typeOfFilter: "all-on", filterValue: null };
   const color = config?.color ?? { typeOfFilter: "all-off", filterValue: null };
-  const edges = config?.edges ?? {};
+  const edges = config?.edges ?? { typeOfFilter: "all-on", filterValue: null };
   const layout = config?.layout ?? {};
   return {
     emphasis: cloneEmphasisFilter(emphasis),
-    edges: {
-      reciprocal: edges.reciprocal !== false,
-      single: edges.single !== false,
-    },
+    edges: cloneEdgeSelectorFilter(edges),
     color: cloneColorizeFilter(color),
     layout: {
       scalingRatio: finiteOr(layout.scalingRatio, 0.6),
@@ -153,7 +151,7 @@ function resetDraft() {
 function showPlot() {
   emit("apply", {
     emphasis: cloneEmphasisFilter(draft.emphasis),
-    edges: { reciprocal: draft.edges.reciprocal === true, single: draft.edges.single === true },
+    edges: cloneEdgeSelectorFilter(draft.edges),
     color: cloneColorizeFilter(draft.color),
   });
   plotModal.close();

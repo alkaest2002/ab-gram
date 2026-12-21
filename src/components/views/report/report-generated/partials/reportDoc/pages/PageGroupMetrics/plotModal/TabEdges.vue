@@ -5,7 +5,10 @@
 
 <script setup>
 // --- Imports ------------
+import { computed } from "vue";
+
 import BaseToggle from "@/components/ui/BaseToggle.vue";
+import { EDGE_KINDS, resolveSelectedEdges } from "@/composables/report/useEdgeSelector";
 
 // --- Constants ----------
 
@@ -19,10 +22,9 @@ defineProps({
 });
 
 // --- Model --------------
-// Edge-highlight draft, owned by the dialog. Each switch is independent:
-// turning one on dims the other kind of edge, and both on leaves every edge
-// visible, since each kind is being highlighted.
-const edges = defineModel({ type: Object, required: true });
+// Edge-selector draft, owned by the dialog. Each switch rewrites it: both on
+// is `"all-on"`, both off is `"all-off"`, and exactly one on is `"custom"`.
+const draftEdges = defineModel({ type: Object, required: true });
 
 // --- Emits --------------
 
@@ -41,12 +43,43 @@ const edges = defineModel({ type: Object, required: true });
 // --- Composables --------
 
 // --- Computed -----------
+// Kinds currently kept visible, derived from the draft intent.
+const selectedEdges = computed(() => resolveSelectedEdges(draftEdges.value));
+
+// v-model for the reciprocal switch.
+const reciprocal = computed({
+  get: () => selectedEdges.value.has("reciprocal"),
+  set: (on) => setKind("reciprocal", on),
+});
+
+// v-model for the single switch.
+const single = computed({
+  get: () => selectedEdges.value.has("single"),
+  set: (on) => setKind("single", on),
+});
 
 // --- Watchers -----------
 
 // --- Lifecycle ----------
 
 // --- Methods ------------
+// Rewrite the draft as the preset that matches the resulting selection.
+function setKind(kind, on) {
+  const next = new Set(selectedEdges.value);
+  if (on) next.add(kind);
+  else next.delete(kind);
+
+  if (next.size === EDGE_KINDS.length) {
+    draftEdges.value.typeOfFilter = "all-on";
+    draftEdges.value.filterValue = null;
+  } else if (next.size === 0) {
+    draftEdges.value.typeOfFilter = "all-off";
+    draftEdges.value.filterValue = null;
+  } else {
+    draftEdges.value.typeOfFilter = "custom";
+    draftEdges.value.filterValue = [...next];
+  }
+}
 
 // --- Expose -------------
 </script>
@@ -65,7 +98,7 @@ const edges = defineModel({ type: Object, required: true });
         <legend class="sr-only">Mostra legami</legend>
 
         <BaseToggle
-          v-model="edges.reciprocal"
+          v-model="reciprocal"
           label-position="right"
           :disabled="isRegenerating"
           size="sm"
@@ -73,12 +106,7 @@ const edges = defineModel({ type: Object, required: true });
           <span class="text-xs">Evidenzia legami reciproci</span>
         </BaseToggle>
 
-        <BaseToggle
-          v-model="edges.single"
-          label-position="right"
-          :disabled="isRegenerating"
-          size="sm"
-        >
+        <BaseToggle v-model="single" label-position="right" :disabled="isRegenerating" size="sm">
           <span class="text-xs">Evidenzia legami singoli</span>
         </BaseToggle>
       </fieldset>
