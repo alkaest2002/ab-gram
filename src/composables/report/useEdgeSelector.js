@@ -24,6 +24,17 @@ import { computed, reactive } from "vue";
 export const EDGE_KINDS = Object.freeze(["reciprocal", "single"]);
 
 /**
+ * Edge-selector intent for a plot.
+ *
+ * `typeOfFilter` is one of:
+ * - `"all-on"` — show both kinds (`"reciprocal"` and `"single"`). `filterValue`
+ *   is `null` and ignored.
+ * - `"all-off"` — show neither. `filterValue` is `null` and ignored.
+ * - `"custom"` — show only the kinds listed in `filterValue`.
+ *
+ * `filterValue` is the custom payload and is read only when `typeOfFilter` is
+ * `"custom"`. The other two modes always store `null`.
+ *
  * @typedef {"reciprocal"|"single"} EdgeKind
  * @typedef {"all-on"|"all-off"|"custom"} EdgeSelectFilter
  * @typedef {{ typeOfFilter: "all-on" | "all-off", filterValue: null }
@@ -33,9 +44,9 @@ export const EDGE_KINDS = Object.freeze(["reciprocal", "single"]);
 /**
  * Resolve the set of edge kinds to keep visible for a filter intent.
  *
- * - `"all-on"`: show both kinds.
- * - `"all-off"`: show neither.
- * - `"custom"`: show the explicitly listed kinds.
+ * - `"all-on"`: show both kinds. `filterValue` is ignored.
+ * - `"all-off"`: show neither. `filterValue` is ignored.
+ * - `"custom"`: show the kinds in `filterValue`.
  *
  * @param {EdgeSelectFilterState} filter
  * @returns {Set<EdgeKind>}
@@ -81,7 +92,15 @@ export function cloneEdgeSelectFilter(filter) {
  * }}
  */
 export function useEdgeSelector() {
-  /** @type {EdgeSelectFilterState} The edge-selector intent of the plot configuration. */
+  /**
+   * Committed edge-selector intent. Starts as `"all-on"` (both kinds).
+   *
+   * `typeOfFilter`: `"all-on"` | `"all-off"` | `"custom"`.
+   * `filterValue` stays `null` until a `"custom"` selection is committed; only
+   * that mode reads it (the edge kinds to keep visible).
+   *
+   * @type {EdgeSelectFilterState}
+   */
   const edgeSelectFilter = reactive({
     typeOfFilter: "all-on",
     filterValue: null,

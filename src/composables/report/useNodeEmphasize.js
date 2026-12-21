@@ -22,6 +22,16 @@
 import { computed, reactive } from "vue";
 
 /**
+ * Emphasize intent for a plot.
+ *
+ * `typeOfFilter` is one of:
+ * - `"all-on"` — emphasize every node. `filterValue` is `null` and ignored.
+ * - `"all-off"` — emphasize none. `filterValue` is `null` and ignored.
+ * - `"custom"` — emphasize only the node ids listed in `filterValue`.
+ *
+ * `filterValue` is the custom payload and is read only when `typeOfFilter` is
+ * `"custom"`. The other two modes always store `null`.
+ *
  * @typedef {"all-on"|"all-off"|"custom"} EmphasizeFilter
  * @typedef {{ typeOfFilter: "all-on" | "all-off", filterValue: null }
  *   | { typeOfFilter: "custom", filterValue: string[] }} EmphasizeFilterState
@@ -30,9 +40,9 @@ import { computed, reactive } from "vue";
 /**
  * Resolve the set of node ids to keep emphasized for a filter intent.
  *
- * - `"all-on"`: emphasize every node.
- * - `"all-off"`: emphasize none.
- * - `"custom"`: emphasize the explicitly listed nodes.
+ * - `"all-on"`: emphasize every node. `filterValue` is ignored.
+ * - `"all-off"`: emphasize none. `filterValue` is ignored.
+ * - `"custom"`: emphasize the node ids in `filterValue`.
  *
  * @param {Array<{id: string}>} nodeInfo
  * @param {EmphasizeFilterState} filter
@@ -81,7 +91,15 @@ export function cloneEmphasizeFilter(filter) {
  * }}
  */
 export function useNodeEmphasize(nodeInfo) {
-  /** @type {EmphasizeFilterState} The emphasize filter intent of the plot configuration. */
+  /**
+   * Committed emphasize intent. Starts as `"all-on"` (every node).
+   *
+   * `typeOfFilter`: `"all-on"` | `"all-off"` | `"custom"`.
+   * `filterValue` stays `null` until a `"custom"` selection is committed; only
+   * that mode reads it (the node ids to emphasize).
+   *
+   * @type {EmphasizeFilterState}
+   */
   const emphasizeFilter = reactive({
     typeOfFilter: "all-on",
     filterValue: null,

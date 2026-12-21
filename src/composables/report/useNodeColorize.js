@@ -21,6 +21,16 @@
 import { computed, reactive } from "vue";
 
 /**
+ * Colorize intent for a plot.
+ *
+ * `typeOfFilter` is one of:
+ * - `"all-off"` — color nothing. `filterValue` is `null` and ignored.
+ * - `"all-on"` — color every node. `filterValue` is `null` and ignored.
+ * - `"custom"` — color only the node ids listed in `filterValue`.
+ *
+ * `filterValue` is the custom payload and is read only when `typeOfFilter` is
+ * `"custom"`. The other two modes always store `null`.
+ *
  * @typedef {"all-on"|"all-off"|"custom"} ColorizeFilter
  * @typedef {{ typeOfFilter: "all-on" | "all-off", filterValue: null }
  *   | { typeOfFilter: "custom", filterValue: string[] }} ColorizeFilterState
@@ -29,9 +39,9 @@ import { computed, reactive } from "vue";
 /**
  * Resolve the set of node ids to recolor for a filter intent.
  *
- * - `"all-off"`: color nothing.
- * - `"all-on"`: color every node.
- * - `"custom"`: color the explicitly listed nodes.
+ * - `"all-off"`: color nothing. `filterValue` is ignored.
+ * - `"all-on"`: color every node. `filterValue` is ignored.
+ * - `"custom"`: color the node ids in `filterValue`.
  *
  * @param {Array<{id: string}>} nodeInfo
  * @param {ColorizeFilterState} filter
@@ -80,7 +90,15 @@ export function cloneColorizeFilter(filter) {
  * }}
  */
 export function useNodeColorize(nodeInfo) {
-  /** @type {ColorizeFilterState} The colorize filter intent of the plot configuration. */
+  /**
+   * Committed colorize intent. Starts as `"all-off"` (color nothing).
+   *
+   * `typeOfFilter`: `"all-on"` | `"all-off"` | `"custom"`.
+   * `filterValue` stays `null` until a `"custom"` selection is committed; only
+   * that mode reads it (the node ids to recolor).
+   *
+   * @type {ColorizeFilterState}
+   */
   const colorizeFilter = reactive({
     typeOfFilter: "all-off",
     filterValue: null,
