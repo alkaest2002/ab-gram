@@ -19,11 +19,11 @@ import TabEmphasis from "./TabEmphasis.vue";
 import TabLayout from "./TabLayout.vue";
 
 // --- Constants ----------
-// Tabs shown inside the customization dialog, in display order: node coloring,
-// node emphasis, edge highlighting, and layout regeneration.
+// Tabs shown inside the customization dialog, in display order: node emphasis,
+// node coloring, edge highlighting, and layout regeneration.
 const TABS = Object.freeze([
-  Object.freeze({ id: "color", label: "Colora nodi" }),
   Object.freeze({ id: "emphasize", label: "Mostra nodi" }),
+  Object.freeze({ id: "color", label: "Colora nodi" }),
   Object.freeze({ id: "edges", label: "Mostra legami" }),
   Object.freeze({ id: "layout", label: "Rigenera" }),
 ]);
@@ -63,7 +63,7 @@ const emit = defineEmits(["close", "apply", "regenerate"]);
 // --- TemplateRefs -------
 
 // --- State --------------
-const activeTab = ref("color");
+const activeTab = ref("emphasize");
 
 // Uncommitted copy of the plot config. Tabs edit it in place. It is reseeded
 // from `config` on every open, so Annulla discards the previous session, and
@@ -94,7 +94,7 @@ const forceClose = () => (plotModal.isOpen.value = false);
 watch(plotModal.isOpen, (isOpen, wasOpen) => {
   if (isOpen) {
     resetDraft();
-    activeTab.value = "color";
+    activeTab.value = "emphasize";
     return;
   }
   if (wasOpen) emit("close");
@@ -204,7 +204,8 @@ defineExpose({ open: plotModal.open, forceClose });
             Personalizza il grafico
           </h3>
           <p class="mt-1.5 text-xs leading-snug text-muted">
-            Colora i nodi, mostra una parte della rete o i suoi legami, oppure rigenera il grafico.
+            Mostra una parte della rete, colora i nodi, evidenzia i legami, oppure rigenera il
+            grafico.
           </p>
         </div>
 
@@ -234,20 +235,20 @@ defineExpose({ open: plotModal.open, forceClose });
           </button>
         </div>
 
-        <!-- ── Color tab ──────────────────────────────────────────── -->
-        <TabColor
-          v-show="activeTab === 'color'"
-          v-model="draft.colorize"
-          :tab-hidden="activeTab !== 'color'"
-          :is-regenerating="isRegenerating"
-          :node-info="nodeInfo"
-        />
-
-        <!-- ── Emphasis tab ───────────────────────────────────────── -->
+        <!-- ── Emphasis tab ─────────────────────────────────── -->
         <TabEmphasis
           v-show="activeTab === 'emphasize'"
           v-model="draft.emphasize"
           :tab-hidden="activeTab !== 'emphasize'"
+          :is-regenerating="isRegenerating"
+          :node-info="nodeInfo"
+        />
+
+        <!-- ── Color tab ───────────────────────────────────── -->
+        <TabColor
+          v-show="activeTab === 'color'"
+          v-model="draft.colorize"
+          :tab-hidden="activeTab !== 'color'"
           :is-regenerating="isRegenerating"
           :node-info="nodeInfo"
         />
