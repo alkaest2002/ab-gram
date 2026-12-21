@@ -7,6 +7,7 @@
 // --- Imports ------------
 import { computed, reactive, ref, useTemplateRef } from "vue";
 
+import { useNodeColorize } from "@/composables/report/useNodeColorize";
 import { useNodeEmphasis } from "@/composables/report/useNodeEmphasis";
 import { usePlotRotation } from "@/composables/report/usePlotRotation";
 import { useSnaPlotWorker } from "@/composables/report/useSnaPlotWorker";
@@ -43,7 +44,7 @@ const emit = defineEmits(["regenerate-sna-plot"]);
 // --- Stores -------------
 
 // --- TemplateRefs -------
-// Template ref for the SVG container, used by the emphasis composable.
+// Template ref for the SVG container, used by the highlight and rotation composables.
 const svgContainer = useTemplateRef("svgContainer");
 
 // Template ref for the customization modal.
@@ -56,27 +57,28 @@ const svg = ref(props.initialSvg);
 // Transient regeneration error.
 const error = ref("");
 
-// --- Injections ---------
-
-// --- Composables --------
-const nodeInfo = computed(() => props.nodeInfo);
-const accentColor = computed(() => (props.typeOfSna === "likes" ? palette.accent : palette.reject));
-
-// Single source of truth for the SVG configuration. The emphasis slice is
-// owned by `useNodeEmphasis` (which also derives `dimmedNodes`); layout is a
-// separate reactive slice. Layout defaults mirror the module-level defaults in
-// `snaPlots.js` (SCALING_RATIO / GRAVITY).
-const { emphasis, dimmedNodes, setState: setEmphasis } = useNodeEmphasis(nodeInfo);
+// Layout slice of the SVG configuration. Defaults mirror the module-level
+// defaults in `snaPlots.js` (SCALING_RATIO / GRAVITY).
 const layout = reactive({ scalingRatio: 0.6, gravity: 1.1 });
-// Node ids recolored warn. Empty means the plot keeps its generated colors.
-const color = reactive({ nodeIds: [] });
-const coloredNodes = computed(() => new Set(color.nodeIds));
+
 // Which kinds of edge stay visible. Both start on: each kind is highlighted,
 // so nothing dims. Both off leaves every edge as generated; one on dims the
 // other kind. A ref, replaced on apply: `useSvgHighlight` reads `.value`, and
 // mutating a plain object in place would not retrigger that effect.
 const edges = ref({ reciprocal: true, single: true });
-const config = reactive({ emphasis, layout, color, edges });
+
+// --- Injections ---------
+
+// --- Composables --------
+// Emphasis and color each own their filter intent and derive the node sets the
+// highlight effect reads. Passed inline: both want a ref, and the template
+// reads `props.nodeInfo` directly.
+const { emphasisFilter, dimmedNodes, setEmphasis } = useNodeEmphasis(
+  computed(() => props.nodeInfo),
+);
+const { colorizeFilter, coloredNodes, setColorize } = useNodeColorize(
+  computed(() => props.nodeInfo),
+);
 
 // Drives `.is-dimmed` class toggling on the injected SVG elements. The `svg`
 // content is passed as a tracked dependency so the effect re-runs when
@@ -106,7 +108,12 @@ const { isPlotRegenerating, regeneratePlot } = useSnaPlotWorker({
   },
 });
 
+// Single source of truth for the SVG configuration, assembled from the
+// composable-owned emphasis and color filters plus the layout and edge slices.
+const config = reactive({ emphasis: emphasisFilter, layout, color: colorizeFilter, edges });
+
 // --- Computed -----------
+const accentColor = computed(() => (props.typeOfSna === "likes" ? palette.accent : palette.reject));
 
 // --- Watchers -----------
 
@@ -124,13 +131,13 @@ function handleModalClose() {
 
 // Apply the display drafts from the modal. No worker is involved: emphasis,
 // edges and color only flip classes on the injected SVG via `useSvgHighlight`.
-function applyDisplay({ emphasis: nextEmphasis, edges: nextEdges, color: nodeIds }) {
+function applyDisplay({ emphasis: nextEmphasis, edges: nextEdges, color: nextColor }) {
   setEmphasis(nextEmphasis);
+  setColorize(nextColor);
   edges.value = {
     reciprocal: nextEdges?.reciprocal !== false,
     single: nextEdges?.single !== false,
   };
-  color.nodeIds = [...(nodeIds ?? [])];
 }
 
 // Apply the layout snapshot from the modal and rebuild the plot off the main

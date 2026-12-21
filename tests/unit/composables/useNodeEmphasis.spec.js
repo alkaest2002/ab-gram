@@ -22,17 +22,17 @@ const makeFilter = () => ({ typeOfFilter: "all-on", filterValue: null });
 describe("useNodeEmphasis", () => {
   it("starts with every node emphasized", () => {
     const e = useNodeEmphasis(makeNodeInfo());
-    expect(e.emphasis.typeOfFilter).toBe("all-on");
-    expect(e.emphasis.filterValue).toBe(null);
+    expect(e.emphasisFilter.typeOfFilter).toBe("all-on");
+    expect(e.emphasisFilter.filterValue).toBe(null);
     expect(e.dimmedNodes.value.size).toBe(0);
   });
 
-  it("setState replaces the filter and derives the dimmed nodes", () => {
+  it("setEmphasis replaces the filter and derives the dimmed nodes", () => {
     const e = useNodeEmphasis(makeNodeInfo());
-    e.setState({ typeOfFilter: "custom", filterValue: ["b", "c"] });
+    e.setEmphasis({ typeOfFilter: "custom", filterValue: ["b", "c"] });
 
-    expect(e.emphasis.typeOfFilter).toBe("custom");
-    expect(e.emphasis.filterValue).toEqual(["b", "c"]);
+    expect(e.emphasisFilter.typeOfFilter).toBe("custom");
+    expect(e.emphasisFilter.filterValue).toEqual(["b", "c"]);
     expect(e.dimmedNodes.value).toEqual(new Set(["b", "c"]));
   });
 });

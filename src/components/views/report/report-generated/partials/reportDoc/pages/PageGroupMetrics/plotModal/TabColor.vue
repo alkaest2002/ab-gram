@@ -8,6 +8,7 @@
 import { computed } from "vue";
 
 import BaseToggle from "@/components/ui/BaseToggle.vue";
+import { resolveColoredNodes } from "@/composables/report/useNodeColorize";
 import { palette } from "@/utils/palette.js";
 
 import NodeToggleGrid from "./NodeToggleGrid.vue";
@@ -29,8 +30,9 @@ const props = defineProps({
 });
 
 // --- Model --------------
-// Colored-node draft, owned by the dialog. A list of node ids.
-const coloredIds = defineModel({ type: Array, required: true });
+// Colorize-filter draft, owned by the dialog. A node click switches it to
+// `"custom"` and stores the colored ids.
+const draftColor = defineModel({ type: Object, required: true });
 
 // --- Emits --------------
 
@@ -49,13 +51,16 @@ const coloredIds = defineModel({ type: Array, required: true });
 // --- Composables --------
 
 // --- Computed -----------
-const colored = computed(() => new Set(coloredIds.value));
+// Nodes to recolor, derived from the current draft and node metadata.
+const coloredNodes = computed(() => resolveColoredNodes(props.nodeInfo, draftColor.value));
 
-// v-model: on when every node is colored. Toggling selects or clears them all.
+// v-model: on when every node is colored. Toggling applies the matching
+// all-on/all-off preset.
 const allColored = computed({
-  get: () => props.nodeInfo.length > 0 && coloredIds.value.length === props.nodeInfo.length,
+  get: () => props.nodeInfo.length > 0 && coloredNodes.value.size === props.nodeInfo.length,
   set: (value) => {
-    coloredIds.value = value ? props.nodeInfo.map((node) => node.id) : [];
+    draftColor.value.typeOfFilter = value ? "all-on" : "all-off";
+    draftColor.value.filterValue = null;
   },
 });
 
@@ -65,17 +70,19 @@ const allColored = computed({
 
 // --- Methods ------------
 function isColored(id) {
-  return colored.value.has(id);
+  return coloredNodes.value.has(id);
 }
 
 function toggleNode(id) {
-  const next = new Set(colored.value);
+  const next = new Set(coloredNodes.value);
   if (next.has(id)) {
     next.delete(id);
   } else {
     next.add(id);
   }
-  coloredIds.value = [...next];
+
+  draftColor.value.typeOfFilter = "custom";
+  draftColor.value.filterValue = [...next];
 }
 
 // --- Expose -------------

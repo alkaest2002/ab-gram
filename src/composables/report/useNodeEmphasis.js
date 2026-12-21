@@ -7,7 +7,7 @@
  * Scope: owning the committed emphasis *intent* for a plot — `"all-on"` (dim
  * nothing), `"all-off"` (dim everything), or `"custom"` (dim the listed node
  * ids) — and deriving `dimmedNodes`, the concrete `Set` of ids to dim, in one
- * place from that intent plus the report store's node metadata. `setState`
+ * place from that intent plus the report store's node metadata. `setEmphasis`
  * replaces the intent with a snapshot (assigned by reference; pass
  * `cloneEmphasisFilter` output if the caller keeps mutating its copy). The
  * pure helpers `resolveDimmedNodes` and `cloneEmphasisFilter` are exported
@@ -74,20 +74,20 @@ export function cloneEmphasisFilter(filter) {
  * @param {import("vue").Ref<Array<{id: string, hasMutualEdge: boolean, inDegree: number, outDegree: number}>>} nodeInfo
  *   Reactive array of per-node metadata (from the report store).
  * @returns {{
- *   emphasis: EmphasisFilterState,
+ *   emphasisFilter: EmphasisFilterState,
  *   dimmedNodes: import("vue").ComputedRef<Set<string>>,
- *   setState: (state: EmphasisFilterState) => void,
+ *   setEmphasis: (state: EmphasisFilterState) => void,
  * }}
  */
 export function useNodeEmphasis(nodeInfo) {
   /** @type {EmphasisFilterState} The emphasis filter intent of the plot configuration. */
-  const emphasis = reactive({
+  const emphasisFilter = reactive({
     typeOfFilter: "all-on",
     filterValue: null,
   });
 
   /** Nodes to dim — derived from the filter intent and node metadata. */
-  const dimmedNodes = computed(() => resolveDimmedNodes(nodeInfo.value, emphasis));
+  const dimmedNodes = computed(() => resolveDimmedNodes(nodeInfo.value, emphasisFilter));
 
   /**
    * Replace the emphasis filter intent with a snapshot.
@@ -98,9 +98,9 @@ export function useNodeEmphasis(nodeInfo) {
    * @param {EmphasisFilterState} state
    * @returns {void}
    */
-  function setState(state) {
-    Object.assign(emphasis, state);
+  function setEmphasis(state) {
+    Object.assign(emphasisFilter, state);
   }
 
-  return { emphasis, dimmedNodes, setState };
+  return { emphasisFilter, dimmedNodes, setEmphasis };
 }

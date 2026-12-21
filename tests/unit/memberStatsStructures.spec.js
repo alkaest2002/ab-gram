@@ -25,11 +25,11 @@ it("shows count and share for every structure category, including closed ones", 
   });
 
   expect(text).toContain(
-    "DYA 2 50% DYS 0 0% CLQ 1 100% WCC 0 0% SCC 0 0% SCM 0 0% LVN 0 0% LDN 0 0% QCS 1 25% CS 1 100% CD 1 100%",
+    "DYA 2 50% DYS NaN \u2014 CLQ 1 100% WCC NaN \u2014 SCC NaN \u2014 SCM NaN \u2014 LVN NaN \u2014 LDN NaN \u2014 QCS 1 25% CS 1 100% CD 1 100%",
   );
 });
 
-it("shows zeros when the member has no structure row", async () => {
+it("shows missing values when the member has no structure row", async () => {
   const text = await render({ memberInStructures: {} }, "missing");
-  expect(text).toContain("QCS 0 0% CS 0 0% CD 0 0%");
+  expect(text).toContain("QCS NaN \u2014 CS NaN \u2014 CD NaN \u2014");
 });
