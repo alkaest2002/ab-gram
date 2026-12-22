@@ -23,7 +23,7 @@ From the collected data, AB-Gram produces:
   - _Group:_ node, edge, mutual-edge, and mutual-pair counts; in-/out-degree distribution summaries; density; centralization; reciprocity; transitivity; fragmentation; and global efficiency (mean inverse length of directed shortest paths).
   - _Individual:_ in-degree, out-degree, and degree centrality, incoming closeness, broadcast (outgoing) closeness, betweenness, Valente–Fujimoto bridging centrality (**BC**, the raw mean loss of network cohesion when an incident directed link is removed), PageRank, HITS (authority and hub), local clustering, Burt constraint (**CT**, how redundant a member's contacts are; a lower score means less constrained investment), core number (**CN**, the highest _k_ for which the member belongs to a subgraph of minimum total degree _k_), and proximity to central nodes (minimum directed distance to a top-centrality member).
   - _Structures:_ symmetric and asymmetric dyads, maximal cliques, strongly connected components (plain and reciprocal-edge), weakly connected components, and Louvain and Leiden communities. The structures page, and each member page, then list quasi-closed groups (exactly one outgoing tie to a nonmember), closed groups (no outgoing ties to nonmembers), and closed dyads (a mutual pair whose only outgoing ties are to each other). A member page shows how many structures of each category include that member, and that count's share of the category. Two ties to the same nonmember count as two. Closed and quasi-closed groups allow any number of incoming ties, list each distinct member set once across categories, and require at least three members and at least one non-isolated node outside the group.
-- **Classified relationship edges** — seven edge types spanning healthy, potentially problematic, and problematic relationships (e.g. mutual like, one-sided dislike, mutual dislike).
+- **Classified relationship edges** — six edge types spanning healthy, potentially problematic, and problematic relationships (e.g. mutual like, one-sided dislike, mutual dislike).
 - **Ego plots** (Moreno) and **network plots** (ForceAtlas2) for visual inspection.
 
 ## The workflow
@@ -38,7 +38,7 @@ From the collected data, AB-Gram produces:
 ## Downloads and data protection
 
 - **Project archive (`.txt`, “Scarica progetto”):** saves the member names and relationships so you can import the project and resume your work. Its contents are **obfuscated using Base64 encoding, not encrypted**. Anyone with the file can decode it and recover the original data. Store archives securely, restrict access, use secure transfer channels, and delete copies when no longer needed. Use separate encryption tools if encryption is required.
-- **Report JSON (`.json`, “JSON”):** intended for further analysis with external tools, not for restoring a project. Member names are replaced with `<REDACTED>`. Member IDs, relationships, plots, and analysis results are preserved; network nodes are labelled with IDs, not names. This does not change names in the displayed report or PDF.
+- **Report JSON (`.json`, “JSON”):** intended for further analysis with external tools, not for restoring a project. In production builds, member names are replaced with `<REDACTED>`; development builds keep them for debugging. Member IDs, relationships, plots, and analysis results are preserved; network nodes are labelled with IDs, not names. This does not change names in the displayed report or PDF.
 
 **Name redaction does not guarantee anonymity, and the JSON is not encrypted.** Relationships and other information may still allow people to be identified, especially when combined with external data. Protect JSON exports and share them only with authorized recipients.
 
@@ -104,7 +104,7 @@ src/
 ├── main.js          # App bootstrap
 ├── analysis/        # Sociometry and SNA computations (entry: analysisMain.js)
 │   ├── common/      # Adjacency matrices, ranked scores, and stats helpers
-│   ├── edges/       # Seven edge-type classification
+│   ├── edges/       # Six edge-type classification
 │   ├── moreno/      # Moreno metrics (group, individual, sociometric status) and ego plots
 │   ├── sna/         # SNA metrics, ForceAtlas2 plots, and graph base
 │   ├── structures/  # Dyads, cliques, components, and community detection
@@ -118,7 +118,7 @@ src/
 ├── composables/     # Reusable logic, grouped by feature
 │   ├── docs/        # MathJax and prev/next documentation navigation
 │   ├── groups/      # Group navigation, search, preferences, text import, and validation
-│   ├── report/      # Report columns, plot rotation, SVG highlight, node emphasis, SNA plot worker
+│   ├── report/      # Report columns, plot filter state, plot rotation, SVG highlight, SNA plot worker
 │   └── *.js         # Copy link, disclosure, download, export, and nav items
 ├── docs/            # Italian Markdown documentation (docs/mds/) and its navigation
 ├── router/          # Route setup (index.js) and one file per route under routes/
