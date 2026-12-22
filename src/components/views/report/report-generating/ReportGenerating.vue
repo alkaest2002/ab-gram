@@ -13,7 +13,7 @@ import AppSpinner from "@/components/ui/AppSpinner.vue";
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
 import { useGroupStore } from "@/stores/group";
 import { useReportStore } from "@/stores/report";
-import { createReportWorker } from "@/workers/workerHelpers";
+import { createReportWorker } from "@/utils/workers/workerHelpers";
 
 // --- Constants ----------
 
