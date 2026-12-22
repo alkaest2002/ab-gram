@@ -192,7 +192,7 @@ export function MemberShouldHaveAName(member) {
 export function MemberNameShouldNotExceedMaxLength(member) {
   return member.name.length <= MAX_NAME_LENGTH
     ? null
-    : `I nomi dei membro del gruppo non devono superare ${MAX_NAME_LENGTH} caratteri.`;
+    : `I nomi dei membri del gruppo non devono superare ${MAX_NAME_LENGTH} caratteri.`;
 }
 
 /**
@@ -400,7 +400,8 @@ export const CROSS_MEMBER_CHECKS = [
 ];
 
 /**
- * Additional snapshot checks for imports declared to be complete sociograms.
+ * Additional snapshot checks for a group declared complete (the summarize step).
+ * Archive imports skip them.
  * @type {ValidationCheck[]}
  */
 export const COMPLETE_SNAPSHOT_CHECKS = [MembersShouldHaveAtLeastMinCount];
