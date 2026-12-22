@@ -85,7 +85,7 @@ import BasePage from "../BasePage.vue";
               Il presente report è stato generato automaticamente dall'app AB-Gram sulla base dei
               dati inseriti dall'utente. Gli indici, i grafici e le rappresentazioni sociometriche
               in esso contenuti hanno natura puramente descrittiva e rappresentano una fotografia
-              delle legami sociometrici rilevati in un determinato momento e contesto.
+              dei legami sociometrici rilevati in un determinato momento e contesto.
             </p>
             <p class="text-report-body">
               La lettura e l'interpretazione di questo documento richiedono competenze specifiche in

@@ -106,7 +106,7 @@ function ingestMembers(lines) {
       <template #label>{{
         ingestedCount > 0 ? "Carica un altro file" : "Carica il file"
       }}</template>
-      Elenco dei nominativi (es., Rossi Mario), uno per riga.
+      Elenco dei nominativi (es. Rossi Mario), uno per riga.
       <template #summary>{{ loadedSummary }}.</template>
     </BaseFileIngest>
   </section>

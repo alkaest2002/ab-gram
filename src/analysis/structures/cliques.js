@@ -16,7 +16,7 @@ const buildUndirectedAdjacency = (graph) => {
   const adjacency = new Map();
 
   graph.forEachNode((node) => {
-    // `neighbors` merges in- and out-neighbours; a self-loop lists the node
+    // `neighbors` merges in- and out-neighbors; a self-loop lists the node
     // itself, so it is removed.
     const neighbors = new Set(graph.neighbors(node));
     neighbors.delete(node);
@@ -27,7 +27,7 @@ const buildUndirectedAdjacency = (graph) => {
 };
 
 /**
- * Pick the Bron–Kerbosch pivot: the node of `P ∪ X` with the most neighbours
+ * Pick the Bron–Kerbosch pivot: the node of `P ∪ X` with the most neighbors
  * in `P`. Pivoting prunes the recursion and avoids reporting duplicate cliques.
  *
  * @param {string[]} p - Candidate nodes.

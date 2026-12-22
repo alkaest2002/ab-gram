@@ -7,7 +7,7 @@ import { MEMBERS_INDICES } from "@/utils/group/validationHelpers";
  * @fileoverview Pure helpers for group members, shared by the load-members
  * step, the manage-members step, the preferences step, and the group store.
  *
- * Kept free of component and store dependencies so those callers can normalise
+ * Kept free of component and store dependencies so those callers can normalize
  * names, build members, and derive preference checks without duplicating logic.
  */
 

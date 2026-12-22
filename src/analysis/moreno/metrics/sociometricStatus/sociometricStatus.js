@@ -79,7 +79,7 @@ const assignStatus = (visibilityClassification, impactClassification, balanceCla
  * One-sided strategies vote only for the tail they flag; two-sided strategies
  * also vote "average" for the middle band. Every proposal then passes through
  * `finalizeSplit`: a tail whose boundary value is not separated from its
- * neighbour by at least one vote is switched off (infinite bound), and a
+ * neighbor by at least one vote is switched off (infinite bound), and a
  * two-tail split whose middle does not outnumber each tail is reduced to the
  * cheaper merge or dropped.
  * Nine strategies each propose `{ low, high }` (see `impact/registry.js`):

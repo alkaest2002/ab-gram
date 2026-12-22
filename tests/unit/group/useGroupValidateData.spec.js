@@ -252,7 +252,7 @@ describe("useGroupValidateData(true) (complete)", () => {
 
     expectInvalid(
       validate(snapshot),
-      "I membri del gruppo devono avere almeno una preferenza oppure deve avere la spunta 'non ha espresso scelte'.",
+      "Ogni membro del gruppo deve avere almeno una scelta oppure la spunta 'non ha espresso scelte'.",
     );
   });
 
@@ -273,7 +273,7 @@ describe("useGroupValidateData(true) (complete)", () => {
 
     expectInvalid(
       validate(snapshot),
-      "I membri del gruppo devono avere almeno un rifiuto oppure deve avere la spunta 'non ha espresso rifiuti'.",
+      "Ogni membro del gruppo deve avere almeno un rifiuto oppure la spunta 'non ha espresso rifiuti'.",
     );
   });
 

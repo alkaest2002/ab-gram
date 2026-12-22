@@ -127,7 +127,7 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
 
       <section class="space-y-3">
         <h2 id="base-giuridica" class="scroll-mt-24">
-          3 Su quale base giuridiche vengono trattati i dati
+          3 Su quale base giuridica vengono trattati i dati
         </h2>
         <p>Il GDPR richiede un motivo giuridico per utilizzare dati personali. In questo caso:</p>
         <ul class="list-disc space-y-1 pl-6">
@@ -189,13 +189,13 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
           economico europeo (SEE), inclusi gli Stati Uniti. Nel proprio DPA, Cloudflare descrive le
           garanzie previste per i trasferimenti, tra cui il Data Privacy Framework UE-USA, quando
           applicabile, e le clausole contrattuali standard approvate dalla Commissione europea.
-          Trovi i dettagli sui rispettivi ambiti di applicazione nella
+          Trovi i dettagli sui rispettivi ambiti di applicazione nella sua
           <a
             href="https://www.cloudflare.com/privacypolicy/"
             target="_blank"
             rel="noopener noreferrer"
           >
-            informativa privacy di Cloudflare
+            informativa privacy
           </a>
           e nel suo
           <a
@@ -223,9 +223,9 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
         </p>
         <p>
           Discord può trattare dati fuori dal SEE, anche negli Stati Uniti, con le garanzie
-          descritte nella propria informativa. Prima di usarlo, consulta la
+          descritte nella propria informativa. Prima di usarlo, consulta
           <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">
-            informativa privacy di Discord
+            l'informativa privacy di Discord
           </a>
           e le
           <a href="https://discord.com/terms" target="_blank" rel="noopener noreferrer">
@@ -247,9 +247,9 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
           pagamento e dati del donatore, secondo le informazioni fornite e le impostazioni del
           servizio. Questi dati sono distinti dai progetti di AB-Gram. I ruoli di Stripe, i tempi di
           conservazione, gli eventuali trasferimenti fuori dal SEE e le relative garanzie sono
-          descritti nella
+          descritti nella sua
           <a href="https://stripe.com/it/privacy" target="_blank" rel="noopener noreferrer">
-            informativa privacy di Stripe</a
+            informativa privacy</a
           >. La donazione non è necessaria per utilizzare il sito.
         </p>
 
@@ -265,13 +265,13 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
         <p>
           Il sito non invia i contenuti dei progetti a questo servizio. Per conoscere il gestore del
           servizio, i destinatari dei dati, i tempi di conservazione e le informazioni sugli
-          eventuali trasferimenti internazionali, consulta la
+          eventuali trasferimenti internazionali, consulta
           <a
             href="https://www.jsdelivr.com/terms/privacy-policy"
             target="_blank"
             rel="noopener noreferrer"
           >
-            informativa privacy di jsDelivr</a
+            l'informativa privacy di jsDelivr</a
           >.
         </p>
 
@@ -291,9 +291,9 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
         </p>
         <p>
           YouTube può trattare dati fuori dal SEE, anche negli Stati Uniti, con le garanzie
-          descritte nell'informativa di Google. Prima di aprire i video, consulta l'
+          descritte nell'informativa di Google. Prima di aprire i video, consulta
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-            informativa privacy di Google
+            l'informativa privacy di Google
           </a>
           e le
           <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">
@@ -390,9 +390,9 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
         <p>
           Queste tecnologie possono servire al funzionamento del servizio, alla gestione
           dell'accesso e della sicurezza, alle preferenze e ad altre finalità descritte da Discord.
-          Per conoscere categorie, durate e modalità di gestione del consenso, consulta la
+          Per conoscere categorie, durate e modalità di gestione del consenso, consulta
           <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">
-            informativa privacy di Discord</a
+            l'informativa privacy di Discord</a
           >, che rimanda anche alla sua informativa sui cookie. Puoi usare AB-Gram senza accedere a
           Discord.
         </p>
@@ -406,13 +406,13 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
         <p>
           Anche senza cookie, la richiesta al CDN comunica dati tecnici, come l'indirizzo IP e il
           file richiesto. L'assenza di cookie non significa quindi assenza di trattamento di dati.
-          Per le informazioni sul servizio e sulle sue modalità di trattamento, consulta la
+          Per le informazioni sul servizio e sulle sue modalità di trattamento, consulta
           <a
             href="https://www.jsdelivr.com/terms/privacy-policy"
             target="_blank"
             rel="noopener noreferrer"
           >
-            informativa privacy di jsDelivr</a
+            l'informativa privacy di jsDelivr</a
           >. Il trattamento dei dati tecnici è descritto anche al punto 4.4.
         </p>
 
@@ -428,9 +428,9 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
           preferenze e per altre finalità indicate nelle proprie informative. Non tutti i cookie
           usati dai servizi esterni sono necessariamente tecnici: quelli facoltativi sono soggetti
           alle scelte e alle regole sul consenso applicabili sulla piattaforma. Per finalità, durate
-          e controlli disponibili, consulta la
+          e controlli disponibili, consulta
           <a href="https://stripe.com/it/privacy" target="_blank" rel="noopener noreferrer">
-            informativa privacy di Stripe</a
+            l'informativa privacy di Stripe</a
           >, che rimanda anche alla sua informativa sui cookie. Fare una donazione è facoltativo e
           non è necessario per usare AB-Gram.
         </p>
@@ -447,9 +447,9 @@ import PrivacySidebar from "./partials/PrivacySidebar.vue";
           dell'accesso e della sicurezza, alle preferenze, alla misurazione dell'uso e ad altre
           finalità descritte da Google, comprese quelle pubblicitarie. Non tutti i cookie sono
           necessariamente tecnici: quelli facoltativi sono soggetti alle scelte e alle regole sul
-          consenso applicabili sulla piattaforma. Per finalità, durate e controlli, consulta l'
+          consenso applicabili sulla piattaforma. Per finalità, durate e controlli, consulta
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-            informativa privacy di Google</a
+            l'informativa privacy di Google</a
           >, che rimanda anche alla sua
           <a
             href="https://policies.google.com/technologies/cookies"

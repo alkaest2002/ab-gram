@@ -73,7 +73,7 @@ export const computeNumberOfMutualPairs = (graph) => computeNumberOfMutualEdges(
 // DEGREE DISTRIBUTION SUMMARY STATISTICS
 //////////////////////////////////////////////////////////////////////////////////////////
 
-// These summarise the distribution of the raw in-/out-degree across every node
+// These summarize the distribution of the raw in-/out-degree across every node
 // (not the normalized centrality). Each returns a single number, and every
 // statistic is `0` on an empty graph. The median and quartiles follow NumPy's
 // default linear interpolation between the two nearest ranks.

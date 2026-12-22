@@ -43,9 +43,9 @@ import { RouterLink } from "vue-router";
 <template>
   <!--
       Purely typographic lockup: no mark. "A" and "B" sit in the two brand
-      colours as solid fields — the same blue/red pair the app uses for
+      colors as solid fields — the same blue/red pair the app uses for
       preference and rejection — and "Gram" follows in heavy ink. The halves are
-      equal width, so the colour split lands exactly at the centre of the block
+      equal width, so the color split lands exactly at the center of the block
       regardless of how wide the two letters are.
     -->
   <RouterLink

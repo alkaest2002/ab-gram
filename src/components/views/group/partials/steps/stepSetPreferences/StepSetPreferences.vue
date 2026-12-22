@@ -124,8 +124,8 @@ function handleWindowKeydown(event) {
     <StepHeader>
       <template #eyebrow>Passaggio 3 di 4</template>
       <template #title>Indica le scelte e i rifiuti</template>
-      Indica le scelte e i rifiuti di ciascun membro del gruppo, usa il carosello per navigare tra i
-      membri.
+      Indica le scelte e i rifiuti di ciascun membro del gruppo e usa il carosello per navigare tra
+      i membri.
     </StepHeader>
 
     <div class="h-px w-full bg-line" aria-hidden="true"></div>

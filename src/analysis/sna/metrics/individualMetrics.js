@@ -298,7 +298,7 @@ export const computeValenteFujimotoBridging = (graph) => {
   for (const node of nodes) scores[node] = 0;
   if (nodeCount < 3) return scores;
 
-  // Outgoing neighbours, once, so each cohesion BFS does not walk the graph API.
+  // Outgoing neighbors, once, so each cohesion BFS does not walk the graph API.
   const outgoingNeighbors = new Map(nodes.map((node) => [node, []]));
   graph.forEachEdge((_edge, _attributes, source, target) => {
     if (source !== target) outgoingNeighbors.get(source).push(target);

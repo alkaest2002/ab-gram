@@ -25,7 +25,7 @@ const notifyRoute = {
       name: "genericError",
       component: () => import("@/components/views/notify/GenericError.vue"),
       meta: {
-        title: "Errore Generico",
+        title: "Errore generico",
         inMenu: false,
         typeOfMenu: null,
         layout: "EmptyLayout",
@@ -36,7 +36,7 @@ const notifyRoute = {
       name: "groupValidationError",
       component: () => import("@/components/views/notify/GroupDataValidationError.vue"),
       meta: {
-        title: "Errore di Validazione",
+        title: "Errore di validazione",
         inMenu: false,
         typeOfMenu: null,
         layout: "EmptyLayout",
@@ -47,7 +47,7 @@ const notifyRoute = {
       name: "reportNoDataError",
       component: () => import("@/components/views/notify/ReportNoDataError.vue"),
       meta: {
-        title: "Errore per Dati Mancanti",
+        title: "Errore per dati mancanti",
         inMenu: false,
         typeOfMenu: null,
         layout: "EmptyLayout",
@@ -58,7 +58,7 @@ const notifyRoute = {
       name: "reportIncompleteDataError",
       component: () => import("@/components/views/notify/ReportIncompleteDataError.vue"),
       meta: {
-        title: "Errore per Dati Incompleti",
+        title: "Errore per dati incompleti",
         inMenu: false,
         typeOfMenu: null,
         layout: "EmptyLayout",
@@ -69,7 +69,7 @@ const notifyRoute = {
       name: "reportError",
       component: () => import("@/components/views/notify/ReportError.vue"),
       meta: {
-        title: "Errore nella Generazione del Report",
+        title: "Errore nella generazione del report",
         inMenu: false,
         typeOfMenu: null,
         layout: "EmptyLayout",

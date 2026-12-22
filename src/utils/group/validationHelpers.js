@@ -297,7 +297,7 @@ export function MemberShouldNotDislikeSelf(member) {
 export function MemberShouldHaveLikesUnlessNoLikes(member) {
   return member.noLikes || member.likes.length > 0
     ? null
-    : "I membri del gruppo devono avere almeno una preferenza oppure deve avere la spunta 'non ha espresso scelte'.";
+    : "Ogni membro del gruppo deve avere almeno una scelta oppure la spunta 'non ha espresso scelte'.";
 }
 
 /**
@@ -310,7 +310,7 @@ export function MemberShouldHaveLikesUnlessNoLikes(member) {
 export function MemberShouldHaveDislikesUnlessNoDislikes(member) {
   return member.noDislikes || member.dislikes.length > 0
     ? null
-    : "I membri del gruppo devono avere almeno un rifiuto oppure deve avere la spunta 'non ha espresso rifiuti'.";
+    : "Ogni membro del gruppo deve avere almeno un rifiuto oppure la spunta 'non ha espresso rifiuti'.";
 }
 
 /**
