@@ -40,9 +40,9 @@ const props = defineProps({
     type: Object,
     default: () => ({
       emphasize: { typeOfFilter: "all-on", filterValue: null },
-      layout: { scalingRatio: 0.6, gravity: 1.1 },
       colorize: { typeOfFilter: "all-off", filterValue: null },
       edges: { typeOfFilter: "all-on", filterValue: null },
+      layout: { scalingRatio: 0.6, gravity: 1.1 },
     }),
   },
 });
@@ -142,7 +142,7 @@ function resetDraft() {
 // Commit the emphasis, edge and color drafts and close. Annulla and the close
 // button close without this, so they discard the drafts. Layout is a separate
 // action and is not included.
-function showPlot() {
+function applyFilters() {
   emit("apply", {
     emphasize: cloneFilterState(draft.emphasize),
     edges: cloneFilterState(draft.edges),
@@ -285,7 +285,7 @@ defineExpose({ open: plotModal.open, forceClose });
             v-if="activeTab !== 'layout'"
             class="h-6 flex-1 px-2 py-0 text-xs leading-none"
             button-variant="solid"
-            @click="showPlot"
+            @click="applyFilters"
           >
             Mostra grafico
           </BaseClickButton>

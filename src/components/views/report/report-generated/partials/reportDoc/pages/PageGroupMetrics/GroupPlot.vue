@@ -102,9 +102,9 @@ const { isPlotRegenerating, regeneratePlot } = useSnaPlotWorker({
 // composable-owned emphasis and color filters plus the layout and edge slices.
 const config = reactive({
   emphasize: emphasize.filterState,
-  layout,
   colorize: colorize.filterState,
   edges: edges.filterState,
+  layout,
 });
 
 // --- Computed -----------
