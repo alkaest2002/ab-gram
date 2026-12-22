@@ -182,15 +182,21 @@ suddivisione rispetto al modello di riferimento:
 - $Q$ positivo: i legami interni sono più numerosi del previsto;
 - $Q$ negativo: i legami interni sono meno numerosi del previsto.
 
-Louvain lavora sulla rete orientata. Sia $c$ una comunità della suddivisione,
-$E$ il numero di scelte, $L_c$ il numero di scelte che restano dentro $c$ e
-$d_{\text{in}}(c)$, $d_{\text{out}}(c)$ la somma dei gradi entranti e uscenti
-dei suoi membri. Il secondo termine è la quota di scelte interne attesa se ogni
-freccia dipendesse solo dai gradi:
+Louvain lavora sulla rete orientata e tiene conto del **peso** di ogni scelta:
+come per PageRank, la prima scelta di un elenco pesa $35$, la seconda $34$, e
+così via (pagina _Metriche individuali_, sezione 2.2). Sia $c$ una comunità
+della suddivisione, $W$ la somma dei pesi di tutte le scelte, $W_c$ la somma dei
+pesi delle scelte che restano dentro $c$ e $s_{\text{in}}(c)$,
+$s_{\text{out}}(c)$ la somma dei pesi delle scelte ricevute ed espresse dai suoi
+membri. Il secondo termine è la quota di peso interno attesa se ogni freccia
+dipendesse solo da questi totali:
 
 $$
-Q = \sum_c \left( \frac{L_c}{E} - \frac{d_{\text{in}}(c)\, d_{\text{out}}(c)}{E^2} \right)
+Q = \sum_c \left( \frac{W_c}{W} - \frac{s_{\text{in}}(c)\, s_{\text{out}}(c)}{W^2} \right)
 $$
+
+Una scelta indicata ai primi posti contribuisce quindi più di una indicata agli
+ultimi a tenere due membri nella stessa comunità.
 
 $Q$ non misura il benessere del gruppo e non dimostra, da solo, che esistano
 sottogruppi socialmente significativi. Un valore vicino a zero non prova che i
@@ -216,15 +222,18 @@ anche se non ogni coppia ha un legame diretto.
 
 Nel report le comunità di Leiden vengono calcolate sulla **proiezione non
 orientata** della rete delle scelte: due membri sono collegati quando almeno uno
-dei due sceglie l'altro. Una scelta a senso unico e una scelta reciproca
-producono quindi lo stesso collegamento. Louvain lavora invece sulla rete
+dei due sceglie l'altro. Il peso del collegamento è la somma dei pesi delle
+scelte tra i due: una scelta reciproca pesa quindi più di una scelta a senso
+unico, e una coppia che si indica ai primi posti pesa più di una che si indica
+agli ultimi. La direzione, invece, va persa. Louvain lavora sulla rete
 orientata, in cui le due frecce di una scelta reciproca restano distinte. Poiché
 i due algoritmi partono da rappresentazioni diverse, un $Q$ più alto non basta
 per dire quale suddivisione sia più informativa.
 
-Sulla proiezione non orientata Leiden usa la formula di Newman. Qui $m$ è il
-numero di collegamenti della proiezione, $L_c$ il numero di quelli interni alla
-comunità $c$ e $d(c)$ la somma dei gradi dei suoi membri:
+Sulla proiezione non orientata Leiden usa la formula di Newman, con i pesi. Qui
+$m$ è la somma dei pesi dei collegamenti della proiezione, $L_c$ la somma dei
+pesi di quelli interni alla comunità $c$ e $d(c)$ la somma dei pesi dei
+collegamenti dei suoi membri:
 
 $$
 Q = \sum_c \left( \frac{L_c}{m} - \left( \frac{d(c)}{2m} \right)^2 \right)

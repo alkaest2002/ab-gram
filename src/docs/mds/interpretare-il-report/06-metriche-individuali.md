@@ -426,7 +426,7 @@ resta $1$.
   <tbody>
     <tr><th scope="row">Grafo</th><td>Orientato</td></tr>
     <tr><th scope="row">Frecce</th><td>Seguite</td></tr>
-    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$ se converge e c'è almeno un legame; somma $1$. Senza legami, $0$</td></tr>
+    <tr><th scope="row">Intervallo numerico</th><td>$0$ … $1$ se converge e c'è almeno un legame; somma $1$. Senza legami, non definito</td></tr>
   </tbody>
 </table>
 
@@ -450,8 +450,8 @@ a(i) \propto \sum_{j \in \text{In}(i)} w_{ji}\, h(j), \qquad h(i) \propto \sum_{
 $$
 
 Il simbolo $\propto$ indica **proporzionalità**, non uguaglianza tra i punteggi
-finali. Se la rete non ha legami, entrambi valgono zero. Se HITS non converge,
-il report mostra **—** per valore e rango. I valori dell'esempio sono nel §3.
+finali. Se la rete non ha legami, o se HITS non converge, il report mostra
+**—** per valore e rango. I valori dell'esempio sono nel §3.
 
 ### 2.4 BT (intermediazione)
 

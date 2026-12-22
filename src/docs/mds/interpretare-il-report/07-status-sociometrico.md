@@ -187,8 +187,9 @@ Con pochi membri visibili un percentile o un quartile si sposta di molto a ogni
 singola opinione. I tre metodi di questa fascia non usano ranghi: cercano un
 salto netto tra impatti consecutivi, oppure un punteggio condiviso dalla
 maggioranza. **Largest gap** e **Small groups** partono dai salti; **Majority
-baseline** dal punteggio più diffuso. Ognuno può segnalare una sola coda,
-entrambe o nessuna, e si astiene se la separazione non è chiara.
+baseline** dal punteggio più diffuso. Largest gap e Majority baseline possono
+segnalare una sola coda, entrambe o nessuna; Small groups al più una. Tutti si
+astengono se la separazione non è chiara.
 
 <table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
@@ -215,11 +216,11 @@ entrambe o nessuna, e si astiene se la separazione non è chiara.
 <table class="mt-12! mb-12 border-y border-neutral-300 [&_th]:px-2 [&_th]:py-1 [&_th]:font-normal">
   <tbody>
     <tr><th colspan="2" scope="col" class="text-start"><strong>SMALL GROUPS</strong></th></tr>
-    <tr><th scope="row">Intuizione</th><td><ul><li>il metodo cerca il <strong>salto più grande</strong> tra impatti consecutivi. Se il salto soddisfa i criteri di ampiezza e dominanza, il metodo segnala solo il gruppo meno numeroso. A parità di numerosità, propone il gruppo a sinistra come basso e quello a destra come alto, senza fascia media</li><li>unilaterale se le code hanno numerosità diversa; bilaterale se hanno pari numerosità</li></ul></td></tr>
+    <tr><th scope="row">Intuizione</th><td><ul><li>il metodo cerca il <strong>salto più grande</strong> tra impatti consecutivi. Se il salto soddisfa i criteri di ampiezza e dominanza, il metodo segnala solo il gruppo meno numeroso. A parità di numerosità non resta una fascia media, e il metodo si astiene</li><li>unilaterale: segnala al più una coda</li></ul></td></tr>
     <tr><th scope="row">Calcolo</th><td><ul><li>Sugli impatti visibili ordinati $x_0 \le x_1 \le \dots \le x_{N-1}$, i salti tra valori consecutivi sono $g_i = x_i - x_{i-1}$ per $i = 1, \dots, N-1$.</li><li>Siano $g_{\max}$ il salto più grande e $g_2$ il secondo per grandezza; sia inoltre $R = x_{N-1} - x_0$ l'escursione totale.</li><li>Se il salto è dominante, sia $k$ l'indice del valore <strong>sopra</strong> il salto massimo (il salto è tra $x_{k-1}$ e $x_k$).</li><li>Se più salti massimi hanno la stessa ampiezza, viene scelto il <strong>primo</strong> nella sequenza ordinata, diversamente dalla regola di astensione del metodo largest gap.</li></ul></td></tr>
-    <tr><th scope="row">Soglie</th><td><ul><li><strong>Coda bassa più piccola:</strong> $L = x_{k-1}$ e $H = +\infty$.</li><li><strong>Coda alta più piccola:</strong> $L = -\infty$ e $H = x_k$.</li><li><strong>Code di pari numerosità:</strong> $L = x_{k-1}$ e $H = x_k$.</li></ul></td></tr>
+    <tr><th scope="row">Soglie</th><td><ul><li><strong>Coda bassa più piccola:</strong> $L = x_{k-1}$ e $H = +\infty$.</li><li><strong>Coda alta più piccola:</strong> $L = -\infty$ e $H = x_k$.</li></ul></td></tr>
     <tr><th scope="row">Astensione</th><td><ul><li>Quando i membri visibili sono meno di 4 o più di 6.</li></ul></td></tr>
-    <tr><th scope="row">Note</th><td><ul><li><strong>Astensione:</strong> <strong>Impatti tutti uguali:</strong> $g_{\max} = 0$. <strong>Salto troppo piccolo:</strong> $g_{\max} &lt; 2$. <strong>Salto non dominante:</strong> $g_{\max} &lt; 1{,}5 \cdot g_2$ <strong>e</strong> $g_{\max} &lt; 0{,}5 \cdot R$.</li><li><strong>Esempi:</strong> con $[1, 1, 1, 3]$ viene segnalato solo il $3$ come impatto alto e il metodo si astiene sui tre $1$; con $[1, 3, 3, 3]$ viene segnalato solo l'$1$ come impatto basso e il metodo si astiene sui tre $3$. Con $[1, 1, 5, 5]$ il salto divide il gruppo in due metà: entrambi gli $1$ sono bassi ed entrambi i $5$ sono alti.</li></ul></td></tr>
+    <tr><th scope="row">Note</th><td><ul><li><strong>Astensione:</strong> <strong>Impatti tutti uguali:</strong> $g_{\max} = 0$. <strong>Salto troppo piccolo:</strong> $g_{\max} &lt; 2$. <strong>Salto non dominante:</strong> $g_{\max} &lt; 1{,}5 \cdot g_2$ <strong>e</strong> $g_{\max} &lt; 0{,}5 \cdot R$. <strong>Lati di pari numerosità:</strong> nessuna fascia media.</li><li><strong>Esempi:</strong> con $[1, 1, 1, 3]$ viene segnalato solo il $3$ come impatto alto e il metodo si astiene sui tre $1$; con $[1, 3, 3, 3]$ viene segnalato solo l'$1$ come impatto basso e il metodo si astiene sui tre $3$. Con $[1, 1, 5, 5]$ il salto divide il gruppo in due metà uguali e il metodo si astiene.</li></ul></td></tr>
   </tbody>
 </table>
 

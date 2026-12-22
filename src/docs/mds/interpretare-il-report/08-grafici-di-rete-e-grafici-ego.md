@@ -162,9 +162,9 @@ centrale. Non è quindi una semplice distanza più lunga delle altre, né un
 giudizio sull'accessibilità o sulla disponibilità della persona.
 
 I percorsi seguono la direzione delle scelte **in uscita dal membro centrale**.
-Un membro che il nodo ego non raggiunge, o raggiunge solo con due o più
-intermediari, resta sull'anello esterno anche se ha espresso una scelta verso
-il nodo ego. Ricevere una scelta non equivale a poter raggiungere chi l'ha
+Un membro che il nodo ego non raggiunge resta sull'anello esterno (`DTR`), e
+uno che raggiunge solo con due o più intermediari resta sul quarto anello
+(`2HP+`), anche se ha espresso una scelta verso il nodo ego. Ricevere una scelta non equivale a poter raggiungere chi l'ha
 espressa. Il triangolo rivolto verso il centro (sezione 2.3) segnala proprio
 questa scelta in entrata, indipendentemente dall'anello.
 
