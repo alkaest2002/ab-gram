@@ -10,11 +10,12 @@ import {
 // Strategy parameters.
 const MIN_MEMBERS = 15;
 const MAX_MEMBERS = 35;
-const K = 1; // inner fences (k = 1), not Tukey's outer fences (k = 1.5)
+const K = 1; // tighter than Tukey's inner fences (k = 1.5); outer fences use k = 3
 
 /**
- * Tukey strategy for 15–35 visible members: strict inner fences
- * (Q1 - k*IQR, Q3 + k*IQR) over visible impacts. Values beyond a fence are
+ * Tukey strategy for 15–35 visible members: strict fences
+ * (Q1 - k*IQR, Q3 + k*IQR) with k = 1, tighter than Tukey's usual inner fences
+ * (k = 1.5), over visible impacts. Values beyond a fence are
  * outliers; cutoffs are the nearest observed values strictly beyond each fence.
  *
  * @param {{ impactVisibleSorted: import("numpy-ts").NDArray }} context - Sorted visible impacts.
@@ -39,7 +40,7 @@ export const tukeyStrategy = ({ impactVisibleSorted }) => {
   const highCount = impactVisibleSorted.greater(q3 + K * iqr).sum();
 
   // ========================================================================
-  // SEPARATION CHECK — switch off a tail that is not separated by one vote.
+  // SEPARATION CHECK — switch off a tail whose boundary value is tied.
   // ========================================================================
   return finalizeSplit(
     impactVisibleSorted,

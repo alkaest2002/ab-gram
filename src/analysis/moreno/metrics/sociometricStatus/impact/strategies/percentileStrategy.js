@@ -38,7 +38,7 @@ export const percentileStrategy = ({ impactVisibleSorted }) => {
   const highStart = n - 1 - rankIndex(n, 100 - HIGH_PERCENTILE);
 
   // ========================================================================
-  // SEPARATION CHECK — switch off a tail that is not separated by one vote.
+  // SEPARATION CHECK — switch off a tail whose boundary value is tied.
   // ========================================================================
   return finalizeSplit(impactVisibleSorted, lowEnd, highStart);
 };

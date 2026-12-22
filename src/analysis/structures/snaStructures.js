@@ -72,8 +72,8 @@ const computeMemberInStructures = (memberIds, structures) => {
 /**
  * Collect every reported subgroup of a directed preference graph.
  *
- * Dyads are unordered pairs: asymmetric (exactly one direction) and symmetric
- * (both). Cliques are maximal complete subgraphs of the undirected projection.
+ * Dyads are pairs: asymmetric (exactly one direction, listed as
+ * `[chooser, chosen]`) and symmetric (both, listed once in sorted order). Cliques are maximal complete subgraphs of the undirected projection.
  * Strong components follow directed paths; the reciprocal variant follows only
  * mutual edges; weak components ignore direction. Louvain runs on the directed
  * graph, Leiden on its undirected projection, so the two modularities are not

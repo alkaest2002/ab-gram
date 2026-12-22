@@ -274,7 +274,7 @@ const ringRadius = (ringIndex) => RING_1_RADIUS + (ringIndex - 1) * RING_GAP;
  * The layout has six regions — the center (ego) plus five rings — separated by
  * six boundaries: one enclosing the ego, one between each adjacent pair of
  * rings, and one closing the outermost ring. Each boundary sits halfway between
- * its two neighbouring tracks, so it never intersects a node.
+ * its two neighboring tracks, so it never intersects a node.
  *
  * @returns {number[]} Boundary radii, ordered from innermost to outermost.
  */

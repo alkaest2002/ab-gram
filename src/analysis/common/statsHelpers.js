@@ -99,9 +99,10 @@ export function readMaxRankScore(metrics, metricIndex) {
 
 /**
  * Raw values are whole numbers for the Moreno indices and mostly decimals in
- * [0, 1] for the SNA centralities (degree centrality can reach 2); show integers
- * verbatim and round fractions to the configured precision, dropping the leading
- * zero of values below 1 (e.g. `.25`) so the compact chips stay readable.
+ * [0, 1] for the SNA centralities (degree centrality can reach 2, and Burt
+ * constraint can exceed 1); show integers verbatim and round fractions to the
+ * configured precision, dropping the leading zero of values below 1 (e.g.
+ * `.25`) so the compact chips stay readable.
  * Nonfinite values render as an em dash.
  *
  * @param {number} value

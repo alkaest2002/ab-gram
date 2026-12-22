@@ -405,7 +405,7 @@ export const computeNetworkReciprocity = (graph) => {
  *
  * where E is the number of edges and N is the number of nodes.
  *
- * @param {import("graphology").Graph} graph - The graph to analyse.
+ * @param {import("graphology").default} graph - The graph to analyse.
  * @returns {number} The network density, in the range `[0, 1]`.
  */
 export const computeNetworkDensity = (graph) => {

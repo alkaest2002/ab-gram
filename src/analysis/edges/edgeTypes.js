@@ -92,21 +92,23 @@ const computeMemberInEdges = (memberIds, edgeTypes) => {
  *   type; all other types credit only the choosing member (`A`).
  *
  *   The six types are:
- *   - `typeI`   mutual like (scelte ricambiate)
- *   - `typeII`  one-sided like (scelte non ricambiate)
- *   - `typeIII` one-sided dislike (rifiuti non ricambiati)
- *   - `typeIV`  mutual dislike (rifiuti ricambiati)
+ *   - `typeI`   mutual like (T1, scelte reciproche)
+ *   - `typeII`  one-sided like (T2, scelte non reciproche)
+ *   - `typeIII` one-sided dislike (T3, rifiuti non reciproci)
+ *   - `typeIV`  mutual dislike (T4, rifiuti reciproci)
  *   - `typeV`   a like returned by a dislike, stored `[liker, disliker]`
- *     (scelte ricambiate da rifiuti)
- *   - `typeVI`  `A` both likes and dislikes `B` (scelte ambivalenti)
+ *     (T5, scelte ricambiate da rifiuti)
+ *   - `typeVI`  `A` both likes and dislikes `B` (T6, preferenze intrapsichiche
+ *     ambivalenti)
  *
  *   Overlaps occur around mixed feelings. When `B` both likes and dislikes
  *   `A`, a like-only `A -> B` matches `typeI` and `typeV` (listed `A -> B`),
  *   and a dislike-only `A -> B` matches `typeIV`; the opposed pair is then
  *   listed `B -> A`. When `A` both likes and dislikes `B`, the `A -> B` edge
- *   itself matches only `typeVI`, but because the `typeI` and `typeIV` pairs
- *   are built from either direction, the same pair also appears in `typeI`
- *   when `B` only likes `A`, and in `typeIV` when `B` only dislikes `A`.
+ *   itself matches only `typeVI`, but the reverse edge still classifies the
+ *   pair. When `B` only likes `A`, the pair also appears in `typeI` and in
+ *   `typeV` (listed `B -> A`); when `B` only dislikes `A`, it also appears in
+ *   `typeIV` and in `typeV` (listed `A -> B`).
  */
 export const getEdgeTypes = (adjLikes, adjDislikes, memberIds) => {
   // Boolean helpers. Each takes 0 as false and any other number as true, and
@@ -132,8 +134,8 @@ export const getEdgeTypes = (adjLikes, adjDislikes, memberIds) => {
   // so a pair found either way is present on both sides. `triu(x, 1)` then
   // zeroes the diagonal and the lower triangle, leaving each pair once, in
   // matrix order (the smaller index first). Needed because an ambivalent edge
-  // fails `likesOnly` / `dislikesOnly`, so only the other direction may match
-  // So it covers also edge scenarios like: A likes B and B likes and dislikes A.
+  // fails `likesOnly` / `dislikesOnly`, so only the other direction may match.
+  // This also covers cases such as: A likes B, and B both likes and dislikes A.
   const mutualPairs = (mask) => np.triu(or(mask, mask.T), 1);
 
   // HEALTHY. A reciprocated like, or a like the other member did not answer.

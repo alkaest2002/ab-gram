@@ -78,8 +78,8 @@ const assignStatus = (visibilityClassification, impactClassification, balanceCla
  * recorded. A proposal with both bounds infinite (`NO_SPLIT`) abstains.
  * One-sided strategies vote only for the tail they flag; two-sided strategies
  * also vote "average" for the middle band. Every proposal then passes through
- * `finalizeSplit`: a tail whose boundary value is not separated from its
- * neighbor by at least one vote is switched off (infinite bound), and a
+ * `finalizeSplit`: a tail whose boundary value is tied with the next value
+ * outside the tail is switched off (infinite bound), and a
  * two-tail split whose middle does not outnumber each tail is reduced to the
  * cheaper merge or dropped.
  * Nine strategies each propose `{ low, high }` (see `impact/registry.js`):
@@ -96,8 +96,9 @@ const assignStatus = (visibilityClassification, impactClassification, balanceCla
  * - Percentile (15..35 visible): nearest-rank 15th and 85th, mirrored so
  *   the two tails hold the same number of members. A tail with a tied
  *   boundary is switched off, not trimmed.
- * - Tukey (15..35 visible): strict inner fences (Q1 - IQR, Q3 + IQR). A
- *   value on a fence is not an outlier. Abstains when IQR is zero.
+ * - Tukey (15..35 visible): strict fences at Q1 - IQR and Q3 + IQR, tighter
+ *   than Tukey's usual inner fences (1.5 IQR). A value on a fence is not an
+ *   outlier. Abstains when IQR is zero.
  * - Robust z-score (15..35 visible): values beyond median ± 3.5 * 1.4826 *
  *   MAD, with MAD floored at 0.5.
  * - Small group (4..6 visible): the widest gap, leftmost on a tie, when it

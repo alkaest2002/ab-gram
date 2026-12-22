@@ -83,15 +83,17 @@ const STRONG_GRAVITY_MODE = false;
 //////////////////////////////////////////////////////////////////////////////////////////
 
 /**
- * Smallest clockwise turn that lays the longest node chord on the layout
- * area's top-left to bottom-right diagonal.
+ * Smallest turn that lays the longest node chord on the layout area's
+ * top-left to bottom-right diagonal.
  *
  * The longest diagonal of the plot is the chord between its two furthest
  * nodes. A chord has no preferred direction, so the smaller of the two turns
- * is kept. Angles are clockwise, matching the canvas (y grows downward).
+ * is kept. Positive angles turn clockwise, matching the canvas (y grows
+ * downward).
  *
  * @param {{x: number, y: number}[]} points - Raw force-layout positions.
- * @returns {number} The turn in radians, or `0` when no chord exists.
+ * @returns {number} The signed turn in radians, within `[-π/2, π/2]`, or `0`
+ *   when no chord exists.
  */
 const turnOntoLayoutDiagonal = (points) => {
   let best = 0;
@@ -362,7 +364,7 @@ const buildIsolatedNodesPlot = (isolatedNodes) => {
  * @param {string} accentColor - The accent color used for nodes and edges.
  * @param {object} [config] - Extra ForceAtlas2 options spread over the
  *   defaults below, so a supplied key (including `iterations`) overrides its
- *   default. The merge is shallow: a supplied `settings` object replaces the
+ *   default, except `getEdgeWeight`, which is always 1. The merge is shallow: a supplied `settings` object replaces the
  *   module's `settings` as a whole, and any setting it omits falls back to the
  *   library default, not to `SCALING_RATIO`/`GRAVITY`/`STRONG_GRAVITY_MODE`.
  * @returns {{typeOfPreference: string, accentColor: string, svg: string}}

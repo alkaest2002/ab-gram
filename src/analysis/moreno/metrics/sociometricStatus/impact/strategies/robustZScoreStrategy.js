@@ -50,7 +50,7 @@ export const robustZScoreStrategy = ({ impactVisibleSorted }) => {
   const highStart = highCount > 0 ? impactVisibleSorted.size - highCount : Infinity;
 
   // ========================================================================
-  // SEPARATION CHECK — switch off a tail that is not separated by one vote.
+  // SEPARATION CHECK — switch off a tail whose boundary value is tied.
   // ========================================================================
   return finalizeSplit(impactVisibleSorted, lowEnd, highStart);
 };

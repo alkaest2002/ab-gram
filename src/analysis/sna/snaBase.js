@@ -22,8 +22,10 @@ import { MAX_MEMBERS_COUNT } from "@/utils/group/validationHelpers";
  * @typedef {object} Member
  * @property {string} id - Unique member id (the node key).
  * @property {string} name - Display name.
- * @property {string[]} likes - Ids of the members this member prefers.
- * @property {string[]} dislikes - Ids of the members this member rejects.
+ * @property {string[]} [likes] - Ids of the members this member prefers, in
+ *   listing order. A missing list is treated as empty.
+ * @property {string[]} [dislikes] - Ids of the members this member rejects, in
+ *   listing order. A missing list is treated as empty.
  * @property {boolean} noLikes - Whether the member declared no likes.
  * @property {boolean} noDislikes - Whether the member declared no dislikes.
  */
