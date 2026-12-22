@@ -8,9 +8,7 @@
 import { reactive, ref, watch } from "vue";
 
 import BaseClickButton from "@/components/ui/BaseClickButton.vue";
-import { cloneEdgeSelectFilter } from "@/composables/report/useEdgeSelector";
-import { cloneColorizeFilter } from "@/composables/report/useNodeColorize";
-import { cloneEmphasizeFilter } from "@/composables/report/useNodeEmphasize";
+import { cloneFilterState } from "@/composables/report/useFilterState";
 import { useDisclosure } from "@/composables/useDisclosure";
 
 import TabColor from "./TabColor.vue";
@@ -113,9 +111,9 @@ function finiteOr(value, fallback) {
  *
  * @param {object} config
  * @returns {{
- *   emphasize: import("@/composables/report/useNodeEmphasize").EmphasizeFilterState,
- *   edges: import("@/composables/report/useEdgeSelector").EdgeSelectFilterState,
- *   colorize: import("@/composables/report/useNodeColorize").ColorizeFilterState,
+ *   emphasize: import("@/composables/report/useFilterState").FilterState,
+ *   edges: import("@/composables/report/useFilterState").FilterState,
+ *   colorize: import("@/composables/report/useFilterState").FilterState,
  *   layout: { scalingRatio: number, gravity: number },
  * }}
  */
@@ -125,9 +123,9 @@ function snapshot(config) {
   const edges = config?.edges ?? { typeOfFilter: "all-on", filterValue: null };
   const layout = config?.layout ?? {};
   return {
-    emphasize: cloneEmphasizeFilter(emphasize),
-    colorize: cloneColorizeFilter(colorize),
-    edges: cloneEdgeSelectFilter(edges),
+    emphasize: cloneFilterState(emphasize),
+    colorize: cloneFilterState(colorize),
+    edges: cloneFilterState(edges),
     layout: {
       scalingRatio: finiteOr(layout.scalingRatio, 0.6),
       gravity: finiteOr(layout.gravity, 1.1),
@@ -146,9 +144,9 @@ function resetDraft() {
 // action and is not included.
 function showPlot() {
   emit("apply", {
-    emphasize: cloneEmphasizeFilter(draft.emphasize),
-    edges: cloneEdgeSelectFilter(draft.edges),
-    colorize: cloneColorizeFilter(draft.colorize),
+    emphasize: cloneFilterState(draft.emphasize),
+    edges: cloneFilterState(draft.edges),
+    colorize: cloneFilterState(draft.colorize),
   });
   plotModal.close();
 }

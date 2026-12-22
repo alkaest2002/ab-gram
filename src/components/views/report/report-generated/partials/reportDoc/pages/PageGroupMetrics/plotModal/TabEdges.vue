@@ -8,7 +8,7 @@
 import { computed } from "vue";
 
 import BaseToggle from "@/components/ui/BaseToggle.vue";
-import { EDGE_TYPES, resolveSelectedEdges } from "@/composables/report/useEdgeSelector";
+import { EDGE_TYPES, resolveFilterSelection } from "@/composables/report/useFilterState";
 
 // --- Constants ----------
 
@@ -44,7 +44,7 @@ const draftEdges = defineModel({ type: Object, required: true });
 
 // --- Computed -----------
 // Kinds currently kept visible, derived from the draft intent.
-const selectedEdges = computed(() => resolveSelectedEdges(draftEdges.value));
+const selectedEdges = computed(() => resolveFilterSelection("edges", draftEdges.value));
 
 // v-model for the reciprocal switch.
 const reciprocal = computed({

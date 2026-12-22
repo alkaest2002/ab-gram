@@ -8,7 +8,7 @@
 import { computed } from "vue";
 
 import BaseToggle from "@/components/ui/BaseToggle.vue";
-import { resolveEmphasizedNodes } from "@/composables/report/useNodeEmphasize";
+import { resolveFilterSelection } from "@/composables/report/useFilterState";
 
 import NodeToggleGrid from "./NodeToggleGrid.vue";
 
@@ -49,7 +49,7 @@ const draftEmphasize = defineModel({ type: Object, required: true });
 // --- Computed -----------
 // Nodes to keep emphasized, derived from the current draft and node metadata.
 const emphasizedNodes = computed(() =>
-  resolveEmphasizedNodes(props.nodeInfo, draftEmphasize.value),
+  resolveFilterSelection("emphasize", draftEmphasize.value, props.nodeInfo),
 );
 
 // v-model: true when every node is emphasized. Toggling applies the matching

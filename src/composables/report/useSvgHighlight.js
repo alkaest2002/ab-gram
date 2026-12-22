@@ -21,8 +21,7 @@
  * circles and labels on top.
  *
  * Out of scope: generating the SVG (`snaPlots.js` in the worker), owning the
- * filter intents (see `useNodeEmphasize`, `useNodeColorize` and
- * `useEdgeSelector`), and the CSS that defines what the toggled classes look
+ * filter intents (see `useFilterState`), and the CSS that defines what the toggled classes look
  * like.
  */
 
