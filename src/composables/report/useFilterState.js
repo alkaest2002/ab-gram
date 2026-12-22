@@ -39,9 +39,9 @@ export const EDGE_TYPES = Object.freeze(["reciprocal", "single"]);
  * @type {Record<PlotFilterType, { type: FilterType, initial: Exclude<FilterMode, "custom"> }>}
  */
 const FILTERS = {
-  emphasize: { type: "node", initial: "all-on" },
-  colorize: { type: "node", initial: "all-off" },
-  edges: { type: "edge", initial: "all-on" },
+  emphasize: { typeOfFilter: "node", initial: "all-on" },
+  colorize: { typeOfFilter: "node", initial: "all-off" },
+  edges: { typeOfFilter: "edge", initial: "all-on" },
 };
 
 /**
@@ -51,8 +51,8 @@ const FILTERS = {
  * @param {Array<{id: string}>} [nodeInfo]
  * @returns {string[]}
  */
-function filterUniverse(type, nodeInfo = []) {
-  return type === "edges" ? [...EDGE_TYPES] : nodeInfo.map((node) => node.id);
+function filterUniverse(typeOfFilter, nodeInfo = []) {
+  return typeOfFilter === "edges" ? [...EDGE_TYPES] : nodeInfo.map((node) => node.id);
 }
 
 /**
@@ -63,17 +63,17 @@ function filterUniverse(type, nodeInfo = []) {
  * @param {Array<{id: string}>} [nodeInfo]
  * @returns {Set<string>}
  */
-export function resolveFilterSelection(type, filter, nodeInfo = []) {
-  const { initial } = FILTERS[type];
+export function resolveFilterSelection(typeOfFilter, filter, nodeInfo = []) {
+  const { initial } = FILTERS[typeOfFilter];
   switch (filter.typeOfFilter) {
     case "all-off":
       return new Set();
     case "custom":
       return new Set(filter.filterValue ?? []);
     case "all-on":
-      return new Set(filterUniverse(type, nodeInfo));
+      return new Set(filterUniverse(typeOfFilter, nodeInfo));
     default:
-      return initial === "all-off" ? new Set() : new Set(filterUniverse(type, nodeInfo));
+      return initial === "all-off" ? new Set() : new Set(filterUniverse(typeOfFilter, nodeInfo));
   }
 }
 
@@ -101,12 +101,12 @@ export function cloneFilterState(filter) {
  * @returns {{
  *   typeOfFilter: FilterType,
  *   filterState: FilterState,
- *   selection: import("vue").ComputedRef<Set<string>>,
+ *   selected: import("vue").ComputedRef<Set<string>>,
  *   setFilterState: (state: FilterState) => void,
  * }}
  */
 export function useFilterState(type, nodeInfo) {
-  const { type: subject, initial } = FILTERS[type];
+  const { typeOfFilter, initial } = FILTERS[type];
 
   /** @type {FilterState} */
   const filterState = reactive({
@@ -114,7 +114,7 @@ export function useFilterState(type, nodeInfo) {
     filterValue: null,
   });
 
-  const selection = computed(() => resolveFilterSelection(type, filterState, nodeInfo?.value));
+  const selected = computed(() => resolveFilterSelection(type, filterState, nodeInfo?.value));
 
   /**
    * Replace the filter intent with a snapshot. Assigned by reference.
@@ -126,5 +126,5 @@ export function useFilterState(type, nodeInfo) {
     Object.assign(filterState, state);
   }
 
-  return { typeOfFilter: subject, filterState, selection, setFilterState };
+  return { typeOfFilter, filterState, selected, setFilterState };
 }

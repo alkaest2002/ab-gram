@@ -24,7 +24,7 @@ describe("useFilterState", () => {
 
     expect(filter.typeOfFilter).toBe("node");
     expect(filter.filterState).toEqual({ typeOfFilter: "all-on", filterValue: null });
-    expect(filter.selection.value).toEqual(ALL_IDS);
+    expect(filter.selected.value).toEqual(ALL_IDS);
   });
 
   it("colorize starts with nothing selected", () => {
@@ -32,7 +32,7 @@ describe("useFilterState", () => {
 
     expect(filter.typeOfFilter).toBe("node");
     expect(filter.filterState).toEqual({ typeOfFilter: "all-off", filterValue: null });
-    expect(filter.selection.value.size).toBe(0);
+    expect(filter.selected.value.size).toBe(0);
   });
 
   it("edges starts with both kinds selected", () => {
@@ -40,7 +40,7 @@ describe("useFilterState", () => {
 
     expect(filter.typeOfFilter).toBe("edge");
     expect(filter.filterState).toEqual({ typeOfFilter: "all-on", filterValue: null });
-    expect(filter.selection.value).toEqual(new Set(["reciprocal", "single"]));
+    expect(filter.selected.value).toEqual(new Set(["reciprocal", "single"]));
   });
 
   it("setFilterState replaces the intent and derives the selection", () => {
@@ -48,7 +48,7 @@ describe("useFilterState", () => {
     filter.setFilterState({ typeOfFilter: "custom", filterValue: ["b", "c"] });
 
     expect(filter.filterState).toEqual({ typeOfFilter: "custom", filterValue: ["b", "c"] });
-    expect(filter.selection.value).toEqual(new Set(["b", "c"]));
+    expect(filter.selected.value).toEqual(new Set(["b", "c"]));
   });
 });
 
