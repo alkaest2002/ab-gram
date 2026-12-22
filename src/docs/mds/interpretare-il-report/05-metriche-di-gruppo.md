@@ -9,13 +9,13 @@ diversi, purché siano confrontabili le domande, i criteri di raccolta e i limit
 al numero di nomine. Dimensione del gruppo e partecipazione possono incidere sui
 risultati: un valore, da solo, non descrive la qualità delle relazioni.
 
-Le formule si riferiscono a reti dirette senza legami verso sé stessi e
+Le formule si riferiscono a reti orientate senza legami verso sé stessi e
 considerano separatamente scelte e rifiuti, senza pesarne l'ordine.
 
 Sotto ogni titolo una tabella riassume il grafo usato, se le frecce vengono
 seguite e l'intervallo dei valori.
 
-### 1 Numero di nodi
+## 1 Numero di nodi
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -32,7 +32,7 @@ $$
 n = |V|
 $$
 
-### 2 Numero di legami
+## 2 Numero di legami
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -42,14 +42,14 @@ $$
   </tbody>
 </table>
 
-Il numero di frecce presenti nel grafico, cioè il numero di scelte espresse
+Il numero di frecce presenti nel grafo, cioè il numero di scelte espresse
 (oppure di rifiuti). Qui $\mathcal{E}$ è l'insieme dei legami.
 
 $$
 E = |\mathcal{E}|
 $$
 
-### 3 Legami reciproci
+## 3 Legami reciproci
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -71,7 +71,7 @@ $$
 
 Attenzione: ogni coppia reciproca è formata da due legami.
 
-### 4 Legami uscenti ed entranti
+## 4 Legami uscenti ed entranti
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -84,7 +84,7 @@ Attenzione: ogni coppia reciproca è formata da due legami.
 Ogni membro esprime dei legami verso gli altri (le sue scelte o i suoi rifiuti)
 e ne riceve dagli altri. Il numero di frecce che **partono** da un membro è il
 suo _grado in uscita_ (o **legami uscenti**), mentre il numero di frecce che
-**arrivano** a lui è il suo _grado in ingresso_ (o **legami entranti**). Se
+**arrivano** a lui è il suo _grado in entrata_ (o **legami entranti**). Se
 $a_{ij}$ vale $1$ quando $i$ sceglie $j$ e $0$ altrimenti:
 
 $$
@@ -94,8 +94,8 @@ d_{\text{in}}(i) = \sum_j a_{ji}
 $$
 
 Sulla rete delle scelte questi gradi coincidono con gli indici individuali
-$gp_i$ e $rp_i$; sulla rete dei rifiuti, con $gr_i$ e $rr_i$ (documento
-successivo).
+$gp_i$ e $rp_i$; sulla rete dei rifiuti, con $gr_i$ e $rr_i$ (pagina
+successiva).
 
 Invece di elencare il grado di ogni membro, il report riassume la distribuzione
 di questi valori con una **sintesi a cinque numeri**: minimo, primo quartile,
@@ -115,7 +115,7 @@ I quartili sono calcolati con interpolazione lineare: possono quindi essere
 frazionari anche se i gradi sono interi. Nella tabella del report, però, Q1,
 mediana e Q3 sono arrotondati all'intero più vicino.
 
-### 5 Densità
+## 5 Densità
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -126,14 +126,14 @@ mediana e Q3 sono arrotondati all'intero più vicino.
 </table>
 
 Indica **quanto la rete è "fitta"**: è il rapporto tra i legami che ci sono e
-quelli che potrebbero esserci. Vale $1$ in un grafico completo (tutti hanno
-scelto tutti) e $0$ in un grafico senza legami.
+quelli che potrebbero esserci. Vale $1$ in un grafo completo (tutti hanno
+scelto tutti) e $0$ in un grafo senza legami.
 
 $$
 \Delta = \frac{E}{n(n-1)}
 $$
 
-### 6 Frammentazione
+## 6 Frammentazione
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -154,7 +154,7 @@ $$
 Vale $0$ se tutti i membri sono collegati da percorsi, anche quando la densità è
 bassa; vale $1$ se tutti sono isolati.
 
-### 7 Efficienza globale
+## 7 Efficienza globale
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -164,21 +164,22 @@ bassa; vale $1$ se tutti sono isolati.
   </tbody>
 </table>
 
-Per ogni coppia di membri si guarda quanti passi servono per andare dall'uno all'altro
-seguendo le frecce, e si prende l'inverso di quel numero: 1 se basta una freccia, 1/2
-se ne servono due, e così via. Se il percorso non esiste, il valore è 0.
-L'efficienza globale è la media di questi valori su tutte le coppie.
+Per ogni coppia di membri si guarda quanti passi servono per andare dall'uno
+all'altro seguendo le frecce, e si prende l'inverso di quel numero: 1 se basta
+una freccia, 1/2 se ne servono due, e così via. Se il percorso non esiste, il
+valore è 0. L'efficienza globale è la media di questi valori su tutte le coppie.
 
 $$
 E_{\mathrm{glob}} = \frac{1}{n(n-1)} \sum_{i \neq j} \frac{1}{d(i,j)}
 $$
 
-A differenza della frammentazione, questa misura tiene conto sia della direzione delle frecce sia
-della lunghezza dei percorsi. Inoltre, non coincide con la densità: in un anello, per esempio, i
-legami sono pochi (densità bassa), ma ogni nodo riesce comunque a raggiungere tutti gli altri,
-anche se con più passaggi (efficienza intermedia)
+A differenza della frammentazione, questa misura tiene conto sia della direzione
+delle frecce sia della lunghezza dei percorsi. Inoltre, non coincide con la
+densità: in un anello, per esempio, i legami sono pochi (densità bassa), ma ogni
+nodo riesce comunque a raggiungere tutti gli altri, anche se con più passaggi
+(efficienza intermedia).
 
-### 8 Centralizzazione
+## 8 Centralizzazione
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -189,20 +190,19 @@ anche se con più passaggi (efficienza intermedia)
 </table>
 
 Indica **quanto i legami ricevuti si concentrano su un membro**. La centralità
-di ciascun nodo è il suo grado in ingresso $d_{\text{in}}(i)$ (sezione 4);
-$d_{\text{in}}^{\max}$ è il grado in ingresso più alto del gruppo. Con questa
-scelta il denominatore $(n-1)^2$ è il valore massimo possibile, raggiunto nella
-stella (una persona riceve $n-1$ legami, tutte le altre nessuno). La formula
-misura quanto gli altri nodi restano distanti dal più centrale. Vale $0$ se
-tutti i nodi sono ugualmente centrali, $1$ se tutto è concentrato in un unico
-nodo (come in una "stella", con una persona al centro e tutte le altre collegate
-solo a lei).
+di ciascun nodo è il suo grado in entrata $d_{\text{in}}(i)$ (sezione 4), e
+$d_{\text{in}}^{\max}$ è il grado in entrata più alto del gruppo. La formula
+somma lo scarto di ogni nodo dal più centrale e lo divide per $(n-1)^2$, che con
+questa misura di centralità è il valore massimo possibile. Il massimo si
+raggiunge nella "stella", in cui una persona riceve $n-1$ legami e tutte le
+altre nessuno. La centralizzazione vale quindi $0$ se tutti i nodi sono
+ugualmente centrali e $1$ se tutto è concentrato in un unico nodo.
 
 $$
 C = \frac{\sum_{i=1}^{n} (d_{\text{in}}^{\max} - d_{\text{in}}(i))}{(n - 1)^2}
 $$
 
-### 9 Reciprocità
+## 9 Reciprocità
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -221,7 +221,7 @@ $$
 R = \frac{\sum_{i,j} a_{ij} a_{ji}}{\sum_{i,j} a_{ij}}
 $$
 
-### 10 Transitività
+## 10 Transitività
 
 <table class="[&_th]:w-px [&_th]:whitespace-nowrap [&_th]:font-semibold [&_th]:pe-3 [&_th]:align-baseline">
   <tbody>
@@ -234,13 +234,14 @@ $$
 Misura la tendenza dei "vicini" di un nodo a essere collegati anche tra loro: in
 altre parole, se $A$ è collegato a $B$ e a $C$, quanto è probabile che anche $B$
 e $C$ siano collegati? È il _coefficiente di clustering globale_: descrive la
-chiusura dei collegamenti, non dimostra l'esistenza di amicizie. Nella formula,
-$t_{\triangle}$ è il numero di **triangoli** presenti nella rete (tre membri
-tutti collegati tra loro) e $d(v)$ è il **numero di legami** del nodo $v$
-(grado, calcolato sul grafico non orientato: due membri sono collegati se almeno
-uno dei due sceglie l'altro); il termine $\binom{d(v)}{2}$ conta in quanti modi
-si possono scegliere due dei suoi vicini. Il risultato vale $1$ quando ogni
-terna di nodi collegati forma un triangolo.
+chiusura dei collegamenti, non dimostra l'esistenza di amicizie.
+
+Nella formula, $t_{\triangle}$ è il numero di **triangoli** presenti nella rete
+(tre membri tutti collegati tra loro) e $d(v)$ è il **numero di legami** del
+nodo $v$. Questo grado è calcolato sul grafo non orientato, in cui due membri
+sono collegati se almeno uno dei due sceglie l'altro. Il termine
+$\binom{d(v)}{2}$ conta in quanti modi si possono scegliere due dei suoi vicini.
+Il risultato vale $1$ quando ogni terna di nodi collegati forma un triangolo.
 
 $$
 T = \frac{3 t_{\triangle}}{\sum_{v \in V} \binom{d(v)}{2}}
@@ -276,7 +277,7 @@ perciò $E_{\leftrightarrow} = 2$. Nel report compare $1$ coppia con scelta
 reciproca.
 
 **Legami uscenti ed entranti.** I gradi in uscita sono $2$, $2$, $2$, $1$ (il
-membro $4$ sceglie solo il membro $1$); i gradi in ingresso sono $2$, $2$, $1$,
+membro $4$ sceglie solo il membro $1$); i gradi in entrata sono $2$, $2$, $1$,
 $2$ (il membro $3$ è scelto solo dal membro $1$). Ordinati, entrambi gli elenchi
 sono $1, 2, 2, 2$. L'indice del quartile è $q(n-1)/100$: per il primo quartile
 vale $0{,}25 \cdot 3 = 0{,}75$, quindi l'interpolazione tra $1$ e $2$ dà
@@ -316,8 +317,8 @@ E_{\mathrm{glob}} = \frac{7 \cdot 1 + 5 \cdot \tfrac{1}{2}}{12} = \frac{19}{24} 
 $$
 
 Nel report compare come $79{,}2\%$. Tutti sono raggiungibili, ma non sempre in
-un solo passo, quindi l'efficienza resta alta senza arrivare a $1$, a differenza
-della densità.
+un solo passo, quindi l'efficienza resta alta, più della densità, senza
+arrivare a $1$.
 
 **Centralizzazione.** Le scelte ricevute sono $2$, $2$, $1$, $2$, quindi
 $d_{\text{in}}^{\max} = 2$ e

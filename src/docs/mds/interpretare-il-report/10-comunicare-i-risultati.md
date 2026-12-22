@@ -15,7 +15,7 @@ persone**.
 
 Prima di decidere un intervento, confronta i risultati con le osservazioni, le
 condizioni della rilevazione e, quando opportuno, il punto di vista delle
-persone coinvolte. Una mancata scelta non equivale a un rifiuto e un rifiuto
+persone coinvolte. Una mancata scelta non equivale a un rifiuto, e un rifiuto
 riferito a un compito non dimostra necessariamente un conflitto personale.
 
 I dati possono aiutare a definire tre obiettivi:

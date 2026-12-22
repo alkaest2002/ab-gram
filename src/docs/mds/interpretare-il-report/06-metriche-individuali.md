@@ -9,16 +9,16 @@ gli altri. Si dividono in due famiglie:
 
 - gli **indici di Moreno**, che contano in modo semplice le scelte e i rifiuti
   dati e ricevuti da ogni persona;
-- le **metriche della social network analysis (SNA)** (limitatamente alla rete
-  delle scelte), cioè dell'"analisi delle reti sociali", che descrivono diverse
-  forme di posizione strutturale.
+- le **metriche della Social Network Analysis (SNA)**, o analisi delle reti
+  sociali, calcolate sulla sola rete delle scelte, che descrivono diverse forme
+  di posizione strutturale.
 
 Le misure riguardano le nomine raccolte, nel gruppo e nel momento considerati:
 non sono valutazioni della persona, diagnosi o prove di ruoli sociali stabili.
 
 In tutte le formule, $n$ è il **numero di membri** del gruppo e $i$ indica il
 membro di cui stiamo calcolando la metrica. Si assume che nessuno scelga o
-rifiuti sé stesso, per questo gli intervalli arrivano al massimo a $n - 1$.
+rifiuti sé stesso: per questo gli intervalli arrivano al massimo a $n - 1$.
 
 Le sezioni 1 e 2 contengono solo le definizioni. La sezione 3 applica tutte le
 metriche allo stesso gruppo. Per semplicità i calcoli sono mostrati solo per i
@@ -81,7 +81,7 @@ $$
 </table>
 
 **Scelte ricevute positive** ($rp_i$): quante scelte ha ricevuto il membro $i$.
-Più è alto, più il membro è scelto dai compagni. È il conteggio di base della
+Più il valore è alto, più il membro è scelto dai compagni. È il conteggio di base della
 popolarità, ma non dice nulla su chi sono le persone che lo scelgono.
 
 $$
@@ -317,8 +317,8 @@ $bl_i = 0$.
 
 La regola che assegna il codice procede in più passaggi successivi: ogni
 passaggio è matematicamente semplice, ma nel loro insieme sono troppi per essere
-riassunti in una formula leggibile. L'algoritmo è descritto nel documento
-successivo.
+riassunti in una formula leggibile. L'algoritmo è descritto nella pagina
+successiva.
 
 ## 2 Metriche SNA
 
@@ -340,7 +340,8 @@ Le metriche si possono raggruppare per la domanda a cui rispondono:
 - **i miei contatti sono ridondanti?** CT.
 
 Non sono tutte centralità. CT non misura quanto un membro è importante: misura
-quanto i suoi contatti si ripetono. Un valore basso è meno vincolato.
+quanto i suoi contatti si ripetono. Un valore basso indica un membro meno
+vincolato.
 
 Sotto ogni titolo una tabella riassume il grafo usato, se le frecce vengono
 seguite e l'intervallo dei valori.
@@ -402,8 +403,8 @@ la prima scelta pesa $M$, la seconda $M - 1$, e così via, dove $M = 35$ è il
 numero massimo di membri. $w_{ji}$ è il peso della freccia da $j$ a $i$ e
 $s_{\text{out}}(j)$ è la somma dei pesi delle frecce in uscita da $j$:
 l'importanza di $j$ viene **divisa** tra coloro che $j$ sceglie, in proporzione
-a questi pesi. Una scelta espressa per prima porta quindi più del suo PageRank
-di una scelta successiva.
+a questi pesi. Una scelta espressa per prima trasmette quindi una quota
+maggiore del PageRank di chi la esprime rispetto a una scelta successiva.
 
 $$
 PR(i) = \frac{1 - \alpha}{n} + \alpha \sum_{j \in \text{In}(i)} PR(j)\frac{w_{ji}}{s_{\text{out}}(j)}
@@ -435,7 +436,7 @@ contemporaneamente:
 - l'**autorità** ($a$): riceve legami da nodi con punteggio _hub_ elevato;
 - l'**hub** ($h$): esprime legami verso nodi con punteggio di autorità elevato.
 
-Sono ruoli matematici complementari: non indicano che qualcuno sappia scegliere
+Sono ruoli matematici: non indicano che qualcuno sappia scegliere
 «bene», scelga le persone «giuste» o possieda autorità effettiva nel gruppo.
 
 Le due definizioni si richiamano a vicenda ($\text{Out}(i)$ è l'insieme dei
@@ -450,7 +451,7 @@ $$
 
 Il simbolo $\propto$ indica **proporzionalità**, non uguaglianza tra i punteggi
 finali. Se la rete non ha legami, entrambi valgono zero. Se HITS non converge,
-il report mostra **—** per valore e rango. I valori dell'esempio sono nel § 3.
+il report mostra **—** per valore e rango. I valori dell'esempio sono nel §3.
 
 ### 2.4 BT (intermediazione)
 
@@ -495,8 +496,8 @@ il valore è $0$.
 </table>
 
 La **centralità di vicinanza in entrata (CL)** misura quanto il membro è
-**facile da raggiungere**: quanti pochi passaggi servono agli altri per arrivare
-a $i$ seguendo le frecce.
+**facile da raggiungere**: quanti passaggi, seguendo le frecce, servono agli
+altri per arrivare a $i$.
 
 Nella formula, $R_i$ è l'insieme degli altri membri che possono raggiungere $i$,
 $|R_i|$ ne è il numero e $d(j,i)$ è la lunghezza del percorso più breve da $j$ a
@@ -718,8 +719,8 @@ PC(i) = \min_{c \in C} d(i, c)
 $$
 
 Se Ada sceglie Bruno e Bruno sceglie Carla, che è un nodo centrale, Ada può
-raggiungere Carla in due passi. Se Ada non è centrale e non sceglie direttamente
-alcun nodo centrale, il suo PC è quindi 2. **Una distanza minore precede una
+raggiungere Carla in due passi. Se inoltre Ada non è centrale e non sceglie
+direttamente alcun nodo centrale, il suo PC è 2. **Una distanza minore precede una
 maggiore**: i nodi centrali hanno PC 0 e rango 1. Se da un membro non parte
 alcun percorso verso un nodo centrale, PC e rango non sono disponibili.
 
@@ -790,7 +791,7 @@ indici di Moreno si ottengono da questi conteggi con le formule della sezione 1.
 I due membri ricevono lo stesso numero di opinioni: impatto $3$ e bilancio $1$.
 Si distinguono per le scelte date. Lo status si assegna sull'intero gruppo. Con
 gli impatti ordinati $[2, 3, 3, 3]$, il metodo del «salto maggiore» (_largest
-gap_, descritto nel documento successivo) lascia entrambi nella fascia media:
+gap_, descritto nella pagina successiva) lascia entrambi nella fascia media:
 hanno status ambivalente (codice $7$).
 
 Qualche esempio di come si arriva ai numeri:

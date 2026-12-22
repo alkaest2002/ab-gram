@@ -13,7 +13,7 @@ gruppo al momento della rilevazione. È una **categoria**, non un punteggio:
 dipende dal gruppo, dalla domanda posta e dalle risposte raccolte. Non è una
 diagnosi né una caratteristica stabile della persona.
 
-Per interpretare lo status è utile distinguere due aspetti: l’**impatto** indica
+Per interpretare lo status è utile distinguere due aspetti: l'**impatto** indica
 quante opinioni il membro ha ricevuto, contando insieme scelte e rifiuti; il
 **bilancio** indica se prevalgono le scelte, i rifiuti o nessuno dei due.
 
@@ -56,21 +56,21 @@ ricevono dieci, le stesse quattro sembrano poche. È questo confronto con il
 gruppo che ci interessa quando parliamo di **impatto**. Per ora non importa se
 le quattro opinioni siano scelte o rifiuti.
 
-Come si decide, allora, dove finisce un impatto basso e dove comincia uno medio
-o alto? Il report dispone di **nove metodi**, ma ne usa solo alcuni, a seconda
-di quanti membri hanno ricevuto almeno un’opinione (i **membri visibili**). Per
+Per decidere dove finisce un impatto basso e dove comincia uno medio o alto, il
+report dispone di **nove metodi**, ma ne usa solo alcuni, a seconda
+di quanti membri hanno ricevuto almeno un'opinione (i **membri visibili**). Per
 ciascuno di loro, ogni metodo applicabile può votare per un impatto basso, medio
 o alto, oppure astenersi. Solo dopo si guarda al **bilancio**: di quelle quattro
 opinioni, quante sono scelte e quante rifiuti?
 
 Sintesi del procedimento:
 
-1. **Conteggio delle opinioni.** Il primo passo è contare il numero di
-   scelte/rifiuti espressi e ricevuti. Se un membro non è stato scelto/rifiutato
-   dagli altri, il suo status è già definito: _isolato_ se lui stesso non ha
-   espresso alcuna opinione, _ignorato_ se ne ha espresse. Invece, per chi ha
-   ricevuto almeno una scelta o un rifiuto, il procedimento prosegue.
-2. **Classificazione dell’impatto.** I metodi applicabili confrontano il totale
+1. **Conteggio delle opinioni.** Si contano le scelte e i rifiuti espressi e
+   ricevuti. Se un membro non ha ricevuto né scelte né rifiuti, il suo status è
+   già definito: _isolato_ se lui stesso non ha espresso alcuna opinione,
+   _ignorato_ se ne ha espresse. Per chi ha ricevuto almeno una scelta o un
+   rifiuto, il procedimento prosegue.
+2. **Classificazione dell'impatto.** I metodi applicabili confrontano il totale
    delle opinioni ricevute da ciascun membro visibile con quelli degli altri
    membri visibili. Il report combina i voti per assegnare la fascia di impatto.
    Se nessun metodo vota per quel membro, il suo impatto è medio.
@@ -78,7 +78,7 @@ Sintesi del procedimento:
    nettamente le scelte, negativo se prevalgono nettamente i rifiuti, neutro
    negli altri casi. Non basta una maggioranza numerica: per esempio, con due
    scelte e un rifiuto il bilancio resta neutro.
-4. **Incrocio tra impatto e bilancio.** Per i membri visibili, la tabella del §2
+4. **Incrocio tra impatto e bilancio.** Per i membri visibili, la tabella del §4.4
    mostra quale status sociometrico corrisponde a ciascuna combinazione di
    impatto e bilancio.
 
@@ -137,8 +137,8 @@ ogni membro:
 
 ## 4 L'algoritmo di assegnazione
 
-L’assegnazione procede in quattro passi: si verifica la visibilità, si
-classifica l’impatto, si valuta il bilancio e si assegna la categoria. Non tutti
+L'assegnazione procede in quattro passi: si verifica la visibilità, si
+classifica l'impatto, si valuta il bilancio e si assegna la categoria. Non tutti
 i membri attraversano tutti i passi: per chi non ha ricevuto opinioni basta il
 primo.
 
@@ -151,11 +151,11 @@ membro ha ricevuto opinioni ($n_i > 0$) e se ne ha espresse
 - **isolato**: $n_i = 0$ e $\mathrm{espressività}_i = 0$;
 - **ignorato**: $n_i = 0$ e $\mathrm{espressività}_i > 0$.
 
-L’assenza di opinioni va interpretata con cautela: prima di trarne conclusioni
+L'assenza di opinioni va interpretata con cautela: prima di trarne conclusioni
 sui legami sociometrici nel gruppo, occorre escludere mancate risposte o dati
 incompleti.
 
-Per chi ha ricevuto almeno un’opinione ($n_i > 0$), la classificazione prosegue
+Per chi ha ricevuto almeno un'opinione ($n_i > 0$), la classificazione prosegue
 al passo successivo.
 
 ### 4.2 Classificazione dell'impatto
@@ -171,7 +171,7 @@ delle tre fasce seguenti:
 - **Impatto medio**: il numero di opinioni non rientra in nessuna delle due
   fasce estreme.
 
-Le nove strategie si distinguono per il numero di membri visibili a cui si
+I nove metodi si distinguono per il numero di membri visibili a cui si
 applicano:
 
 - **4–6:** Largest gap, Majority Baseline e Small groups.
@@ -179,7 +179,7 @@ applicano:
   Breaks.
 - **15–35:** Percentili, Robust Z-Score e Tukey Fences.
 
-La classificazione finale dell’impatto dipende dai voti espressi (§ 4.2.7).
+La classificazione finale dell'impatto dipende dai voti espressi (§4.2.7).
 
 #### 4.2.2 Classificazione per 4–6 membri visibili
 
@@ -197,7 +197,7 @@ entrambe o nessuna, e si astiene se la separazione non è chiara.
     <tr><th scope="row">Calcolo</th><td><ul><li><strong>Due salti distinguibili dagli altri:</strong> si usano entrambi, anche se hanno la stessa ampiezza. Le parità tra salti non selezionati non contano.</li><li><strong>Secondo e terzo salto di pari ampiezza:</strong> si usa soltanto il salto massimo e si segnala il lato meno numeroso.</li><li><strong>Nessuna scelta univoca nel caso precedente:</strong> se il massimo non è unico o separa due lati ugualmente numerosi, il metodo si astiene.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li>Con due salti di indici $c_1 &lt; c_2$:<ul><li><strong>Basso:</strong> $L = x_{c_1}$, l'ultimo valore della coda bassa.</li><li><strong>Alto:</strong> $H = x_{c_2 + 1}$, il primo valore della coda alta.</li></ul></li></ul></td></tr>
     <tr><th scope="row">Astensione</th><td><ul><li>Quando i membri visibili sono meno di 4 o più di 6.</li></ul></td></tr>
-    <tr><th scope="row">Note</th><td><ul><li><strong>Esempi:</strong> Per esempio, con impatti visibili $[1, 3, 5, 7, 9, 11]$ tutti i salti valgono $2$ e il metodo si astiene. Si astiene anche con $[1, 3, 8, 10]$: il salto massimo vale $5$, ma divide i quattro membri in due gruppi uguali. Con $[1, 5, 5, 9]$, invece, i due salti massimi di ampiezza $4$ sono univocamente individuati: le soglie sono $L = 1$ e $H = 9$.</li></ul></td></tr>
+    <tr><th scope="row">Note</th><td><ul><li><strong>Esempi:</strong> con impatti visibili $[1, 3, 5, 7, 9, 11]$ tutti i salti valgono $2$ e il metodo si astiene. Si astiene anche con $[1, 3, 8, 10]$: il salto massimo vale $5$, ma divide i quattro membri in due gruppi uguali. Con $[1, 5, 5, 9]$, invece, i due salti massimi di ampiezza $4$ sono univocamente individuati: le soglie sono $L = 1$ e $H = 9$.</li></ul></td></tr>
   </tbody>
 </table>
 
@@ -205,8 +205,8 @@ entrambe o nessuna, e si astiene se la separazione non è chiara.
   <tbody>
     <tr><th colspan="2" scope="col" class="text-start"><strong>MAJORITY BASELINE</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>Il riferimento è il punteggio di impatto condiviso da <strong>più della metà</strong> dei membri visibili.</li><li>Il metodo valuta separatamente la coda bassa e quella alta.</li></ul></td></tr>
-    <tr><th scope="row">Calcolo</th><td><ul><li>Si confronta ogni punteggio con il riferimento: uno scarto di <strong>almeno due opinioni</strong> verso il basso o verso l’alto rende il punteggio candidato alla rispettiva coda.</li></ul></td></tr>
-    <tr><th scope="row">Soglie</th><td><ul><li><strong>Bassa:</strong> $L$ è il maggiore dei punteggi candidati alla coda bassa.</li><li><strong>Alta:</strong> $H$ è il minore dei punteggi candidati alla coda alta.</li><li>Un lato senza candidati resta disattivato. Le soglie proposte passano al controllo comune (§ 4.2.5).</li></ul></td></tr>
+    <tr><th scope="row">Calcolo</th><td><ul><li>Si confronta ogni punteggio con il riferimento: uno scarto di <strong>almeno due opinioni</strong> verso il basso o verso l'alto rende il punteggio candidato alla rispettiva coda.</li></ul></td></tr>
+    <tr><th scope="row">Soglie</th><td><ul><li><strong>Bassa:</strong> $L$ è il maggiore dei punteggi candidati alla coda bassa.</li><li><strong>Alta:</strong> $H$ è il minore dei punteggi candidati alla coda alta.</li><li>Un lato senza candidati resta disattivato. Le soglie proposte passano al controllo comune (§4.2.5).</li></ul></td></tr>
     <tr><th scope="row">Astensione</th><td><ul><li>Il metodo si astiene se i membri visibili sono meno di 4 o più di 6, se manca una maggioranza stretta o se nessun punteggio si discosta dal riferimento di almeno due opinioni.</li></ul></td></tr>
     <tr><th scope="row">Note</th><td><ul><li><strong>Esempio:</strong> con impatti $[1, 3, 3, 3, 5]$, tre membri su cinque hanno impatto $3$. Le soglie $L = 1$ e $H = 5$ superano il controllo: la fascia media contiene tre membri, contro uno in ciascuna coda.</li></ul></td></tr>
   </tbody>
@@ -219,7 +219,7 @@ entrambe o nessuna, e si astiene se la separazione non è chiara.
     <tr><th scope="row">Calcolo</th><td><ul><li>Sugli impatti visibili ordinati $x_0 \le x_1 \le \dots \le x_{N-1}$, i salti tra valori consecutivi sono $g_i = x_i - x_{i-1}$ per $i = 1, \dots, N-1$.</li><li>Siano $g_{\max}$ il salto più grande e $g_2$ il secondo per grandezza; sia inoltre $R = x_{N-1} - x_0$ l'escursione totale.</li><li>Se il salto è dominante, sia $k$ l'indice del valore <strong>sopra</strong> il salto massimo (il salto è tra $x_{k-1}$ e $x_k$).</li><li>Se più salti massimi hanno la stessa ampiezza, viene scelto il <strong>primo</strong> nella sequenza ordinata, diversamente dalla regola di astensione del metodo largest gap.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Coda bassa più piccola:</strong> $L = x_{k-1}$ e $H = +\infty$.</li><li><strong>Coda alta più piccola:</strong> $L = -\infty$ e $H = x_k$.</li><li><strong>Code di pari numerosità:</strong> $L = x_{k-1}$ e $H = x_k$.</li></ul></td></tr>
     <tr><th scope="row">Astensione</th><td><ul><li>Quando i membri visibili sono meno di 4 o più di 6.</li></ul></td></tr>
-    <tr><th scope="row">Note</th><td><ul><li><strong>Astensione:</strong> <strong>Impatti tutti uguali:</strong> $g_{\max} = 0$. <strong>Salto troppo piccolo:</strong> $g_{\max} &lt; 2$. <strong>Salto non dominante:</strong> $g_{\max} &lt; 1{,}5 \cdot g_2$ <strong>e</strong> $g_{\max} &lt; 0{,}5 \cdot R$.</li><li><strong>Esempi:</strong> Per esempio, con $[1, 1, 1, 3]$ viene segnalato solo il $3$ come impatto alto e il metodo si astiene sui tre $1$; con $[1, 3, 3, 3]$ viene segnalato solo l'$1$ come impatto basso e il metodo si astiene sui tre $3$. Con $[1, 1, 5, 5]$ il salto divide il gruppo in due metà: entrambi gli $1$ sono bassi ed entrambi i $5$ sono alti.</li></ul></td></tr>
+    <tr><th scope="row">Note</th><td><ul><li><strong>Astensione:</strong> <strong>Impatti tutti uguali:</strong> $g_{\max} = 0$. <strong>Salto troppo piccolo:</strong> $g_{\max} &lt; 2$. <strong>Salto non dominante:</strong> $g_{\max} &lt; 1{,}5 \cdot g_2$ <strong>e</strong> $g_{\max} &lt; 0{,}5 \cdot R$.</li><li><strong>Esempi:</strong> con $[1, 1, 1, 3]$ viene segnalato solo il $3$ come impatto alto e il metodo si astiene sui tre $1$; con $[1, 3, 3, 3]$ viene segnalato solo l'$1$ come impatto basso e il metodo si astiene sui tre $3$. Con $[1, 1, 5, 5]$ il salto divide il gruppo in due metà: entrambi gli $1$ sono bassi ed entrambi i $5$ sono alti.</li></ul></td></tr>
   </tbody>
 </table>
 
@@ -268,7 +268,7 @@ restano ammessi fino a 35 membri visibili.
 #### 4.2.4 Strategie per 15–35 membri visibili
 
 Con almeno quindici membri visibili le posizioni relative e i criteri per i
-valori insoliti diventano stabili abbastanza da votare. Questi tre metodi si
+valori insoliti diventano abbastanza stabili da votare. Questi tre metodi si
 aggiungono a quelli del paragrafo precedente, non li sostituiscono: tra 15 e 35
 possono quindi essere ammessi fino a sei metodi. **Percentili** individua le due
 code per rango. **Robust Z-Score** e **Tukey Fences** segnalano gli impatti
@@ -283,7 +283,7 @@ visibili.
     <tr><th scope="row">Calcolo</th><td><ul><li>Sugli impatti visibili ordinati $x_0 \le \dots \le x_{N-1}$, si pone $r = \lceil 0{,}15N \rceil$. Il simbolo $\lceil\cdot\rceil$ indica l'arrotondamento all'intero superiore.</li><li>Il programma usa quindi il rango più vicino per la coda bassa e lo stesso rango contato dall'alto per la coda alta, <strong>senza interpolazione</strong>.</li><li>Non è la stessa convenzione dei quartili dei gradi descritti nelle metriche di gruppo; la soglia alta può inoltre differire dall'usuale percentile all'$85\\%$ calcolato contando dal basso.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Basso:</strong> $L = x_{r-1}$.</li><li><strong>Alto:</strong> $H = x_{N-r}$.</li></ul></td></tr>
     <tr><th scope="row">Astensione</th><td><ul><li>Quando i membri visibili sono meno di 15.</li></ul></td></tr>
-    <tr><th scope="row">Note</th><td><ul><li><strong>Esempio:</strong> Le soglie individuano nominalmente il $15\\%$ inferiore e superiore: con $N = 20$ corrispondono a tre persone per coda, prima del controllo di separazione e degli effetti delle parità.</li><li><strong>Limiti:</strong> La scelta del $15$° e dell'$85$° percentile è <strong>euristica</strong>: descrive posizioni relative, non rappresenta una soglia di significatività statistica e non garantisce la presenza di gruppi nettamente separati né la stabilità delle classificazioni rispetto a piccole variazioni nelle nomine.</li><li><strong>Riferimenti:</strong> Per i controlli comuni si veda il § 4.2.5; per l’applicazione delle soglie, il § 4.2.6.</li></ul></td></tr>
+    <tr><th scope="row">Note</th><td><ul><li><strong>Esempio:</strong> Le soglie individuano nominalmente il $15\\%$ inferiore e superiore: con $N = 20$ corrispondono a tre persone per coda, prima del controllo di separazione e degli effetti delle parità.</li><li><strong>Limiti:</strong> La scelta del $15$° e dell'$85$° percentile è <strong>euristica</strong>: descrive posizioni relative, non rappresenta una soglia di significatività statistica e non garantisce la presenza di gruppi nettamente separati né la stabilità delle classificazioni rispetto a piccole variazioni nelle nomine.</li><li><strong>Riferimenti:</strong> Per i controlli comuni si veda il §4.2.5; per l'applicazione delle soglie, il §4.2.6.</li></ul></td></tr>
   </tbody>
 </table>
 
@@ -291,7 +291,7 @@ visibili.
   <tbody>
     <tr><th colspan="2" scope="col" class="text-start"><strong>ROBUST Z-SCORE</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>un impatto è insolito se è lontano dalla <strong>mediana</strong> rispetto a quanto se ne discostano di solito gli altri impatti. Per misurare questo scostamento tipico si usa la <strong>deviazione assoluta mediana</strong> (MAD). Il criterio è poco sensibile ai valori estremi, ma non è sempre preferibile agli altri metodi</li><li>bilaterale: cerca anomalie in entrambe le direzioni; può segnalare una sola coda o nessuna</li></ul></td></tr>
-    <tr><th scope="row">Calcolo</th><td><ul><li>Calcolare la mediana $m$ degli impatti visibili e $MAD = \max\bigl(\text{mediana}(\lvert x_i-m\rvert),\ 0{,}5\bigr)$. Il minimo evita la divisione per zero.</li><li>Con $z_i = \frac{x_i-m}{1{,}4826\cdot MAD}$, sono anomali i valori con $\lvert z_i\rvert > 3{,}5$.</li><li>$F_L = m - 3{,}5 \cdot 1{,}4826 \cdot MAD$.</li><li>$F_H = m + 3{,}5 \cdot 1{,}4826 \cdot MAD$.</li></ul></td></tr>
+    <tr><th scope="row">Calcolo</th><td><ul><li>Si calcolano la mediana $m$ degli impatti visibili e $MAD = \max\bigl(\text{mediana}(\lvert x_i-m\rvert),\ 0{,}5\bigr)$. Il minimo evita la divisione per zero.</li><li>Con $z_i = \frac{x_i-m}{1{,}4826\cdot MAD}$, sono anomali i valori con $\lvert z_i\rvert > 3{,}5$.</li><li>$F_L = m - 3{,}5 \cdot 1{,}4826 \cdot MAD$.</li><li>$F_H = m + 3{,}5 \cdot 1{,}4826 \cdot MAD$.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Basso:</strong> $L = \max\\{x_i : x_i &lt; F_L\\}$. Se nessun valore soddisfa $x_i &lt; F_L$, si pone $L = -\infty$.</li><li><strong>Alto:</strong> $H = \min\\{x_i : x_i > F_H\\}$. Se nessun valore soddisfa $x_i > F_H$, si pone $H = +\infty$.</li></ul></td></tr>
     <tr><th scope="row">Astensione</th><td><ul><li>Quando i membri visibili sono meno di 15 o più di 35.</li></ul></td></tr>
   </tbody>
@@ -301,7 +301,7 @@ visibili.
   <tbody>
     <tr><th colspan="2" scope="col" class="text-start"><strong>TUKEY FENCES</strong></th></tr>
     <tr><th scope="row">Intuizione</th><td><ul><li>una variante del criterio di Tukey per i <strong>valori anomali</strong>, basata sui quartili. Il programma usa un moltiplicatore $1$, non il consueto $1{,}5$ degli <em>inner fences</em> del box plot. Sugli impatti visibili ordinati $x_0 \le \dots \le x_{N-1}$, si individuano i quartili contando lo stesso numero di posizioni dai due estremi. Si usano quindi valori osservati, senza interpolazione.</li><li>bilaterale: cerca valori oltre entrambi i recinti; può segnalare una sola coda o nessuna</li></ul></td></tr>
-    <tr><th scope="row">Calcolo</th><td><ul><li>Calcolare $Q_1 = x_{\lceil 0{,}25N \rceil - 1}, Q_3 = x_{N - \lceil 0{,}25N \rceil}$.</li><li>Calcolare lo scarto interquartile $IQR = Q_3 - Q_1$.</li><li>$F_L = Q_1 - IQR$.</li><li>$F_H = Q_3 + IQR$.</li></ul></td></tr>
+    <tr><th scope="row">Calcolo</th><td><ul><li>Si calcolano $Q_1 = x_{\lceil 0{,}25N \rceil - 1}, Q_3 = x_{N - \lceil 0{,}25N \rceil}$.</li><li>Si calcola lo scarto interquartile $IQR = Q_3 - Q_1$.</li><li>$F_L = Q_1 - IQR$.</li><li>$F_H = Q_3 + IQR$.</li></ul></td></tr>
     <tr><th scope="row">Soglie</th><td><ul><li><strong>Basso:</strong> $L = \max\\{x_i : x_i &lt; F_L\\}$. Se nessun valore soddisfa $x_i &lt; F_L$, si pone $L = -\infty$.</li><li><strong>Alto:</strong> $H = \min\\{x_i : x_i > F_H\\}$. Se nessun valore soddisfa $x_i > F_H$, si pone $H = +\infty$.</li></ul></td></tr>
     <tr><th scope="row">Astensione</th><td><ul><li>Quando i membri visibili sono meno di 15 o più di 35, oppure quando $IQR = 0$.</li></ul></td></tr>
     <tr><th scope="row">Note</th><td><ul><li><strong>Confronto:</strong> Con moltiplicatore $1$ il criterio è meno restrittivo della versione usuale con $1{,}5$.</li></ul></td></tr>
@@ -318,14 +318,14 @@ Questo controllo si applica a tutti i nove metodi.
    metodo si astiene.
 2. **Verificare la numerosità della fascia media.** La fascia media deve
    contenere più membri di **ciascuna** coda attiva, non delle due code sommate.
-   Per esempio, due membri nella fascia bassa, tre nella media e due nell’alta
+   Per esempio, due membri nella fascia bassa, tre nella media e due nell'alta
    soddisfano il criterio. Se il criterio è rispettato, le soglie rimaste sono
    definitive.
 3. **Valutare una fusione, se necessaria.** Se la verifica fallisce con una sola
    soglia attiva, il metodo si astiene. Con due soglie, prova a unire la fascia
    media a quella bassa oppure a quella alta. Una fusione è ammessa solo se la
    nuova fascia media è più numerosa della coda rimasta. Se entrambe sono
-   ammesse, si sceglie quella che mantiene i valori più omogenei all’interno
+   ammesse, si sceglie quella che mantiene i valori più omogenei all'interno
    delle fasce (minor **costo di Ward**). Se i costi sono equivalenti o nessuna
    fusione è ammessa, il metodo si astiene.
 
@@ -363,10 +363,10 @@ ciascun metodo esprime un voto oppure si astiene. Prevale la classe con il
    sono finite**. Sui membri che non classifica (perché il lato corrispondente è
    disattivato) il metodo **si astiene** e non esprime alcun voto. Se un valore
    soddisfa entrambe le condizioni, prevale "basso".
-2. Per ogni numerosità supportata ($4 \le N \le 35$), almeno tre metodi sono
-   ammessi in base alla numerosità: con $N = 4$ sono largest gap, majority
-   baseline e small groups. Un metodo ammesso che **non individua alcuna
-   divisione** ($L = -\infty$, $H = +\infty$) **si astiene del tutto**: non
+2. Per ogni numerosità supportata ($4 \le N \le 35$) sono ammessi almeno tre
+   metodi: con $N = 4$ sono largest gap, majority baseline e small groups. Un
+   metodo ammesso che **non individua alcuna divisione** ($L = -\infty$,
+   $H = +\infty$) **si astiene del tutto**: non
    partecipa al voto. Se _tutti_ i metodi si astengono, non c'è alcuna divisione
    e tutti restano a impatto medio.
 3. Per ogni membro si contano i voti espressi per basso, medio e alto. Un membro
@@ -558,7 +558,7 @@ $N = 7$. Calcoliamo le soglie proposte dai nove metodi.
 - **Majority baseline e Small groups.** Entrambi si applicano solo con 4–6
   membri visibili: con $N = 7$ si astengono.
 
-Etichettando i sette membri in ordine di membro (basso/medio/alto) si ottiene:
+Etichettando i membri da 1 a 7 (basso/medio/alto) si ottiene:
 
 | Metodo             | Etichette                                         |
 | ------------------ | ------------------------------------------------- |
@@ -574,7 +574,7 @@ Etichettando i sette membri in ordine di membro (basso/medio/alto) si ottiene:
 | **Voto**           | **alto, alto, medio, medio, medio, medio, medio** |
 
 Nella tabella, $\cdot$ indica un membro su cui il metodo si astiene (non vota).
-I membri $1$ e $2$ ricevono ciascuno due voti per l’impatto alto: uno da Jenks e
+I membri $1$ e $2$ ricevono ciascuno due voti per l'impatto alto: uno da Jenks e
 uno da head/tail. Gli altri cinque non ricevono voti e restano a impatto medio.
 
 **Passo 3 — Bilancio.** Non ci sono rifiuti ($rr = 0$), quindi il bilancio è
@@ -679,23 +679,23 @@ $N = 7$. Calcoliamo le soglie proposte dai nove metodi.
 - **Majority baseline e Small groups.** Entrambi si applicano solo con 4–6
   membri visibili: con $N = 7$ si astengono.
 
-Etichettando i sette membri in ordine di membro (basso/medio/alto) si ottiene:
+Etichettando i membri da 1 a 7 (basso/medio/alto) si ottiene:
 
 | Metodo             | Etichette                                         |
 | ------------------ | ------------------------------------------------- |
 | Jenks              | $\cdot, \cdot, \cdot, +1, +1, \cdot, \cdot$       |
-| largest gap        | _si astiene_                                      |
-| head/tail          | $\cdot, \cdot, \cdot, +1, +1, \cdot, \cdot$       |
-| inverted head/tail | _si astiene_                                      |
-| percentili         | _si astiene_                                      |
+| Largest gap        | _si astiene_                                      |
+| Head/tail          | $\cdot, \cdot, \cdot, +1, +1, \cdot, \cdot$       |
+| Inverted head/tail | _si astiene_                                      |
+| Percentili         | _si astiene_                                      |
 | Tukey              | _si astiene_                                      |
-| robust z-score     | _si astiene_                                      |
-| majority baseline  | _si astiene_                                      |
-| small groups       | _si astiene_                                      |
+| Robust z-score     | _si astiene_                                      |
+| Majority baseline  | _si astiene_                                      |
+| Small groups       | _si astiene_                                      |
 | **Voto**           | **medio, medio, medio, alto, alto, medio, medio** |
 
 Nella tabella, $\cdot$ indica un membro su cui il metodo si astiene (non vota).
-I membri $4$ e $5$ ricevono ciascuno due voti per l’impatto alto: uno da Jenks e
+I membri $4$ e $5$ ricevono ciascuno due voti per l'impatto alto: uno da Jenks e
 uno da head/tail. Gli altri cinque non ricevono voti e restano a impatto medio.
 
 **Passo 3 — Bilancio.** Non ci sono scelte ($rp = 0$), quindi il bilancio è

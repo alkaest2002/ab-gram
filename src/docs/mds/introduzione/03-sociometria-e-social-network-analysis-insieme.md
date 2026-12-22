@@ -13,7 +13,7 @@ Le due tradizioni hanno infatti natura diversa. La **sociometria** moreniana è 
 **progetto di crescita del gruppo**: rileva le relazioni per restituirle al
 gruppo e sostenerne lo sviluppo. La **SNA** è un **processo di analisi**: rileva
 le relazioni per descrivere e spiegare la struttura di una rete e i suoi
-effetti. Il capitolo presenta prima l'una, poi l'altra, e infine mostra come
+effetti. La pagina presenta prima l'una, poi l'altra, e infine mostra come
 possono lavorare insieme in classe.
 
 Il confronto riprende la proposta di D. Jones (2006), adattandola al contesto
@@ -22,7 +22,7 @@ assoluti: esistono anche ricerche SNA partecipative e orientate all'intervento.
 
 ## 1 Una parola chiave: la mappa
 
-In questo capitolo con **mappa** si intende la rappresentazione dei legami
+In questa pagina con **mappa** si intende la rappresentazione dei legami
 rilevati rispetto a un criterio: le persone sono nodi, le scelte sono linee che
 li collegano. Non è una fotografia della classe, ma una rappresentazione
 parziale, costruita a partire da una domanda precisa, in un gruppo e in un
@@ -80,7 +80,7 @@ ripetuti, non rispondono più alla situazione presente.
 Il legame con la sociometria è diretto. In un gruppo, anche la struttura delle
 scelte può irrigidirsi: sempre gli stessi compagni scelti, le stesse coppie, gli
 stessi ai margini. Una mappa letta come un verdetto contribuisce a fissare
-questa struttura. Letta in prospettiva moreniana, invece, serve a renderla
+questa struttura. Letta in prospettiva moreniana, invece, la rende
 visibile perché il gruppo possa muoversi oltre: conoscere i legami serve ad
 aprire nuove possibilità di azione, non soltanto a fotografare quelle esistenti.
 
@@ -100,8 +100,8 @@ processo che riguarda il rapporto tra persone.
 
 La tele è un concetto della teoria moreniana: **non coincide con un singolo
 indicatore di rete**, né può essere dedotta automaticamente da una scelta
-reciproca. Le configurazioni di coppia che si leggono nella matrice (pagina _La
-Sociometria di Moreno_, sezione 3.2) ne mostrano una traccia rispetto a un
+reciproca. Le configurazioni di coppia che si leggono nella matrice (pagina
+_Tipi di legami_) ne mostrano una traccia rispetto a un
 criterio, non la relazione nel suo insieme.
 
 ### 2.4 Il sociogramma
@@ -123,7 +123,7 @@ per il gruppo**.
 ### 2.5 Dalla scelta all'incontro: un esempio scolastico
 
 Si immagini una classe di ventidue studenti in cui i lavori di gruppo procedono
-con fatica e i materiali restano nelle disponibilità dei singoli. Un primo
+con fatica e i materiali restano nella disponibilità dei singoli. Un primo
 criterio, concreto e circoscritto, potrebbe essere: _«Con chi vorresti
 confrontare i tuoi appunti per preparare il prossimo ripasso?»_.
 
@@ -144,8 +144,8 @@ e occasioni di verifica.
 
 ### 2.6 Le emozioni fanno parte del processo
 
-Poiché la sociometria coinvolge il gruppo, la restituzione fa parte del lavoro e
-le reazioni delle persone con essa. Esplorare le relazioni può suscitare
+Poiché la sociometria coinvolge il gruppo, la restituzione fa parte del lavoro,
+e con essa le reazioni delle persone. Esplorare le relazioni può suscitare
 curiosità, sollievo, imbarazzo o timore. Queste reazioni non appartengono
 soltanto alla sociometria: possono emergere in qualunque indagine sulle reti
 personali.
@@ -191,7 +191,7 @@ La SNA può servire a descrivere (com'è fatta la rete), a spiegare (quali fatto
 la modellano e quali effetti produce) e, in alcuni progetti, a orientare un
 intervento. A differenza della sociometria, non prevede di per sé che il gruppo
 sia coinvolto nel processo: il grado di partecipazione dipende dal progetto
-(sezione 3.4).
+(sezione 3.3).
 
 Anche nella SNA la rete dipende dalla domanda: da essa derivano quale relazione
 si rileva (collaborazione, aiuto, amicizia, scambi in una piattaforma) e con
@@ -210,7 +210,7 @@ A differenza del sociogramma classico, la disposizione dei nodi è affidata di
 solito a un **algoritmo di layout**. Due persone disegnate vicine non sono per
 questo più legate, e chi compare al centro del disegno non è per questo centrale
 nel senso delle metriche. La stessa rete può essere disegnata in molti modi,
-ciascuno dei quali mette in risalto aspetti diversi: per questo la lettura del
+ciascuno dei quali mette in risalto aspetti diversi: perciò la lettura del
 disegno è affiancata e controllata dal calcolo.
 
 Nella SNA la mappa è soprattutto **una rappresentazione dei dati a supporto
@@ -218,8 +218,8 @@ dell'analisi**. Un indicatore descrive, non giudica: la densità, per esempio,
 dice quanti legami sono stati rilevati rispetto a quelli possibili, non se la
 classe stia bene o male. Il suo valore va letto sapendo come sono stati raccolti
 i dati: se tutti hanno risposto, se il numero di nomine era limitato, come sono
-state codificate neutralità e mancate risposte (pagina _La Social Network
-Analysis (SNA)_, sezione 5).
+state codificate neutralità e mancate risposte (pagina _La Sociometria di
+Moreno_, sezione 2.2).
 
 ### 3.3 Raccogliere dati non significa sempre coinvolgere il gruppo
 
@@ -312,9 +312,8 @@ Un percorso integrato in classe può seguire cinque passaggi:
 Sociometria e SNA condividono l'attenzione alle relazioni, ma mettono a fuoco
 aspetti diversi: la prima è un progetto di crescita del gruppo, che collega
 l'esplorazione delle scelte al suo sviluppo; la seconda è un processo di
-analisi, che offre metodi per studiare la struttura delle reti. Nessuna delle
-due può essere ridotta, rispettivamente, alle sole conversazioni o ai soli
-numeri.
+analisi, che offre metodi per studiare la struttura delle reti. La prima non
+si riduce alle sole conversazioni, la seconda ai soli numeri.
 
 L'integrazione è utile quando **il rigore dell'analisi sostiene la qualità
 dell'intervento** e la cura delle persone orienta la raccolta e l'uso dei dati.

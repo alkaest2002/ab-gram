@@ -3,10 +3,16 @@ title: Gestire la lista dei nominativi
 order: 3
 ---
 
+<script setup>
+    import { useGroupStore } from "@/stores/group";
+    const store = useGroupStore()
+</script>
+
 Dopo aver caricato i nominativi, in questo passaggio puoi rivedere e correggere
 l'elenco. È il momento giusto per sistemare refusi, aggiungere chi manca e
-togliere chi non deve far parte del sociogramma: una volta avviata la raccolta
-sociometrica, avere un elenco già "pulito" ti eviterà correzioni più laboriose.
+togliere chi non deve far parte del sociogramma: quando inizierai a inserire
+scelte e rifiuti, avere un elenco già "pulito" ti eviterà correzioni più
+laboriose.
 
 ## 1 Modificare l'elenco
 
@@ -27,7 +33,8 @@ l'elenco è pronto o se c'è ancora qualcosa da sistemare.
 ## 2 Gli identificativi (ID)
 
 A ogni membro del gruppo viene associato un **identificativo (ID)**. Ci sono
-**35 ID disponibili**, quindi l'elenco può contenere **al massimo 35 nomi**,
+**{{ store.maxMembersCount }} ID disponibili**, quindi l'elenco può contenere
+**al massimo {{ store.maxMembersCount }} nomi**,
 ciascuno associato a un ID diverso.
 
 Alcune cose da sapere sugli ID:
@@ -44,7 +51,7 @@ Alcune cose da sapere sugli ID:
   sociogramma.
 
 Per questo motivo, quando consulti il sociogramma non cercare un significato
-nell’ordine degli identificativi: due persone con identificativi consecutivi non
+nell'ordine degli identificativi: due persone con identificativi consecutivi non
 hanno necessariamente qualcosa in comune.
 
 ## 3 Controlli automatici
@@ -55,20 +62,20 @@ Per poter proseguire, l'elenco deve rispettare due condizioni:
 - **Nessun nome duplicato.** Ogni persona deve avere un nome distinguibile dagli
   altri.
 
-Due persone con lo stesso nome sono ammesse solo se rinominate o distinte
-(aggiungendo un elemento che le differenzi): finché resta un nome vuoto o
-duplicato, il pulsante **Avanti** resta disattivato.
+Due persone con lo stesso nome sono ammesse solo se i loro nominativi vengono
+distinti, aggiungendo un elemento che li differenzi. Finché c'è un nome vuoto o
+duplicato, il pulsante **Avanti** rimane disattivato.
 
 Se il pulsante **Avanti** non si attiva, controlla il riquadro di riepilogo: se
 il numero di nomi vuoti o duplicati è maggiore di zero, individua le voci
 interessate e correggile oppure eliminale. Appena l'elenco è in regola, il
-pulsante si riattiva e puoi proseguire.
+pulsante si attiva e puoi proseguire.
 
 ## 4 Consigli prima di proseguire
 
 - Rileggi l'elenco una volta completo.
 - Usa nomi chiari e riconoscibili da chi compilerà o leggerà il sociogramma.
 - Puoi registrare solo le **scelte**, se la rilevazione non comprende i rifiuti.
-  Il report però sarà più povero in termini informativi.
+  Il report sarà però meno informativo.
 - Ricorda che l'app AB-Gram non conserva i dati: se vuoi interrompere il lavoro,
   archivia il progetto e importalo di nuovo in seguito.

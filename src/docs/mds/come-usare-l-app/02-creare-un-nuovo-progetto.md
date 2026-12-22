@@ -75,7 +75,8 @@ memoria dell'applicazione finché la pagina è aperta. Per questo motivo:
 - Non aggiornare la pagina mentre stai lavorando.
 - Non usare i tasti _indietro_ e _avanti_ del browser.
 
-Per mettere in pausa il lavoro (e riprenderlo in un momento successivo), usa
-**Scarica progetto** prima di uscire. Potrai riprenderlo con **Importa
-progetto**: lasciare semplicemente la pagina non equivale a salvarne i dati. Usa
-i pulsanti **Indietro** e **Avanti** dell’app per spostarti tra i passaggi.
+Per spostarti tra i passaggi usa i pulsanti **Indietro** e **Avanti** dell'app.
+
+Lasciare la pagina non equivale a salvarne i dati. Per interrompere il lavoro e
+riprenderlo in un secondo momento, usa **Scarica progetto** prima di uscire,
+poi riapri il progetto con **Importa progetto**.

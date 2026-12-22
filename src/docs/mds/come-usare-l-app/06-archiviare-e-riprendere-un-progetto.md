@@ -4,9 +4,9 @@ order: 6
 ---
 
 L'archivio è il modo in cui AB-Gram salva il tuo lavoro. Per tutelare la tua
-privacy, l'applicazione **non usa alcun meccanismo di memorizzazione** per
-conservare i dati e recuperarli in seguito: nomi, scelte e rifiuti restano solo
-nella memoria dell'applicazione, per la durata della sessione.
+privacy, l'applicazione **non conserva i dati per recuperarli in seguito**:
+nomi, scelte e rifiuti restano solo nella memoria dell'applicazione, per la
+durata della sessione.
 
 Di conseguenza, **scaricare l'archivio e ricaricarlo più tardi è l'unico modo
 per mettere in pausa un progetto**. Se chiudi o ricarichi la pagina senza aver
@@ -14,16 +14,16 @@ scaricato l'archivio, il lavoro non salvato andrà perso.
 
 ## 1 Scaricare l'archivio
 
-Il pulsante con l’icona di download, indicato come **Scarica progetto**, è
-disponibile nella barra di navigazione. Cliccandolo, l'applicazione scarica un
-file di testo contenente nomi, scelte e rifiuti.
+Il pulsante con l'icona di download, indicato come **Scarica progetto**, è
+disponibile nella barra di navigazione. Cliccandolo, scarichi un file di testo
+contenente nomi, scelte e rifiuti.
 
 **L'archivio è offuscato tramite codifica Base64, non è cifrato.** La codifica è
 reversibile e non protegge i dati: chiunque possieda il file può recuperare nomi
 e legami sociometrici. L'archivio non è anonimizzato e va custodito con cura.
 
-Il nome riporta la data e l’ora UTC del salvataggio, così puoi distinguere
-facilmente versioni successive dello stesso progetto.
+Il nome del file riporta la data e l'ora UTC del salvataggio, così puoi
+distinguere facilmente versioni successive dello stesso progetto.
 
 ### 1.1 Quando usarlo
 
@@ -42,12 +42,10 @@ Per riaprire un archivio:
 2. Seleziona il file `.txt` scaricato con **Scarica progetto**, non il semplice
    elenco di nominativi usato per creare un nuovo progetto.
 3. Attendi il riepilogo con il numero di membri importati e premi **Avanti**.
-4. Rivedi l’elenco dei membri e prosegui verso le preferenze o il riepilogo.
+4. Rivedi l'elenco dei membri e prosegui verso le preferenze o il riepilogo.
 
-L’archivio ripristina i nominativi, l’ordine delle preferenze e le indicazioni
-di assenza di scelte o rifiuti, anche se la compilazione era parziale. Prima di
-caricare i dati, l'applicazione verifica che il file sia un archivio valido e
-coerente; se qualcosa non va, mostra un messaggio che spiega il problema.
+L'archivio ripristina i nominativi, l'ordine delle preferenze e le indicazioni
+di assenza di scelte o rifiuti, anche se la compilazione era parziale.
 
 ## 3 Cosa succede durante l'importazione di un progetto archiviato
 
@@ -83,6 +81,6 @@ tue mani:
    prima di chiudere la pagina.
 2. **Conserva i file di archivio con nomi riconoscibili**: se lavori a più
    progetti, puoi rinominare il file aggiungendo, ad esempio, il nome del
-   gruppo, mantenendo la data nel nome.
-3. **Non modificare il contenuto del file**: l'import verifica che i dati siano
-   validi e coerenti, e un archivio alterato potrebbe essere rifiutato.
+   gruppo, ma senza togliere la data.
+3. **Non modificare il contenuto del file**: l'importazione verifica che i dati
+   siano validi e coerenti, e un archivio alterato potrebbe essere rifiutato.

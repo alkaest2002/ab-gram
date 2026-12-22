@@ -62,11 +62,11 @@ condividono i pulsanti **Annulla** e **Mostra grafico**: **Mostra grafico**
 applica insieme le tre bozze, **Annulla** le scarta tutte. La scheda
 **Rigenera** ha i propri pulsanti, perché ricalcola il disegno.
 
-Su nodi e linee il colore prevale sull'attenuazione. Un nodo colorato resta
-ocra, e la linea che ne esce resta ocra, anche se **Mostra nodi** o **Mostra
-legami** lo escluderebbe.
+Su nodi e linee il colore prevale sull'attenuazione. Un nodo colorato e la
+linea che ne esce restano ocra anche se **Mostra nodi** o **Mostra legami** li
+escluderebbe.
 
-#### Colorare nodi e linee
+#### 1.5.1 Colorare nodi e linee
 
 La scheda **Colora nodi** aggiunge un colore ocra ai nodi scelti, senza cambiare
 gli altri. Cambia solo la linea in uscita: diventa ocra se parte da un nodo
@@ -75,7 +75,7 @@ colorato. Le linee in entrata restano com'erano.
 L'interruttore **Tutti** colora o scolorisce ogni nodo. Il clic sul cerchietto
 di un nodo colora o scolorisce solo quel nodo.
 
-#### Mostrare parti della rete
+#### 1.5.2 Mostrare parti della rete
 
 Nelle reti affollate è utile attenuare i nodi non coinvolti nell'analisi per
 mettere in risalto quelli su cui ci si vuole concentrare. Un nodo attenuato
@@ -88,7 +88,7 @@ visualizzazione di ogni nodo. Da acceso nessun nodo è attenuato; da spento lo
 sono tutti. Il clic sul cerchietto di un nodo attenua o ripristina solo quel
 nodo.
 
-#### Mostrare i legami
+#### 1.5.3 Mostrare i legami
 
 La scheda **Mostra legami** agisce solo sulle linee, non sui nodi. Ha due
 interruttori indipendenti:
@@ -103,7 +103,7 @@ entrambi spenti, questa scheda non attenua nessuna linea: restano visibili sia
 i legami reciproci sia quelli singoli. Una linea che parte da un nodo colorato
 resta ocra anche se l'interruttore la escluderebbe.
 
-#### Rigenerare la disposizione
+#### 1.5.4 Rigenerare la disposizione
 
 Se il grafico risulta troppo affollato o poco leggibile è possibile ricalcolare
 la disposizione dei nodi regolando due parametri:
@@ -117,8 +117,8 @@ la disposizione dei nodi regolando due parametri:
 
 Premendo **Rigenera grafico** l'algoritmo viene rieseguito con i nuovi
 parametri. Poiché la disposizione iniziale è casuale, rigenerare il grafico
-anche con gli stessi parametri può produrre un layout diverso: prova più volte
-finché non ottieni una disposizione leggibile. La rigenerazione cambia il
+anche con gli stessi parametri può produrre una disposizione diversa: prova più
+volte finché non ne ottieni una leggibile. La rigenerazione cambia il
 disegno, non le risposte o le metriche: non scegliere una disposizione perché
 sembra confermare un'ipotesi sul gruppo.
 
@@ -144,8 +144,7 @@ al centro e dispone tutti gli altri intorno a lui.
 - Gli altri membri sono collocati su cinque anelli concentrici. La distanza è
   misurata dal punto di vista del membro centrale: conta quanti passi di scelta
   servono **a lui** per raggiungere gli altri, non quanti passi servono agli
-  altri per raggiungere lui. I membri da lui rifiutati hanno un trattamento
-  specifico:
+  altri per raggiungere lui.
 
 | Anello | Sigla  | Significato                                  |
 | ------ | ------ | -------------------------------------------- |
@@ -165,7 +164,7 @@ giudizio sull'accessibilità o sulla disponibilità della persona.
 I percorsi seguono la direzione delle scelte **in uscita dal membro centrale**.
 Un membro che il nodo ego non raggiunge, o raggiunge solo con due o più
 intermediari, resta sull'anello esterno anche se ha espresso una scelta verso
-il nodoe ego. Ricevere una scelta non equivale a poter raggiungere chi l'ha
+il nodo ego. Ricevere una scelta non equivale a poter raggiungere chi l'ha
 espressa. Il triangolo rivolto verso il centro (sezione 2.3) segnala proprio
 questa scelta in entrata, indipendentemente dall'anello.
 
@@ -199,4 +198,4 @@ rispetto a tutti gli altri, limitatamente alle risposte raccolte.
 I grafici possono rendere riconoscibili le persone anche quando usano codici.
 Non mostrarli al gruppo né diffonderli senza valutare finalità, destinatari e
 rischi per la riservatezza; per la restituzione, segui le cautele della pagina
-«Comunicare i risultati».
+_Comunicare i risultati_.

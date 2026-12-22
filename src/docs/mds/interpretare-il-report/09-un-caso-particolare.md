@@ -47,8 +47,8 @@ l'impatto più basso, ma da questo solo confronto non si può dedurre una
 categoria di status sociometrico.
 
 **Intermediazione.** Ogni percorso più breve tra un membro di $A$ e uno di $B$,
-in entrambi i versi, passa per $9$. Le coppie ordinate $(s, t)$, con
-$s, t \neq 9$, interessate sono $4 \times 4 + 4 \times 4 = 32$. Usando la
+in entrambi i versi, passa per $9$. Le coppie ordinate $(s, t)$ interessate,
+con $s, t \neq 9$, sono $4 \times 4 + 4 \times 4 = 32$. Usando la
 normalizzazione per una rete orientata, il denominatore è
 $(n-1)(n-2) = 8 \cdot 7 = 56$:
 

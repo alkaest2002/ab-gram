@@ -10,8 +10,8 @@ al gruppo fino alla preparazione dei dati.
 
 **Tutto ciò che trovi in questa pagina si svolge fuori da AB-Gram**, prima di
 aprire l'applicazione: definire il criterio, somministrare il questionario al
-gruppo e preparare i dati non richiede l'app, che interviene solo dopo, quando
-inserisci i dati già raccolti.
+gruppo e preparare i dati non richiedono l'app, che interviene solo dopo,
+quando inserisci i dati già raccolti.
 
 Che i dati siano raccolti da te, e non dall'applicazione, è una scelta voluta.
 AB-Gram:
@@ -56,7 +56,7 @@ successive.
    serve la rilevazione, rassicura sulla riservatezza e raccogli scelte e
    rifiuti di ciascun membro (sezioni 3 e 4).
 5. **Verifica e ordina i dati.** Controlla che per ogni membro siano registrate
-   le sue scelte e i suoi rifiuti e annota chi non ne ha espressi.
+   le sue scelte e i suoi rifiuti e annota chi non ne ha espressi (sezione 5).
 
 ## 2 Stabilire il criterio sociometrico
 
@@ -67,8 +67,8 @@ questionario sociometrico.
 
 Il questionario sociometrico si adatta a scopi diversi. Per questo conviene
 partire da una domanda precisa: quale aspetto della vita del gruppo vuoi
-esplorare? Una volta chiarito, il criterio da adottare e le parole con cui
-formulare la domanda diventano molto più semplici da individuare.
+esplorare? Chiarito questo punto, diventa molto più semplice individuare il
+criterio da adottare e le parole con cui formulare la domanda.
 
 ### 2.1 Due famiglie di criteri
 
@@ -99,8 +99,8 @@ termine ciò che le viene affidato.
 
 Un buon criterio non è astratto: fa riferimento a una situazione **reale e
 significativa per il gruppo**, cioè legata a un contesto in cui la scelta possa
-avere conseguenze effettive, in modo che ciascuno sappia con precisione a cosa
-sta rispondendo. Alcuni esempi:
+avere conseguenze effettive. Così ciascuno sa con precisione a cosa sta
+rispondendo. Alcuni esempi:
 
 - _«Con chi faresti una gita?»_ (criterio affettivo-relazionale)
 - _«Con chi vorresti collaborare per questo progetto?»_ (criterio funzionale)
@@ -133,7 +133,7 @@ informazioni:
 
 - **Scelte**: le persone con cui il membro prova affinità, cioè con cui vorrebbe
   realizzare quanto espresso nel criterio sociometrico.
-- **Rifiuti**: le persone con cui il membro preferirebbe non svolgere l’attività
+- **Rifiuti**: le persone con cui il membro preferirebbe non svolgere l'attività
   o condividere la situazione indicata nel criterio.
 
 Ricorda che la direzione conta: la scelta parte da **chi** la esprime e arriva a
@@ -262,11 +262,11 @@ scelte e i suoi rifiuti.
 
 - Prepara un elenco con un nominativo univoco per persona; quando possibile, usa
   codici o pseudonimi e conserva separatamente la corrispondenza con i nomi.
-- Registre i casi di nessuna preferenza espressa.
-- Conserva l’ordine delle scelte e dei rifiuti: alcune metriche lo utilizzano.
+- Registra i casi di nessuna preferenza espressa.
+- Conserva l'ordine delle scelte e dei rifiuti: alcune metriche lo utilizzano.
   Se vuoi interpretarlo come priorità, chiedi esplicitamente risposte ordinate
   già nel questionario; non ricavare una graduatoria da un elenco non ordinato.
-- Annota criterio, data e condizioni della rilevazione separatamente: l’app non
+- Annota criterio, data e condizioni della rilevazione separatamente: l'app non
   prevede campi dedicati a queste informazioni.
 - Raccogli le risposte individualmente e non rendere visibili al gruppo quelle
   altrui. Se usi moduli o fogli online, verifica anche come quei servizi

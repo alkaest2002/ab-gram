@@ -3,10 +3,10 @@ title: Generare il report
 order: 5
 ---
 
-Il quarto passaggio è il **riepilogo**: qui controlli i dati raccolti prima di
-generare il report. È il controllo finale prima dell’elaborazione: il report si
-basa esclusivamente su ciò che vedi in questa schermata, quindi dedicare qualche
-minuto a un controllo attento ti evita di dover ripetere l'operazione.
+Il quarto passaggio è il **riepilogo**: l'ultima verifica dei dati raccolti
+prima di generare il report. Il report si basa esclusivamente su ciò che vedi in
+questa schermata, quindi dedicare qualche minuto a un controllo attento ti evita
+di dover ripetere l'operazione.
 
 ## 1 Il riepilogo
 
@@ -26,8 +26,8 @@ Scorri le schede una per una e verifica in particolare che:
 
 - i nomi siano scritti correttamente e non manchi nessuno;
 - le scelte e i rifiuti corrispondano a quanto indicato da ciascun membro;
-- gli elenchi rispettino l’ordine delle risposte raccolte;
-- gli elenchi vuoti corrispondano a un’assenza dichiarata di preferenze.
+- gli elenchi rispettino l'ordine delle risposte raccolte;
+- gli elenchi vuoti corrispondano a un'assenza dichiarata di preferenze.
 
 ### 1.2 Correggere un membro
 

@@ -15,10 +15,10 @@ confrontano tra loro.
   metrica. Nel riquadro il rango sta accanto al rango massimo: si legge «1 su
   10», non come una frazione del punteggio. Di norma il valore più alto riceve
   il rango 1. Fanno eccezione la distanza dai nodi centrali (PC) e il vincolo
-  di Burt (CT): lì il rango 1 spetta al valore più basso. A pari merito i membri condividono il rango e la
-  posizione successiva non salta: dopo due primi arriva il secondo, non il
-  terzo. Il **rango massimo** è il numero di valori distinti e definiti nel
-  gruppo, non il numero di membri.
+  di Burt (CT): lì il rango 1 spetta al valore più basso. A pari merito i
+  membri condividono il rango e la posizione successiva non salta: dopo due
+  primi arriva il secondo, non il terzo. Il **rango massimo** è il numero di
+  valori distinti e definiti nel gruppo, non il numero di membri.
 - **Percentuale** — una quota riportata su 100. Serve per gli indici di rete
   compresi tra 0 e 1 e per le quote di legami sociometrici o di strutture. Non
   è un rango e non si somma ai conteggi.
@@ -43,18 +43,18 @@ punteggi: servono a riconoscere ogni membro nelle pagine successive.
 ## 3 Scelte e rifiuti espressi
 
 Per ogni membro mostra gli identificativi delle persone scelte (preceduti da
-`+`) e di quelle rifiutate (preceduti da `-`), nell’ordine in cui le preferenze
-sono state registrate. È l’elenco grezzo da cui derivano tutte le metriche: qui
+`+`) e di quelle rifiutate (preceduti da `-`), nell'ordine in cui le preferenze
+sono state registrate. È l'elenco grezzo da cui derivano tutte le metriche: qui
 non ci sono punteggi calcolati.
 
 Il riempimento colorato indica una preferenza reciproca; il bordo senza
-riempimento indica una preferenza a senso unico. Né l’uno né l’altro sono un
+riempimento indica una preferenza a senso unico. Né l'uno né l'altro sono un
 punteggio.
 
 ## 4 Scelte e rifiuti ricevuti
 
 Per ogni membro mostra chi lo ha scelto (`+`) e chi lo ha rifiutato (`-`),
-nell’ordine dell’elenco dei membri, non nell’ordine in cui è stato nominato.
+nell'ordine dell'elenco dei membri, non nell'ordine in cui è stato nominato.
 È la stessa informazione della pagina precedente, letta in entrata. Anche qui
 non ci sono punteggi calcolati. Riempimento e bordo hanno lo stesso significato.
 
@@ -63,18 +63,18 @@ non ci sono punteggi calcolati. Riempimento e bordo hanno lo stesso significato.
 Ogni pagina mostra il grafico di rete e una tabella di **metriche di gruppo**.
 La rete dei rifiuti compare solo se almeno un membro ha espresso un rifiuto.
 
-La prima riga è un conteggio triplo, nell’ordine:
+La prima riga è un conteggio triplo, nell'ordine:
 
 - numero di membri nel gruppo;
-- totale delle scelte, o dei rifiuti, effettuate;
+- totale delle scelte, o dei rifiuti, espressi;
 - numero di **coppie** reciproche. Due nomine ricambiate formano una coppia:
   non si contano le due frecce separatamente.
 
 Seguono i legami uscenti e quelli entranti, ciascuno con minimo, primo
 quartile, mediana, terzo quartile e massimo. Minimo e massimo sono conteggi;
-quartile e mediana sono arrotondati.
+quartili e mediana sono arrotondati.
 
-Le ultime righe sono **percentuali**, nell’ordine in cui compaiono:
+Le ultime righe sono **percentuali**, nell'ordine in cui compaiono:
 
 - densità della rete;
 - frammentazione della rete;
@@ -83,7 +83,7 @@ Le ultime righe sono **percentuali**, nell’ordine in cui compaiono:
 - transitività della rete;
 - reciprocità della rete.
 
-Fa eccezione alla regola del trattino l’efficienza globale: con meno di due
+Fa eccezione alla regola del trattino l'efficienza globale: con meno di due
 membri non è definita, ma la barra compare a zero. Le altre percentuali di
 questa tabella restano quote di rete, non ranghi.
 
@@ -151,7 +151,7 @@ posizione in classifica. Succede quando la metrica non è definita:
 
 - LC, se il membro ha meno di due vicini distinti;
 - CT, se il membro non ha alcun vicino distinto;
-- HA e HU, se la rete delle scelte non ha legami o se l’algoritmo HITS non
+- HA e HU, se la rete delle scelte non ha legami o se l'algoritmo HITS non
   converge;
 - PC, se dal membro non si raggiunge nessun nodo centrale seguendo le scelte;
 - tutte le metriche SNA del riquadro, se il gruppo ha meno di due membri.
@@ -185,7 +185,7 @@ Per ogni categoria ci sono due numeri:
 
 - il **conteggio**: quante strutture di quel tipo contengono il membro;
 - la **percentuale**: quel conteggio diviso per il numero di strutture di quel
-  tipo nell’intero gruppo, arrotondato. Non è la quota delle strutture del
+  tipo nell'intero gruppo, arrotondato. Non è la quota delle strutture del
   membro.
 
 Una struttura con più membri alza il conteggio di ciascuno. Per questo le
@@ -194,19 +194,19 @@ Se la categoria è vuota, conteggio e percentuale sono zero, non un trattino.
 
 ### 8.5 Status sociometrico
 
-Traduce l’indice `ss` in un’etichetta (per esempio «Popolare» o «Rifiutato»)
+Traduce l'indice `ss` in un'etichetta (per esempio «Popolare» o «Rifiutato»)
 con una breve descrizione. È una categoria, non un punteggio: non ha rango né
 percentuale. Il codice numerico interno, da 0 a 8, identifica la categoria e
 non va letto come voto o come gravità.
 
-Accanto all’etichetta compaiono due **punteggi grezzi**, il **bonus** (`BNS`) e
+Accanto all'etichetta compaiono due **punteggi grezzi**, il **bonus** (`BNS`) e
 il **malus** (`MLS`): interi che pesano scelte e rifiuti ricevuti secondo
-l’ordine di nomina. Essere indicati per primi pesa di più. Nel report non hanno
+l'ordine di nomina. Essere indicati per primi pesa di più. Nel report non hanno
 rango né percentuale.
 
 Servono a distinguere due membri con la **stessa** etichetta. A parità di
 status, un bonus più alto o un malus più basso descrive un diverso peso delle
-nomine ricevute, non un valore personale né una misura di benessere. L’ordine è
+nomine ricevute, non un valore personale né una misura di benessere. L'ordine è
 interpretabile come priorità solo se la consegna lo prevede. Calcolo e
 significato sono nella pagina sullo status sociometrico.
 
@@ -222,10 +222,10 @@ I puntini riguardano solo otto metriche della rete delle scelte: DG, PK, HA,
 HU, BT, CL, BD e BC. Non compaiono gli indici di Moreno, né LC, CT, CN e PC. Il
 puntino colorato con anello è il rango 1; quello colorato senza anello è il
 rango 2 o 3; quello grigio indica che il membro non è fra i primi tre. Se più
-membri condividono il rango 1, l’anello compare per ciascuno.
+membri condividono il rango 1, l'anello compare per ciascuno.
 
 Un punteggio non definito — per esempio HA o HU quando non sono disponibili —
-compare anch’esso come puntino grigio. Il grigio da solo non dice se il membro
+compare anch'esso come puntino grigio. Il grigio da solo non dice se il membro
 è quarto o se il rango manca: per distinguerli si guarda il trattino nella
 pagina individuale. I puntini non sono punteggi da sommare per costruire una
 graduatoria complessiva.
@@ -245,7 +245,7 @@ tutte le righe e parte dal conteggio più alto della pagina: la stessa tonalità
 indica lo stesso numero di membri, anche per metriche diverse.
 
 Il trattino (`-`), se presente, chiude la riga e raggruppa i membri senza rango
-per quella metrica. Non è l’ultimo posto e non entra nel rango massimo.
+per quella metrica. Non è l'ultimo posto e non entra nel rango massimo.
 
 ## 11 Glossario
 

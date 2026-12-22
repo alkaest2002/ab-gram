@@ -4,7 +4,7 @@ order: 7
 ---
 
 AB-Gram include un sociogramma dimostrativo già compilato: un gruppo di 11
-persone fittizie con scelte e rifiuti già impostati. È il modo più rapido per
+persone fittizie con scelte e rifiuti impostati. È il modo più rapido per
 fare un giro completo dell'applicazione senza dover raccogliere e inserire dati
 a mano.
 
@@ -57,5 +57,5 @@ da tradizione, nei commenti dei fan.
 
 Una volta caricati, i dati di esempio si comportano come qualunque altro
 progetto: puoi modificarli, archiviarli o ripartire da zero. Come per ogni
-progetto, però, restano solo nella memoria del browser: vanno persi se aggiorni
-o chiudi la pagina, a meno che tu non li abbia archiviati.
+progetto, però, restano solo nella memoria dell'applicazione: vanno persi se
+aggiorni o chiudi la pagina, a meno che tu non li abbia archiviati.

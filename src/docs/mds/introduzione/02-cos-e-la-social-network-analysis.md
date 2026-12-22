@@ -136,11 +136,11 @@ Le due misure rispondono a domande diverse. Il grado in entrata dice quanto un
 attore è cercato dagli altri e corrisponde, nella rete delle scelte, al numero
 di scelte ricevute degli indici sociometrici. Il grado in uscita dice quanto un
 attore si rivolge agli altri, e dipende molto dalle regole del questionario
-(sezione 5). Un attore che non riceve legami e non ne emette è un **isolato**;
+(pagina _La Sociometria di Moreno_, sezione 2.2). Un attore che non riceve legami e non ne emette è un **isolato**;
 uno che ne emette ma non ne riceve è isolato soltanto in entrata, e la
 differenza conta.
 
-Le metriche di **centralità** mettono in evidenza aspetti diversi:
+Le metriche di **centralità** mettono in evidenza aspetti diversi. Ad esempio:
 
 - la **centralità di grado** guarda ai legami diretti;
 - la **centralità di vicinanza** (_closeness_) guarda a quanti passaggi servono
@@ -148,9 +148,8 @@ Le metriche di **centralità** mettono in evidenza aspetti diversi:
 - la **centralità di intermediazione** (_betweenness_) guarda a quanto spesso un
   attore si trova sui percorsi più brevi tra altri due, e quindi tiene insieme
   parti diverse della rete;
-- la **centralità di PageRank** e le misure simili tengono conto non solo di
-  quanti legami si ricevono, ma anche di quanto sono centrali coloro da cui
-  provengono.
+- la **centralità di PageRank** e le misure simili tengono conto sia di quanti
+  legami si ricevono sia di quanto sono centrali coloro da cui provengono.
 
 In una rete orientata anche queste misure dipendono dalla direzione: raggiungere
 gli altri non equivale a essere raggiunti.
@@ -171,8 +170,8 @@ Considerando una sola rete, per esempio quella delle scelte, ogni coppia di
 attori (una **diade**) può trovarsi in uno di tre stati: **reciproca** (ciascuno
 sceglie l'altro), **asimmetrica** (solo uno sceglie l'altro) o **nulla**
 (nessuno dei due sceglie l'altro). Quando si considerano insieme scelte e
-rifiuti, le combinazioni si moltiplicano, come mostra la tabella delle
-configurazioni di coppia nella pagina _La Sociometria di Moreno_ (sezione 3.2).
+rifiuti, le combinazioni si moltiplicano, come mostrano le configurazioni di
+coppia descritte nella pagina _Tipi di legami_.
 
 La proporzione di legami ricambiati, la **reciprocità**, è una delle misure più
 informative in sociometria. Una rete in cui molte scelte restano senza risposta
@@ -208,28 +207,32 @@ dividersi in più parti nel secondo.
 
 ### 4.5 La rete: le metriche di gruppo
 
-Descrivono la forma della rete, non le persone. Non sono un'unica metrica, e non
-si riducono alla densità o alla centralizzazione: famiglie diverse rispondono a
-domande diverse, e nessuna riassume le altre.
+Le metriche di gruppo descrivono la forma della rete, non le persone. Non si
+riducono a un'unica misura, né alla densità o alla centralizzazione: famiglie
+diverse rispondono a domande diverse, e nessuna riassume le altre.
 
-A titolo di esempio, la **densità** confronta i legami osservati
-con quelli possibili e dice quanto la rete è fitta.
-In una rete orientata di _n_ attori i legami possibili sono
-_n_(_n_ − 1), perché ogni coppia ne ammette due, uno per direzione. La densità
-non dice se gli attori si raggiungono. A questo guardano le metriche di
-raggiungibilità e di distanza: se la rete è un unico pezzo o è spezzata
-in parti che non comunicano, e quanti passaggi servono per andare da un attore
+A titolo di esempio, la **densità** confronta i legami osservati con quelli
+possibili e dice quanto la rete è fitta. In una rete orientata di _n_ attori i
+legami possibili sono _n_(_n_ − 1), perché ogni coppia ne ammette due, uno per
+direzione.
+
+La densità non dice se gli attori si raggiungono. A questo guardano le metriche
+di raggiungibilità e di distanza: se la rete è un unico pezzo o è spezzata in
+parti che non comunicano, e quanti passaggi servono per andare da un attore
 all'altro. In una rete orientata la distanza da A a B può essere diversa da
 quella da B a A, o uno dei due percorsi può non esistere. Una rete rada può
 essere tutta raggiungibile; una rete connessa può comunque tenere gli attori
-lontani. La **centralizzazione** riguarda quanto le posizioni si discostano l'una
+lontani.
+
+La **centralizzazione** riguarda quanto le posizioni si discostano l'una
 dall'altra. È alta quando pochi attori concentrano i legami o i percorsi, bassa
 quando le posizioni si somigliano. Non dice quanto è centrale un attore tipico:
-è una proprietà della distribuzione. La **chiusura**, misurata per esempio con
-la transitività, riguarda la tendenza dei legami a formare triangoli e
-sottogruppi piuttosto che catene aperte. Due reti con la stessa densità possono
-chiudersi in modi molto diversi. Anche la **reciprocità**, calcolata sull'intera
-rete, è una metrica di gruppo.
+è una proprietà della distribuzione.
+
+La **chiusura**, misurata per esempio con la transitività, riguarda la tendenza
+dei legami a formare triangoli e sottogruppi piuttosto che catene aperte. Due
+reti con la stessa densità possono chiudersi in modi molto diversi. Anche la
+**reciprocità**, calcolata sull'intera rete, è una metrica di gruppo.
 
 Nessuna di queste metriche, da sola, qualifica il gruppo. Il significato di
 ciascuna dipende anche dal tipo di legame osservato e dal modo in cui i dati
@@ -242,7 +245,7 @@ illustrati nelle sezioni dedicate della documentazione.
 
 Le reti delle scelte e dei rifiuti non si leggono allo stesso modo. I legami
 positivi tendono a collegare tra loro più persone: se A sceglie B e B sceglie C,
-è plausibile che A possa scegliere C, e così si formano catene, sottogruppi e
+è plausibile che A scelga anche C, e così si formano catene, sottogruppi e
 circuiti di relazioni.
 
 Per i legami negativi il discorso è diverso. La **teoria dell'equilibrio

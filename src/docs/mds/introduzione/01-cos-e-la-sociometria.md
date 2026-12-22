@@ -79,8 +79,7 @@ Oltre al criterio, il questionario stabilisce come si risponde:
 - se le persone vanno indicate in **ordine di preferenza**.
 
 Queste regole non sono dettagli tecnici: incidono su ciò che i dati possono
-mostrare e sul valore degli indici. I loro effetti sulle misure di rete sono
-descritti nella pagina _La Social Network Analysis (SNA)_, sezione 5.
+mostrare e sul valore degli indici, comprese le misure di rete.
 
 ## 3 Dalle risposte alla rappresentazione
 

@@ -145,7 +145,7 @@ membro, il nome viene contrassegnato con un avviso.
 **Soluzione**
 
 Non è un errore bloccante: l'applicazione ti lascia registrare la contraddizione
-(è il legame _ambivalente_, descritto in _Tipo di legami_). Se invece si tratta
+(è il legame di tipo T6, descritto nella pagina _Tipi di legami_). Se invece si tratta
 di una svista, deseleziona la persona dall'elenco in cui non dovrebbe comparire.
 
 ## 4 Passaggio 4 — Riepilogo e generazione del report
@@ -196,8 +196,8 @@ generazione.
 **Soluzione**
 
 - Usa il pulsante **+** in basso a destra del grafico (visibile a schermo) per
-  aprire i parametri di layout, poi **Rigenera grafico** per ricalcolare la
-  disposizione.
+  aprire il pannello di personalizzazione, poi **Rigenera grafico** per
+  ricalcolare la disposizione.
 - Aumenta lo **Scaling ratio** per ottenere un grafico più **arioso**, con i
   gruppi più distanziati e leggibili; abbassalo per una disposizione più
   compatta. È il primo valore da ritoccare con i gruppi numerosi.

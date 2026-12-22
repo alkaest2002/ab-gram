@@ -16,7 +16,7 @@ Un **carosello** ti presenta un membro alla volta, mostrandone l'ID e il nome.
 Per spostarti usa i pulsanti del carosello, oppure la tastiera:
 
 - **Tab** passa al membro successivo.
-- **Maiusc + Tab** passa al membro precedente;
+- **Maiusc + Tab** passa al membro precedente.
 
 Il passaggio al membro _successivo_ si attiva solo quando il membro corrente è
 completo: devi aver indicato sia le scelte sia i rifiuti, oppure aver dichiarato
@@ -68,7 +68,7 @@ Spunta la casella di controllo corrispondente:
 - **Non ha espresso scelte**;
 - **Non ha espresso rifiuti**.
 
-Dalla tastiera, dal campo di ricerca di quell’elenco premi la freccia **su** e
+Dalla tastiera, dal campo di ricerca di quell'elenco premi la freccia **su** e
 poi **Invio** (o la **barra spaziatrice**).
 
 ## 3 Una persona scelta e rifiutata
@@ -86,7 +86,8 @@ tutti i membri.
 ## 5 Trovare un nome con la ricerca fuzzy
 
 Nelle liste delle **scelte** e dei **rifiuti** c'è un campo _Cerca un nome…_. La
-ricerca non richiede di scrivere il nome completo né di rispettarne la grafia: è
+ricerca non richiede di scrivere il nome completo né di rispettare l'ordine
+delle lettere: è
 una **ricerca fuzzy**, pensata per trovare un nome anche quando digiti poche
 lettere o le scrivi in un ordine diverso.
 
@@ -144,7 +145,7 @@ le iniziali, aggiungi una lettera della seconda parola, ad esempio `fbt`.
 Se due nomi hanno lettere in comune (_Elena Bandiera_ e _Francesco Battaglia_),
 `ban` li fa comparire entrambi: aggiungi una lettera che distingue, come la `d`
 (`band`) o la `t` (`batt`). In generale, se la lista è ancora troppo lunga,
-**scrivi una lettera in più** finché il nome da te cercato non compaia in cima
+**scrivi una lettera in più** finché il nome che cerchi non compare in cima
 alla lista.
 
 #### 5.4.4 Attenzione agli errori di battitura
@@ -165,7 +166,7 @@ Con una ricerca attiva, **Invio** seleziona (o deseleziona) **solo il primo
 membro** dell'elenco filtrato, cioè il più pertinente. Si agisce su un membro
 alla volta, così **l'ordine** di preferenza viene rispettato.
 
-L’ordine di inserimento viene infatti usato per calcolare diverse metriche del
+L'ordine di inserimento viene infatti usato per calcolare diverse metriche del
 report. Ad esempio, il **bonus** e il **malus** tengono conto di _quanto presto_
 un membro è stato scelto o rifiutato. Selezionando un membro alla volta sei
 certo che il primo indicato sia davvero la prima scelta, il secondo la seconda,

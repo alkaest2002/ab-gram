@@ -10,11 +10,12 @@ order: 1
 
 Il report prodotto da AB-Gram è organizzato in pagine da leggere in sequenza,
 dalla copertina al glossario. La copertina e l'elenco dei membri inquadrano il
-gruppo; scelte e rifiuti espressi e ricevuti, le reti, i tipi di relazione e le
-strutture della rete delle scelte ne analizzano i legami; le pagine individuali
-approfondiscono la posizione di ciascun membro; la sintesi li riepiloga in un
-colpo d'occhio; la distribuzione dei ranghi mostra, metrica per metrica, quanti
-membri condividono lo stesso rango; il glossario chiude il documento.
+gruppo. Le pagine su scelte e rifiuti espressi e ricevuti, sulle reti, sui tipi
+di legami e sulle strutture della rete delle scelte ne analizzano i legami.
+Le pagine individuali approfondiscono la posizione di ciascun membro, la sintesi
+riepiloga tutti i membri in un colpo d'occhio e la distribuzione dei ranghi
+mostra, metrica per metrica, quanti membri condividono lo stesso rango. Il
+glossario chiude il documento.
 
 ## 1 Le sezioni del report
 
@@ -26,7 +27,7 @@ Le pagine si susseguono in quest'ordine:
 - Scelte e rifiuti ricevuti
 - Rete delle scelte
 - Rete dei rifiuti _(solo se presenti rifiuti)_
-- Tipi di relazione
+- Tipi di legami
 - Strutture interne alla rete delle scelte
 - Pagine individuali dei membri
 - Sintesi
@@ -87,11 +88,11 @@ componenti fortemente connesse, componenti fortemente connesse e reciproche,
 comunità di Louvain e di Leiden.
 
 Il report distingue poi le **strutture quasi chiuse**, con una sola scelta verso
-l’esterno, dalle **strutture chiuse**, senza scelte verso l’esterno. In entrambi
+l'esterno, dalle **strutture chiuse**, senza scelte verso l'esterno. In entrambi
 i casi le scelte in entrata non influiscono sulla classificazione.
 
-L’ultima voce, **Diadi chiuse**, elenca le coppie in cui ciascuno sceglie
-soltanto l’altro. Le nomine ricevute da altri membri sono ammesse.
+L'ultima voce, **Diadi chiuse**, elenca le coppie in cui ciascuno sceglie
+soltanto l'altro. Le nomine ricevute da altri membri sono ammesse.
 
 ### 1.9 Pagine individuali dei membri
 
@@ -128,7 +129,7 @@ lo stesso numero di membri, anche per metriche diverse. Nel report a schermo,
 passa il puntatore su un cerchio per leggere il conteggio esatto.
 
 Il trattino (`-`), se presente, compare per ultimo e raggruppa i membri senza un
-rango disponibile per quella metrica. Non indica l’ultimo posto.
+rango disponibile per quella metrica. Non indica l'ultimo posto.
 
 ### 1.12 Glossario
 
@@ -140,7 +141,7 @@ esteso.
 1. **Inquadra il gruppo.** Parti dalla copertina, leggendo le note di avviso, e
    dall'elenco dei membri.
 2. **Osserva i legami.** Prosegui con scelte e rifiuti espressi e ricevuti, le
-   reti e i tipi di relazione per capire come sono distribuiti i legami nel
+   reti e i tipi di legami per capire come sono distribuiti i legami nel
    gruppo.
 3. **Scendi nel dettaglio.** Consulta le pagine individuali per approfondire la
    posizione di ciascun membro, poi la sintesi per confrontarli in un colpo
@@ -157,7 +158,7 @@ persone: condividi il report soltanto con chi è autorizzato.
 
 ### 2.1 Verifica la versione dell'app
 
-Prima di interpreate un report, controlla che il progetto sia stato creato con
+Prima di interpretare un report, controlla che il progetto sia stato creato con
 la versione corrente (attualmente {{ store.version }}). Trovi il numero di
 versione in due punti:
 
