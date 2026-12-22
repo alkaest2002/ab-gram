@@ -51,8 +51,8 @@ export const ALLOWED_MIME_TYPES = ["text/plain"];
  * @param {File | Blob | null} textFileToRead
  * @param {object} [options={}] Configuration options
  * @param {number} [options.maxFileSize=DEFAULT_MAX_FILE_SIZE] Max bytes read from the file. Must be > 0 and <= MAX_FILE_SIZE_LIMIT.
- * @param {number | null} [options.maxLines=null] Max lines returned, or `null` for no limit. Must be <= MAX_LINES_LIMIT.
- * @param {number | null} [options.maxLineLength=null] Max characters kept per line, or `null` for no limit. Must be <= MAX_LINE_LENGTH_LIMIT.
+ * @param {number | null} [options.maxLines=null] Max lines returned, or `null` for no limit. Must be a positive integer <= MAX_LINES_LIMIT.
+ * @param {number | null} [options.maxLineLength=null] Max characters kept per line, or `null` for no limit. Must be a positive integer <= MAX_LINE_LENGTH_LIMIT.
  * @param {boolean} [options.validateMimeType=true] Check nonempty MIME types against `allowedMimeTypes`; files with no type are accepted.
  * @param {string[]} [options.allowedMimeTypes=ALLOWED_MIME_TYPES] Custom list of allowed MIME types.
  * @returns {{

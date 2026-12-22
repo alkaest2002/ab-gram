@@ -8,7 +8,8 @@
  * worker's full lifecycle — creation per `regeneratePlot` call, message and
  * error handling, and termination — so the owning component stays declarative:
  * it passes a plain snapshot of members plus ForceAtlas2 settings and receives
- * the regenerated SVG (or an Italian-language error message) through the
+ * the regenerated SVG (or an error message: Italian for the composable's own
+ * failures, the thrown error's message when the worker fails) through the
  * `onSuccess`/`onError` callbacks. The payload is deep-cloned up front so Vue
  * proxies never cross the worker boundary and a failed clone cannot leave the
  * in-flight flag stuck. `isPlotRegenerating` drives the modal's busy state,
@@ -74,7 +75,8 @@ export function useSnaPlotWorker({ onSuccess, onError } = {}) {
    * @param {Array<object>} payload.members - Members used to rebuild the graph.
    * @param {string} payload.accentColor - Plot accent color.
    * @param {string} payload.typeOfSna - "likes" | "dislikes".
-   * @param {{scalingRatio: number, gravity: number}} payload.settings - ForceAtlas2 settings.
+   * @param {{scalingRatio: number, gravity: number, strongGravityMode?: boolean}} payload.settings -
+   *   ForceAtlas2 settings.
    */
   function regeneratePlot({ members, accentColor, typeOfSna, settings }) {
     if (isPlotRegenerating.value) return;

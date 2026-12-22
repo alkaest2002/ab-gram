@@ -62,7 +62,7 @@ import { watchEffect } from "vue";
  *   to the fresh elements.
  * @param {import("vue").ComputedRef<Set<string>>} emphasizedNodes
  *   Node ids to keep emphasized. A node in neither this set nor `colorizedNodes`
- *   is dimmed, and so is an edge leaving it unless that edge is colorized.
+ *   is dimmed, and so is every edge leaving it.
  * @param {import("vue").ComputedRef<Set<string>>} colorizedNodes
  *   Node ids to recolor warn. Only an edge leaving a colorized node is colored;
  *   incoming edges stay as generated. On nodes, color wins over dim.
@@ -200,7 +200,7 @@ export function useSvgHighlight(
 }
 
 /**
- * Whether an edge's type is absent from the type the selector is keeping visible.
+ * Whether an edge's type is absent from the types the selector is keeping visible.
  *
  * Both types selected hides nothing. Otherwise a mutual edge is hidden unless
  * `"reciprocal"` is selected, and a one-way edge unless `"single"` is.

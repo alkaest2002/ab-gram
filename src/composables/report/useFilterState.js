@@ -36,7 +36,7 @@ export const EDGE_TYPES = Object.freeze(["reciprocal", "single"]);
  * Per-type defaults. Node filters select from `nodeInfo`; edges select from
  * `EDGE_TYPES`. Unknown modes fall back to `initial`.
  *
- * @type {Record<PlotFilterType, { type: FilterType, initial: Exclude<FilterMode, "custom"> }>}
+ * @type {Record<PlotFilterType, { typeOfFilter: FilterType, initial: Exclude<FilterMode, "custom"> }>}
  */
 const FILTERS = {
   emphasize: { typeOfFilter: "node", initial: "all-on" },
@@ -47,7 +47,7 @@ const FILTERS = {
 /**
  * Ids a filter can select: node ids, or the two edge types.
  *
- * @param {PlotFilterType} type
+ * @param {PlotFilterType} typeOfFilter
  * @param {Array<{id: string}>} [nodeInfo]
  * @returns {string[]}
  */
@@ -58,7 +58,7 @@ function filterUniverse(typeOfFilter, nodeInfo = []) {
 /**
  * Resolve the selected ids for a filter intent.
  *
- * @param {PlotFilterType} type
+ * @param {PlotFilterType} typeOfFilter
  * @param {FilterState} filter
  * @param {Array<{id: string}>} [nodeInfo]
  * @returns {Set<string>}

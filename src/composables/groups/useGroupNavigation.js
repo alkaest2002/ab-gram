@@ -55,6 +55,11 @@ export function useGroupNavigation(emit) {
     }
   }
 
+  /**
+   * Emit `group-restart-app`, then go to the first step.
+   *
+   * @returns {void}
+   */
   function restartApp() {
     emit("group-restart-app");
     goToStep(GROUP_STEPS.CREATE_PROJECT);

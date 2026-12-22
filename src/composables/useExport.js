@@ -104,8 +104,10 @@ function getPath(snapshot, path) {
 /**
  * Order exclusions so a splice cannot invalidate a path still to be removed.
  *
- * Longer paths come first, so a nested key is deleted before its parent.
- * Numeric indexes of the same array are removed from the end.
+ * Paths are compared segment by segment. At the first differing segment,
+ * numeric indexes of the same array sort from the end and other keys sort
+ * alphabetically. When one path is a prefix of the other, the longer path comes
+ * first, so a nested key is deleted before its parent.
  *
  * @param {string[]} left
  * @param {string[]} right
@@ -128,7 +130,7 @@ function compareExcludedPaths(left, right) {
  *
  * Intermediate objects are created as needed. An intermediate array is sized to
  * the source and filled with `null`, so selected indices keep their original
- * positions and unselected siblings stay holes. An intermediate that was already
+ * positions and unselected siblings stay `null`. An intermediate that was already
  * built by an earlier include is reused.
  *
  * @param {object} target
