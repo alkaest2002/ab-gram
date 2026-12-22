@@ -124,10 +124,12 @@ src/
 ├── router/          # Route setup (index.js) and one file per route under routes/
 ├── stores/          # Pinia stores: app, group, report
 ├── utils/           # Helpers, color palette, and Vite plugins
+│   ├── app/         # Deferred startup preloads
 │   ├── group/       # Member helpers, validation, and the bundled example dataset
 │   ├── report/      # Report metric ids and sociometric-status UI helpers
-│   └── vite/        # Markdown heading anchors and router-link rewrite
-└── workers/         # Web Workers and their loader (workerHelpers.js)
+│   ├── vite/        # Markdown heading anchors and router-link rewrite
+│   └── workers/     # Worker construction and preloading (workerHelpers.js)
+└── workers/         # Web Worker entry points
     ├── reportWorker.js    # Runs the full report analysis off the main thread
     └── snaPlotWorker.js   # Regenerates ForceAtlas2 layout off the main thread
 
@@ -142,6 +144,6 @@ public/              # Favicons, sitemap, metric catalog (analysis.json), brochu
 ## Notes
 
 - **Privacy-first:** entered data is processed in the browser and is not sent to a server or stored permanently.
-- The report analysis (`src/analysis/analysisMain.js`) is orchestrated in a Web Worker (`src/workers/reportWorker.js`) and returns a single combined result consumed by the report store. Worker construction and preloading are centralized in `src/workers/workerHelpers.js`.
+- The report analysis (`src/analysis/analysisMain.js`) is orchestrated in a Web Worker (`src/workers/reportWorker.js`) and returns a single combined result consumed by the report store. Worker construction and preloading are centralized in `src/utils/workers/workerHelpers.js`.
 - Group members and their choices live in the Pinia `group` store (`src/stores/group.js`).
 - SNA plot layout regeneration (`src/workers/snaPlotWorker.js`) also runs off the main thread so adjusting ForceAtlas2 settings doesn't freeze the UI.

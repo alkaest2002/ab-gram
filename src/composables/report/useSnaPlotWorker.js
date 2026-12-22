@@ -18,13 +18,13 @@
  * regeneration is running are ignored.
  *
  * Out of scope: the layout computation itself (owned by the worker script via
- * `@/workers/workerHelpers`), injecting the returned SVG into the DOM, and
+ * `@/utils/workers/workerHelpers`), injecting the returned SVG into the DOM, and
  * queueing multiple regenerations.
  */
 
 import { onBeforeUnmount, ref } from "vue";
 
-import { createSnaPlotWorker } from "@/workers/workerHelpers";
+import { createSnaPlotWorker } from "@/utils/workers/workerHelpers";
 
 /**
  * Reactive lifecycle manager for the SNA plot regeneration worker.

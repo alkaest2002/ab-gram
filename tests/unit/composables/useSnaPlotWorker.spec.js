@@ -11,7 +11,7 @@ const { createSnaPlotWorker } = vi.hoisted(() => ({
   createSnaPlotWorker: vi.fn(),
 }));
 
-vi.mock("@/workers/workerHelpers", () => ({
+vi.mock("@/utils/workers/workerHelpers", () => ({
   createSnaPlotWorker,
 }));
 

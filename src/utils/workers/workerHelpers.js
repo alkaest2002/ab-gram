@@ -11,7 +11,7 @@
  *
  * Usage:
  * ```js
- * import { createReportWorker, preloadReportWorker } from "@/workers/workerHelpers";
+ * import { createReportWorker, preloadReportWorker } from "@/utils/workers/workerHelpers";
  *
  * // Warm the (large) report chunk in the background.
  * preloadReportWorker();
