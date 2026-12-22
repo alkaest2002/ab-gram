@@ -135,6 +135,48 @@ describe("getSnaPlot", () => {
     expect(svg).toContain("stroke='transparent'");
   });
 
+  it("lays the longest node chord along the wide layout diagonal", () => {
+    const members = [makeMember("a", ["b"]), makeMember("b", ["c"]), makeMember("c", ["a"])];
+    const network = createSnaNetwork(members, "likes");
+    // A tall chord: without the turn it would run top to bottom, across the
+    // short axis of the page band the plot is letterboxed into.
+    network.setNodeAttribute("a", "x", 0);
+    network.setNodeAttribute("a", "y", 0);
+    network.setNodeAttribute("b", "x", 0);
+    network.setNodeAttribute("b", "y", 100);
+    network.setNodeAttribute("c", "x", 1);
+    network.setNodeAttribute("c", "y", 50);
+
+    const svg = getSnaPlot(network, palette.accent)[0].svg;
+    const centers = [...svg.matchAll(/cx='([^']+)' cy='([^']+)'/g)].map((match) => ({
+      x: Number(match[1]),
+      y: Number(match[2]),
+    }));
+
+    let dx = 0;
+    let dy = 0;
+    let best = 0;
+    for (let i = 0; i < centers.length; i += 1) {
+      for (let j = i + 1; j < centers.length; j += 1) {
+        const x = centers[j].x - centers[i].x;
+        const y = centers[j].y - centers[i].y;
+        const length = x * x + y * y;
+        if (length > best) {
+          best = length;
+          dx = x;
+          dy = y;
+        }
+      }
+    }
+
+    // Page band is wider than tall (~190mm by 145mm), so its top-left to
+    // bottom-right diagonal climbs less steeply than 45 degrees. The chord has
+    // no preferred end, so either sign of the slope matches.
+    // Coordinates are rounded to two decimals in the SVG, so the slope is
+    // only exact to about that resolution.
+    expect(Math.abs(dy / dx)).toBeCloseTo(145 / 190, 3);
+  });
+
   it("lays the graph out without the nomination-rank edge weight", () => {
     const members = [makeMember("a", ["b", "c"]), makeMember("b"), makeMember("c")];
     forceAtlasAssign.mockClear();

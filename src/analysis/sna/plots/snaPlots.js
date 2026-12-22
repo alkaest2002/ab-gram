@@ -12,6 +12,14 @@ import { palette } from "@/utils/palette.js";
 const CANVAS_WIDTH = 600;
 const CANVAS_HEIGHT = 600;
 
+// The report page is an A4 sheet, and the plot occupies the top of its content
+// cell, so the band the SVG is letterboxed into is wider than it is tall
+// (about 190mm by 145mm; see PageGroupMetrics / BasePage). Uniform scaling
+// keeps angles, so a chord drawn at this slope in the square viewBox lies
+// along that band's top-left to bottom-right diagonal on the page.
+const LAYOUT_AREA_WIDTH = 190;
+const LAYOUT_AREA_HEIGHT = 145;
+
 // Breathing room kept between the drawn graph and the canvas edges.
 const PADDING = 25;
 
@@ -75,14 +83,55 @@ const STRONG_GRAVITY_MODE = false;
 //////////////////////////////////////////////////////////////////////////////////////////
 
 /**
+ * Smallest clockwise turn that lays the longest node chord on the layout
+ * area's top-left to bottom-right diagonal.
+ *
+ * The longest diagonal of the plot is the chord between its two furthest
+ * nodes. A chord has no preferred direction, so the smaller of the two turns
+ * is kept. Angles are clockwise, matching the canvas (y grows downward).
+ *
+ * @param {{x: number, y: number}[]} points - Raw force-layout positions.
+ * @returns {number} The turn in radians, or `0` when no chord exists.
+ */
+const turnOntoLayoutDiagonal = (points) => {
+  let best = 0;
+  let dx = 0;
+  let dy = 0;
+  for (let i = 0; i < points.length; i += 1) {
+    for (let j = i + 1; j < points.length; j += 1) {
+      const x = points[j].x - points[i].x;
+      const y = points[j].y - points[i].y;
+      const length = x * x + y * y;
+      if (length > best) {
+        best = length;
+        dx = x;
+        dy = y;
+      }
+    }
+  }
+  if (best === 0) return 0;
+
+  // Heading of the layout diagonal, in the same clockwise convention.
+  const target = Math.atan2(LAYOUT_AREA_HEIGHT, LAYOUT_AREA_WIDTH);
+  // `(-PI, PI]`: adding a turn of PI is the same chord, reversed.
+  const delta = Math.atan2(
+    Math.sin(target - Math.atan2(dy, dx)),
+    Math.cos(target - Math.atan2(dy, dx)),
+  );
+  const reversed = delta > 0 ? delta - Math.PI : delta + Math.PI;
+  return Math.abs(reversed) < Math.abs(delta) ? reversed : delta;
+};
+
+/**
  * Build a function that maps a node's raw force-layout coordinates onto the SVG
  * canvas.
  *
  * The force layout works in its own (arbitrary, possibly negative) coordinate
  * space, so its positions cannot be used directly as SVG coordinates. This
- * helper fits the bounding box of the given nodes into the canvas while
- * preserving the layout's aspect ratio: it scales uniformly and centers the
- * result.
+ * helper first turns the layout so its longest chord follows the diagonal of
+ * the (wider than tall) area the plot is shown in, then fits the bounding box
+ * of the turned nodes into the canvas while preserving the aspect ratio: it
+ * scales uniformly and centers the result.
  *
  * @param {import("graphology").DirectedGraph} graph - The graph, whose nodes
  *   hold `x`/`y` attributes produced by the force layout.
@@ -98,19 +147,33 @@ const buildCoordinateMapper = (graph, nodes) => {
     return () => ({ x: CANVAS_WIDTH / 2, y: CANVAS_HEIGHT / 2 });
   }
 
-  // Bounding box of the raw layout positions.
+  const points = nodes.map((node) => ({
+    x: graph.getNodeAttribute(node, "x"),
+    y: graph.getNodeAttribute(node, "y"),
+  }));
+
+  // Turn about the centroid. Coordinates stay on the graph (not the SVG), so
+  // node labels are not rotated with the drawing.
+  const turn = turnOntoLayoutDiagonal(points);
+  const cos = Math.cos(turn);
+  const sin = Math.sin(turn);
+  const originX = points.reduce((sum, point) => sum + point.x, 0) / points.length;
+  const originY = points.reduce((sum, point) => sum + point.y, 0) / points.length;
+  const turned = points.map((point) => ({
+    x: originX + (point.x - originX) * cos - (point.y - originY) * sin,
+    y: originY + (point.x - originX) * sin + (point.y - originY) * cos,
+  }));
+
+  // Bounding box of the turned layout positions.
   let minX = Infinity;
   let minY = Infinity;
   let maxX = -Infinity;
   let maxY = -Infinity;
-
-  nodes.forEach((node) => {
-    const x = graph.getNodeAttribute(node, "x");
-    const y = graph.getNodeAttribute(node, "y");
-    minX = Math.min(minX, x);
-    minY = Math.min(minY, y);
-    maxX = Math.max(maxX, x);
-    maxY = Math.max(maxY, y);
+  turned.forEach((point) => {
+    minX = Math.min(minX, point.x);
+    minY = Math.min(minY, point.y);
+    maxX = Math.max(maxX, point.x);
+    maxY = Math.max(maxY, point.y);
   });
 
   const rawWidth = maxX - minX;
@@ -135,10 +198,14 @@ const buildCoordinateMapper = (graph, nodes) => {
   const offsetX = (CANVAS_WIDTH - rawWidth * scale) / 2 - minX * scale;
   const offsetY = (CANVAS_HEIGHT - rawHeight * scale) / 2 - minY * scale;
 
-  return (node) => ({
-    x: graph.getNodeAttribute(node, "x") * scale + offsetX,
-    y: graph.getNodeAttribute(node, "y") * scale + offsetY,
-  });
+  const byNode = new Map(nodes.map((node, index) => [node, turned[index]]));
+  return (node) => {
+    const point = byNode.get(node);
+    return {
+      x: point.x * scale + offsetX,
+      y: point.y * scale + offsetY,
+    };
+  };
 };
 
 //////////////////////////////////////////////////////////////////////////////////////////
