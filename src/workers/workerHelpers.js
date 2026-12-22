@@ -73,11 +73,13 @@ export const createSnaPlotWorker = () => instantiate(SnaPlotWorker, "SNA plot");
  * terminated: `new Worker(url).terminate()` can abort the download before it
  * completes, leaving the chunk uncached when the real worker is created.
  * Prefetching the URL populates the cache so `createReportWorker` /
- * `createSnaPlotWorker` is served locally. Each chunk is prefetched at most once.
+ * `createSnaPlotWorker` is served locally. Each chunk is fetched at most once:
+ * a failed attempt is not retried, and the worker then loads on demand.
  *
  * @param {string} url - The built worker chunk URL.
  * @param {string} label - Human-readable name used in logs.
- * @returns {Promise<void>} Resolves once the prefetch settles (never rejects).
+ * @returns {Promise<void>} Resolves once the prefetch settles, or at once when this
+ *   chunk was already attempted. Never rejects.
  */
 const prefetchWorker = async (url, label) => {
   if (preloadedWorkers.has(url)) return;
@@ -96,13 +98,15 @@ const prefetchWorker = async (url, label) => {
 /**
  * Preload the report worker chunk in the background.
  *
- * @returns {Promise<void>} A promise that resolves once the prefetch settles.
+ * @returns {Promise<void>} Resolves once the prefetch settles, or at once on a
+ *   repeat call. Never rejects.
  */
 export const preloadReportWorker = () => prefetchWorker(reportWorkerUrl, "Report");
 
 /**
  * Preload the SNA plot worker chunk in the background.
  *
- * @returns {Promise<void>} A promise that resolves once the prefetch settles.
+ * @returns {Promise<void>} Resolves once the prefetch settles, or at once on a
+ *   repeat call. Never rejects.
  */
 export const preloadSnaPlotWorker = () => prefetchWorker(snaPlotWorkerUrl, "SNA plot");
