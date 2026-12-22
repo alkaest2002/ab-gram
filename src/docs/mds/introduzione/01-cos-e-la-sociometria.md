@@ -54,7 +54,7 @@ trascorrere il tempo libero, né rivolgersi a lui in un momento di difficoltà.
 **Cambiando il criterio, può cambiare la rete delle preferenze espresse dai
 membri**, e reti diverse possono coesistere senza contraddirsi.
 
-Per essere utile, un criterio dovrebbe essere:
+Per massimizzare l'utilità informativa, un criterio dovrebbe essere:
 
 - **comprensibile**, senza formulazioni ambigue;
 - **rilevante** per la vita e gli obiettivi del gruppo;
@@ -64,7 +64,7 @@ Per essere utile, un criterio dovrebbe essere:
 
 Va chiarito anche se si rilevano relazioni già esistenti o preferenze per
 un'attività futura: _«Con chi hai studiato?»_ e _«Con chi vorresti studiare?»_
-non producono lo stesso tipo di dato. Una mappa tecnicamente corretta può essere
+non producono lo stesso tipo di informazioni. Una mappa tecnicamente corretta può essere
 poco utile se la domanda è mal posta.
 
 ### 2.2 Le regole di risposta

@@ -81,3 +81,20 @@ di chi usa l'app. Resta necessario custodire con cura gli eventuali file salvati
 o esportati e decidere prima della raccolta chi potrà vedere risposte, mappe e
 risultati, soprattutto se i partecipanti sono minorenni (pagina _Sociometria e
 SNA insieme_, sezione 4.3).
+
+## 4 Come sfruttare al meglio l'app
+
+Per sfruttare al meglio l'app di AB-Gram, la rilevazione sociometrica dovrebbe
+raccogliere **sia le scelte sia i rifiuti** e **non porre limiti al numero di
+preferenze**: ogni membro indica le persone che sceglie e quelle che rifiuta,
+tante quante ne vuole.
+
+Senza i rifiuti la rete corrispondente resta vuota e mancano le informazioni sul
+conflitto; con un tetto alle preferenze si scartano legami che l'app può
+elaborare per intero. Non si tratta di un obbligo: l'applicazione accetta anche
+gruppi con sole scelte o con preferenze limitate, ma in simili casi il report è meno
+informativo.
+
+Come formulare la domanda e come aiutare il gruppo a rispondere in modo focalizzato,
+senza fissare un tetto, è descritto nella pagina _Raccogliere i dati prima di
+usare l'app_ (sezione 3).
