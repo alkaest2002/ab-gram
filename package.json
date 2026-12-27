@@ -28,7 +28,7 @@
     "pinia": "^4.1.1",
     "unplugin-vue-markdown": "^32.1.1",
     "vue": "^3.5.48",
-    "vue-router": "^5.7.6"
+    "vue-router": "^5.7.7"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.20",
@@ -42,5 +42,5 @@
   "engines": {
     "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.31.0"
 }
