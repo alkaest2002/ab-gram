@@ -105,7 +105,7 @@ const FEATURES = Object.freeze([
           {{ feature.title }}
         </h3>
 
-        <p class="max-w-[52ch]">{{ feature.text }}</p>
+        <p class="max-w-[52ch] text-pretty">{{ feature.text }}</p>
       </li>
     </ul>
   </div>

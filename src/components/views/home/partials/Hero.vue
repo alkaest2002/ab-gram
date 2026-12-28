@@ -58,7 +58,7 @@
       </em>
     </h1>
 
-    <p class="mx-auto mt-8 max-w-[46ch] text-lg leading-relaxed sm:text-xl">
+    <p class="mx-auto mt-8 max-w-[46ch] text-lg leading-relaxed text-balance sm:text-xl">
       Registra
       <strong class="font-semibold text-accent">scelte</strong> e
       <strong class="font-semibold text-reject">rifiuti</strong>

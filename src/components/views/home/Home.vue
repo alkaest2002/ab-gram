@@ -74,7 +74,7 @@ import Hero from "./partials/Hero.vue";
       </section>
 
       <!-- Discord / YouTube cards -->
-      <section class="grid w-full gap-8 lg:grid-cols-2">
+      <section class="grid w-full gap-8 text-left lg:grid-cols-2">
         <DiscordCard />
         <YoutubeCard :button-variant="'solid'" />
       </section>

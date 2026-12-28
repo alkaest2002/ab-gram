@@ -87,7 +87,7 @@ const STEPS = Object.freeze([
       <li
         v-for="(step, i) in STEPS"
         :key="step.title"
-        class="relative flex flex-col items-center border border-slate-200 rounded-lg bg-slate-100 px-6 pt-3 pb-6"
+        class="relative flex flex-col items-center border border-slate-200 rounded-lg bg-white px-6 pt-3 pb-6"
       >
         <component
           :is="step.icon"
@@ -96,7 +96,7 @@ const STEPS = Object.freeze([
         />
 
         <h3 class="mt-6 text-2xl font-semibold text-ink">{{ i + 1 }}. {{ step.title }}</h3>
-        <p class="max-w-[28ch] text-sm">
+        <p class="max-w-[28ch] text-sm text-pretty">
           {{ step.text }}
         </p>
       </li>
