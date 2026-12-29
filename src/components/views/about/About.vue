@@ -8,7 +8,7 @@
 import { storeToRefs } from "pinia";
 
 import AppCardDonate from "@/components/ui/AppCardDonate.vue";
-import AppCardEdu from "@/components/ui/AppCardEdu.vue";
+import AppDiscordCard from "@/components/ui/AppDiscordCard.vue";
 import { useAppStore } from "@/stores/app";
 
 import packageJson from "../../../../package.json";
@@ -171,8 +171,8 @@ const dependencies = [...names]
 
     <section class="space-y-8">
       <div class="grid gap-8 sm:grid-cols-2">
+        <AppDiscordCard />
         <AppCardDonate />
-        <AppCardEdu />
       </div>
     </section>
   </div>

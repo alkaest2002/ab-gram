@@ -40,13 +40,8 @@
 </script>
 
 <template>
-  <div class="space-y-8 sm:space-y-10">
-    <header class="mx-auto max-w-2xl space-y-3">
-      <p class="eyebrow">Un esempio</p>
-      <h2 class="text-2xl">Il gruppo a colpo d'occhio</h2>
-    </header>
-
-    <figure class="graph rounded-lg">
+  <div>
+    <figure class="graph rounded-xl">
       <div class="graph-stage">
         <svg
           viewBox="0 -4 560 400"
@@ -156,6 +151,7 @@
 
             <!-- The star of the group: filled, a bit larger. -->
             <g class="is-star" transform="translate(280 186)">
+              <circle class="halo" r="46" />
               <circle class="dot" r="32" />
               <text class="initial" dy="0.34em">C</text>
               <text class="name name-below" y="32">Emma</text>
@@ -211,7 +207,15 @@
         </svg>
       </div>
 
-      <figcaption class="graph-caption">10 persone, 13 scelte e 5 rifiuti.</figcaption>
+      <figcaption class="graph-caption">
+        <span><span class="eyebrow mr-2">Esempio</span>10 persone, 13 scelte e 5 rifiuti</span>
+
+        <ul class="legend" aria-label="Legenda">
+          <li><span class="key key-choice" aria-hidden="true"></span>scelta</li>
+          <li><span class="key key-reject" aria-hidden="true"></span>rifiuto</li>
+          <li><span class="key key-star" aria-hidden="true"></span>più scelta</li>
+        </ul>
+      </figcaption>
     </figure>
   </div>
 </template>
@@ -219,16 +223,24 @@
 <style scoped>
 .graph {
   border: 1px solid var(--color-line);
-
   background: var(--color-canvas);
   overflow: hidden;
+  /* A long, faint shadow lifts the figure off the page without a heavy card look. */
+  box-shadow: 0 24px 48px -36px color-mix(in oklab, var(--color-accent) 22%, transparent);
 }
 
 /* Dot grid: the lattice of the sociometric matrix the graph is born from. */
 .graph-stage {
   position: relative;
   isolation: isolate;
-  padding: 2rem 1.5rem 1.5rem;
+  padding: 1.25rem 0.5rem 1rem;
+}
+
+/* On phones the drawing is already small: give it nearly the whole width. */
+@media (min-width: 40rem) {
+  .graph-stage {
+    padding: 2rem 1.5rem 1.5rem;
+  }
 }
 
 .graph-stage::before {
@@ -244,21 +256,60 @@
   mask-image: radial-gradient(ellipse at 50% 45%, #000 55%, transparent 88%);
 }
 
-/* The drawing stops growing at 600px. The viewBox is 560 units wide, so one
+/* The drawing stops growing at 640px. The viewBox is 560 units wide, so one
    unit equals one pixel only while the rendered width is 560px. */
 .graph-svg {
   display: block;
   width: 100%;
-  max-width: 600px;
+  max-width: 640px;
   height: auto;
   margin-inline: auto;
 }
 
 .graph-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
   border-top: 1px solid var(--color-line);
   padding: 0.8125rem 1.25rem;
   font-size: var(--text-xs);
   color: var(--color-muted);
+  text-align: left;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.key {
+  display: inline-block;
+  width: 1.1rem;
+  height: 0;
+  border-top: 1.8px solid var(--color-accent);
+}
+
+.key-reject {
+  border-top: 1.8px dashed var(--color-reject);
+}
+
+.key-star {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-accent);
 }
 
 /* --- edges --- */
@@ -292,6 +343,11 @@
   fill: var(--color-canvas);
   stroke: var(--color-ink);
   stroke-width: 1.4;
+}
+
+.halo {
+  fill: color-mix(in oklab, var(--color-accent) 9%, transparent);
+  stroke: none;
 }
 
 .is-star .dot {

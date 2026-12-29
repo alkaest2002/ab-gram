@@ -71,7 +71,7 @@ const isActive = (path) => route.path === path || route.path.startsWith(`${path}
       aria-hidden="true"
     />
 
-    <div class="flex h-(--header-h) items-center justify-between px-6">
+    <div class="flex h-(--header-h) items-center justify-between px-4 sm:px-6">
       <AppLogo />
 
       <button

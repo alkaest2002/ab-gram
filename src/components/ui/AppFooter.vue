@@ -47,7 +47,9 @@ const currentYear = new Date().getFullYear();
 
 <template>
   <footer class="mt-16 border-t border-line">
-    <div class="flex flex-col gap-8 px-6 pt-4 pb-10 sm:flex-row sm:items-start sm:justify-between">
+    <div
+      class="flex flex-col gap-8 px-4 pt-4 sm:px-6 pb-10 sm:flex-row sm:items-start sm:justify-between"
+    >
       <div class="space-y-3">
         <p class="text-xs">
           {{ originYear }} | {{ currentYear }} &copy; AB-Gram,

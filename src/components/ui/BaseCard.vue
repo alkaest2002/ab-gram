@@ -51,7 +51,7 @@ defineProps({
       aria-hidden="true"
     ></div>
 
-    <div class="p-6 sm:p-8">
+    <div class="p-5 sm:p-8">
       <header v-if="$slots.eyebrow || $slots.title" class="space-y-2">
         <p v-if="$slots.eyebrow" class="eyebrow">
           <slot name="eyebrow" />
